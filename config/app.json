@@ -1,0 +1,17 @@
+{
+  "nama_produk": "Ulas",
+  "bahasa_lalai": "ms",
+  "bahasa": ["ms", "en"],
+  "tema": ["auto", "terang", "gelap"],
+  "had_murid_kelas": 45,
+  "had_kadar_kit_saat": 30,
+  "panjang_ulasan": {
+    "pendek": { "min_perkataan": 25, "maks_perkataan": 45 },
+    "sederhana": { "min_perkataan": 45, "maks_perkataan": 80 },
+    "panjang": { "min_perkataan": 80, "maks_perkataan": 130 }
+  },
+  "kunci_storan": {
+    "bahasa": "ulas.bahasa",
+    "tema": "ulas.tema"
+  }
+}

@@ -1,0 +1,69 @@
+.tajuk {
+  font-size: var(--saiz-tajuk);
+  line-height: 1.2;
+  margin: 0 0 var(--ruang-4);
+  max-width: 32ch;
+}
+
+.ringkasan {
+  color: var(--warna-teks-lembut);
+  max-width: 60ch;
+  margin: 0 0 var(--ruang-6);
+}
+
+.tindakan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-3);
+  margin-bottom: var(--ruang-8);
+}
+
+.butang,
+.butangKedua {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--ruang-4);
+  border-radius: var(--jejari);
+  border: 1px solid var(--warna-utama);
+  font-weight: 600;
+  text-decoration: none;
+  max-width: 100%;
+}
+
+.butang {
+  background: var(--warna-utama);
+  color: var(--warna-utama-teks);
+}
+
+.butangKedua {
+  background: transparent;
+  color: var(--warna-utama);
+}
+
+.kotak {
+  background: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  padding: var(--ruang-4) var(--ruang-6);
+  max-width: 60ch;
+}
+
+.kotak h2 {
+  font-size: 1rem;
+  margin: 0 0 var(--ruang-2);
+}
+
+.kotak ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.nota {
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+}
+
+.pautan {
+  color: var(--warna-utama);
+}

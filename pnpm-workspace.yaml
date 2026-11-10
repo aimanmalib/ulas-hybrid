@@ -1,0 +1,3 @@
+# Pakej berskrip binaan dibenarkan secara sengaja (D27). Tambah entri dalam komit yang sama dengan pakej.
+# Vite 8 memakai rolldown (binari prabina), jadi esbuild tiada dalam pokok: tiada pakej perlu skrip binaan buat masa ini.
+allowBuilds: {}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+state/
+.env
+.env.*
+*.local
+test-results/
+playwright-report/
+*.har

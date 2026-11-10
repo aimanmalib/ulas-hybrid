@@ -1,0 +1,104 @@
+.langkau {
+  position: absolute;
+  left: var(--ruang-2);
+  top: -3rem;
+  padding: var(--ruang-2) var(--ruang-3);
+  background: var(--warna-permukaan);
+  color: var(--warna-teks);
+  border-radius: var(--jejari);
+}
+
+.langkau:focus {
+  top: var(--ruang-2);
+}
+
+.kepala {
+  border-bottom: 1px solid var(--warna-garis);
+  background: var(--warna-permukaan);
+}
+
+.kepalaDalam,
+.utama,
+.kaki {
+  max-width: var(--lebar-kandungan);
+  margin: 0 auto;
+  padding: var(--ruang-3) var(--ruang-4);
+}
+
+.kepalaDalam {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ruang-3);
+}
+
+.jenama {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--warna-teks);
+  text-decoration: none;
+}
+
+.pilihan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2);
+  align-items: center;
+}
+
+.kumpulan {
+  display: inline-flex;
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.kumpulan legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.togol {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 var(--ruang-3);
+  border: 0;
+  background: transparent;
+  color: var(--warna-teks);
+  font: inherit;
+  font-size: var(--saiz-kecil);
+  cursor: pointer;
+  transition: background-color var(--tempoh-pantas);
+}
+
+.togol[aria-pressed='true'] {
+  background: var(--warna-utama);
+  color: var(--warna-utama-teks);
+}
+
+.togol:focus-visible {
+  outline-offset: -3px;
+}
+
+.utama {
+  padding-block: var(--ruang-8);
+}
+
+.kaki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-4);
+  border-top: 1px solid var(--warna-garis);
+  font-size: var(--saiz-kecil);
+}
+
+.kaki a,
+.pautan {
+  color: var(--warna-utama);
+}

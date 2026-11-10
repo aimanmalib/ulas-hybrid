@@ -1,0 +1,72 @@
+/* Token asas (P0b). Arah penuh + docs/RUPA.md = P4b. Fon sistem sahaja (D9: tiada fon luar). */
+:root {
+  color-scheme: light dark;
+  --fon-teks: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --fon-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --saiz-kecil: 0.875rem;
+  --saiz-asas: 1rem;
+  --saiz-tajuk: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+  --ruang-1: 0.25rem;
+  --ruang-2: 0.5rem;
+  --ruang-3: 0.75rem;
+  --ruang-4: 1rem;
+  --ruang-6: 1.5rem;
+  --ruang-8: 2rem;
+  --lebar-kandungan: 60rem;
+  --jejari: 0.5rem;
+  --tempoh-pantas: 120ms;
+
+  /* light-dark(terang, gelap): mod dipilih oleh color-scheme di bawah (auto = ikut peranti). */
+  --warna-latar: light-dark(#f7f6f2, #121619);
+  --warna-permukaan: light-dark(#ffffff, #1b2126);
+  --warna-teks: light-dark(#1d2329, #e8eaec);
+  --warna-teks-lembut: light-dark(#55606b, #a3adb6);
+  --warna-garis: light-dark(#d9d6cd, #313a42);
+  --warna-utama: light-dark(#1f5f5b, #6cc4bc);
+  --warna-utama-teks: light-dark(#ffffff, #0d1a19);
+  --warna-fokus: light-dark(#c2410c, #fb923c);
+  /* Warna status sumber (PRD §4.8): peranti, awan, templat. */
+  --warna-peranti: light-dark(#1f5f5b, #6cc4bc);
+  --warna-awan: light-dark(#2f4f8f, #94b2ec);
+  --warna-templat: light-dark(#7a5a14, #e0bc6a);
+}
+
+:root[data-tema='terang'] {
+  color-scheme: light;
+}
+
+:root[data-tema='gelap'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--warna-latar);
+  color: var(--warna-teks);
+  font-family: var(--fon-teks);
+  font-size: var(--saiz-asas);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 2px solid var(--warna-fokus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
