@@ -5,6 +5,7 @@ import { PembekalI18n } from '../src/i18n';
 import { db } from '../src/kelas/db';
 import { appConfig, kelasConfig } from '../src/config';
 import ms from '../src/i18n/ms.json';
+import { julat } from '../src/kelas/BarisMurid';
 
 function lukis() {
   return render(
@@ -90,7 +91,18 @@ describe('skrin murid', () => {
     expect(document.activeElement).toBe(screen.getByLabelText(isi(ms['murid.label_medan'], { medan: 'Membaca', no: 3 })));
     fireEvent.click(screen.getByRole('button', { name: isi(ms['murid.kiraan_amaran'], { n: 1 }) }));
     expect(tatal.at(-1)).toBe(kumpulan[1]);
-    expect(document.activeElement).toBe(screen.getByLabelText(isi(ms['murid.label_medan'], { medan: ms['murid.lajur.nama'], no: 2 })));
+    // Amaran nota = fokus medan nota (bukan nama), dan nota ialah textarea supaya nombor yang ditanda kelihatan penuh.
+    const medanNota = screen.getByLabelText(isi(ms['murid.label_medan'], { medan: ms['murid.lajur.nota'], no: 2 }));
+    expect(document.activeElement).toBe(medanNota);
+    expect(medanNota.tagName).toBe('TEXTAREA');
+    expect(medanNota.getAttribute('aria-invalid')).toBe('true');
+    expect(screen.getByLabelText(isi(ms['murid.label_medan'], { medan: ms['murid.lajur.nama'], no: 2 })).getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('julat markah tidak terbalut di tengah (label kad telefon)', () => {
+    const teks = julat({ min: 0, maks: 100 });
+    expect(teks.replace(/\u2060/g, '')).toBe('0–100');
+    expect(teks).toMatch(/^0\u2060–\u2060100$/);
   });
 
   it('kelas tiada dalam pelayar = mesej jelas', async () => {

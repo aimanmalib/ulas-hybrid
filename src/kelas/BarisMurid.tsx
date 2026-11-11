@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { kelasConfig } from '../config';
 import { useI18n } from '../i18n';
 import { bacaKehadiran, tulisKehadiran } from './kehadiran';
@@ -26,6 +26,8 @@ const dariMurid = (m: Murid): Draf => ({
 export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Murid; komponen: Komponen[]; isu: Isu[] }) {
   const { t } = useI18n();
   const [draf, setDraf] = useState<Draf>(() => dariMurid(murid));
+  const nota = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => besarIkutKandungan(nota.current), [draf.nota]);
   // Data tersimpan berubah (import, muat semula) = draf ikut; kueri langsung yang memulangkan nilai sama tidak menyentuh draf.
   const tandaSimpan = JSON.stringify(murid);
   const [tandaAsal, setTandaAsal] = useState(tandaSimpan);
@@ -81,7 +83,7 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
           />
         </td>
         {komponen.map((k) => (
-          <td key={k.kod} data-label={`${k.nama} ${k.min}–${k.maks}`}>
+          <td key={k.kod} data-label={`${k.nama} ${julat(k)}`}>
             <input
               className={gaya.medanNombor}
               inputMode="decimal"
@@ -106,11 +108,14 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
           />
         </td>
         <td className={gaya.selNota} data-label={t('murid.lajur.nota')}>
-          <input
+          <textarea
+            ref={nota}
             className={gaya.medanNota}
+            rows={1}
             value={draf.nota}
             maxLength={kelasConfig.nota_maks_aksara}
             aria-label={label(t('murid.lajur.nota'))}
+            aria-invalid={isu.some((i) => i.kod.startsWith('nota_')) || undefined}
             aria-describedby={terang}
             onChange={(e) => setDraf({ ...draf, nota: e.target.value })}
             onBlur={simpan}
@@ -145,3 +150,15 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
 }
 
 export const idBaris = (id: string) => `murid-${id}`;
+
+/** Julat markah sebagai satu unit tidak terbalut (penyambung perkataan U+2060 di sekeliling sengkang). */
+export const julat = (k: Pick<Komponen, 'min' | 'maks'>) => `${k.min}\u2060–\u2060${k.maks}`;
+
+const sokongSaizKandungan = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('field-sizing', 'content');
+
+/** Sandaran field-sizing: content (WebKit): tinggi textarea = tinggi kandungannya. */
+function besarIkutKandungan(el: HTMLTextAreaElement | null) {
+  if (!el || sokongSaizKandungan) return;
+  el.style.height = 'auto';
+  if (el.scrollHeight > 0) el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+}

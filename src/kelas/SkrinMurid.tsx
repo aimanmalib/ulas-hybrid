@@ -3,7 +3,7 @@ import { appConfig, kelasConfig } from '../config';
 import { useI18n } from '../i18n';
 import { binaLaluan } from '../app/laluan';
 import { Pautan } from '../app/navigasi';
-import { BarisMurid, idBaris } from './BarisMurid';
+import { BarisMurid, idBaris, julat } from './BarisMurid';
 import { KelasTiada, LangkahKelas } from './LangkahKelas';
 import { PanelImport } from './PanelImport';
 import { useKelas } from './guna';
@@ -90,7 +90,7 @@ export function SkrinMurid({ id }: { id: string }) {
                   <th scope="col" key={k.kod}>
                     {k.nama}
                     <span className={gaya.julat}>
-                      {k.min}–{k.maks}
+                      {julat(k)}
                     </span>
                   </th>
                 ))}
@@ -130,7 +130,7 @@ export function SkrinMurid({ id }: { id: string }) {
 function lompat(id: string) {
   const baris = document.getElementById(idBaris(id));
   if (!baris) return;
-  const medan = baris.querySelector<HTMLInputElement>('input[aria-invalid="true"]') ?? baris.querySelector<HTMLInputElement>('input');
+  const medan = baris.querySelector<HTMLElement>('[aria-invalid="true"]') ?? baris.querySelector<HTMLElement>('input');
   baris.scrollIntoView({ block: 'center' });
   medan?.focus({ preventScroll: true });
 }
