@@ -1,0 +1,94 @@
+import { z } from 'zod';
+
+/** Model data PRD §4.2. `kelas` dan `murid` disahkan zod (data masuk dari import dan fail contoh). */
+export const SkemaKomponen = z
+  .object({ kod: z.string().min(1), nama: z.string().min(1), min: z.number(), maks: z.number() })
+  .strict()
+  .refine((k) => k.min < k.maks, 'min mesti < maks');
+export type Komponen = z.infer<typeof SkemaKomponen>;
+
+export const SkemaKehadiran = z.union([
+  z.object({ hadir: z.number().int().nonnegative(), jumlah: z.number().int().positive() }).strict(),
+  z.object({ peratus: z.number().min(0).max(100) }).strict(),
+]);
+export type Kehadiran = z.infer<typeof SkemaKehadiran>;
+
+export const SkemaKelas = z
+  .object({
+    id: z.string().min(1),
+    nama: z.string(),
+    subjek: z.string(),
+    tahap: z.string(),
+    penggal: z.string(),
+    topik: z.string(),
+    nada: z.string().min(1),
+    bahasa: z.enum(['ms', 'en', 'both']),
+    panjang: z.enum(['pendek', 'sederhana', 'panjang']),
+    komponen: z.array(SkemaKomponen),
+    kitId: z.string().nullable(),
+    dicipta: z.number(),
+    dikemaskini: z.number(),
+  })
+  .strict();
+export type Kelas = z.infer<typeof SkemaKelas>;
+
+/** Markah kosong = `null` (baris disimpan, pengesah menandakannya). */
+export const SkemaMurid = z
+  .object({
+    id: z.string().min(1),
+    kelasId: z.string().min(1),
+    nama: z.string(),
+    markah: z.record(z.string(), z.number().nullable()),
+    kehadiran: SkemaKehadiran.nullable(),
+    nota: z.string(),
+  })
+  .strict();
+export type Murid = z.infer<typeof SkemaMurid>;
+
+export type Sumber = 'IN_CLOUD' | 'ON_DEVICE' | 'TEMPLAT';
+type Dwi<T> = { ms: T; en: T };
+
+/** `kit`, `ulasan`, `log_keluar`: bentuk PRD §4.2; skema zod penuh ditambah oleh P3a (kit) dan P4a (ulasan). */
+export interface Kit {
+  id: string;
+  kelasId: string;
+  sumber: Sumber;
+  model: string;
+  dicipta: number;
+  band: { kod: string; label_ms: string; label_en: string; julat: [number, number] }[];
+  frasa: Record<
+    string,
+    {
+      pembuka: Dwi<string[]>;
+      kekuatan: Record<string, Dwi<string[]>>;
+      langkah: Record<string, Dwi<string[]>>;
+      kehadiran: { baik: Dwi<string>; sederhana: Dwi<string>; rendah: Dwi<string> };
+    }
+  >;
+  larangan: string[];
+  gaya: { orang: 'ketiga'; nama: 'pertama' | 'penuh' };
+}
+
+export interface Ulasan {
+  id: string;
+  kelasId: string;
+  muridId: string;
+  kitId: string;
+  sumber: Exclude<Sumber, 'IN_CLOUD'>;
+  pilihan: { band: string; kekuatan: string[]; langkah: string; kehadiran: 'baik' | 'sederhana' | 'rendah' };
+  teks: { ms: string; en: string };
+  bendera: { kod: string; mesej_ms: string; mesej_en: string }[];
+  disunting: boolean;
+  masa_ms: number;
+}
+
+export interface LogKeluar {
+  id: string;
+  masa: number;
+  url: string;
+  saiz: number;
+  payload: string;
+  model: string;
+  status: string;
+  medan_murid: 0;
+}

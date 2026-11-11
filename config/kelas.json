@@ -1,0 +1,47 @@
+{
+  "subjek": [
+    "Bahasa Melayu",
+    "English",
+    "Matematik",
+    "Sains",
+    "Sejarah",
+    "Geografi",
+    "Pendidikan Islam",
+    "Pendidikan Moral",
+    "Reka Bentuk dan Teknologi",
+    "Pendidikan Jasmani dan Kesihatan",
+    "Bahasa Cina",
+    "Bahasa Tamil"
+  ],
+  "tahap": [
+    "Tahun 1", "Tahun 2", "Tahun 3", "Tahun 4", "Tahun 5", "Tahun 6",
+    "Tingkatan 1", "Tingkatan 2", "Tingkatan 3", "Tingkatan 4", "Tingkatan 5"
+  ],
+  "penggal": ["Penggal 1", "Penggal 2", "Penggal 3"],
+  "nada": ["mesra", "formal", "ringkas"],
+  "bahasa_ulasan": ["ms", "en", "both"],
+  "topik_maks_aksara": 120,
+  "nota_maks_aksara": 200,
+  "nama_maks_aksara": 80,
+  "kelas_baharu": {
+    "nama": "",
+    "subjek": "",
+    "tahap": "",
+    "penggal": "",
+    "topik": "",
+    "nada": "mesra",
+    "bahasa": "both",
+    "panjang": "sederhana"
+  },
+  "contoh_ikut_bahasa": { "ms": "kelas-5-bestari", "en": "kelas-4-amanah-english" },
+  "julat_markah": [
+    { "min": 1, "maks": 6 },
+    { "min": 0, "maks": 100 }
+  ],
+  "tajuk_lajur": {
+    "nama": ["nama", "name", "nama murid", "student", "student name", "pelajar"],
+    "kehadiran": ["kehadiran", "attendance", "hadir", "kehadiran (%)", "attendance (%)"],
+    "nota": ["nota", "note", "notes", "catatan", "ulasan guru", "teacher note", "comment"]
+  },
+  "kod_komponen_maks": 10
+}
