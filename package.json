@@ -16,7 +16,9 @@
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "semak-larangan": "node scripts/semak-larangan.mjs",
-    "gerbang": "bash scripts/gerbang-ujian.sh"
+    "gerbang": "bash scripts/gerbang-ujian.sh",
+    "jana-contoh": "node scripts/jana-contoh.ts",
+    "spike:nano": "bash deploy/chrome/spike.sh"
   },
   "dependencies": {
     "react": "18.3.1",

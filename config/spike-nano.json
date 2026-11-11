@@ -1,0 +1,27 @@
+{
+  "kelas": ["kelas-5-bestari.json", "kelas-4-amanah-english.json"],
+  "bahasa_nota": ["ms", "en"],
+  "tunggu_tersedia_minit": 20,
+  "had_masa_permintaan_s": 180,
+  "maks_perkataan_draf": 70,
+  "pemegang_nama": "[NAME]",
+  "band": [
+    { "kod": "TP1", "julat": [0, 39] },
+    { "kod": "TP2", "julat": [40, 49] },
+    { "kod": "TP3", "julat": [50, 59] },
+    { "kod": "TP4", "julat": [60, 69] },
+    { "kod": "TP5", "julat": [70, 84] },
+    { "kod": "TP6", "julat": [85, 100] }
+  ],
+  "kehadiran_peratus_min": { "baik": 90, "sederhana": 75 },
+  "ambang": {
+    "tersedia_minit": 20,
+    "json_sah": 0.95,
+    "en_boleh_pakai": 0.7,
+    "band_selari": 0.9,
+    "notsupported_maks": 0.2,
+    "median_s": 15,
+    "maks_s": 40,
+    "kanari": 0
+  }
+}

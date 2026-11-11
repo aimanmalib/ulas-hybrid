@@ -1,0 +1,522 @@
+{
+  "sintetik": true,
+  "benih": 20261105,
+  "kanari": [
+    "Kanariah binti Ujiman",
+    "No. KP 991332-98-7601.",
+    "Parent phone 011-0000 0013."
+  ],
+  "kelas": {
+    "id": "kelas-5-bestari",
+    "nama": "5 Bestari",
+    "subjek": "Bahasa Melayu",
+    "tahap": "Tahun 5",
+    "penggal": "Penggal 2",
+    "topik": "Karangan naratif dan pemahaman petikan",
+    "nada": "mesra",
+    "bahasa": "both",
+    "panjang": "sederhana",
+    "komponen": [
+      {
+        "kod": "BACA",
+        "nama": "Membaca",
+        "min": 0,
+        "maks": 100
+      },
+      {
+        "kod": "TULIS",
+        "nama": "Menulis",
+        "min": 0,
+        "maks": 100
+      },
+      {
+        "kod": "LISAN",
+        "nama": "Lisan",
+        "min": 0,
+        "maks": 100
+      }
+    ]
+  },
+  "murid": [
+    {
+      "id": "kelas-5-bestari-m04",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Damia binti Shukri",
+      "markah": {
+        "BACA": 18,
+        "TULIS": 30,
+        "LISAN": 24
+      },
+      "kehadiran": {
+        "hadir": 59,
+        "jumlah": 60
+      },
+      "nota": "Suka melukis; boleh dipupuk melalui peta minda.",
+      "nota_en": "Enjoys drawing; can be supported through mind maps."
+    },
+    {
+      "id": "kelas-5-bestari-m18",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Daniel Lajungan",
+      "markah": {
+        "BACA": 49,
+        "TULIS": 58,
+        "LISAN": 69
+      },
+      "kehadiran": {
+        "hadir": 50,
+        "jumlah": 60
+      },
+      "nota": "Semakin yakin dalam perbincangan kumpulan.",
+      "nota_en": "Growing more confident in group discussions."
+    },
+    {
+      "id": "kelas-5-bestari-m22",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Danish bin Hamdan",
+      "markah": {
+        "BACA": 71,
+        "TULIS": 74,
+        "LISAN": 75
+      },
+      "kehadiran": {
+        "hadir": 53,
+        "jumlah": 60
+      },
+      "nota": "Yakin bercakap di hadapan kelas.",
+      "nota_en": "Speaks confidently in front of the class."
+    },
+    {
+      "id": "kelas-5-bestari-m08",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Kanariah binti Ujiman",
+      "markah": {
+        "BACA": 41,
+        "TULIS": 26,
+        "LISAN": 17
+      },
+      "kehadiran": {
+        "hadir": 55,
+        "jumlah": 60
+      },
+      "nota": "Sering tidak menyiapkan latihan di rumah.",
+      "nota_en": "Often does not finish practice at home."
+    },
+    {
+      "id": "kelas-5-bestari-m21",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Divya a/p Velu",
+      "markah": {
+        "BACA": 64,
+        "TULIS": 83,
+        "LISAN": 65
+      },
+      "kehadiran": {
+        "hadir": 44,
+        "jumlah": 60
+      },
+      "nota": "Aktif bertanya dan membantu rakan semasa aktiviti kumpulan.",
+      "nota_en": "Asks questions actively and helps classmates during group work."
+    },
+    {
+      "id": "kelas-5-bestari-m29",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Grace Ugak",
+      "markah": {
+        "BACA": 100,
+        "TULIS": 90,
+        "LISAN": 94
+      },
+      "kehadiran": {
+        "hadir": 41,
+        "jumlah": 60
+      },
+      "nota": "Yakin bercakap di hadapan kelas.",
+      "nota_en": "Speaks confidently in front of the class."
+    },
+    {
+      "id": "kelas-5-bestari-m24",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Hakimi bin Zainal",
+      "markah": {
+        "BACA": 71,
+        "TULIS": 91,
+        "LISAN": 92
+      },
+      "kehadiran": {
+        "hadir": 44,
+        "jumlah": 60
+      },
+      "nota": "Yakin bercakap di hadapan kelas.",
+      "nota_en": "Speaks confidently in front of the class."
+    },
+    {
+      "id": "kelas-5-bestari-m07",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Hannah binti Azman",
+      "markah": {
+        "BACA": 21,
+        "TULIS": 33,
+        "LISAN": 23
+      },
+      "kehadiran": {
+        "hadir": 51,
+        "jumlah": 60
+      },
+      "nota": "Perlu bimbingan untuk memulakan tugasan bertulis.",
+      "nota_en": "Needs guidance to start written tasks."
+    },
+    {
+      "id": "kelas-5-bestari-m01",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Hannah binti Roslan",
+      "markah": {
+        "BACA": 13,
+        "TULIS": 3,
+        "LISAN": 24
+      },
+      "kehadiran": {
+        "hadir": 51,
+        "jumlah": 60
+      },
+      "nota": "Sering tidak menyiapkan latihan di rumah.",
+      "nota_en": "Often does not finish practice at home."
+    },
+    {
+      "id": "kelas-5-bestari-m12",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Hannah binti Shukri",
+      "markah": {
+        "BACA": 45,
+        "TULIS": 52,
+        "LISAN": 53
+      },
+      "kehadiran": {
+        "hadir": 58,
+        "jumlah": 60
+      },
+      "nota": "Ejaan bertambah baik sejak awal penggal.",
+      "nota_en": "Spelling has improved since the start of term."
+    },
+    {
+      "id": "kelas-5-bestari-m11",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Haziq bin Ismail",
+      "markah": {
+        "BACA": 50,
+        "TULIS": 32,
+        "LISAN": 47
+      },
+      "kehadiran": {
+        "hadir": 54,
+        "jumlah": 60
+      },
+      "nota": "Perlu bimbingan untuk memulakan tugasan bertulis.",
+      "nota_en": "Needs guidance to start written tasks."
+    },
+    {
+      "id": "kelas-5-bestari-m02",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Irdina binti Shukri",
+      "markah": {
+        "BACA": 12,
+        "TULIS": 23,
+        "LISAN": 2
+      },
+      "kehadiran": {
+        "hadir": 54,
+        "jumlah": 60
+      },
+      "nota": "Suka melukis; boleh dipupuk melalui peta minda. No. KP 991332-98-7601.",
+      "nota_en": "Enjoys drawing; can be supported through mind maps."
+    },
+    {
+      "id": "kelas-5-bestari-m15",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Irfan bin Azman",
+      "markah": {
+        "BACA": 54,
+        "TULIS": 67,
+        "LISAN": 58
+      },
+      "kehadiran": {
+        "hadir": 58,
+        "jumlah": 60
+      },
+      "nota": "Kerja rumah lengkap tetapi kadang-kadang tergesa-gesa.",
+      "nota_en": "Homework is complete but sometimes rushed."
+    },
+    {
+      "id": "kelas-5-bestari-m09",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Kavin a/l Ganesan",
+      "markah": {
+        "BACA": 46,
+        "TULIS": 25,
+        "LISAN": 20
+      },
+      "kehadiran": {
+        "hadir": 57,
+        "jumlah": 60
+      },
+      "nota": "Suka melukis; boleh dipupuk melalui peta minda.",
+      "nota_en": "Enjoys drawing; can be supported through mind maps."
+    },
+    {
+      "id": "kelas-5-bestari-m20",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Kavya a/p Krishnan",
+      "markah": {
+        "BACA": 54,
+        "TULIS": 83,
+        "LISAN": 68
+      },
+      "kehadiran": {
+        "hadir": 57,
+        "jumlah": 60
+      },
+      "nota": "Ejaan bertambah baik sejak awal penggal.",
+      "nota_en": "Spelling has improved since the start of term."
+    },
+    {
+      "id": "kelas-5-bestari-m13",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Lim Jun Xin",
+      "markah": {
+        "BACA": 38,
+        "TULIS": 39,
+        "LISAN": 43
+      },
+      "kehadiran": {
+        "hadir": 49,
+        "jumlah": 60
+      },
+      "nota": "Faham isi bacaan tetapi perlu membina ayat lebih panjang.",
+      "nota_en": "Understands texts but needs to build longer sentences."
+    },
+    {
+      "id": "kelas-5-bestari-m05",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Medina binti Shukri",
+      "markah": {
+        "BACA": 11,
+        "TULIS": 27,
+        "LISAN": 17
+      },
+      "kehadiran": {
+        "hadir": 51,
+        "jumlah": 60
+      },
+      "nota": "Kurang yakin membaca dengan kuat.",
+      "nota_en": "Lacks confidence reading aloud."
+    },
+    {
+      "id": "kelas-5-bestari-m14",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Najmi bin Roslan",
+      "markah": {
+        "BACA": 56,
+        "TULIS": 49,
+        "LISAN": 61
+      },
+      "kehadiran": {
+        "hadir": 41,
+        "jumlah": 60
+      },
+      "nota": "Ejaan bertambah baik sejak awal penggal.",
+      "nota_en": "Spelling has improved since the start of term."
+    },
+    {
+      "id": "kelas-5-bestari-m28",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Nisha a/p Krishnan",
+      "markah": {
+        "BACA": 81,
+        "TULIS": 83,
+        "LISAN": 80
+      },
+      "kehadiran": {
+        "hadir": 40,
+        "jumlah": 60
+      },
+      "nota": "Karangan tersusun dan kaya kosa kata.",
+      "nota_en": "Essays are well organised with a rich vocabulary."
+    },
+    {
+      "id": "kelas-5-bestari-m25",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Nur Alya binti Hamdan",
+      "markah": {
+        "BACA": 77,
+        "TULIS": 81,
+        "LISAN": 75
+      },
+      "kehadiran": {
+        "hadir": 57,
+        "jumlah": 60
+      },
+      "nota": "Membaca buku cerita tambahan setiap minggu.",
+      "nota_en": "Reads extra storybooks every week."
+    },
+    {
+      "id": "kelas-5-bestari-m23",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Ong Jun En",
+      "markah": {
+        "BACA": 62,
+        "TULIS": 68,
+        "LISAN": 90
+      },
+      "kehadiran": {
+        "hadir": 57,
+        "jumlah": 60
+      },
+      "nota": "Karangan tersusun dan kaya kosa kata.",
+      "nota_en": "Essays are well organised with a rich vocabulary. Parent phone 011-0000 0013."
+    },
+    {
+      "id": "kelas-5-bestari-m27",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Qaseh binti Hisham",
+      "markah": {
+        "BACA": 76,
+        "TULIS": 77,
+        "LISAN": 97
+      },
+      "kehadiran": {
+        "hadir": 49,
+        "jumlah": 60
+      },
+      "nota": "Karangan tersusun dan kaya kosa kata.",
+      "nota_en": "Essays are well organised with a rich vocabulary."
+    },
+    {
+      "id": "kelas-5-bestari-m16",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Sofea binti Hamdan",
+      "markah": {
+        "BACA": 66,
+        "TULIS": 67,
+        "LISAN": 56
+      },
+      "kehadiran": {
+        "hadir": 58,
+        "jumlah": 60
+      },
+      "nota": "Kerja rumah lengkap tetapi kadang-kadang tergesa-gesa.",
+      "nota_en": "Homework is complete but sometimes rushed."
+    },
+    {
+      "id": "kelas-5-bestari-m19",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Sofea binti Ismail",
+      "markah": {
+        "BACA": 76,
+        "TULIS": 56,
+        "LISAN": 59
+      },
+      "kehadiran": {
+        "hadir": 53,
+        "jumlah": 60
+      },
+      "nota": "Semakin yakin dalam perbincangan kumpulan.",
+      "nota_en": "Growing more confident in group discussions."
+    },
+    {
+      "id": "kelas-5-bestari-m30",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Syahmi bin Ismail",
+      "markah": {
+        "BACA": 85,
+        "TULIS": 94,
+        "LISAN": 99
+      },
+      "kehadiran": {
+        "hadir": 59,
+        "jumlah": 60
+      },
+      "nota": "Yakin bercakap di hadapan kelas.",
+      "nota_en": "Speaks confidently in front of the class."
+    },
+    {
+      "id": "kelas-5-bestari-m03",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Tan Kai Hui",
+      "markah": {
+        "BACA": 5,
+        "TULIS": 13,
+        "LISAN": 14
+      },
+      "kehadiran": {
+        "hadir": 55,
+        "jumlah": 60
+      },
+      "nota": "Suka melukis; boleh dipupuk melalui peta minda.",
+      "nota_en": "Enjoys drawing; can be supported through mind maps."
+    },
+    {
+      "id": "kelas-5-bestari-m26",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Tan Kai Zhi",
+      "markah": {
+        "BACA": 92,
+        "TULIS": 96,
+        "LISAN": 71
+      },
+      "kehadiran": {
+        "hadir": 58,
+        "jumlah": 60
+      },
+      "nota": "Aktif bertanya dan membantu rakan semasa aktiviti kumpulan.",
+      "nota_en": "Asks questions actively and helps classmates during group work."
+    },
+    {
+      "id": "kelas-5-bestari-m06",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Tan Zhi En",
+      "markah": {
+        "BACA": 13,
+        "TULIS": 29,
+        "LISAN": 24
+      },
+      "kehadiran": {
+        "hadir": 58,
+        "jumlah": 60
+      },
+      "nota": "Perlu bimbingan untuk memulakan tugasan bertulis.",
+      "nota_en": "Needs guidance to start written tasks."
+    },
+    {
+      "id": "kelas-5-bestari-m10",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Teh Jun Kai",
+      "markah": {
+        "BACA": 28,
+        "TULIS": 30,
+        "LISAN": 34
+      },
+      "kehadiran": {
+        "hadir": 58,
+        "jumlah": 60
+      },
+      "nota": "Sering tidak menyiapkan latihan di rumah.",
+      "nota_en": "Often does not finish practice at home."
+    },
+    {
+      "id": "kelas-5-bestari-m17",
+      "kelasId": "kelas-5-bestari",
+      "nama": "Umar bin Roslan",
+      "markah": {
+        "BACA": 65,
+        "TULIS": 55,
+        "LISAN": 52
+      },
+      "kehadiran": {
+        "hadir": 52,
+        "jumlah": 60
+      },
+      "nota": "Semakin yakin dalam perbincangan kumpulan.",
+      "nota_en": "Growing more confident in group discussions."
+    }
+  ]
+}

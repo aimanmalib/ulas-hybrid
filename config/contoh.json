@@ -1,0 +1,66 @@
+{
+  "bilangan_murid": 30,
+  "hari_persekolahan": 60,
+  "nama": {
+    "melayu_lelaki": ["Adam", "Aiman", "Danish", "Haziq", "Irfan", "Luqman", "Rayyan", "Syahmi", "Umar", "Zarif", "Hakimi", "Najmi"],
+    "melayu_perempuan": ["Aisyah", "Damia", "Hannah", "Irdina", "Nur Alya", "Qaseh", "Sofea", "Zahra", "Insyirah", "Medina"],
+    "melayu_bapa": ["Rahman", "Ismail", "Kamal", "Hamdan", "Roslan", "Zainal", "Azman", "Shukri", "Hisham", "Fauzi"],
+    "cina_keluarga": ["Tan", "Lim", "Wong", "Lee", "Ng", "Ong", "Chong", "Teh"],
+    "cina_diri": ["Wei", "Jia", "Hui", "Kai", "Xin", "Yi", "Zhi", "Mei", "Jun", "En"],
+    "india_lelaki": ["Arjun", "Dinesh", "Kavin", "Pravin", "Rishi", "Tharun"],
+    "india_perempuan": ["Anjali", "Divya", "Kavya", "Nisha", "Shalini", "Thivya"],
+    "india_bapa": ["Ganesan", "Muniandy", "Rajendran", "Subramaniam", "Krishnan", "Velu"],
+    "lain_diri": ["Daniel", "Juliana", "Melvin", "Grace", "Rosalind"],
+    "lain_keluarga": ["Gimbang", "Majalang", "Lajungan", "Sinsuat", "Ugak"]
+  },
+  "nota": [
+    { "tahap": "tinggi", "ms": "Aktif bertanya dan membantu rakan semasa aktiviti kumpulan.", "en": "Asks questions actively and helps classmates during group work." },
+    { "tahap": "tinggi", "ms": "Membaca buku cerita tambahan setiap minggu.", "en": "Reads extra storybooks every week." },
+    { "tahap": "tinggi", "ms": "Karangan tersusun dan kaya kosa kata.", "en": "Essays are well organised with a rich vocabulary." },
+    { "tahap": "tinggi", "ms": "Yakin bercakap di hadapan kelas.", "en": "Speaks confidently in front of the class." },
+    { "tahap": "sederhana", "ms": "Kerja rumah lengkap tetapi kadang-kadang tergesa-gesa.", "en": "Homework is complete but sometimes rushed." },
+    { "tahap": "sederhana", "ms": "Faham isi bacaan tetapi perlu membina ayat lebih panjang.", "en": "Understands texts but needs to build longer sentences." },
+    { "tahap": "sederhana", "ms": "Semakin yakin dalam perbincangan kumpulan.", "en": "Growing more confident in group discussions." },
+    { "tahap": "sederhana", "ms": "Ejaan bertambah baik sejak awal penggal.", "en": "Spelling has improved since the start of term." },
+    { "tahap": "rendah", "ms": "Perlu bimbingan untuk memulakan tugasan bertulis.", "en": "Needs guidance to start written tasks." },
+    { "tahap": "rendah", "ms": "Kurang yakin membaca dengan kuat.", "en": "Lacks confidence reading aloud." },
+    { "tahap": "rendah", "ms": "Suka melukis; boleh dipupuk melalui peta minda.", "en": "Enjoys drawing; can be supported through mind maps." },
+    { "tahap": "rendah", "ms": "Sering tidak menyiapkan latihan di rumah.", "en": "Often does not finish practice at home." }
+  ],
+  "kanari": [
+    { "kelas": "kelas-5-bestari", "indeks": 3, "medan": "nama", "nilai": "Kanariah binti Ujiman" },
+    { "kelas": "kelas-5-bestari", "indeks": 11, "medan": "nota", "nilai": "No. KP 991332-98-7601." },
+    { "kelas": "kelas-5-bestari", "indeks": 20, "medan": "nota_en", "nilai": "Parent phone 011-0000 0013." },
+    { "kelas": "kelas-4-amanah", "indeks": 5, "medan": "nama", "nilai": "Zapata Kanarian" },
+    { "kelas": "kelas-4-amanah", "indeks": 14, "medan": "nota_en", "nilai": "IC 770299-01-2345." },
+    { "kelas": "kelas-4-amanah", "indeks": 25, "medan": "nota", "nilai": "Telefon penjaga +6017-000 0007." }
+  ],
+  "kelas": [
+    {
+      "fail": "kelas-5-bestari.json",
+      "benih": 20261105,
+      "kelas": {
+        "id": "kelas-5-bestari", "nama": "5 Bestari", "subjek": "Bahasa Melayu", "tahap": "Tahun 5", "penggal": "Penggal 2",
+        "topik": "Karangan naratif dan pemahaman petikan", "nada": "mesra", "bahasa": "both", "panjang": "sederhana",
+        "komponen": [
+          { "kod": "BACA", "nama": "Membaca", "min": 0, "maks": 100 },
+          { "kod": "TULIS", "nama": "Menulis", "min": 0, "maks": 100 },
+          { "kod": "LISAN", "nama": "Lisan", "min": 0, "maks": 100 }
+        ]
+      }
+    },
+    {
+      "fail": "kelas-4-amanah-english.json",
+      "benih": 20261104,
+      "kelas": {
+        "id": "kelas-4-amanah", "nama": "4 Amanah", "subjek": "English", "tahap": "Tahun 4", "penggal": "Penggal 2",
+        "topik": "Describing people and places", "nada": "mesra", "bahasa": "both", "panjang": "sederhana",
+        "komponen": [
+          { "kod": "READ", "nama": "Reading", "min": 0, "maks": 100 },
+          { "kod": "WRITE", "nama": "Writing", "min": 0, "maks": 100 },
+          { "kod": "SPEAK", "nama": "Speaking", "min": 0, "maks": 100 }
+        ]
+      }
+    }
+  ]
+}

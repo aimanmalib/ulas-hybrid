@@ -1,0 +1,522 @@
+{
+  "sintetik": true,
+  "benih": 20261104,
+  "kanari": [
+    "Zapata Kanarian",
+    "IC 770299-01-2345.",
+    "Telefon penjaga +6017-000 0007."
+  ],
+  "kelas": {
+    "id": "kelas-4-amanah",
+    "nama": "4 Amanah",
+    "subjek": "English",
+    "tahap": "Tahun 4",
+    "penggal": "Penggal 2",
+    "topik": "Describing people and places",
+    "nada": "mesra",
+    "bahasa": "both",
+    "panjang": "sederhana",
+    "komponen": [
+      {
+        "kod": "READ",
+        "nama": "Reading",
+        "min": 0,
+        "maks": 100
+      },
+      {
+        "kod": "WRITE",
+        "nama": "Writing",
+        "min": 0,
+        "maks": 100
+      },
+      {
+        "kod": "SPEAK",
+        "nama": "Speaking",
+        "min": 0,
+        "maks": 100
+      }
+    ]
+  },
+  "murid": [
+    {
+      "id": "kelas-4-amanah-m23",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Adam bin Fauzi",
+      "markah": {
+        "READ": 79,
+        "WRITE": 79,
+        "SPEAK": 74
+      },
+      "kehadiran": {
+        "hadir": 43,
+        "jumlah": 60
+      },
+      "nota": "Karangan tersusun dan kaya kosa kata.",
+      "nota_en": "Essays are well organised with a rich vocabulary."
+    },
+    {
+      "id": "kelas-4-amanah-m08",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Chong Jia Jun",
+      "markah": {
+        "READ": 47,
+        "WRITE": 28,
+        "SPEAK": 26
+      },
+      "kehadiran": {
+        "hadir": 53,
+        "jumlah": 60
+      },
+      "nota": "Kurang yakin membaca dengan kuat.",
+      "nota_en": "Lacks confidence reading aloud."
+    },
+    {
+      "id": "kelas-4-amanah-m22",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Chong Mei Hui",
+      "markah": {
+        "READ": 86,
+        "WRITE": 63,
+        "SPEAK": 64
+      },
+      "kehadiran": {
+        "hadir": 57,
+        "jumlah": 60
+      },
+      "nota": "Karangan tersusun dan kaya kosa kata.",
+      "nota_en": "Essays are well organised with a rich vocabulary."
+    },
+    {
+      "id": "kelas-4-amanah-m13",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Damia binti Azman",
+      "markah": {
+        "READ": 33,
+        "WRITE": 60,
+        "SPEAK": 47
+      },
+      "kehadiran": {
+        "hadir": 45,
+        "jumlah": 60
+      },
+      "nota": "Semakin yakin dalam perbincangan kumpulan.",
+      "nota_en": "Growing more confident in group discussions."
+    },
+    {
+      "id": "kelas-4-amanah-m21",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Hannah binti Hamdan",
+      "markah": {
+        "READ": 64,
+        "WRITE": 63,
+        "SPEAK": 59
+      },
+      "kehadiran": {
+        "hadir": 49,
+        "jumlah": 60
+      },
+      "nota": "Kerja rumah lengkap tetapi kadang-kadang tergesa-gesa.",
+      "nota_en": "Homework is complete but sometimes rushed."
+    },
+    {
+      "id": "kelas-4-amanah-m24",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Zapata Kanarian",
+      "markah": {
+        "READ": 64,
+        "WRITE": 71,
+        "SPEAK": 89
+      },
+      "kehadiran": {
+        "hadir": 51,
+        "jumlah": 60
+      },
+      "nota": "Membaca buku cerita tambahan setiap minggu.",
+      "nota_en": "Reads extra storybooks every week."
+    },
+    {
+      "id": "kelas-4-amanah-m07",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Insyirah binti Kamal",
+      "markah": {
+        "READ": 31,
+        "WRITE": 19,
+        "SPEAK": 32
+      },
+      "kehadiran": {
+        "hadir": 50,
+        "jumlah": 60
+      },
+      "nota": "Sering tidak menyiapkan latihan di rumah.",
+      "nota_en": "Often does not finish practice at home."
+    },
+    {
+      "id": "kelas-4-amanah-m15",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Juliana Majalang",
+      "markah": {
+        "READ": 57,
+        "WRITE": 45,
+        "SPEAK": 53
+      },
+      "kehadiran": {
+        "hadir": 50,
+        "jumlah": 60
+      },
+      "nota": "Faham isi bacaan tetapi perlu membina ayat lebih panjang.",
+      "nota_en": "Understands texts but needs to build longer sentences."
+    },
+    {
+      "id": "kelas-4-amanah-m02",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Kavin a/l Muniandy",
+      "markah": {
+        "READ": 22,
+        "WRITE": 20,
+        "SPEAK": 13
+      },
+      "kehadiran": {
+        "hadir": 58,
+        "jumlah": 60
+      },
+      "nota": "Suka melukis; boleh dipupuk melalui peta minda.",
+      "nota_en": "Enjoys drawing; can be supported through mind maps."
+    },
+    {
+      "id": "kelas-4-amanah-m29",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Kavya a/p Subramaniam",
+      "markah": {
+        "READ": 100,
+        "WRITE": 100,
+        "SPEAK": 79
+      },
+      "kehadiran": {
+        "hadir": 44,
+        "jumlah": 60
+      },
+      "nota": "Membaca buku cerita tambahan setiap minggu.",
+      "nota_en": "Reads extra storybooks every week."
+    },
+    {
+      "id": "kelas-4-amanah-m30",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Melvin Sinsuat",
+      "markah": {
+        "READ": 100,
+        "WRITE": 100,
+        "SPEAK": 90
+      },
+      "kehadiran": {
+        "hadir": 60,
+        "jumlah": 60
+      },
+      "nota": "Aktif bertanya dan membantu rakan semasa aktiviti kumpulan.",
+      "nota_en": "Asks questions actively and helps classmates during group work."
+    },
+    {
+      "id": "kelas-4-amanah-m19",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Najmi bin Hamdan",
+      "markah": {
+        "READ": 51,
+        "WRITE": 58,
+        "SPEAK": 68
+      },
+      "kehadiran": {
+        "hadir": 52,
+        "jumlah": 60
+      },
+      "nota": "Faham isi bacaan tetapi perlu membina ayat lebih panjang.",
+      "nota_en": "Understands texts but needs to build longer sentences."
+    },
+    {
+      "id": "kelas-4-amanah-m06",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Nisha a/p Muniandy",
+      "markah": {
+        "READ": 10,
+        "WRITE": 38,
+        "SPEAK": 11
+      },
+      "kehadiran": {
+        "hadir": 50,
+        "jumlah": 60
+      },
+      "nota": "Sering tidak menyiapkan latihan di rumah.",
+      "nota_en": "Often does not finish practice at home."
+    },
+    {
+      "id": "kelas-4-amanah-m09",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Nisha a/p Rajendran",
+      "markah": {
+        "READ": 45,
+        "WRITE": 25,
+        "SPEAK": 38
+      },
+      "kehadiran": {
+        "hadir": 59,
+        "jumlah": 60
+      },
+      "nota": "Perlu bimbingan untuk memulakan tugasan bertulis.",
+      "nota_en": "Needs guidance to start written tasks."
+    },
+    {
+      "id": "kelas-4-amanah-m20",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Pravin a/l Subramaniam",
+      "markah": {
+        "READ": 63,
+        "WRITE": 62,
+        "SPEAK": 59
+      },
+      "kehadiran": {
+        "hadir": 60,
+        "jumlah": 60
+      },
+      "nota": "Ejaan bertambah baik sejak awal penggal.",
+      "nota_en": "Spelling has improved since the start of term. IC 770299-01-2345."
+    },
+    {
+      "id": "kelas-4-amanah-m17",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Qaseh binti Azman",
+      "markah": {
+        "READ": 65,
+        "WRITE": 54,
+        "SPEAK": 67
+      },
+      "kehadiran": {
+        "hadir": 36,
+        "jumlah": 60
+      },
+      "nota": "Kerja rumah lengkap tetapi kadang-kadang tergesa-gesa.",
+      "nota_en": "Homework is complete but sometimes rushed."
+    },
+    {
+      "id": "kelas-4-amanah-m10",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Qaseh binti Ismail",
+      "markah": {
+        "READ": 35,
+        "WRITE": 27,
+        "SPEAK": 49
+      },
+      "kehadiran": {
+        "hadir": 48,
+        "jumlah": 60
+      },
+      "nota": "Kurang yakin membaca dengan kuat.",
+      "nota_en": "Lacks confidence reading aloud."
+    },
+    {
+      "id": "kelas-4-amanah-m18",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Rayyan bin Azman",
+      "markah": {
+        "READ": 71,
+        "WRITE": 58,
+        "SPEAK": 60
+      },
+      "kehadiran": {
+        "hadir": 50,
+        "jumlah": 60
+      },
+      "nota": "Kerja rumah lengkap tetapi kadang-kadang tergesa-gesa.",
+      "nota_en": "Homework is complete but sometimes rushed."
+    },
+    {
+      "id": "kelas-4-amanah-m25",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Rishi a/l Ganesan",
+      "markah": {
+        "READ": 76,
+        "WRITE": 93,
+        "SPEAK": 70
+      },
+      "kehadiran": {
+        "hadir": 54,
+        "jumlah": 60
+      },
+      "nota": "Membaca buku cerita tambahan setiap minggu.",
+      "nota_en": "Reads extra storybooks every week."
+    },
+    {
+      "id": "kelas-4-amanah-m11",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Rosalind Lajungan",
+      "markah": {
+        "READ": 39,
+        "WRITE": 54,
+        "SPEAK": 49
+      },
+      "kehadiran": {
+        "hadir": 52,
+        "jumlah": 60
+      },
+      "nota": "Semakin yakin dalam perbincangan kumpulan.",
+      "nota_en": "Growing more confident in group discussions."
+    },
+    {
+      "id": "kelas-4-amanah-m03",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Shalini a/p Velu",
+      "markah": {
+        "READ": 13,
+        "WRITE": 23,
+        "SPEAK": 4
+      },
+      "kehadiran": {
+        "hadir": 58,
+        "jumlah": 60
+      },
+      "nota": "Kurang yakin membaca dengan kuat.",
+      "nota_en": "Lacks confidence reading aloud."
+    },
+    {
+      "id": "kelas-4-amanah-m14",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Syahmi bin Rahman",
+      "markah": {
+        "READ": 35,
+        "WRITE": 41,
+        "SPEAK": 57
+      },
+      "kehadiran": {
+        "hadir": 56,
+        "jumlah": 60
+      },
+      "nota": "Kerja rumah lengkap tetapi kadang-kadang tergesa-gesa.",
+      "nota_en": "Homework is complete but sometimes rushed."
+    },
+    {
+      "id": "kelas-4-amanah-m16",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Syahmi bin Zainal",
+      "markah": {
+        "READ": 53,
+        "WRITE": 59,
+        "SPEAK": 59
+      },
+      "kehadiran": {
+        "hadir": 57,
+        "jumlah": 60
+      },
+      "nota": "Faham isi bacaan tetapi perlu membina ayat lebih panjang.",
+      "nota_en": "Understands texts but needs to build longer sentences."
+    },
+    {
+      "id": "kelas-4-amanah-m01",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Tan Zhi Jun",
+      "markah": {
+        "READ": 2,
+        "WRITE": 0,
+        "SPEAK": 15
+      },
+      "kehadiran": {
+        "hadir": 51,
+        "jumlah": 60
+      },
+      "nota": "Kurang yakin membaca dengan kuat.",
+      "nota_en": "Lacks confidence reading aloud."
+    },
+    {
+      "id": "kelas-4-amanah-m05",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Teh Wei Jun",
+      "markah": {
+        "READ": 27,
+        "WRITE": 25,
+        "SPEAK": 35
+      },
+      "kehadiran": {
+        "hadir": 53,
+        "jumlah": 60
+      },
+      "nota": "Perlu bimbingan untuk memulakan tugasan bertulis.",
+      "nota_en": "Needs guidance to start written tasks."
+    },
+    {
+      "id": "kelas-4-amanah-m26",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Tharun a/l Velu",
+      "markah": {
+        "READ": 80,
+        "WRITE": 99,
+        "SPEAK": 99
+      },
+      "kehadiran": {
+        "hadir": 55,
+        "jumlah": 60
+      },
+      "nota": "Karangan tersusun dan kaya kosa kata. Telefon penjaga +6017-000 0007.",
+      "nota_en": "Essays are well organised with a rich vocabulary."
+    },
+    {
+      "id": "kelas-4-amanah-m04",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Umar bin Shukri",
+      "markah": {
+        "READ": 6,
+        "WRITE": 13,
+        "SPEAK": 29
+      },
+      "kehadiran": {
+        "hadir": 43,
+        "jumlah": 60
+      },
+      "nota": "Perlu bimbingan untuk memulakan tugasan bertulis.",
+      "nota_en": "Needs guidance to start written tasks."
+    },
+    {
+      "id": "kelas-4-amanah-m12",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Wong Jun En",
+      "markah": {
+        "READ": 52,
+        "WRITE": 56,
+        "SPEAK": 53
+      },
+      "kehadiran": {
+        "hadir": 56,
+        "jumlah": 60
+      },
+      "nota": "Faham isi bacaan tetapi perlu membina ayat lebih panjang.",
+      "nota_en": "Understands texts but needs to build longer sentences."
+    },
+    {
+      "id": "kelas-4-amanah-m28",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Wong Jun Jun",
+      "markah": {
+        "READ": 100,
+        "WRITE": 93,
+        "SPEAK": 82
+      },
+      "kehadiran": {
+        "hadir": 49,
+        "jumlah": 60
+      },
+      "nota": "Karangan tersusun dan kaya kosa kata.",
+      "nota_en": "Essays are well organised with a rich vocabulary."
+    },
+    {
+      "id": "kelas-4-amanah-m27",
+      "kelasId": "kelas-4-amanah",
+      "nama": "Wong Zhi Jia",
+      "markah": {
+        "READ": 76,
+        "WRITE": 88,
+        "SPEAK": 96
+      },
+      "kehadiran": {
+        "hadir": 41,
+        "jumlah": 60
+      },
+      "nota": "Membaca buku cerita tambahan setiap minggu.",
+      "nota_en": "Reads extra storybooks every week."
+    }
+  ]
+}

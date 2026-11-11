@@ -20,5 +20,6 @@
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true
   },
-  "include": ["src", "config", "tests"]
+  "include": ["src", "config", "tests"],
+  "exclude": ["tests/node"]
 }
