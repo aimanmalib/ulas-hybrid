@@ -29,6 +29,15 @@
   font-weight: 600;
   text-decoration: none;
   max-width: 100%;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.butang:disabled,
+.butangKedua:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 .butang {

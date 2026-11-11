@@ -25,8 +25,8 @@ describe('shell aplikasi', () => {
   it('laman utama: tajuk, dua butang, tiga baris privasi', () => {
     lukis();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(ms['laman.tajuk']);
-    expect(screen.getByRole('link', { name: ms['laman.mula'] })).toBeTruthy();
-    expect(screen.getByRole('link', { name: ms['laman.contoh'] })).toBeTruthy();
+    expect(screen.getByRole('button', { name: ms['laman.mula'] })).toBeTruthy();
+    expect(screen.getByRole('button', { name: ms['laman.contoh'] })).toBeTruthy();
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
     expect(document.documentElement.lang).toBe('ms');
   });

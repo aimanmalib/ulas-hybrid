@@ -1,0 +1,389 @@
+.tajuk {
+  font-size: var(--saiz-tajuk);
+  line-height: 1.2;
+  margin: 0 0 var(--ruang-2);
+}
+
+.lembut {
+  color: var(--warna-teks-lembut);
+  max-width: 60ch;
+  margin: 0 0 var(--ruang-4);
+}
+
+.nota {
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+  margin: var(--ruang-1) 0;
+}
+
+.label {
+  display: block;
+  font-weight: 600;
+  font-size: var(--saiz-kecil);
+  margin-bottom: var(--ruang-1);
+}
+
+.tersorok {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Langkah aliran kelas */
+.langkah {
+  margin-bottom: var(--ruang-6);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.langkah ol {
+  display: flex;
+  gap: var(--ruang-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.langkah a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ruang-2);
+  padding: var(--ruang-1) var(--ruang-3) var(--ruang-1) var(--ruang-1);
+  border-radius: 999px;
+  color: var(--warna-teks-lembut);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: var(--saiz-kecil);
+  min-height: 2.25rem;
+}
+
+.langkah a[aria-current='step'] {
+  background: var(--warna-permukaan);
+  color: var(--warna-teks);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--warna-garis);
+}
+
+.langkahNo {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-variant-numeric: tabular-nums;
+}
+
+.langkah a[aria-current='step'] .langkahNo {
+  background: var(--warna-utama);
+  border-color: var(--warna-utama);
+  color: var(--warna-utama-teks);
+}
+
+/* Butang */
+.butang,
+.butangKedua,
+.butangTeks {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 var(--ruang-4);
+  border-radius: var(--jejari);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: center;
+  position: relative;
+}
+
+.butang {
+  background: var(--warna-utama);
+  color: var(--warna-utama-teks);
+  border: 1px solid var(--warna-utama);
+}
+
+.butangKedua {
+  background: transparent;
+  color: var(--warna-utama);
+  border: 1px solid var(--warna-utama);
+}
+
+.butangTeks {
+  white-space: nowrap;
+  background: transparent;
+  color: var(--warna-teks-lembut);
+  border: 1px solid transparent;
+  padding: 0 var(--ruang-2);
+}
+
+.butang:disabled,
+.butangKedua:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.barisButang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ruang-3);
+  margin: var(--ruang-4) 0;
+}
+
+/* Medan */
+.borang input:not([type='radio']),
+.medanKelas input,
+.panel textarea,
+.jadual input,
+.barisKomponen input {
+  font: inherit;
+  color: var(--warna-teks);
+  background: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: calc(var(--jejari) * 0.75);
+  padding: var(--ruang-2) var(--ruang-3);
+  min-height: 2.75rem;
+  max-width: 100%;
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--warna-ralat);
+  box-shadow: inset 0 0 0 1px var(--warna-ralat);
+}
+
+.medanKelas {
+  margin-bottom: var(--ruang-4);
+}
+
+.medanKelas input {
+  width: 20rem;
+}
+
+.kiraan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2) var(--ruang-4);
+  font-weight: 600;
+  margin: 0 0 var(--ruang-2);
+}
+
+.ralat {
+  color: var(--warna-ralat);
+}
+
+.amaran {
+  color: var(--warna-amaran);
+}
+
+.ok {
+  color: var(--warna-ok);
+}
+
+/* Panel import */
+.panel {
+  background: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  padding: var(--ruang-4);
+  margin: var(--ruang-4) 0;
+}
+
+.panel h2 {
+  font-size: 1.125rem;
+  margin: 0 0 var(--ruang-1);
+}
+
+.kawasanTeks {
+  display: block;
+  width: 100%;
+  font-family: var(--fon-mono) !important;
+  font-size: var(--saiz-kecil) !important;
+  resize: vertical;
+}
+
+.pratonton {
+  border-top: 1px solid var(--warna-garis);
+  margin-top: var(--ruang-4);
+  padding-top: var(--ruang-3);
+}
+
+.pratonton p {
+  margin: 0 0 var(--ruang-2);
+}
+
+.senaraiLajur {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--ruang-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2);
+}
+
+.senaraiLajur li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  padding: var(--ruang-1) var(--ruang-3);
+  font-size: var(--saiz-kecil);
+  max-width: 100%;
+}
+
+/* Jadual murid: tatal mendatar dalam bungkusnya sahaja, halaman tidak melimpah */
+.bungkusJadual {
+  /* Mengurung .tersorok (position: absolute) dalam bekas tatal; tanpanya halaman telefon melimpah. */
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  background: var(--warna-permukaan);
+  margin: var(--ruang-4) 0;
+}
+
+.jadual {
+  /* body memakai overflow-wrap: anywhere; dalam jadual auto ia menjadikan lajur selebar satu huruf. */
+  overflow-wrap: normal;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--saiz-kecil);
+}
+
+.jadual caption {
+  text-align: left;
+  padding: var(--ruang-3) var(--ruang-3) 0;
+  font-weight: 600;
+}
+
+.jadual th,
+.jadual td {
+  padding: var(--ruang-1) var(--ruang-2);
+  border-bottom: 1px solid var(--warna-garis);
+  vertical-align: top;
+  text-align: left;
+}
+
+.jadual th {
+  font-weight: 600;
+  white-space: nowrap;
+  padding-top: var(--ruang-3);
+}
+
+.jadual tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.jadual input {
+  min-height: 2.5rem;
+  padding: var(--ruang-1) var(--ruang-2);
+}
+
+.barisRalat {
+  background: var(--warna-ralat-latar);
+}
+
+.no {
+  color: var(--warna-teks-lembut);
+  font-variant-numeric: tabular-nums;
+  padding-top: var(--ruang-3) !important;
+}
+
+.julat {
+  display: block;
+  font-weight: 400;
+  color: var(--warna-teks-lembut);
+  font-variant-numeric: tabular-nums;
+}
+
+.medanNama {
+  width: 14rem;
+}
+
+.medanNombor {
+  width: 4.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.medanKehadiran {
+  width: 6rem;
+}
+
+.medanNota {
+  width: 18rem;
+}
+
+.semakan {
+  min-width: 12rem;
+  padding-top: var(--ruang-3) !important;
+}
+
+.semakan ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Borang konteks */
+.borang {
+  max-width: 44rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--ruang-3);
+}
+
+.grid > * {
+  min-width: 0;
+}
+
+.medan {
+  margin-bottom: var(--ruang-4);
+}
+
+.medan input {
+  width: 100%;
+}
+
+.kumpulanPilihan {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--ruang-4);
+  min-width: 0;
+}
+
+.pilihan {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ruang-2);
+  min-height: 2.75rem;
+  margin-right: var(--ruang-4);
+  max-width: 100%;
+}
+
+.pilihan input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--warna-utama);
+}
+
+.barisKomponen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2);
+  margin-bottom: var(--ruang-2);
+}
+
+.barisKomponen input:first-child {
+  flex: 1 1 8rem;
+  min-width: 0;
+}

@@ -1,0 +1,108 @@
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { App } from '../src/app/App';
+import { PembekalI18n } from '../src/i18n';
+import { db } from '../src/kelas/db';
+import { appConfig, kelasConfig } from '../src/config';
+import ms from '../src/i18n/ms.json';
+
+function lukis() {
+  return render(
+    <PembekalI18n>
+      <App />
+    </PembekalI18n>,
+  );
+}
+
+const isi = (teks: string, n: Record<string, string | number>) => teks.replace(/\{(\w+)\}/g, (_, k: string) => String(n[k]));
+
+beforeEach(async () => {
+  window.scrollTo = () => {};
+  localStorage.clear();
+  window.history.replaceState(null, '', '/');
+  await Promise.all(db.tables.map((t) => t.clear()));
+});
+afterEach(cleanup);
+
+describe('skrin murid', () => {
+  it('Muat kelas contoh: ke /kelas/:id/murid, jadual penuh, amaran kanari dipapar', async () => {
+    lukis();
+    fireEvent.click(screen.getByRole('button', { name: ms['laman.contoh'] }));
+    const jadual = await screen.findByRole('table');
+    const kelas = await db.kelas.toArray();
+    expect(kelas).toHaveLength(1);
+    expect(window.location.pathname).toBe(`/kelas/${kelas[0]!.id}/murid`);
+    const bil = await db.murid.count();
+    await waitFor(() => expect(within(jadual).getAllByRole('row')).toHaveLength(bil + 1));
+    expect(screen.getByText(isi(ms['murid.kiraan'], { n: bil, had: appConfig.had_murid_kelas }))).toBeTruthy();
+    expect(screen.getAllByText(ms['isu.nota_mykad']).length).toBeGreaterThan(0);
+  });
+
+  it('Mula kelas baharu: tampal TSV → pratonton lajur → masukkan → jadual; sunting markah tidak sah = ralat, tidak disimpan', async () => {
+    lukis();
+    fireEvent.click(screen.getByRole('button', { name: ms['laman.mula'] }));
+    const kawasan = await screen.findByLabelText(ms['import.tampal']);
+    fireEvent.change(kawasan, { target: { value: 'Nama\tMembaca\tKehadiran\nAli bin Abu\t70\t57/60\nTan Wei Jia\t\t95%' } });
+    fireEvent.click(screen.getByRole('button', { name: ms['import.baca'] }));
+    expect(screen.getByText(isi(ms['import.dikesan'], { n: 2 }))).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: ms['import.masukkan'] }));
+
+    const jadual = await screen.findByRole('table');
+    await waitFor(() => expect(within(jadual).getAllByRole('row')).toHaveLength(3));
+    expect(within(jadual).getByText(isi(ms['isu.markah_kosong'], { komponen: 'Membaca' }))).toBeTruthy();
+
+    const medan = screen.getByLabelText(isi(ms['murid.label_medan'], { medan: 'Membaca', no: 1 }));
+    fireEvent.change(medan, { target: { value: 'tujuh' } });
+    fireEvent.blur(medan);
+    expect(medan.getAttribute('aria-invalid')).toBe('true');
+    const ali = (await db.murid.toArray()).find((m) => m.nama === 'Ali bin Abu');
+    expect(ali?.markah).toEqual({ MEMBACA: 70 });
+
+    fireEvent.change(medan, { target: { value: '88' } });
+    fireEvent.blur(medan);
+    await waitFor(async () => expect((await db.murid.get(ali!.id))?.markah).toEqual({ MEMBACA: 88 }));
+  });
+
+  it('kelas tiada dalam pelayar = mesej jelas', async () => {
+    window.history.replaceState(null, '', '/kelas/tiada/murid');
+    lukis();
+    expect(await screen.findByText(ms['kelas.tiada.tajuk'])).toBeTruthy();
+  });
+});
+
+describe('skrin konteks', () => {
+  it('nilai dari kelas, ubah nada dan topik, simpan ke IndexedDB', async () => {
+    lukis();
+    fireEvent.click(screen.getByRole('button', { name: ms['laman.contoh'] }));
+    await screen.findByRole('table');
+    fireEvent.click(screen.getByRole('link', { name: ms['murid.seterusnya'] }));
+    const topik = await screen.findByLabelText(ms['konteks.topik']);
+    const asal = (await db.kelas.toArray())[0]!;
+    expect((topik as HTMLInputElement).value).toBe(asal.topik);
+    const nadaLain = kelasConfig.nada.find((n) => n !== asal.nada)!;
+    fireEvent.click(screen.getByLabelText(ms[`konteks.nada.${nadaLain}` as keyof typeof ms]));
+    fireEvent.change(topik, { target: { value: '  Puisi  ' } });
+    fireEvent.click(screen.getByRole('button', { name: ms['konteks.simpan'] }));
+    await screen.findByText(ms['konteks.disimpan']);
+    expect(await db.kelas.get(asal.id)).toMatchObject({ nada: nadaLain, topik: 'Puisi' });
+  });
+
+  it('komponen min >= maks menyekat simpan', async () => {
+    lukis();
+    fireEvent.click(screen.getByRole('button', { name: ms['laman.mula'] }));
+    await screen.findByLabelText(ms['import.tampal']);
+    fireEvent.click(screen.getByRole('link', { name: ms['murid.seterusnya'] }));
+    fireEvent.click(await screen.findByRole('button', { name: ms['konteks.komponen_tambah'] }));
+    fireEvent.change(screen.getByLabelText(isi(ms['konteks.komponen_min'], { no: 1 })), { target: { value: '100' } });
+    expect(screen.getByText(ms['konteks.komponen_tidak_sah'])).toBeTruthy();
+    expect((screen.getByRole('button', { name: ms['konteks.simpan'] }) as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+
+describe('config kelas ↔ i18n', () => {
+  it('setiap nada, bahasa ulasan dan panjang ada teks dalam ms.json', () => {
+    for (const n of kelasConfig.nada) expect(ms).toHaveProperty([`konteks.nada.${n}`]);
+    for (const b of kelasConfig.bahasa_ulasan) expect(ms).toHaveProperty([`konteks.bahasa.${b}`]);
+    for (const p of Object.keys(appConfig.panjang_ulasan)) expect(ms).toHaveProperty([`konteks.panjang.${p}`]);
+  });
+});

@@ -29,6 +29,11 @@
   --warna-peranti: light-dark(#1f5f5b, #6cc4bc);
   --warna-awan: light-dark(#2f4f8f, #94b2ec);
   --warna-templat: light-dark(#7a5a14, #e0bc6a);
+  /* Semakan baris (P2a): ralat menghalang penjanaan; amaran = data di tempat tidak dijangka. */
+  --warna-ralat: light-dark(#b42318, #f97066);
+  --warna-ralat-latar: light-dark(#fef3f2, #2a1715);
+  --warna-amaran: light-dark(#8a5a00, #f5c451);
+  --warna-ok: light-dark(#1f6b3a, #7fd49b);
 }
 
 :root[data-tema='terang'] {

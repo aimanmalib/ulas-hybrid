@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { appConfig } from '../config';
 import { useI18n, type KunciTeks } from '../i18n';
-import { binaLaluan } from './laluan';
+import { binaLaluan, type Padanan } from './laluan';
 import { Pautan, useLaluan } from './navigasi';
 import { useTema } from './tema';
 import { Laman } from './skrin/Laman';
 import { SkrinRangka } from './skrin/SkrinRangka';
+import { SkrinMurid } from '../kelas/SkrinMurid';
+import { SkrinKonteks } from '../kelas/SkrinKonteks';
 import gaya from './App.module.css';
 
 export function App() {
@@ -67,7 +69,7 @@ export function App() {
         </div>
       </header>
       <main id="kandungan" ref={utama} tabIndex={-1} className={gaya.utama}>
-        {padanan.nama === 'laman' ? <Laman /> : <SkrinRangka nama={padanan.nama} laluan={padanan.laluan} />}
+        <Skrin nama={padanan.nama} param={padanan.param} laluan={padanan.laluan} />
       </main>
       <footer className={gaya.kaki}>
         <nav aria-label={t('app.navigasi')} className={gaya.pilihan}>
@@ -77,4 +79,11 @@ export function App() {
       </footer>
     </>
   );
+}
+
+function Skrin({ nama, param, laluan }: Padanan) {
+  if (nama === 'laman') return <Laman />;
+  if (nama === 'murid') return <SkrinMurid id={param.id!} />;
+  if (nama === 'konteks') return <SkrinKonteks id={param.id!} />;
+  return <SkrinRangka nama={nama} laluan={laluan} />;
 }
