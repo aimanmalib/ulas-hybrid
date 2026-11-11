@@ -27,7 +27,9 @@
   --warna-garis: light-dark(#d9d6cd, #313a42);
   --warna-utama: light-dark(#1f5f5b, #6cc4bc);
   --warna-utama-teks: light-dark(#ffffff, #0d1a19);
-  --warna-fokus: light-dark(#c2410c, #fb923c);
+  /* Kontrak warna keadaan (D37): fokus = ungu, jauh dari ralat/amaran/templat dan status awan/peranti;
+     kontras >= 3:1 atas latar + permukaan kedua-dua mod. Diuji oleh tests/node/token-kontrak.test.ts. */
+  --warna-fokus: light-dark(#6941c6, #a48afb);
   /* Warna status sumber (PRD §4.8): peranti, awan, templat. */
   --warna-peranti: light-dark(#1f5f5b, #6cc4bc);
   --warna-awan: light-dark(#2f4f8f, #94b2ec);
