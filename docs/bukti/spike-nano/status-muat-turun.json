@@ -1,0 +1,63 @@
+{
+  "chrome": "Chrome/157.0.8103.50",
+  "bendera": false,
+  "mula": "2026-11-11T18:11:47.257Z",
+  "awal": {
+    "ada_api": true,
+    "status": "downloadable"
+  },
+  "create": "dimulakan",
+  "sejarah": [
+    {
+      "t_s": 0,
+      "status": "downloadable",
+      "muat": null
+    },
+    {
+      "t_s": 10,
+      "status": "downloading",
+      "muat": 0.2795867919921875
+    },
+    {
+      "t_s": 20,
+      "status": "downloading",
+      "muat": 0.4689788818359375
+    },
+    {
+      "t_s": 30,
+      "status": "downloading",
+      "muat": 0.6110076904296875
+    },
+    {
+      "t_s": 40,
+      "status": "downloading",
+      "muat": 0.7823028564453125
+    },
+    {
+      "t_s": 50,
+      "status": "downloading",
+      "muat": 0.8982086181640625
+    },
+    {
+      "t_s": 60,
+      "status": "downloading",
+      "muat": 0.8982086181640625
+    },
+    {
+      "t_s": 70,
+      "status": "downloading",
+      "muat": 0.8982086181640625
+    },
+    {
+      "t_s": 80,
+      "status": "available",
+      "muat": 0.899993896484375
+    }
+  ],
+  "tersedia_s": 80,
+  "create_akhir": null,
+  "akhir": {
+    "ada_api": true,
+    "status": "available"
+  }
+}

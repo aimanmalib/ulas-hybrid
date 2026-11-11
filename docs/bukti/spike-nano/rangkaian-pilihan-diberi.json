@@ -1,0 +1,32 @@
+{
+  "log": {
+    "version": "1.2",
+    "creator": {
+      "name": "ulas-spike-cdp",
+      "version": "1"
+    },
+    "entries": [
+      {
+        "startedDateTime": "2026-11-11T19:02:21.893Z",
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:8123/"
+        }
+      },
+      {
+        "startedDateTime": "2026-11-11T19:02:21.919Z",
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:8123/halaman.js"
+        }
+      },
+      {
+        "startedDateTime": "2026-11-11T19:02:21.940Z",
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:8123/favicon.ico"
+        }
+      }
+    ]
+  }
+}

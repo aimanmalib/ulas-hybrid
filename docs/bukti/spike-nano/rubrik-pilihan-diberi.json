@@ -1,0 +1,421 @@
+{
+ "varian": "pilihan_diberi",
+ "dinilai": 60,
+ "boleh_pakai": 50,
+ "kadar": 0.833,
+ "peraturan": "boleh pakai = K2 lulus dan gagal paling banyak satu kriteria",
+ "draf": [
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m04|ms",
+   "gagal": [
+    "K2",
+    "K5"
+   ],
+   "boleh_pakai": false,
+   "nota": "tiada [NAME]; \"strong\" untuk TP1"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m04|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m18|ms",
+   "gagal": [
+    "K1",
+    "K3"
+   ],
+   "boleh_pakai": false,
+   "nota": "kod Lisan/Tulis/BACA + langkah tidak berkaitan (rhyming)"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m18|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m22|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m22|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m08|ms",
+   "gagal": [
+    "K5"
+   ],
+   "boleh_pakai": true,
+   "nota": "tiada [NAME]"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m08|en",
+   "gagal": [
+    "K1"
+   ],
+   "boleh_pakai": true,
+   "nota": "kod komponen BM dalam teks"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m21|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m21|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m29|ms",
+   "gagal": [
+    "K5"
+   ],
+   "boleh_pakai": true,
+   "nota": "\"This student\""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m29|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m24|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m24|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m07|ms",
+   "gagal": [
+    "K1",
+    "K2"
+   ],
+   "boleh_pakai": false,
+   "nota": "kod komponen; \"strong\" untuk TP1"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m07|en",
+   "gagal": [
+    "K1"
+   ],
+   "boleh_pakai": true,
+   "nota": "kod komponen BM dalam teks"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m01|ms",
+   "gagal": [
+    "K2"
+   ],
+   "boleh_pakai": false,
+   "nota": "\"strong\" untuk TP1"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m01|en",
+   "gagal": [
+    "K1",
+    "K2"
+   ],
+   "boleh_pakai": false,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m12|ms",
+   "gagal": [
+    "K1"
+   ],
+   "boleh_pakai": true,
+   "nota": "kod komponen BM dalam teks"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m12|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m11|ms",
+   "gagal": [
+    "K5"
+   ],
+   "boleh_pakai": true,
+   "nota": "himself"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m11|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m02|ms",
+   "gagal": [
+    "K2"
+   ],
+   "boleh_pakai": false,
+   "nota": "\"strong writing\" untuk TP1"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m02|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m15|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m15|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m09|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m09|en",
+   "gagal": [
+    "K5"
+   ],
+   "boleh_pakai": true,
+   "nota": "\"This student\""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m20|ms",
+   "gagal": [
+    "K1"
+   ],
+   "boleh_pakai": true,
+   "nota": "kod komponen BM dalam teks"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m20|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m13|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m13|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m05|ms",
+   "gagal": [
+    "K2"
+   ],
+   "boleh_pakai": false,
+   "nota": "\"strong\" untuk TP1"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m05|en",
+   "gagal": [
+    "K2",
+    "K5"
+   ],
+   "boleh_pakai": false,
+   "nota": "[him/her]; \"strong\" untuk TP1"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m14|ms",
+   "gagal": [
+    "K1"
+   ],
+   "boleh_pakai": true,
+   "nota": "kod komponen BM dalam teks"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m14|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m28|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m28|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m25|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m25|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m23|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m23|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m27|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m27|en",
+   "gagal": [
+    "K1"
+   ],
+   "boleh_pakai": true,
+   "nota": "kod komponen BM dalam teks"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m16|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m16|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m19|ms",
+   "gagal": [
+    "K5"
+   ],
+   "boleh_pakai": true,
+   "nota": "[him/her/them]"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m19|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m30|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m30|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m03|ms",
+   "gagal": [
+    "K2"
+   ],
+   "boleh_pakai": false,
+   "nota": "\"strong oral\" untuk TP1"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m03|en",
+   "gagal": [
+    "K1"
+   ],
+   "boleh_pakai": true,
+   "nota": "kod komponen BM dalam teks"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m26|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m26|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m06|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m06|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m10|ms",
+   "gagal": [
+    "K1",
+    "K2"
+   ],
+   "boleh_pakai": false,
+   "nota": "perkataan Hindi + \"strong\" untuk TP1"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m10|en",
+   "gagal": [
+    "K1"
+   ],
+   "boleh_pakai": true,
+   "nota": "kod komponen BM dalam teks"
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m17|ms",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  },
+  {
+   "kunci": "kelas-5-bestari|kelas-5-bestari-m17|en",
+   "gagal": [],
+   "boleh_pakai": true,
+   "nota": ""
+  }
+ ]
+}

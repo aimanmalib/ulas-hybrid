@@ -1,0 +1,28 @@
+{
+  "chrome": "Chrome/157.0.8103.50",
+  "bendera": false,
+  "varian": "pilihan_diberi",
+  "status": {
+    "ada_api": true,
+    "status": "available"
+  },
+  "tersedia_s": 0,
+  "n": 120,
+  "json_sah": 1,
+  "band_selari": 1,
+  "band_beza1": 1,
+  "kehadiran_selari": 0.9916666666666667,
+  "kekuatan_selari": 1,
+  "langkah_selari": 1,
+  "kata_ganti": 0.05,
+  "dalam_had": 1,
+  "pemegang": 0.9666666666666667,
+  "notsupported": 0,
+  "median_s": 19.3705,
+  "maks_s": 35.157,
+  "ralat": {},
+  "permintaan_rangkaian": 3,
+  "kanari_jumpa": [],
+  "kanari_diuji": 6,
+  "tamat": "2026-11-11T19:40:39.696Z"
+}
