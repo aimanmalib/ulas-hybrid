@@ -88,14 +88,20 @@ describe('skrin murid', () => {
     };
     fireEvent.click(screen.getByRole('button', { name: isi(ms['murid.kiraan_ralat'], { n: 1 }) }));
     expect(tatal.at(-1)).toBe(kumpulan[2]);
-    expect(document.activeElement).toBe(screen.getByLabelText(isi(ms['murid.label_medan'], { medan: 'Membaca', no: 3 })));
+    const medanRalat = screen.getByLabelText(isi(ms['murid.label_medan'], { medan: 'Membaca', no: 3 }));
+    expect(document.activeElement).toBe(medanRalat);
+    expect(medanRalat.getAttribute('data-isu')).toBe('ralat');
+    expect(medanRalat.getAttribute('aria-invalid')).toBe('true');
     fireEvent.click(screen.getByRole('button', { name: isi(ms['murid.kiraan_amaran'], { n: 1 }) }));
     expect(tatal.at(-1)).toBe(kumpulan[1]);
     // Amaran nota = fokus medan nota (bukan nama), dan nota ialah textarea supaya nombor yang ditanda kelihatan penuh.
     const medanNota = screen.getByLabelText(isi(ms['murid.label_medan'], { medan: ms['murid.lajur.nota'], no: 2 }));
     expect(document.activeElement).toBe(medanNota);
     expect(medanNota.tagName).toBe('TEXTAREA');
-    expect(medanNota.getAttribute('aria-invalid')).toBe('true');
+    // Amaran bukan ralat: medan nota ditanda ambar (data-isu="amaran"), tidak memakai penanda/warna ralat.
+    expect(medanNota.getAttribute('data-isu')).toBe('amaran');
+    expect(medanNota.getAttribute('aria-invalid')).toBeNull();
+    expect(medanNota.matches('[data-isu="ralat"], [aria-invalid="true"]')).toBe(false);
     expect(screen.getByLabelText(isi(ms['murid.label_medan'], { medan: ms['murid.lajur.nama'], no: 2 })).getAttribute('aria-invalid')).toBeNull();
   });
 

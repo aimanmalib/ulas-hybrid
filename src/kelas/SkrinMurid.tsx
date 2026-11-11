@@ -130,7 +130,9 @@ export function SkrinMurid({ id }: { id: string }) {
 function lompat(id: string) {
   const baris = document.getElementById(idBaris(id));
   if (!baris) return;
-  const medan = baris.querySelector<HTMLElement>('[aria-invalid="true"]') ?? baris.querySelector<HTMLElement>('input');
+  const medan = baris.querySelector<HTMLElement>('[data-isu="ralat"]') ??
+    baris.querySelector<HTMLElement>('[data-isu="amaran"]') ??
+    baris.querySelector<HTMLElement>('input');
   baris.scrollIntoView({ block: 'center' });
   medan?.focus({ preventScroll: true });
 }

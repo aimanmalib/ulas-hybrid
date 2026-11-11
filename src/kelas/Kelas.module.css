@@ -153,10 +153,16 @@
   max-width: 100%;
 }
 
-input[aria-invalid='true'],
-textarea[aria-invalid='true'] {
+input[data-isu='ralat'],
+textarea[data-isu='ralat'] {
   border-color: var(--warna-ralat);
   box-shadow: inset 0 0 0 1px var(--warna-ralat);
+}
+
+input[data-isu='amaran'],
+textarea[data-isu='amaran'] {
+  border-color: var(--warna-amaran);
+  box-shadow: inset 0 0 0 1px var(--warna-amaran);
 }
 
 .medanKelas {
@@ -474,9 +480,15 @@ textarea[aria-invalid='true'] {
   .murid td[data-label]::before {
     content: attr(data-label);
     display: block;
+    white-space: pre-line;
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--warna-teks-lembut);
+  }
+
+  /* Julat sentiasa baris sendiri: semua tajuk markah dua baris, sejajar walau nama komponen panjang atau pendek. */
+  .murid td[data-julat]::before {
+    content: attr(data-label) '\A' attr(data-julat);
   }
 
   .murid input,

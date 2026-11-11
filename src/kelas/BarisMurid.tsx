@@ -60,6 +60,12 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
     ...(kehadiran === 'tidak_sah' ? [t('isu.kehadiran_tidak_sah', { lajur: t('murid.lajur.kehadiran') })] : []),
   ];
   const tahap = ralatTempatan.length || isu.some((i) => i.jenis === 'ralat') ? 'ralat' : isu.length ? 'amaran' : 'ok';
+  /** Tahap isu satu medan: ralat (aria-invalid + merah) mengatasi amaran (ambar sahaja; data tidak salah, cuma perlu dilihat). */
+  const tahapMedan = (ralatTempatan: boolean, padan: (i: Isu) => boolean) => {
+    const kena = isu.filter(padan);
+    const t2 = ralatTempatan || kena.some((i) => i.jenis === 'ralat') ? 'ralat' : kena.length ? 'amaran' : undefined;
+    return { 'data-isu': t2, 'aria-invalid': t2 === 'ralat' || undefined };
+  };
   const idSemakan = `semakan-${murid.id}`;
   const terang = tahap === 'ok' ? undefined : idSemakan;
 
@@ -76,20 +82,20 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
             value={draf.nama}
             maxLength={kelasConfig.nama_maks_aksara}
             aria-label={label(t('murid.lajur.nama'))}
-            aria-invalid={isu.some((i) => i.kod === 'nama_kosong' || i.kod === 'nama_berganda') || undefined}
+            {...tahapMedan(false, (i) => i.kod === 'nama_kosong' || i.kod === 'nama_berganda')}
             aria-describedby={terang}
             onChange={(e) => setDraf({ ...draf, nama: e.target.value })}
             onBlur={simpan}
           />
         </td>
         {komponen.map((k) => (
-          <td key={k.kod} data-label={`${k.nama} ${julat(k)}`}>
+          <td key={k.kod} data-label={k.nama} data-julat={julat(k)}>
             <input
               className={gaya.medanNombor}
               inputMode="decimal"
               value={draf.markah[k.kod] ?? ''}
               aria-label={label(k.nama)}
-              aria-invalid={markahTidakSah.includes(k) || isu.some((i) => 'komponen' in i && i.komponen === k.nama) || undefined}
+              {...tahapMedan(markahTidakSah.includes(k), (i) => 'komponen' in i && i.komponen === k.nama)}
               aria-describedby={terang}
               onChange={(e) => setDraf({ ...draf, markah: { ...draf.markah, [k.kod]: e.target.value } })}
               onBlur={simpan}
@@ -102,7 +108,7 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
             value={draf.kehadiran}
             placeholder={t('murid.kehadiran_contoh')}
             aria-label={label(t('murid.lajur.kehadiran'))}
-            aria-invalid={kehadiran === 'tidak_sah' || undefined}
+            {...tahapMedan(kehadiran === 'tidak_sah', () => false)}
             onChange={(e) => setDraf({ ...draf, kehadiran: e.target.value })}
             onBlur={simpan}
           />
@@ -115,7 +121,7 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
             value={draf.nota}
             maxLength={kelasConfig.nota_maks_aksara}
             aria-label={label(t('murid.lajur.nota'))}
-            aria-invalid={isu.some((i) => i.kod.startsWith('nota_')) || undefined}
+            {...tahapMedan(false, (i) => i.kod.startsWith('nota_'))}
             aria-describedby={terang}
             onChange={(e) => setDraf({ ...draf, nota: e.target.value })}
             onBlur={simpan}
