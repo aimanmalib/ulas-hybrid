@@ -2,5 +2,13 @@
   "mykad": "\\b\\d{6}-?\\d{2}-?\\d{4}\\b",
   "telefon_my": "\\b(?:\\+?60|0)1\\d[-\\s]?\\d{3,4}[-\\s]?\\d{4}\\b",
   "emel": "\\b[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+\\b",
-  "penyambung_nama": ["bin", "binti", "bt", "a/l", "a/p", "anak"]
+  "penyambung_nama": [
+    "bin",
+    "binti",
+    "bt",
+    "a/l",
+    "a/p",
+    "anak"
+  ],
+  "nama_min_aksara": 3
 }

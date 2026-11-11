@@ -8,6 +8,7 @@ import { Laman } from './skrin/Laman';
 import { SkrinRangka } from './skrin/SkrinRangka';
 import { SkrinMurid } from '../kelas/SkrinMurid';
 import { SkrinKonteks } from '../kelas/SkrinKonteks';
+import { SkrinKeluar } from '../keluar/SkrinKeluar';
 import gaya from './App.module.css';
 
 export function App() {
@@ -85,5 +86,6 @@ function Skrin({ nama, param, laluan }: Padanan) {
   if (nama === 'laman') return <Laman />;
   if (nama === 'murid') return <SkrinMurid id={param.id!} />;
   if (nama === 'konteks') return <SkrinKonteks id={param.id!} />;
+  if (nama === 'keluar') return <SkrinKeluar />;
   return <SkrinRangka nama={nama} laluan={laluan} />;
 }

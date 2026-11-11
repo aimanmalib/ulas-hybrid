@@ -18,7 +18,8 @@
     "semak-larangan": "node scripts/semak-larangan.mjs",
     "gerbang": "bash scripts/gerbang-ujian.sh",
     "jana-contoh": "node scripts/jana-contoh.ts",
-    "spike:nano": "bash deploy/chrome/spike.sh"
+    "spike:nano": "bash deploy/chrome/spike.sh",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "dexie": "^4.4.7",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^24.19.2",
     "@types/react": "^18.3.31",

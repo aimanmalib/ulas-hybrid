@@ -31,3 +31,12 @@ describe('config/kelas.json + corak.json', () => {
     for (const r of [c.mykad, c.telefon_my, c.emel]) expect(() => new RegExp(r)).not.toThrow();
   });
 });
+
+describe('config/keluar.json', () => {
+  it('sah dan ketat', async () => {
+    const { SkemaKeluarConfig } = await import('../src/config');
+    const mentahKeluar = (await import('../config/keluar.json')).default;
+    expect(SkemaKeluarConfig.safeParse(mentahKeluar).success).toBe(true);
+    expect(SkemaKeluarConfig.safeParse({ ...mentahKeluar, lebih: 1 }).success).toBe(false);
+  });
+});

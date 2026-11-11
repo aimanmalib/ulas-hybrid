@@ -1,0 +1,165 @@
+/* Gerbang keluar: panel "Semak apa yang keluar" (skrin Konteks) dan skrin /keluar. Warna melalui token sahaja. */
+.panel {
+  border: 1px solid var(--warna-garis);
+  border-left: 4px solid var(--warna-awan);
+  border-radius: var(--jejari);
+  background: var(--warna-permukaan);
+  padding: var(--ruang-4);
+  margin: var(--ruang-4) 0;
+  min-width: 0;
+}
+
+.panel[data-status='disekat'],
+.panel[data-status='tidak_sah'],
+.panel[data-status='terlalu_besar'] {
+  border-left-color: var(--warna-ralat);
+}
+
+.panel h2,
+.seksyen h2 {
+  font-size: 1.125rem;
+  margin: 0 0 var(--ruang-2);
+}
+
+.angka {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2) var(--ruang-6);
+  margin: 0 0 var(--ruang-3);
+  padding: 0;
+}
+
+.angka div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.angka dt {
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+}
+
+.angka dd {
+  margin: 0;
+  font-family: var(--fon-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sifar {
+  color: var(--warna-ok);
+}
+
+.status {
+  margin: 0 0 var(--ruang-3);
+  font-weight: 600;
+}
+
+.status[data-status='sedia'] {
+  color: var(--warna-ok);
+}
+
+.status[data-status='disekat'],
+.status[data-status='tidak_sah'],
+.status[data-status='terlalu_besar'] {
+  color: var(--warna-ralat);
+}
+
+.padanan {
+  margin: 0 0 var(--ruang-3);
+  padding-left: var(--ruang-6);
+}
+
+.padanan li {
+  margin-bottom: var(--ruang-1);
+  overflow-wrap: anywhere;
+}
+
+.payload {
+  margin: 0;
+  max-height: 22rem;
+  overflow: auto;
+  padding: var(--ruang-3);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  background: var(--warna-latar);
+  font-family: var(--fon-mono);
+  font-size: var(--saiz-kecil);
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.seksyen {
+  margin: var(--ruang-6) 0;
+}
+
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--ruang-3);
+}
+
+.rekod {
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  background: var(--warna-permukaan);
+  padding: var(--ruang-3) var(--ruang-4);
+  min-width: 0;
+}
+
+.rekod summary {
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1) var(--ruang-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.rekod summary:focus-visible {
+  outline: 2px solid var(--warna-fokus);
+  outline-offset: 2px;
+}
+
+.rekod[data-status='disekat'] .lencana,
+.rekod[data-status='gagal'] .lencana,
+.rekod[data-status='tidak_sah'] .lencana {
+  color: var(--warna-ralat);
+}
+
+.rekod[data-status='berjaya'] .lencana {
+  color: var(--warna-ok);
+}
+
+.lencana {
+  font-weight: 600;
+}
+
+.benar {
+  display: grid;
+  gap: var(--ruang-2);
+  margin: 0 0 var(--ruang-4);
+  padding: 0;
+  list-style: none;
+}
+
+.benar li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ruang-1) var(--ruang-3);
+  min-width: 0;
+}
+
+.benar code {
+  display: inline-block;
+  padding: 0 var(--ruang-2);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  font-family: var(--fon-mono);
+  font-size: var(--saiz-kecil);
+}

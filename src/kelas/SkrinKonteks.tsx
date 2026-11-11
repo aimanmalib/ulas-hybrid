@@ -3,11 +3,12 @@ import { appConfig, kelasConfig } from '../config';
 import { useI18n, type KunciTeks } from '../i18n';
 import { binaLaluan } from '../app/laluan';
 import { Pautan } from '../app/navigasi';
+import { PanelKeluar } from '../keluar/PanelKeluar';
 import { KelasTiada, LangkahKelas } from './LangkahKelas';
 import { useKelas } from './guna';
 import { kodKomponen } from './importJadual';
 import { kemaskiniKelas } from './repo';
-import type { Kelas, Komponen } from './skema';
+import type { Kelas, Komponen, Murid } from './skema';
 import gaya from './Kelas.module.css';
 
 type Borang = Pick<Kelas, 'subjek' | 'tahap' | 'penggal' | 'topik' | 'nada' | 'bahasa' | 'panjang' | 'komponen'>;
@@ -49,10 +50,10 @@ export function SkrinKonteks({ id }: { id: string }) {
   if (muatan.status === 'memuat') return <p className={gaya.lembut}>{t('kelas.memuat')}</p>;
   const kelas = muatan.nilai.kelas;
   if (!kelas) return <KelasTiada />;
-  return <BorangKonteks key={kelas.id} kelas={kelas} />;
+  return <BorangKonteks key={kelas.id} kelas={kelas} murid={muatan.nilai.murid} />;
 }
 
-function BorangKonteks({ kelas }: { kelas: Kelas }) {
+function BorangKonteks({ kelas, murid }: { kelas: Kelas; murid: Murid[] }) {
   const { t } = useI18n();
   const uid = useId();
   const id = kelas.id;
@@ -134,6 +135,7 @@ function BorangKonteks({ kelas }: { kelas: Kelas }) {
           </button>
           {!komponenSah ? <p className={gaya.ralat}>{t('konteks.komponen_tidak_sah')}</p> : null}
         </fieldset>
+        <PanelKeluar konteks={borang} murid={murid} />
         <div className={gaya.barisButang}>
           <button type="submit" className={gaya.butang} disabled={!komponenSah}>
             {t('konteks.simpan')}

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import mentah from '../config/app.json';
 import mentahKelas from '../config/kelas.json';
 import mentahCorak from '../config/corak.json';
+import mentahKeluar from '../config/keluar.json';
 
 const Julat = z
   .object({ min_perkataan: z.number().int().positive(), maks_perkataan: z.number().int().positive() })
@@ -65,9 +66,27 @@ export const SkemaKelasConfig = z
   .refine((k) => k.nada.includes(k.kelas_baharu.nada), 'kelas_baharu.nada mesti dalam nada');
 
 export const SkemaCorakConfig = z
-  .object({ mykad: Teks, telefon_my: Teks, emel: Teks, penyambung_nama: z.array(Teks).min(1) })
+  .object({
+    mykad: Teks,
+    telefon_my: Teks,
+    emel: Teks,
+    penyambung_nama: z.array(Teks).min(1),
+    /** Bentuk nama lebih pendek daripada ini tidak dipadankan (elak "Ng" menyekat setiap "ng"). */
+    nama_min_aksara: z.number().int().min(2),
+  })
   .strict();
 
 export type KelasConfig = z.infer<typeof SkemaKelasConfig>;
 export const kelasConfig: KelasConfig = SkemaKelasConfig.parse(mentahKelas);
 export const corakConfig = SkemaCorakConfig.parse(mentahCorak);
+
+/** Gerbang keluar (PRD §4.3): histogram agregat, had saiz permintaan, hos awan untuk log. */
+export const SkemaKeluarConfig = z
+  .object({
+    bilangan_band_histogram: z.number().int().min(2),
+    had_bait_permintaan: z.number().int().positive(),
+    url_awan: Teks,
+    model_tiada: Teks,
+  })
+  .strict();
+export const keluarConfig = SkemaKeluarConfig.parse(mentahKeluar);
