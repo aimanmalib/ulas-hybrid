@@ -25,6 +25,13 @@
   padding: var(--ruang-3) var(--ruang-4);
 }
 
+/* Skrin yang menanda data-lebar='jadual' melebarkan kepala, kandungan dan kaki bersama (tepi kiri sejajar). */
+:global(body):has([data-lebar='jadual']) .kepalaDalam,
+:global(body):has([data-lebar='jadual']) .utama,
+:global(body):has([data-lebar='jadual']) .kaki {
+  max-width: var(--lebar-jadual);
+}
+
 .kepalaDalam {
   display: flex;
   flex-wrap: wrap;

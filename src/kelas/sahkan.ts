@@ -47,7 +47,7 @@ export function sahkanMurid(murid: Murid, kelas: Pick<Kelas, 'komponen'>, semua:
   for (const kod of ['nota_mykad', 'nota_telefon', 'nota_emel'] as const) {
     if (corak[kod].test(murid.nota)) isu.push({ jenis: 'amaran', kod });
   }
-  const disebut = semua.find((m) => bentukNama(m.nama).some((b) => b.length >= 3 && adaPerkataan(murid.nota, b)));
+  const disebut = semua.find((m) => m.id !== murid.id && bentukNama(m.nama).some((b) => b.length >= 3 && adaPerkataan(murid.nota, b)));
   if (disebut) isu.push({ jenis: 'amaran', kod: 'nota_nama_murid', nama: disebut.nama.trim() });
   return isu;
 }

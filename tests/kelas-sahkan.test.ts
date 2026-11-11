@@ -59,4 +59,9 @@ describe('sahkanMurid', () => {
     const m = murid({ id: 'a', nota: 'Duduk bersama Damia semasa membaca.' });
     expect(sahkanMurid(m, kelas, [m, lain])).toEqual([{ jenis: 'amaran', kod: 'nota_nama_murid', nama: 'Damia binti Shukri' }]);
   });
+
+  it('nota yang menyebut nama murid itu sendiri bukan amaran', () => {
+    const m = murid({ id: 'a', nama: 'Damia binti Shukri', nota: 'Damia membaca dengan yakin.' });
+    expect(sahkanMurid(m, kelas, [m])).toEqual([]);
+  });
 });

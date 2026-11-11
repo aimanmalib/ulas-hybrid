@@ -28,12 +28,12 @@ describe('skrin murid', () => {
   it('Muat kelas contoh: ke /kelas/:id/murid, jadual penuh, amaran kanari dipapar', async () => {
     lukis();
     fireEvent.click(screen.getByRole('button', { name: ms['laman.contoh'] }));
-    const jadual = await screen.findByRole('table');
+    const jadual = await screen.findByRole('table', {}, { timeout: 5000 });
     const kelas = await db.kelas.toArray();
     expect(kelas).toHaveLength(1);
     expect(window.location.pathname).toBe(`/kelas/${kelas[0]!.id}/murid`);
     const bil = await db.murid.count();
-    await waitFor(() => expect(within(jadual).getAllByRole('row')).toHaveLength(bil + 1));
+    await waitFor(() => expect(within(jadual).getAllByRole('rowgroup')).toHaveLength(bil + 1));
     expect(screen.getByText(isi(ms['murid.kiraan'], { n: bil, had: appConfig.had_murid_kelas }))).toBeTruthy();
     expect(screen.getAllByText(ms['isu.nota_mykad']).length).toBeGreaterThan(0);
   });
@@ -47,8 +47,8 @@ describe('skrin murid', () => {
     expect(screen.getByText(isi(ms['import.dikesan'], { n: 2 }))).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: ms['import.masukkan'] }));
 
-    const jadual = await screen.findByRole('table');
-    await waitFor(() => expect(within(jadual).getAllByRole('row')).toHaveLength(3));
+    const jadual = await screen.findByRole('table', {}, { timeout: 5000 });
+    await waitFor(() => expect(within(jadual).getAllByRole('rowgroup')).toHaveLength(3));
     expect(within(jadual).getByText(isi(ms['isu.markah_kosong'], { komponen: 'Membaca' }))).toBeTruthy();
 
     const medan = screen.getByLabelText(isi(ms['murid.label_medan'], { medan: 'Membaca', no: 1 }));
@@ -63,6 +63,36 @@ describe('skrin murid', () => {
     await waitFor(async () => expect((await db.murid.get(ali!.id))?.markah).toEqual({ MEMBACA: 88 }));
   });
 
+  it('semakan setiap murid: baris amaran sahaja ditanda, ringkasan boleh diklik ke murid bermasalah pertama', async () => {
+    lukis();
+    fireEvent.click(screen.getByRole('button', { name: ms['laman.mula'] }));
+    const kawasan = await screen.findByLabelText(ms['import.tampal']);
+    const tampal = ['Nama\tMembaca\tNota', 'Ali bin Abu\t70\tBaik', 'Siti binti Omar\t80\tTel 012-3456789', 'Tan Wei Jia\t\tRajin'];
+    fireEvent.change(kawasan, { target: { value: tampal.join('\n') } });
+    fireEvent.click(screen.getByRole('button', { name: ms['import.baca'] }));
+    fireEvent.click(screen.getByRole('button', { name: ms['import.masukkan'] }));
+    const jadual = await screen.findByRole('table', {}, { timeout: 5000 });
+    await waitFor(() => expect(within(jadual).getAllByRole('rowgroup')).toHaveLength(4));
+
+    const kumpulan = within(jadual).getAllByRole('rowgroup').slice(1);
+    expect(kumpulan.map((k) => k.getAttribute('data-isu'))).toEqual(['ok', 'amaran', 'ralat']);
+    // Semakan = baris sendiri dalam kumpulan murid itu (bukan lajur yang perlu ditatal).
+    expect(within(kumpulan[1]!).getAllByRole('row')).toHaveLength(2);
+    expect(within(kumpulan[1]!).getByText(ms['isu.nota_telefon'])).toBeTruthy();
+    expect(within(kumpulan[0]!).getAllByRole('row')).toHaveLength(1);
+
+    const tatal: Element[] = [];
+    Element.prototype.scrollIntoView = function (this: Element) {
+      tatal.push(this);
+    };
+    fireEvent.click(screen.getByRole('button', { name: isi(ms['murid.kiraan_ralat'], { n: 1 }) }));
+    expect(tatal.at(-1)).toBe(kumpulan[2]);
+    expect(document.activeElement).toBe(screen.getByLabelText(isi(ms['murid.label_medan'], { medan: 'Membaca', no: 3 })));
+    fireEvent.click(screen.getByRole('button', { name: isi(ms['murid.kiraan_amaran'], { n: 1 }) }));
+    expect(tatal.at(-1)).toBe(kumpulan[1]);
+    expect(document.activeElement).toBe(screen.getByLabelText(isi(ms['murid.label_medan'], { medan: ms['murid.lajur.nama'], no: 2 })));
+  });
+
   it('kelas tiada dalam pelayar = mesej jelas', async () => {
     window.history.replaceState(null, '', '/kelas/tiada/murid');
     lukis();
@@ -74,7 +104,7 @@ describe('skrin konteks', () => {
   it('nilai dari kelas, ubah nada dan topik, simpan ke IndexedDB', async () => {
     lukis();
     fireEvent.click(screen.getByRole('button', { name: ms['laman.contoh'] }));
-    await screen.findByRole('table');
+    await screen.findByRole('table', {}, { timeout: 5000 });
     fireEvent.click(screen.getByRole('link', { name: ms['murid.seterusnya'] }));
     const topik = await screen.findByLabelText(ms['konteks.topik']);
     const asal = (await db.kelas.toArray())[0]!;

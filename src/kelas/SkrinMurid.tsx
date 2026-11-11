@@ -3,7 +3,7 @@ import { appConfig, kelasConfig } from '../config';
 import { useI18n } from '../i18n';
 import { binaLaluan } from '../app/laluan';
 import { Pautan } from '../app/navigasi';
-import { BarisMurid } from './BarisMurid';
+import { BarisMurid, idBaris } from './BarisMurid';
 import { KelasTiada, LangkahKelas } from './LangkahKelas';
 import { PanelImport } from './PanelImport';
 import { useKelas } from './guna';
@@ -25,13 +25,15 @@ export function SkrinMurid({ id }: { id: string }) {
   const { kelas, murid } = data;
   if (!kelas) return <KelasTiada />;
 
-  const bilRalat = isu.filter((i) => i.some((x) => x.jenis === 'ralat')).length;
-  const bilAmaran = isu.filter((i) => i.some((x) => x.jenis === 'amaran')).length;
+  const adaRalat = (i: number) => isu[i]!.some((x) => x.jenis === 'ralat');
+  const adaAmaran = (i: number) => isu[i]!.some((x) => x.jenis === 'amaran');
+  const bilRalat = isu.filter((_, i) => adaRalat(i)).length;
+  const bilAmaran = isu.filter((_, i) => adaAmaran(i)).length;
   const penuh = murid.length >= appConfig.had_murid_kelas;
   const importTerbuka = bukaImport ?? murid.length === 0;
 
   return (
-    <>
+    <div data-lebar="jadual">
       <LangkahKelas id={id} semasa="murid" />
       <h1 className={gaya.tajuk}>{t('murid.tajuk')}</h1>
       <p className={gaya.lembut}>{t('murid.ringkasan')}</p>
@@ -52,8 +54,19 @@ export function SkrinMurid({ id }: { id: string }) {
 
       <p className={gaya.kiraan} role="status">
         <span>{t('murid.kiraan', { n: murid.length, had: appConfig.had_murid_kelas })}</span>
-        {bilRalat > 0 ? <span className={gaya.ralat}>{t('murid.kiraan_ralat', { n: bilRalat })}</span> : null}
-        {bilAmaran > 0 ? <span className={gaya.amaran}>{t('murid.kiraan_amaran', { n: bilAmaran })}</span> : null}
+        {bilRalat > 0 ? (
+          <button type="button" className={`${gaya.lompat} ${gaya.ralat}`} aria-describedby="lompat-nota" onClick={() => lompat(murid[isu.findIndex((_, i) => adaRalat(i))]!.id)}>
+            {t('murid.kiraan_ralat', { n: bilRalat })}
+          </button>
+        ) : null}
+        {bilAmaran > 0 ? (
+          <button type="button" className={`${gaya.lompat} ${gaya.amaran}`} aria-describedby="lompat-nota" onClick={() => lompat(murid[isu.findIndex((_, i) => adaAmaran(i))]!.id)}>
+            {t('murid.kiraan_amaran', { n: bilAmaran })}
+          </button>
+        ) : null}
+        <span id="lompat-nota" className={gaya.tersorok}>
+          {t('murid.lompat')}
+        </span>
       </p>
       {bilAmaran > 0 ? <p className={gaya.nota}>{t('murid.amaran_nota')}</p> : null}
 
@@ -83,17 +96,14 @@ export function SkrinMurid({ id }: { id: string }) {
                 ))}
                 <th scope="col">{t('murid.lajur.kehadiran')}</th>
                 <th scope="col">{t('murid.lajur.nota')}</th>
-                <th scope="col">{t('murid.lajur.semakan')}</th>
                 <th scope="col">
                   <span className={gaya.tersorok}>{t('murid.lajur.tindakan')}</span>
                 </th>
               </tr>
             </thead>
-            <tbody>
-              {murid.map((m, i) => (
-                <BarisMurid key={m.id} no={i + 1} murid={m} komponen={kelas.komponen} isu={isu[i] ?? []} />
-              ))}
-            </tbody>
+            {murid.map((m, i) => (
+              <BarisMurid key={m.id} no={i + 1} murid={m} komponen={kelas.komponen} isu={isu[i] ?? []} />
+            ))}
           </table>
         </div>
       )}
@@ -112,6 +122,15 @@ export function SkrinMurid({ id }: { id: string }) {
           {t('murid.seterusnya')}
         </Pautan>
       </div>
-    </>
+    </div>
   );
+}
+
+/** Tatal ke murid dan fokus medan bermasalah pertama (WebKit mengabaikan scroll-margin, jadi tatal dahulu, fokus tanpa tatal). */
+function lompat(id: string) {
+  const baris = document.getElementById(idBaris(id));
+  if (!baris) return;
+  const medan = baris.querySelector<HTMLInputElement>('input[aria-invalid="true"]') ?? baris.querySelector<HTMLInputElement>('input');
+  baris.scrollIntoView({ block: 'center' });
+  medan?.focus({ preventScroll: true });
 }

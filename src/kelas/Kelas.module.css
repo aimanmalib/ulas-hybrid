@@ -168,6 +168,7 @@ input[aria-invalid='true'] {
 .kiraan {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--ruang-2) var(--ruang-4);
   font-weight: 600;
   margin: 0 0 var(--ruang-2);
@@ -277,17 +278,78 @@ input[aria-invalid='true'] {
   padding-top: var(--ruang-3);
 }
 
-.jadual tbody tr:last-child td {
+.jadual tbody:last-child tr:last-child td {
   border-bottom: 0;
 }
 
-.jadual input {
-  min-height: 2.5rem;
-  padding: var(--ruang-1) var(--ruang-2);
+/* Satu tbody setiap murid. Semakan = baris kedua selebar jadual; jalur kiri + latar ikut tahap isu. */
+.murid tr:not(:last-child) td {
+  border-bottom: 0;
 }
 
-.barisRalat {
+.murid[data-isu='ralat'] {
   background: var(--warna-ralat-latar);
+}
+
+.murid[data-isu='amaran'] {
+  background: var(--warna-amaran-latar);
+}
+
+.murid[data-isu='ralat'] td:first-child {
+  box-shadow: inset var(--jalur-isu) 0 0 var(--warna-ralat);
+}
+
+.murid[data-isu='amaran'] td:first-child {
+  box-shadow: inset var(--jalur-isu) 0 0 var(--warna-amaran);
+}
+
+.barisSemakan td {
+  padding: 0 var(--ruang-2) var(--ruang-2) var(--ruang-3);
+}
+
+.barisSemakan ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1) var(--ruang-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.barisSemakan li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--ruang-2);
+  min-width: 0;
+}
+
+.barisSemakan li::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: currentColor;
+}
+
+.barisSemakan li[data-jenis='ralat']::before {
+  border-radius: 50%;
+}
+
+.barisSemakan li[data-jenis='amaran']::before {
+  transform: rotate(45deg);
+}
+
+.lompat {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
 .no {
@@ -316,19 +378,146 @@ input[aria-invalid='true'] {
   width: 6rem;
 }
 
+.selNota {
+  width: 100%;
+}
+
 .medanNota {
-  width: 18rem;
+  width: 100%;
+  min-width: 14rem;
 }
 
-.semakan {
-  min-width: 12rem;
-  padding-top: var(--ruang-3) !important;
+.selBuang {
+  width: 1%;
 }
 
-.semakan ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* Telefon: setiap murid = kad bertindan (Nama, markah, kehadiran, nota, semakan); tiada tatal mendatar.
+   40rem = titik putus reka (media query tidak menerima var()). */
+@media (max-width: 40rem) {
+  .bungkusJadual {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .jadual,
+  .jadual caption {
+    display: block;
+  }
+
+  .jadual caption {
+    padding: 0 0 var(--ruang-2);
+  }
+
+  .jadual thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .murid {
+    display: flex;
+    flex-direction: column;
+    background: var(--warna-permukaan);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--jejari);
+    margin-bottom: var(--ruang-3);
+    overflow: hidden;
+  }
+
+  .murid[data-isu='ralat'] {
+    border-left: var(--jalur-isu) solid var(--warna-ralat);
+  }
+
+  .murid[data-isu='amaran'] {
+    border-left: var(--jalur-isu) solid var(--warna-amaran);
+  }
+
+  .murid tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    gap: var(--ruang-2) var(--ruang-3);
+    padding: var(--ruang-3);
+  }
+
+  .murid td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none !important;
+  }
+
+  /* Label berbalut dua baris tidak menolak medan: medan sejajar di dasar sel. */
+  .murid td[data-label] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .murid td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--warna-teks-lembut);
+  }
+
+  .murid input,
+  .medanNama,
+  .medanNombor,
+  .medanKehadiran,
+  .medanNota {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .murid td.no {
+    grid-row: 1;
+    grid-column: 1 / -2;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--ruang-1);
+    padding-top: 0 !important;
+    font-weight: 600;
+  }
+
+  .murid td.no::before {
+    display: inline;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .murid .selBuang {
+    grid-row: 1;
+    grid-column: -2 / -1;
+    justify-self: end;
+    align-self: center;
+    width: auto;
+  }
+
+  .selNama,
+  .selNota {
+    grid-column: 1 / -1;
+  }
+
+  /* Semakan di atas kad: perkara pertama yang guru baca. */
+  .murid .barisSemakan {
+    display: block;
+    order: -1;
+    padding-bottom: 0;
+  }
+
+  .murid .barisSemakan td {
+    padding: 0;
+  }
+
+  .barisSemakan ul {
+    flex-direction: column;
+  }
 }
 
 /* Borang konteks */

@@ -13,6 +13,9 @@
   --ruang-6: 1.5rem;
   --ruang-8: 2rem;
   --lebar-kandungan: 60rem;
+  /* Skrin berjadual (Senarai murid): lebih lebar supaya semua lajur muat tanpa tatal di desktop. */
+  --lebar-jadual: 80rem;
+  --jalur-isu: 0.25rem;
   --jejari: 0.5rem;
   --tempoh-pantas: 120ms;
 
@@ -33,6 +36,7 @@
   --warna-ralat: light-dark(#b42318, #f97066);
   --warna-ralat-latar: light-dark(#fef3f2, #2a1715);
   --warna-amaran: light-dark(#8a5a00, #f5c451);
+  --warna-amaran-latar: light-dark(#fffaeb, #2a2210);
   --warna-ok: light-dark(#1f6b3a, #7fd49b);
 }
 
