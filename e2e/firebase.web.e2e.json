@@ -1,0 +1,8 @@
+{
+  "apiKey": "e2e-kunci-sintetik",
+  "authDomain": "e2e-sintetik.firebaseapp.com",
+  "projectId": "e2e-sintetik",
+  "appId": "1:000000000000:web:e2e0000000000000",
+  "messagingSenderId": "000000000000",
+  "app_check": { "pembekal": "recaptcha-enterprise", "site_key": "", "wajib": false }
+}

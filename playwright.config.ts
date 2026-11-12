@@ -17,7 +17,7 @@ export default defineConfig({
     { name: 'webkit', use: { ...devices['iPhone 13'] } },
   ],
   webServer: {
-    command: `pnpm -s build && pnpm -s preview --host 127.0.0.1 --port ${PORT} --strictPort`,
+    command: `pnpm -s build --mode e2e && pnpm -s preview --host 127.0.0.1 --port ${PORT} --strictPort`,
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

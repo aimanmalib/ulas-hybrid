@@ -1,0 +1,115 @@
+import { useI18n, type KunciTeks } from '../i18n';
+import { binaLaluan } from '../app/laluan';
+import { Pautan } from '../app/navigasi';
+import { KelasTiada, LangkahKelas } from '../kelas/LangkahKelas';
+import { useKueri } from '../kelas/guna';
+import { db } from '../kelas/db';
+import type { Kelas, Kit } from '../kelas/skema';
+import { kunciJenis, kunciMedan } from '../keluar/teks';
+import { BankFrasa } from './BankFrasa';
+import { mulaTulisKit, useKerjaKit, type KeadaanKerja } from './kerja';
+import gayaKelas from '../kelas/Kelas.module.css';
+import gaya from './Kit.module.css';
+
+/** Skrin Kit (PRD §4.1 skrin 4): lencana sumber, masa, band, bank frasa boleh sunting, larangan, butang ke ulasan. */
+export function SkrinKit({ id }: { id: string }) {
+  const { t } = useI18n();
+  const muatan = useKueri(async () => {
+    const kelas = await db.kelas.get(id);
+    const kit = kelas?.kitId ? await db.kit.get(kelas.kitId) : undefined;
+    const bilangan = await db.murid.where('kelasId').equals(id).count();
+    return { kelas, kit, bilangan };
+  }, [id]);
+  const kerja = useKerjaKit(id);
+  if (muatan.status === 'memuat') return <p className={gayaKelas.lembut}>{t('kelas.memuat')}</p>;
+  const { kelas, kit, bilangan } = muatan.nilai;
+  if (!kelas) return <KelasTiada />;
+  const menulis = kerja.status === 'menulis';
+  return (
+    <>
+      <LangkahKelas id={id} semasa="kit" />
+      <h1 className={gayaKelas.tajuk}>{t('kit.tajuk')}</h1>
+      <p className={gayaKelas.lembut}>{t('kit.ringkasan')}</p>
+      <StatusKerja kerja={kerja} id={id} />
+      {kit ? (
+        <KepalaKit kit={kit} kelas={kelas} bilangan={bilangan} menulis={menulis} tempoh={kerja.status === 'selesai' && kerja.hasil.status === 'siap' ? kerja.hasil.tempoh_ms : null} />
+      ) : (
+        <div className={gaya.kosong}>
+          <p>{t('kit.kosong')}</p>
+          <button type="button" className={gayaKelas.butang} disabled={menulis} onClick={() => void mulaTulisKit(id)}>
+            {t('kit.tulis')}
+          </button>
+        </div>
+      )}
+      {kit ? <BankFrasa key={kit.id} kit={kit} kelas={kelas} /> : null}
+    </>
+  );
+}
+
+function StatusKerja({ kerja, id }: { kerja: KeadaanKerja; id: string }) {
+  const { t } = useI18n();
+  const h = kerja.status === 'selesai' ? kerja.hasil : null;
+  let mesej: string | null = null;
+  let jenis: 'info' | 'amaran' | 'ralat' = 'info';
+  if (kerja.status === 'menulis') mesej = t('kit.menulis');
+  else if (h?.status === 'siap' && h.sebab) [mesej, jenis] = [t(`kit.sebab.${h.sebab}` as KunciTeks), 'amaran'];
+  else if (h?.status === 'had_kadar') [mesej, jenis] = [t('kit.had_kadar', { n: h.baki_s }), 'amaran'];
+  else if (h && h.status !== 'siap') [mesej, jenis] = [t(`kit.gagal.${h.status}` as KunciTeks, h.status === 'disekat' ? { n: h.padanan.length } : undefined), 'ralat'];
+  return (
+    <div role="status" className={gaya.status} data-jenis={mesej ? jenis : undefined}>
+      {mesej ? <p>{mesej}</p> : null}
+      {h?.status === 'disekat' ? (
+        <ul>
+          {h.padanan.map((m, i) => (
+            <li key={i}>{t('keluar.padanan', { jenis: t(kunciJenis(m)), nilai: m.nilai, medan: t(kunciMedan(m.medan)) })}</li>
+          ))}
+        </ul>
+      ) : null}
+      {h && h.status !== 'siap' && h.status !== 'had_kadar' ? (
+        <Pautan className={gayaKelas.butangKedua} href={binaLaluan('konteks', { id })}>
+          {t('kit.betulkan_konteks')}
+        </Pautan>
+      ) : null}
+    </div>
+  );
+}
+
+function KepalaKit({ kit, kelas, bilangan, menulis, tempoh }: { kit: Kit; kelas: Kelas; bilangan: number; menulis: boolean; tempoh: number | null }) {
+  const { t, bahasa } = useI18n();
+  const masa = new Intl.DateTimeFormat(bahasa === 'ms' ? 'ms-MY' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }).format(kit.dicipta);
+  return (
+    <section className={gaya.kepala} aria-label={t('kit.butiran')}>
+      <dl className={gaya.butiran}>
+        <div>
+          <dt>{t('kit.sumber')}</dt>
+          <dd>
+            <span className={gaya.lencana} data-sumber={kit.sumber}>
+              {t(`kit.sumber.${kit.sumber}` as KunciTeks)}
+            </span>
+          </dd>
+        </div>
+        <div>
+          <dt>{t('kit.model')}</dt>
+          <dd>
+            <code>{kit.model}</code>
+          </dd>
+        </div>
+        <div>
+          <dt>{t('kit.dicipta')}</dt>
+          <dd>
+            {masa}
+            {tempoh ? ` · ${t('kit.tempoh', { s: (tempoh / 1000).toFixed(1) })}` : ''}
+          </dd>
+        </div>
+      </dl>
+      <div className={gayaKelas.barisButang}>
+        <Pautan className={gayaKelas.butang} href={binaLaluan('ulasan', { id: kelas.id })}>
+          {t('kit.jana_ulasan', { n: bilangan })}
+        </Pautan>
+        <button type="button" className={gayaKelas.butangKedua} disabled={menulis} onClick={() => void mulaTulisKit(kelas.id, true)}>
+          {t('kit.tulis_semula')}
+        </button>
+      </div>
+    </section>
+  );
+}

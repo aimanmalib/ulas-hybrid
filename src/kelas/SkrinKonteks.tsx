@@ -2,7 +2,8 @@ import { useId, useState, type FormEvent } from 'react';
 import { appConfig, kelasConfig } from '../config';
 import { useI18n, type KunciTeks } from '../i18n';
 import { binaLaluan } from '../app/laluan';
-import { Pautan } from '../app/navigasi';
+import { Pautan, pergi } from '../app/navigasi';
+import { mulaTulisKit } from '../kit/kerja';
 import { PanelKeluar } from '../keluar/PanelKeluar';
 import { KelasTiada, LangkahKelas } from './LangkahKelas';
 import { useKelas } from './guna';
@@ -71,11 +72,23 @@ function BorangKonteks({ kelas, murid }: { kelas: Kelas; murid: Murid[] }) {
     ubah({ komponen: borang.komponen.map((k, j) => (j === i ? { ...k, ...u } : k)) });
   const komponenSah = borang.komponen.every((k) => k.nama.trim() && Number.isFinite(k.min) && Number.isFinite(k.maks) && k.min < k.maks);
 
+  async function simpanBorang() {
+    await kemaskiniKelas(id, { ...borang, topik: borang.topik.trim(), komponen: borang.komponen.map((k) => ({ ...k, nama: k.nama.trim() })) });
+  }
+
   async function simpan(e: FormEvent) {
     e.preventDefault();
     if (!komponenSah) return;
-    await kemaskiniKelas(id, { ...borang, topik: borang.topik.trim(), komponen: borang.komponen.map((k) => ({ ...k, nama: k.nama.trim() })) });
+    await simpanBorang();
     setDisimpan(true);
+  }
+
+  /** "Tulis kit" (PRD §4.1 skrin 3): simpan konteks, mula kit (melalui gerbang keluar), terus ke skrin Kit untuk melihat kemajuan. */
+  async function tulisKit() {
+    if (!komponenSah) return;
+    await simpanBorang();
+    void mulaTulisKit(id, true);
+    pergi(binaLaluan('kit', { id }));
   }
 
   const julatLalai = kelasConfig.julat_markah[kelasConfig.julat_markah.length - 1]!;
@@ -137,7 +150,10 @@ function BorangKonteks({ kelas, murid }: { kelas: Kelas; murid: Murid[] }) {
         </fieldset>
         <PanelKeluar konteks={borang} murid={murid} />
         <div className={gaya.barisButang}>
-          <button type="submit" className={gaya.butang} disabled={!komponenSah}>
+          <button type="button" className={gaya.butang} disabled={!komponenSah} onClick={() => void tulisKit()}>
+            {t('konteks.tulis_kit')}
+          </button>
+          <button type="submit" className={gaya.butangKedua} disabled={!komponenSah}>
             {t('konteks.simpan')}
           </button>
           <span role="status" className={gaya.ok}>

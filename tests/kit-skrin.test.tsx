@@ -1,0 +1,79 @@
+// Skrin Kit (P3a, PRD §4.1 skrin 3 dan 4): "Tulis kit" dari Konteks, lencana sumber, sebab templat, suntingan bank frasa.
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { App } from '../src/app/App';
+import { PembekalI18n } from '../src/i18n';
+import { db } from '../src/kelas/db';
+import type { JawapanAwan } from '../src/keluar/hantarAwan';
+import { setKilangUjian } from '../src/kit/kerja';
+import { kitConfig } from '../src/kit/config';
+import ms from '../src/i18n/ms.json';
+
+const isi = (teks: string, n: Record<string, string | number>) => teks.replace(/\{(\w+)\}/g, (_, k: string) => String(n[k]));
+
+beforeEach(async () => {
+  window.scrollTo = () => {};
+  localStorage.clear();
+  window.history.replaceState(null, '', '/');
+  await Promise.all(db.tables.map((t) => t.clear()));
+});
+afterEach(cleanup);
+
+async function tulisDariKonteks() {
+  render(
+    <PembekalI18n>
+      <App />
+    </PembekalI18n>,
+  );
+  fireEvent.click(screen.getByRole('button', { name: ms['laman.contoh'] }));
+  await screen.findByRole('table', {}, { timeout: 5000 });
+  fireEvent.click(screen.getByRole('link', { name: ms['murid.seterusnya'] }));
+  await screen.findByLabelText(ms['konteks.topik']);
+  fireEvent.click(screen.getByRole('button', { name: ms['konteks.tulis_kit'] }));
+  await screen.findByRole('heading', { level: 1, name: ms['kit.tajuk'] });
+}
+
+describe('skrin Kit', () => {
+  it('awan dipalsukan: Tulis kit dari Konteks → kit Awan, butang jana ulasan dengan bilangan murid, satu permintaan', async () => {
+    const band = kitConfig.band[0]!.kod;
+    const jawapan: JawapanAwan = {
+      teks: JSON.stringify({
+        frasa: [{ band, pembuka: { ms: ['{nama} ayat awan.'], en: ['{nama} cloud line.'] }, kekuatan: [], langkah: [], kehadiran: { baik: { ms: 'b', en: 'b' }, sederhana: { ms: 's', en: 's' }, rendah: { ms: 'r', en: 'r' } } }],
+        larangan: [],
+      }),
+      sumber: 'IN_CLOUD',
+    };
+    const hantar = vi.fn(async () => jawapan);
+    setKilangUjian(async () => ({ model: 'model-ujian', hantar }));
+    await tulisDariKonteks();
+    expect(await screen.findByText(ms['kit.sumber.IN_CLOUD'], {}, { timeout: 5000 })).toBeTruthy();
+    expect(hantar).toHaveBeenCalledTimes(1);
+    const bilangan = await db.murid.count();
+    expect(screen.getByRole('link', { name: isi(ms['kit.jana_ulasan'], { n: bilangan }) })).toBeTruthy();
+    const pembuka = screen.getByLabelText(`${band} · ${ms['kit.pembuka']} · ${ms['app.bahasa.ms']}`) as HTMLTextAreaElement;
+    expect(pembuka.value).toBe('{nama} ayat awan.');
+
+    // Suntingan guru disimpan ke kit cache bila keluar dari medan.
+    fireEvent.change(pembuka, { target: { value: '{nama} disunting.\n\n{nama} kedua.' } });
+    await act(async () => {
+      fireEvent.blur(pembuka);
+    });
+    await waitFor(async () => {
+      const kit = (await db.kit.toArray())[0]!;
+      expect(kit.frasa[band]!.pembuka.ms).toEqual(['{nama} disunting.', '{nama} kedua.']);
+    });
+
+    // Tulis semula serta-merta = had kadar, tiada permintaan kedua.
+    fireEvent.click(screen.getByRole('button', { name: ms['kit.tulis_semula'] }));
+    expect(await screen.findByText(/^Tunggu \d+ saat/)).toBeTruthy();
+    expect(hantar).toHaveBeenCalledTimes(1);
+  });
+
+  it('awan belum dipasang: kit Templat dengan sebab yang jelas', async () => {
+    setKilangUjian(async () => null);
+    await tulisDariKonteks();
+    expect(await screen.findByText(ms['kit.sumber.TEMPLAT'], {}, { timeout: 5000 })).toBeTruthy();
+    expect(screen.getByText(ms['kit.sebab.tiada_awan'])).toBeTruthy();
+    expect(screen.getAllByRole('group').length).toBeGreaterThan(kitConfig.band.length);
+  });
+});

@@ -1,0 +1,175 @@
+/* Skrin Kit (PRD §4.1 skrin 4). Warna melalui token sahaja; lencana sumber memakai warna status peranti/awan/templat (PRD §4.8). */
+.status:empty {
+  display: none;
+}
+
+.status {
+  border: 1px solid var(--warna-garis);
+  border-left: var(--jalur-isu) solid var(--warna-awan);
+  border-radius: var(--jejari);
+  background: var(--warna-permukaan);
+  padding: var(--ruang-3) var(--ruang-4);
+  margin: 0 0 var(--ruang-4);
+  min-width: 0;
+}
+
+.status p {
+  margin: 0 0 var(--ruang-2);
+  font-weight: 600;
+}
+
+.status p:last-child {
+  margin-bottom: 0;
+}
+
+.status[data-jenis='amaran'] {
+  border-left-color: var(--warna-amaran);
+  background: var(--warna-amaran-latar);
+}
+
+.status[data-jenis='ralat'] {
+  border-left-color: var(--warna-ralat);
+  background: var(--warna-ralat-latar);
+}
+
+.status ul {
+  margin: 0 0 var(--ruang-3);
+  padding-left: var(--ruang-6);
+  overflow-wrap: anywhere;
+}
+
+.kosong,
+.kepala {
+  background: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  padding: var(--ruang-4);
+  margin: 0 0 var(--ruang-6);
+}
+
+.kosong p {
+  margin: 0 0 var(--ruang-3);
+}
+
+.butiran {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-4) var(--ruang-8);
+  margin: 0 0 var(--ruang-4);
+}
+
+.butiran dt {
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+}
+
+.butiran dd {
+  margin: var(--ruang-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.lencana {
+  display: inline-block;
+  font-weight: 700;
+  font-size: var(--saiz-kecil);
+  letter-spacing: 0.02em;
+  padding: var(--ruang-1) var(--ruang-3);
+  border-radius: 999px;
+  border: 2px solid currentColor;
+}
+
+.lencana[data-sumber='IN_CLOUD'] {
+  color: var(--warna-awan);
+}
+
+.lencana[data-sumber='ON_DEVICE'] {
+  color: var(--warna-peranti);
+}
+
+.lencana[data-sumber='TEMPLAT'] {
+  color: var(--warna-templat);
+}
+
+.subtajuk {
+  font-size: 1.25rem;
+  margin: var(--ruang-6) 0 var(--ruang-2);
+}
+
+.band {
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  background: var(--warna-permukaan);
+  margin: 0 0 var(--ruang-3);
+  min-width: 0;
+}
+
+.band summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ruang-2) var(--ruang-3);
+  padding: var(--ruang-3) var(--ruang-4);
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.band[open] summary {
+  border-bottom: 1px solid var(--warna-garis);
+}
+
+.band > :not(summary) {
+  margin-inline: var(--ruang-4);
+}
+
+.band > :last-child {
+  margin-bottom: var(--ruang-4);
+}
+
+.kodBand {
+  font-family: var(--fon-mono);
+  color: var(--warna-utama);
+}
+
+.julat {
+  font-weight: 400;
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+}
+
+.dwi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--ruang-3);
+  margin-top: var(--ruang-4);
+}
+
+.sel {
+  min-width: 0;
+}
+
+.labelSel {
+  display: block;
+  font-size: var(--saiz-kecil);
+  font-weight: 600;
+  margin-bottom: var(--ruang-1);
+}
+
+.teks {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  font: inherit;
+  line-height: 1.45;
+  color: var(--warna-teks);
+  background: var(--warna-latar);
+  border: 1px solid var(--warna-garis);
+  border-radius: calc(var(--jejari) * 0.75);
+  padding: var(--ruang-2) var(--ruang-3);
+  resize: vertical;
+  field-sizing: content;
+}
+
+.bank {
+  min-width: 0;
+}

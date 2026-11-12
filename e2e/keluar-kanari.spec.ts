@@ -1,11 +1,14 @@
 // e2e kanari gerbang keluar (PRD §4.3): kelas contoh dengan 6 kanari, setiap skrin yang ada dijalankan, `page.route` merekod
 // SETIAP badan permintaan dan memalsukan awan. Tegaskan: tiada nama murid atau nilai kanari dalam mana-mana badan permintaan,
-// dan nama kanari dalam topik disekat oleh panel "Semak apa yang keluar".
+// nama kanari dalam topik disekat oleh panel "Semak apa yang keluar", dan "Tulis kit" (P3a) membuat SATU permintaan awan sahaja.
+// Binaan mod `e2e` memakai konfigurasi Firebase sintetik (e2e/firebase.web.e2e.json); tiada permintaan sampai ke internet.
 import { expect, test, type Page } from '@playwright/test';
 import contoh from '../config/contoh.json' with { type: 'json' };
 import ms from '../src/i18n/ms.json' with { type: 'json' };
 import en from '../src/i18n/en.json' with { type: 'json' };
 import kelasCfg from '../config/kelas.json' with { type: 'json' };
+import kitCfg from '../config/kit.json' with { type: 'json' };
+import keluarCfg from '../config/keluar.json' with { type: 'json' };
 import { readFileSync } from 'node:fs';
 
 const kamus = { ms, en };
@@ -16,13 +19,31 @@ interface Rekod {
   badan: string;
 }
 
+/** Jawapan generateContent palsu (bentuk Gemini Developer API) dengan kit minimum yang sah: satu band, sel lain diisi templat. */
+const kitPalsu = {
+  frasa: [
+    {
+      band: kitCfg.band[0]!.kod,
+      pembuka: { ms: ['{nama} ayat kit e2e.'], en: ['{nama} e2e kit line.'] },
+      kekuatan: [],
+      langkah: [],
+      kehadiran: { baik: { ms: 'b', en: 'b' }, sederhana: { ms: 's', en: 's' }, rendah: { ms: 'r', en: 'r' } },
+    },
+  ],
+  larangan: [],
+};
+const jawapanAwan = JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: JSON.stringify(kitPalsu) }] }, finishReason: 'STOP' }] });
+
 async function rakam(page: Page): Promise<Rekod[]> {
   const rekod: Rekod[] = [];
   await page.route('**/*', async (route) => {
     const req = route.request();
     rekod.push({ url: req.url(), badan: req.postData() ?? '' });
     // Awan dipalsukan: apa-apa ke luar pelayan ujian tidak pernah sampai ke internet.
-    if (new URL(req.url()).hostname !== '127.0.0.1') return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+    if (new URL(req.url()).hostname !== '127.0.0.1') {
+      const kit = req.url().includes(':generateContent');
+      return route.fulfill({ status: 200, contentType: 'application/json', body: kit ? jawapanAwan : '{}' });
+    }
     return route.continue();
   });
   return rekod;
@@ -64,8 +85,21 @@ for (const bahasa of ['ms', 'en'] as const) {
     const lebar = await page.evaluate<number[]>('[document.documentElement.scrollWidth, document.documentElement.clientWidth]');
     expect(lebar[0]).toBeLessThanOrEqual(lebar[1]!);
 
-    const luar = rekod.filter((r) => new URL(r.url).hostname !== '127.0.0.1');
-    expect(luar, 'tiada permintaan ke luar sebelum kit awan (P3a)').toEqual([]);
+    const luar = () => rekod.filter((r) => new URL(r.url).hostname !== '127.0.0.1');
+    expect(luar(), 'tiada permintaan ke luar sebelum Tulis kit').toEqual([]);
+
+    // Tulis kit (P3a): satu permintaan ke hos AI Logic, kit Awan dipapar.
+    await page.goBack();
+    await page.getByRole('button', { name: t['konteks.tulis_kit'] }).click();
+    await expect(page.getByRole('heading', { level: 1, name: t['kit.tajuk'] })).toBeVisible();
+    await expect(page.getByText(t['kit.sumber.IN_CLOUD'], { exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: isi(t['kit.jana_ulasan'], { n: nama.length }) })).toBeVisible();
+    const lebarKit = await page.evaluate<number[]>('[document.documentElement.scrollWidth, document.documentElement.clientWidth]');
+    expect(lebarKit[0]).toBeLessThanOrEqual(lebarKit[1]!);
+    expect(luar()).toHaveLength(1);
+    const [awan] = luar();
+    expect(new URL(awan!.url).hostname).toBe(keluarCfg.url_awan);
+    expect(new TextEncoder().encode(awan!.badan).length).toBeLessThanOrEqual(keluarCfg.had_bait_permintaan);
     const semuaBadan = rekod.map((r) => r.badan + ' ' + r.url).join('\n').toLowerCase();
     for (const n of nama) expect(semuaBadan).not.toContain(n.toLowerCase());
     for (const k of contoh.kanari) expect(semuaBadan).not.toContain(k.nilai.toLowerCase());
