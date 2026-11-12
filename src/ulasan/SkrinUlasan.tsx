@@ -67,7 +67,7 @@ export function SkrinUlasan({ id }: { id: string }) {
       <LangkahKelas id={id} semasa="ulasan" />
       <h1 className={gayaKelas.tajuk}>{t('ulasan.tajuk')}</h1>
       <p className={gayaKelas.lembut}>{t('ulasan.ringkasan')}</p>
-      <PanelJana id={id} model={model} baris={baris} bilangan={murid.length} siap={ikutMurid.size} />
+      <PanelJana id={id} model={model} baris={baris} bilangan={murid.length} siap={ikutMurid.size} disunting={[...ikutMurid.values()].filter((u) => u.disunting).length} />
       <div className={gaya.susun}>
         <section aria-labelledby="tajuk-senarai-ulasan" className={gaya.lajurSenarai}>
           <h2 id="tajuk-senarai-ulasan" className={gaya.subtajuk}>
@@ -134,7 +134,8 @@ function masaBaki(s: number, t: ReturnType<typeof useI18n>['t']): string {
   return s < 60 ? t('ulasan.baki_saat', { n: s }) : t('ulasan.baki_minit', { n: Math.ceil(s / 60) });
 }
 
-function PanelJana({ id, model, baris, bilangan, siap }: { id: string; model: StatusModel; baris: KeadaanBaris; bilangan: number; siap: number }) {
+function PanelJana(p: { id: string; model: StatusModel; baris: KeadaanBaris; bilangan: number; siap: number; disunting: number }) {
+  const { id, model, baris, bilangan, siap, disunting } = p;
   const { t } = useI18n();
   const peranti = perantiBoleh(model);
   const jalan = baris.status === 'berjalan' || baris.status === 'menyediakan';
@@ -163,14 +164,15 @@ function PanelJana({ id, model, baris, bilangan, siap }: { id: string; model: St
         <div className={gayaKelas.barisButang}>
           {peranti ? (
             <button type="button" className={gayaKelas.butang} onClick={() => mula('peranti')} disabled={bilangan === 0}>
-              {t(model.status === 'available' ? kunciMula('peranti') : 'ulasan.sediakan', { n: baki || bilangan, m: ulasanConfig.anggaran_minit_muat_turun })}
+              {t(model.status === 'available' ? kunciMula('peranti') : 'ulasan.sediakan', { n: baki || bilangan - disunting, m: ulasanConfig.anggaran_minit_muat_turun })}
             </button>
           ) : null}
           <button type="button" className={peranti ? gayaKelas.butangKedua : gayaKelas.butang} onClick={() => mula('templat')} disabled={bilangan === 0}>
-            {t(kunciMula('templat'), { n: baki || bilangan })}
+            {t(kunciMula('templat'), { n: baki || bilangan - disunting })}
           </button>
         </div>
       )}
+      {baki === 0 && disunting > 0 && !jalan ? <p className={gaya.nota}>{t('ulasan.semula.kekal', { n: disunting })}</p> : null}
       <Kemajuan baris={baris} />
     </section>
   );

@@ -74,6 +74,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+.nota {
+  margin: var(--ruang-2) 0 0;
+  color: var(--warna-teks-lembut);
+}
+
 .mesej {
   margin: var(--ruang-3) 0 0;
   padding: var(--ruang-3) var(--ruang-4);
@@ -253,6 +258,9 @@
   background: var(--warna-latar);
   color: var(--warna-teks);
   resize: vertical;
+  /* Tinggi ikut kandungan bila pelayar menyokong (Chrome); pelayar lain memakai `rows` anggaran. */
+  field-sizing: content;
+  min-block-size: calc(3lh + 2 * var(--ruang-3));
 }
 
 .medanTeks textarea:focus-visible {

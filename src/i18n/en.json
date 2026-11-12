@@ -220,7 +220,9 @@
   "pengesah.sebab.larangan": "contains a banned word",
   "pengesah.sebab.nama_lain": "mentions another student",
   "pengesah.sebab.angka_asing": "contains numbers not in the record",
-  "pengesah.sebab.pilihan_tidak_disalin": "component or attendance choice not copied",
+  "pengesah.sebab.pilihan_tidak_disalin": "component choice not copied",
+  "pengesah.sebab.kehadiran_tidak_disalin": "attendance category differs from the record",
+  "pengesah.sebab.kehadiran_bercanggah": "describes attendance that contradicts the record",
   "pengesah.sebab.band_jauh": "band too far from the marks",
   "ulasan.tiada_kit": "This class has no kit yet. Comments are built from the kit phrase bank, so write the kit first.",
   "ulasan.ke_kit": "Go to Kit",
@@ -246,6 +248,7 @@
   "ulasan.sambung.peranti": "Continue on device ({n} students left)",
   "ulasan.sambung.templat": "Continue with template ({n} students left)",
   "ulasan.semula.peranti": "Regenerate all on device",
+  "ulasan.semula.kekal": "{n} comments you edited are kept and not regenerated.",
   "ulasan.semula.templat": "Regenerate all with template",
   "ulasan.jeda": "Pause after this student",
   "ulasan.menyediakan": "Setting up the on-device model.",
@@ -281,5 +284,6 @@
   "ulasan.jana_satu.peranti": "Generate this student on device",
   "ulasan.jana_satu.templat": "Generate this student with template",
   "ulasan.jana_semula.peranti": "Regenerate this student on device",
-  "ulasan.jana_semula.templat": "Regenerate this student with template"
+  "ulasan.jana_semula.templat": "Regenerate this student with template",
+  "ulasan.jana_semula.sahkan": "You edited this comment. Regenerating will replace your edits. Continue?"
 }

@@ -105,7 +105,9 @@ export const PaparanMurid = forwardRef<HTMLElement, Prop>(function PaparanMurid(
           ) : null}
           {pilihan ? (
             <div className={gayaKelas.barisButang}>
-              <button type="button" className={gayaKelas.butangKedua} disabled={sibuk} onClick={() => void mulaJana(kelas.id, mod, { hanya: murid.id })}>
+              <button type="button" className={gayaKelas.butangKedua} disabled={sibuk} onClick={() => {
+                  if (!ulasan?.disunting || window.confirm(t('ulasan.jana_semula.sahkan'))) void mulaJana(kelas.id, mod, { hanya: murid.id });
+                }}>
                 {t((ulasan ? `ulasan.jana_semula.${mod}` : `ulasan.jana_satu.${mod}`) as KunciTeks)}
               </button>
             </div>

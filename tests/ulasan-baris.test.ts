@@ -56,6 +56,19 @@ describe('baris gilir ulasan', () => {
     expect(u.every((x) => x.sumber === 'TEMPLAT' && x.kitId === 'kitb')).toBe(true);
   });
 
+  it('jana semula semua: ulasan yang guru sunting dikekalkan; jana semula satu murid menindih', async () => {
+    setKilangPenulisUjian(vi.fn(async () => null));
+    await mulaJana('kb', 'templat');
+    const sunting = (await db.ulasan.where('muridId').equals('mb0').first())!;
+    await db.ulasan.put({ ...sunting, teks: { ms: 'Suntingan guru.', en: 'Teacher edit.' }, disunting: true });
+    const k = await mulaJana('kb', 'templat', { semua: true });
+    expect(k).toMatchObject({ status: 'siap', jumlah: 4, selesai: 4, dilangkau: 1 });
+    expect((await db.ulasan.where('muridId').equals('mb0').first())).toMatchObject({ disunting: true, teks: { ms: 'Suntingan guru.' } });
+    expect(await db.ulasan.count()).toBe(3);
+    await mulaJana('kb', 'templat', { hanya: 'mb0' });
+    expect((await db.ulasan.where('muridId').equals('mb0').first())).toMatchObject({ disunting: false });
+  });
+
   it('mod peranti: sediakan dahulu, satu panggilan setiap murid, rekod tanpa nama, satu gagal tidak menghentikan baris', async () => {
     const { p, rekod } = penulisPalsu({ gagalPada: 2 });
     setKilangPenulisUjian(async () => p);

@@ -18,6 +18,11 @@ export const SkemaPengesahConfig = z
     perkataan_bm: Senarai,
     /** Skrip Unicode yang dibenarkan untuk huruf dalam draf EN. */
     skrip_huruf: z.string().min(1),
+    /**
+     * Frasa EN yang menandakan satu kategori kehadiran (PRD §4.5: frasa kehadiran mesti sepadan julat config). Draf yang menyebut frasa
+     * kategori LAIN daripada kategori murid (atau apa-apa frasa bila kehadiran tiada direkod) ditolak.
+     */
+    frasa_kehadiran: z.object({ baik: Senarai, sederhana: Senarai, rendah: Senarai }).strict(),
   })
   .strict();
 

@@ -28,7 +28,7 @@ export function bandDari(peratus: number, band: Kit['band']): string {
   return peratus < band[0]!.julat[0] ? band[0]!.kod : band.at(-1)!.kod;
 }
 
-export function kategoriKehadiran(murid: Murid, cfg: UlasanConfig = ulasanConfig): KategoriKehadiran | null {
+export function kategoriKehadiran(murid: Pick<Murid, 'kehadiran'>, cfg: UlasanConfig = ulasanConfig): KategoriKehadiran | null {
   if (!murid.kehadiran) return null;
   const p = peratusKehadiran(murid.kehadiran);
   return p >= cfg.kehadiran_peratus_min.baik ? 'baik' : p >= cfg.kehadiran_peratus_min.sederhana ? 'sederhana' : 'rendah';

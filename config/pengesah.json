@@ -5,5 +5,10 @@
   "kata_ganti": ["he", "she", "him", "his", "her", "hers", "himself", "herself"],
   "pujian_kuat": ["excellent", "outstanding", "exceptional", "brilliant", "superb", "remarkable", "impressive", "strong", "strongly", "excels", "mastery"],
   "perkataan_bm": ["dan", "yang", "dengan", "untuk", "murid", "boleh", "sangat", "lagi", "berbicara", "pikiran", "anda", "membaca", "menulis", "lisan", "baca", "tulis", "kehadiran", "usaha", "baik"],
-  "skrip_huruf": "Latin"
+  "skrip_huruf": "Latin",
+  "frasa_kehadiran": {
+    "baik": ["excellent attendance", "consistent attendance", "perfect attendance", "full attendance", "good attendance", "attends consistently", "rarely absent", "never absent", "always present"],
+    "sederhana": ["fair attendance", "moderate attendance", "occasional absences", "occasionally absent", "mostly present"],
+    "rendah": ["poor attendance", "low attendance", "frequent absences", "frequently absent", "often absent", "many absences", "irregular attendance"]
+  }
 }

@@ -6,7 +6,7 @@ import type { Kelas, Murid, Pilihan } from '../src/kelas/skema';
 import { kitConfig } from '../src/kit/config';
 import { binaKit } from '../src/kit/templat';
 import { pengesahConfig } from '../src/pengesah/config';
-import { angkaAsing, semakDraf, semakSalinan, semakTeks, type KonteksSemak } from '../src/pengesah';
+import { angkaAsing, frasaKehadiranBercanggah, semakDraf, semakSalinan, semakTeks, type KonteksSemak } from '../src/pengesah';
 import { cincang, namaPaparan, pasangDariKit } from '../src/templat/pasang';
 import { kategoriKehadiran, kiraPilihan, purataPeratus } from '../src/templat/pilihan';
 import { ulasanConfig } from '../src/ulasan/config';
@@ -117,6 +117,50 @@ describe('pengesah (PRD §4.5, D34)', () => {
     expect(jauh.bendera[0]).toMatchObject({ kod: 'band_jauh', tahap: 'ralat' });
     expect(jauh.tolak).toContain('band_jauh');
     expect(semakSalinan({ ...d, langkah: 'BACA' }, d, kit.band).tolak).toEqual(['pilihan_tidak_disalin']);
+  });
+  it.each([
+    ['baik', 'rendah'],
+    ['rendah', 'baik'],
+    ['sederhana', 'baik'],
+    [null, 'baik'],
+    ['baik', null],
+  ] as const)('salinan kehadiran %s lawan julat config %s = tolak kehadiran_tidak_disalin', (nano, dikira) => {
+    const d: Pilihan = { band: 'TP5', kekuatan: ['BACA', 'LISAN'], langkah: 'TULIS', kehadiran: dikira };
+    expect(semakSalinan({ ...d, kehadiran: nano }, d, kit.band).tolak).toEqual(['kehadiran_tidak_disalin']);
+  });
+  describe('frasa kehadiran draf EN mesti sepadan julat config (PRD §4.5)', () => {
+    const k = ulasanConfig.kehadiran_peratus_min;
+    const dengan = (peratus: number | null) => konteks(murid({ kehadiran: peratus === null ? null : { peratus } }));
+    const f = pengesahConfig.frasa_kehadiran;
+    const draf = (frasa: string) => `[NAME] reads with confidence and shows ${frasa} this term.`;
+    it.each([
+      ['rendah', k.sederhana - 1, f.baik[0]!],
+      ['rendah', k.sederhana - 1, f.sederhana[0]!],
+      ['sederhana', k.sederhana, f.baik[0]!],
+      ['sederhana', k.sederhana, f.rendah[0]!],
+      ['baik', k.baik, f.rendah[0]!],
+      ['baik', k.baik, f.sederhana[0]!],
+      ['tiada rekod', null, f.baik[0]!],
+    ] as const)('kehadiran %s (%s %%) + %j = tolak kehadiran_bercanggah', (_, peratus, frasa) =>
+      expect(semakDraf(draf(frasa), 'TP5', dengan(peratus))).toContain('kehadiran_bercanggah'));
+    it('frasa kategori yang betul lulus; huruf besar tidak mengubah keputusan', () => {
+      expect(semakDraf(draf(f.baik[0]!), 'TP5', dengan(k.baik))).toEqual([]);
+      expect(semakDraf(draf(f.sederhana[0]!), 'TP5', dengan(k.sederhana))).toEqual([]);
+      expect(semakDraf(draf(f.rendah[0]!), 'TP5', dengan(k.sederhana - 1))).not.toContain('kehadiran_bercanggah');
+      expect(semakDraf(draf(f.baik[0]!.toUpperCase()), 'TP5', dengan(k.sederhana - 1))).toContain('kehadiran_bercanggah');
+    });
+    it('setiap kategori ada frasa; tiada frasa dikongsi dua kategori', () => {
+      const semua = Object.values(f).flat().map((x) => x.toLowerCase());
+      expect(Object.values(f).every((s) => s.length > 0)).toBe(true);
+      expect(new Set(semua).size).toBe(semua.length);
+    });
+    it('frasa kehadiran EN kit lalai tidak bercanggah dengan kategorinya sendiri', () => {
+      for (const b of kit.band) {
+        for (const kat of ['baik', 'sederhana', 'rendah'] as const) {
+          expect(frasaKehadiranBercanggah(kit.frasa[b.kod]!.kehadiran[kat].en, kat)).toBeNull();
+        }
+      }
+    });
   });
   it('teks akhir: kosong, larangan, nama lain = ralat; panjang luar julat bertoleransi = amaran; mesej BM dan EN', () => {
     expect(semakTeks('', 'ms', k)[0]).toMatchObject({ kod: 'teks_kosong', tahap: 'ralat' });

@@ -1,7 +1,8 @@
 import { appConfig, corakConfig } from '../config';
 import { terjemah, type KunciTeks } from '../i18n';
 import { adaPerkataan, bentukNama } from '../kelas/sahkan';
-import type { Bendera, Kelas, Kit, Murid, Pilihan } from '../kelas/skema';
+import type { Bendera, KategoriKehadiran, Kelas, Kit, Murid, Pilihan } from '../kelas/skema';
+import { kategoriKehadiran } from '../templat/pilihan';
 import { pengesahConfig, type PengesahConfig } from './config';
 
 /** Konteks satu murid untuk pengesah. `namaLain` = nama murid lain dalam kelas (bukan murid ini). */
@@ -24,6 +25,8 @@ export type SebabDraf =
   | 'nama_lain'
   | 'angka_asing'
   | 'pilihan_tidak_disalin'
+  | 'kehadiran_tidak_disalin'
+  | 'kehadiran_bercanggah'
   | 'band_jauh';
 
 /** Bendera dengan mesej BM dan EN dari fail bahasa (CLAUDE.md: teks hanya dalam ms.json + en.json). */
@@ -66,6 +69,16 @@ export function angkaAsing(teks: string, k: KonteksSemak): string[] {
   return [...new Set(jumpa.filter((n) => !dibenar.has(Number(n))))];
 }
 
+/** Frasa kehadiran dalam teks yang tidak sepadan dengan kategori murid (null = tiada rekod: semua frasa bercanggah), atau null. */
+export function frasaKehadiranBercanggah(teks: string, kategori: KategoriKehadiran | null, cfg: PengesahConfig = pengesahConfig): string | null {
+  for (const [kat, senarai] of Object.entries(cfg.frasa_kehadiran)) {
+    if (kat === kategori) continue;
+    const f = cariPerkataan(teks, senarai);
+    if (f) return f;
+  }
+  return null;
+}
+
 /**
  * Semak draf EN Nano (PRD §4.5, D34). Senarai kosong = draf boleh dipakai; jika tidak, teks EN diambil dari bank frasa kit.
  * Draf masih memakai pemegang nama (Nano tidak pernah melihat nama), jadi semakan nama lain dibuat atas draf mentah.
@@ -84,12 +97,14 @@ export function semakDraf(draf: string, bandKod: string, k: KonteksSemak, cfg: P
   if (cariPerkataan(t, k.kit.larangan)) sebab.push('larangan');
   if (namaLainDisebut(t, k)) sebab.push('nama_lain');
   if (angkaAsing(t, k).length > 0) sebab.push('angka_asing');
+  if (frasaKehadiranBercanggah(t, kategoriKehadiran(k.murid), cfg)) sebab.push('kehadiran_bercanggah');
   return sebab;
 }
 
 /**
  * Semak salinan pilihan Nano lawan pilihan dikira aplikasi (D34: aplikasi memilih, Nano menyalin). Band berbeza dalam toleransi =
- * amaran; lebih = ralat. Band markah SENTIASA dipakai (tindih). Komponen atau kehadiran tidak disalin = draf tidak boleh dipercayai.
+ * amaran; lebih = ralat. Band markah SENTIASA dipakai (tindih). Komponen tidak disalin, atau kehadiran berbeza daripada julat config
+ * (PRD §4.5), = draf tidak boleh dipercayai dan ditolak.
  */
 export function semakSalinan(salinan: Pilihan, dikira: Pilihan, band: Kit['band'], cfg: PengesahConfig = pengesahConfig): { bendera: Bendera[]; tolak: SebabDraf[] } {
   const i = (kod: string) => band.findIndex((b) => b.kod === kod);
@@ -100,8 +115,8 @@ export function semakSalinan(salinan: Pilihan, dikira: Pilihan, band: Kit['band'
     hasil.tolak.push('band_jauh');
   } else if (beza > 0) hasil.bendera.push(bendera('band_beza', 'amaran', { nano: salinan.band, markah: dikira.band }));
   const sama = (a: string[], b: string[]) => a.length === b.length && a.every((x, j) => x === b[j]);
-  if (!sama(salinan.kekuatan, dikira.kekuatan) || salinan.langkah !== dikira.langkah || salinan.kehadiran !== dikira.kehadiran)
-    hasil.tolak.push('pilihan_tidak_disalin');
+  if (!sama(salinan.kekuatan, dikira.kekuatan) || salinan.langkah !== dikira.langkah) hasil.tolak.push('pilihan_tidak_disalin');
+  if (salinan.kehadiran !== dikira.kehadiran) hasil.tolak.push('kehadiran_tidak_disalin');
   return hasil;
 }
 

@@ -220,7 +220,9 @@
   "pengesah.sebab.larangan": "ada perkataan larangan",
   "pengesah.sebab.nama_lain": "menyebut murid lain",
   "pengesah.sebab.angka_asing": "ada angka yang tiada dalam rekod",
-  "pengesah.sebab.pilihan_tidak_disalin": "pilihan komponen atau kehadiran tidak disalin",
+  "pengesah.sebab.pilihan_tidak_disalin": "pilihan komponen tidak disalin",
+  "pengesah.sebab.kehadiran_tidak_disalin": "kategori kehadiran tidak sama dengan rekod",
+  "pengesah.sebab.kehadiran_bercanggah": "menyebut kehadiran yang bercanggah dengan rekod",
   "pengesah.sebab.band_jauh": "band terlalu jauh dari markah",
   "ulasan.tiada_kit": "Kelas ini belum ada kit. Ulasan disusun dari bank frasa kit, jadi tulis kit dahulu.",
   "ulasan.ke_kit": "Ke skrin Kit",
@@ -246,6 +248,7 @@
   "ulasan.sambung.peranti": "Sambung di peranti ({n} murid lagi)",
   "ulasan.sambung.templat": "Sambung dengan templat ({n} murid lagi)",
   "ulasan.semula.peranti": "Jana semula semua di peranti",
+  "ulasan.semula.kekal": "{n} ulasan yang anda sunting dikekalkan dan tidak dijana semula.",
   "ulasan.semula.templat": "Jana semula semua dengan templat",
   "ulasan.jeda": "Jeda selepas murid ini",
   "ulasan.menyediakan": "Menyediakan model peranti.",
@@ -281,5 +284,6 @@
   "ulasan.jana_satu.peranti": "Jana murid ini di peranti",
   "ulasan.jana_satu.templat": "Jana murid ini dengan templat",
   "ulasan.jana_semula.peranti": "Jana semula murid ini di peranti",
-  "ulasan.jana_semula.templat": "Jana semula murid ini dengan templat"
+  "ulasan.jana_semula.templat": "Jana semula murid ini dengan templat",
+  "ulasan.jana_semula.sahkan": "Ulasan ini telah anda sunting. Jana semula akan menggantikan suntingan anda. Teruskan?"
 }
