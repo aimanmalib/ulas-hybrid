@@ -70,8 +70,12 @@ export const kitLalai = SkemaKitLalai.parse(mentahLalai);
 
 export type FirebaseWeb = z.infer<typeof SkemaFirebaseWeb>;
 
+/** Medan yang `getGenerativeModel` wajibkan (apiKey, projectId, appId), juga untuk `ONLY_ON_DEVICE` (D40). */
+export function firebaseAsas(f: FirebaseWeb = firebaseWeb): boolean {
+  return [f.apiKey, f.projectId, f.appId].every((v) => v.trim() !== '');
+}
+
 /** Awan dipasang bila medan wajib initializeApp ada; App Check wajib (D8) kecuali binaan ujian e2e. */
 export function awanDipasang(f: FirebaseWeb = firebaseWeb): boolean {
-  const asas = [f.apiKey, f.projectId, f.appId].every((v) => v.trim() !== '');
-  return asas && (!f.app_check.wajib || f.app_check.site_key.trim() !== '');
+  return firebaseAsas(f) && (!f.app_check.wajib || f.app_check.site_key.trim() !== '');
 }

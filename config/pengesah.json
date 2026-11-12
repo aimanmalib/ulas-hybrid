@@ -1,0 +1,9 @@
+{
+  "band_toleransi": 1,
+  "panjang_toleransi": 0.25,
+  "band_rendah_bilangan": 2,
+  "kata_ganti": ["he", "she", "him", "his", "her", "hers", "himself", "herself"],
+  "pujian_kuat": ["excellent", "outstanding", "exceptional", "brilliant", "superb", "remarkable", "impressive", "strong", "strongly", "excels", "mastery"],
+  "perkataan_bm": ["dan", "yang", "dengan", "untuk", "murid", "boleh", "sangat", "lagi", "berbicara", "pikiran", "anda", "membaca", "menulis", "lisan", "baca", "tulis", "kehadiran", "usaha", "baik"],
+  "skrip_huruf": "Latin"
+}

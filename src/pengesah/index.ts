@@ -1,0 +1,126 @@
+import { appConfig, corakConfig } from '../config';
+import { terjemah, type KunciTeks } from '../i18n';
+import { adaPerkataan, bentukNama } from '../kelas/sahkan';
+import type { Bendera, Kelas, Kit, Murid, Pilihan } from '../kelas/skema';
+import { pengesahConfig, type PengesahConfig } from './config';
+
+/** Konteks satu murid untuk pengesah. `namaLain` = nama murid lain dalam kelas (bukan murid ini). */
+export interface KonteksSemak {
+  kelas: Pick<Kelas, 'komponen' | 'panjang' | 'bahasa' | 'tahap' | 'penggal'>;
+  kit: Pick<Kit, 'band' | 'larangan'>;
+  murid: Pick<Murid, 'nama' | 'markah' | 'kehadiran' | 'nota'>;
+  namaLain: string[];
+  purata: number;
+}
+
+export type SebabDraf =
+  | 'kosong'
+  | 'bahasa_campur'
+  | 'aksara_bukan_latin'
+  | 'kata_ganti'
+  | 'pujian_kuat'
+  | 'kod_komponen'
+  | 'larangan'
+  | 'nama_lain'
+  | 'angka_asing'
+  | 'pilihan_tidak_disalin'
+  | 'band_jauh';
+
+/** Bendera dengan mesej BM dan EN dari fail bahasa (CLAUDE.md: teks hanya dalam ms.json + en.json). */
+type Nilai = Record<string, string | number>;
+export function bendera(kod: string, tahap: Bendera['tahap'], nilai?: Nilai | ((b: 'ms' | 'en') => Nilai)): Bendera {
+  const kunci = `pengesah.${kod}` as KunciTeks;
+  const n = (b: 'ms' | 'en') => (typeof nilai === 'function' ? nilai(b) : nilai);
+  return { kod, tahap, mesej_ms: terjemah('ms', kunci, n('ms')), mesej_en: terjemah('en', kunci, n('en')) };
+}
+
+const kiraPerkataan = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
+function cariPerkataan(teks: string, senarai: string[]): string | null {
+  return senarai.find((p) => adaPerkataan(teks, p)) ?? null;
+}
+
+/** Nama murid lain yang disebut (nama penuh atau nama diri), atau null. Bentuk yang sama dengan nama murid ini diabaikan. */
+export function namaLainDisebut(teks: string, k: Pick<KonteksSemak, 'murid' | 'namaLain'>): string | null {
+  const sendiri = new Set(bentukNama(k.murid.nama).map((b) => b.toLowerCase()));
+  for (const nama of k.namaLain) {
+    const bentuk = bentukNama(nama).filter((b) => b.length >= corakConfig.nama_min_aksara && !sendiri.has(b.toLowerCase()));
+    if (bentuk.some((b) => adaPerkataan(teks, b))) return nama.trim();
+  }
+  return null;
+}
+
+/** Angka dalam teks yang tiada dalam rekod murid atau konteks kelas (D34: Nano kadang-kadang mereka angka). Angka dalam kod (TP4) tidak dikira. */
+export function angkaAsing(teks: string, k: KonteksSemak): string[] {
+  const dibenar = new Set<number>([k.purata]);
+  for (const c of k.kelas.komponen) {
+    dibenar.add(c.min).add(c.maks);
+    const m = k.murid.markah[c.kod];
+    if (typeof m === 'number') dibenar.add(m);
+  }
+  const h = k.murid.kehadiran;
+  if (h && 'peratus' in h) dibenar.add(Math.round(h.peratus)).add(h.peratus);
+  if (h && 'hadir' in h) dibenar.add(h.hadir).add(h.jumlah).add(Math.round((100 * h.hadir) / h.jumlah));
+  for (const s of [k.kelas.tahap, k.kelas.penggal, k.murid.nota]) for (const n of s.match(/\d+(?:\.\d+)?/g) ?? []) dibenar.add(Number(n));
+  const jumpa = teks.match(/(?<![\p{L}\d.])\d+(?:\.\d+)?(?![\p{L}\d])/gu) ?? [];
+  return [...new Set(jumpa.filter((n) => !dibenar.has(Number(n))))];
+}
+
+/**
+ * Semak draf EN Nano (PRD §4.5, D34). Senarai kosong = draf boleh dipakai; jika tidak, teks EN diambil dari bank frasa kit.
+ * Draf masih memakai pemegang nama (Nano tidak pernah melihat nama), jadi semakan nama lain dibuat atas draf mentah.
+ */
+export function semakDraf(draf: string, bandKod: string, k: KonteksSemak, cfg: PengesahConfig = pengesahConfig): SebabDraf[] {
+  const t = draf.trim();
+  if (!t) return ['kosong'];
+  const sebab: SebabDraf[] = [];
+  if (cariPerkataan(t, cfg.perkataan_bm)) sebab.push('bahasa_campur');
+  if (new RegExp(`[^\\P{L}\\p{Script=${cfg.skrip_huruf}}]`, 'u').test(t)) sebab.push('aksara_bukan_latin');
+  if (cariPerkataan(t, cfg.kata_ganti)) sebab.push('kata_ganti');
+  const iBand = k.kit.band.findIndex((b) => b.kod === bandKod);
+  if (iBand >= 0 && iBand < cfg.band_rendah_bilangan && cariPerkataan(t, cfg.pujian_kuat)) sebab.push('pujian_kuat');
+  if (k.kelas.komponen.some((c) => new RegExp(`(?<![\\p{L}\\p{N}])${c.kod.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(t)))
+    sebab.push('kod_komponen');
+  if (cariPerkataan(t, k.kit.larangan)) sebab.push('larangan');
+  if (namaLainDisebut(t, k)) sebab.push('nama_lain');
+  if (angkaAsing(t, k).length > 0) sebab.push('angka_asing');
+  return sebab;
+}
+
+/**
+ * Semak salinan pilihan Nano lawan pilihan dikira aplikasi (D34: aplikasi memilih, Nano menyalin). Band berbeza dalam toleransi =
+ * amaran; lebih = ralat. Band markah SENTIASA dipakai (tindih). Komponen atau kehadiran tidak disalin = draf tidak boleh dipercayai.
+ */
+export function semakSalinan(salinan: Pilihan, dikira: Pilihan, band: Kit['band'], cfg: PengesahConfig = pengesahConfig): { bendera: Bendera[]; tolak: SebabDraf[] } {
+  const i = (kod: string) => band.findIndex((b) => b.kod === kod);
+  const beza = Math.abs(i(salinan.band) - i(dikira.band));
+  const hasil: { bendera: Bendera[]; tolak: SebabDraf[] } = { bendera: [], tolak: [] };
+  if (beza > cfg.band_toleransi) {
+    hasil.bendera.push(bendera('band_jauh', 'ralat', { nano: salinan.band, markah: dikira.band }));
+    hasil.tolak.push('band_jauh');
+  } else if (beza > 0) hasil.bendera.push(bendera('band_beza', 'amaran', { nano: salinan.band, markah: dikira.band }));
+  const sama = (a: string[], b: string[]) => a.length === b.length && a.every((x, j) => x === b[j]);
+  if (!sama(salinan.kekuatan, dikira.kekuatan) || salinan.langkah !== dikira.langkah || salinan.kehadiran !== dikira.kehadiran)
+    hasil.tolak.push('pilihan_tidak_disalin');
+  return hasil;
+}
+
+/** Semak teks akhir satu bahasa (dari Nano, kit, atau suntingan guru): kosong, larangan, nama murid lain, panjang. */
+export function semakTeks(teks: string, bahasa: 'ms' | 'en', k: KonteksSemak, cfg: PengesahConfig = pengesahConfig): Bendera[] {
+  const b: Bendera[] = [];
+  const nilai = { bahasa: bahasa.toUpperCase() };
+  if (!teks.trim()) return [bendera('teks_kosong', 'ralat', nilai)];
+  const larangan = cariPerkataan(teks, k.kit.larangan);
+  if (larangan) b.push(bendera('larangan', 'ralat', { ...nilai, perkataan: larangan }));
+  const lain = namaLainDisebut(teks, k);
+  if (lain) b.push(bendera('nama_lain', 'ralat', { ...nilai, nama: lain }));
+  const j = appConfig.panjang_ulasan[k.kelas.panjang];
+  const n = kiraPerkataan(teks);
+  const min = Math.floor(j.min_perkataan * (1 - cfg.panjang_toleransi));
+  const maks = Math.ceil(j.maks_perkataan * (1 + cfg.panjang_toleransi));
+  if (n < min || n > maks) b.push(bendera('panjang', 'amaran', { ...nilai, n, min: j.min_perkataan, maks: j.maks_perkataan }));
+  return b;
+}
+
+/** Bahasa yang guru minta untuk kelas ini (PRD §4.1 skrin 3). */
+export const bahasaKelas = (b: Kelas['bahasa']): ('ms' | 'en')[] => (b === 'both' ? ['ms', 'en'] : [b]);

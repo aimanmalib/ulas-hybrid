@@ -1,0 +1,16 @@
+{
+  "nano_tulis_ms": false,
+  "bahasa_peranti": ["en"],
+  "pemegang_nama_draf": "[NAME]",
+  "kehadiran_peratus_min": { "baik": 90, "sederhana": 75 },
+  "kekuatan_maks": 2,
+  "susunan": {
+    "pendek": { "pembuka": 1, "kekuatan": 1, "langkah": 1, "kehadiran": false },
+    "sederhana": { "pembuka": 1, "kekuatan": 2, "langkah": 1, "kehadiran": true },
+    "panjang": { "pembuka": 2, "kekuatan": 2, "langkah": 2, "kehadiran": true }
+  },
+  "aksara_setiap_perkataan_draf": 8,
+  "anggaran_saat_peranti": 20,
+  "anggaran_saat_templat": 0.05,
+  "had_masa_peranti_s": 120
+}

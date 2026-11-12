@@ -1,0 +1,62 @@
+import { corakConfig } from '../config';
+import type { Kelas, Kit, Pilihan } from '../kelas/skema';
+import { kitConfig } from '../kit/config';
+import { ulasanConfig, type UlasanConfig } from '../ulasan/config';
+
+type Bahasa = 'ms' | 'en';
+
+/** Nama yang dipakai dalam ulasan ikut `kit.gaya.nama`: `pertama` = bahagian sebelum bin/binti/a/l/a/p, jika tiada = nama penuh. */
+export function namaPaparan(nama: string, gaya: Kit['gaya']['nama']): string {
+  const penuh = nama.trim().replace(/\s+/g, ' ');
+  if (gaya === 'penuh') return penuh;
+  const kata = penuh.split(' ');
+  const penyambung = new Set(corakConfig.penyambung_nama.map((p) => p.toLowerCase()));
+  const i = kata.findIndex((k) => penyambung.has(k.toLowerCase()));
+  return i > 0 ? kata.slice(0, i).join(' ') : penuh;
+}
+
+/** Cincangan FNV-1a kecil: variasi frasa berbeza antara murid tetapi tetap bagi murid yang sama (boleh diulang, boleh diuji). */
+export function cincang(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+function ambil(senarai: string[], benih: string, bil: number): string[] {
+  if (senarai.length === 0) return [];
+  const mula = cincang(benih) % senarai.length;
+  return Array.from({ length: Math.min(bil, senarai.length) }, (_, i) => senarai[(mula + i) % senarai.length]!);
+}
+
+const sambung = (ayat: string[]) =>
+  ayat
+    .map((a) => a.trim())
+    .filter(Boolean)
+    .map((a) => (/[.!?]$/.test(a) ? a : `${a}.`))
+    .join(' ');
+
+export const gantiNama = (teks: string, nama: string, pemegang = kitConfig.pemegang_nama) => teks.split(pemegang).join(nama);
+
+/**
+ * Pemasang teks (PRD §4.5): ayat dari bank frasa kit mengikut pilihan, bilangan ayat ikut `susunan[panjang]`, nama disuntik di peranti.
+ * `benih` = id murid (+ putaran bila guru menjana semula) supaya murid sekelas tidak menerima ayat yang sama.
+ */
+export function pasangDariKit(
+  kit: Kit,
+  pilihan: Pilihan,
+  bahasa: Bahasa,
+  o: { nama: string; panjang: Kelas['panjang']; benih: string },
+  cfg: UlasanConfig = ulasanConfig,
+): string {
+  const f = kit.frasa[pilihan.band] ?? kit.frasa[kit.band[0]!.kod]!;
+  const s = cfg.susunan[o.panjang];
+  const ayat: string[] = [];
+  ayat.push(...ambil(f.pembuka[bahasa], `${o.benih}|pembuka`, s.pembuka));
+  for (const k of pilihan.kekuatan.slice(0, s.kekuatan)) ayat.push(...ambil(f.kekuatan[k]?.[bahasa] ?? [], `${o.benih}|kekuatan|${k}`, 1));
+  ayat.push(...ambil(f.langkah[pilihan.langkah]?.[bahasa] ?? [], `${o.benih}|langkah`, s.langkah));
+  if (s.kehadiran && pilihan.kehadiran) ayat.push(f.kehadiran[pilihan.kehadiran][bahasa]);
+  return gantiNama(sambung(ayat), namaPaparan(o.nama, kit.gaya.nama));
+}

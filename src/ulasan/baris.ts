@@ -1,0 +1,166 @@
+import { useSyncExternalStore } from 'react';
+import { db } from '../kelas/db';
+import type { Kelas, Kit, Murid, Ulasan } from '../kelas/skema';
+import { segarStatusModel, tetapStatusModel } from '../model/status';
+import { kiraPilihan } from '../templat/pilihan';
+import { ulasanConfig } from './config';
+import { binaUlasan } from './jana';
+import { binaPenulisPeranti, type PenulisPeranti } from './peranti';
+import { promptMurid, promptSistem } from './prompt';
+import { huraiJawapan, skemaPilihanUlasan } from './skema';
+
+export type Mod = 'peranti' | 'templat';
+
+/** Keadaan baris gilir setiap kelas (PRD §4.5: berturutan, boleh jeda, simpan setiap murid). */
+export type KeadaanBaris =
+  | { status: 'rehat' }
+  | {
+      status: 'menyediakan' | 'berjalan' | 'dijeda' | 'siap';
+      mod: Mod;
+      jumlah: number;
+      selesai: number;
+      /** Murid yang tidak boleh dijana (markah tidak lengkap); dibetulkan di skrin Murid. */
+      dilangkau: number;
+      semasa: string | null;
+      purata_ms: number;
+    }
+  | { status: 'gagal'; mod: Mod; sebab: 'tiada_kit' | 'peranti' };
+
+const REHAT: KeadaanBaris = { status: 'rehat' };
+const keadaan = new Map<string, KeadaanBaris>();
+const jeda = new Set<string>();
+const pendengar = new Set<() => void>();
+
+type KilangPenulis = (kelas: Kelas, kit: Kit) => Promise<PenulisPeranti | null>;
+let kilang: KilangPenulis = (kelas, kit) => binaPenulisPeranti(promptSistem(kelas, kit), skemaPilihanUlasan(kelas, kit.band));
+
+function tetap(id: string, k: KeadaanBaris) {
+  keadaan.set(id, k);
+  pendengar.forEach((f) => f());
+}
+
+function tamatMasa<T>(p: Promise<T>, s: number): Promise<T> {
+  let t: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([p, new Promise<T>((_, tolak) => (t = setTimeout(() => tolak(new Error('tamat_masa')), s * 1000)))]).finally(() => clearTimeout(t));
+}
+
+async function muat(kelasId: string): Promise<{ kelas: Kelas; kit: Kit; murid: Murid[]; ada: Ulasan[] } | null> {
+  const kelas = await db.kelas.get(kelasId);
+  const kit = kelas?.kitId ? await db.kit.get(kelas.kitId) : undefined;
+  if (!kelas || !kit) return null;
+  const murid = await db.murid.where('kelasId').equals(kelasId).toArray();
+  const ada = await db.ulasan.where('kelasId').equals(kelasId).toArray();
+  return { kelas, kit, murid, ada };
+}
+
+/** Simpan satu ulasan; ulasan lama murid yang sama dibuang dalam transaksi yang sama (satu ulasan setiap murid). */
+async function simpan(u: Ulasan): Promise<void> {
+  await db.transaction('rw', db.ulasan, async () => {
+    await db.ulasan.where('muridId').equals(u.muridId).delete();
+    await db.ulasan.put(u);
+  });
+}
+
+/**
+ * Jana ulasan kelas. Murid yang sudah ada ulasan untuk kit semasa dilangkau (sambung selepas jeda atau muat semula); `hanya` = jana semula
+ * satu murid dengan putaran frasa baharu. Mod peranti: model disediakan dahulu (muat turun dengan kemajuan); satu murid gagal = teks kit
+ * dengan bendera, baris tidak berhenti.
+ */
+export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string } = {}): Promise<KeadaanBaris> {
+  const kini = keadaan.get(kelasId);
+  if (kini && (kini.status === 'berjalan' || kini.status === 'menyediakan')) return kini;
+  jeda.delete(kelasId);
+  const d = await muat(kelasId);
+  if (!d) {
+    tetap(kelasId, { status: 'gagal', mod, sebab: 'tiada_kit' });
+    return keadaan.get(kelasId)!;
+  }
+  const { kelas, kit } = d;
+  const siapId = new Set(d.ada.filter((u) => u.kitId === kit.id).map((u) => u.muridId));
+  const sasaran = o.hanya ? d.murid.filter((m) => m.id === o.hanya) : d.murid.filter((m) => !siapId.has(m.id));
+  const asas = { mod, jumlah: o.hanya ? 1 : d.murid.length, selesai: o.hanya ? 0 : d.murid.length - sasaran.length, dilangkau: 0, semasa: null, purata_ms: 0 };
+  let penulis: PenulisPeranti | null = null;
+  if (mod === 'peranti') {
+    tetap(kelasId, { status: 'menyediakan', ...asas });
+    try {
+      penulis = await kilang(kelas, kit);
+      if (!penulis) throw new Error('belum_dipasang');
+      await penulis.sediakan((p) => tetapStatusModel({ status: 'downloading', pecahan: p }));
+      await segarStatusModel();
+    } catch (e) {
+      console.error(e);
+      await segarStatusModel().catch(() => undefined);
+      tetap(kelasId, { status: 'gagal', mod, sebab: 'peranti' });
+      return keadaan.get(kelasId)!;
+    }
+  }
+  const s = { ...asas };
+  let masaJumlah = 0;
+  let dijana = 0;
+  for (const murid of sasaran) {
+    if (jeda.has(kelasId)) {
+      tetap(kelasId, { status: 'dijeda', ...s, semasa: null });
+      return keadaan.get(kelasId)!;
+    }
+    tetap(kelasId, { status: 'berjalan', ...s, semasa: murid.id });
+    const pilihan = kiraPilihan(murid, kelas, kit.band);
+    if (!pilihan) {
+      s.dilangkau++;
+      s.selesai++;
+      continue;
+    }
+    const mula = performance.now();
+    let jawapan = null;
+    let perantiGagal = false;
+    if (penulis) {
+      try {
+        const teks = await tamatMasa(penulis.tulis(promptMurid(murid, kelas, kit, pilihan)), ulasanConfig.had_masa_peranti_s);
+        jawapan = huraiJawapan(teks, kelas, kit.band);
+        perantiGagal = jawapan === null;
+      } catch (e) {
+        console.error(e);
+        perantiGagal = true;
+      }
+    }
+    const masa_ms = Math.round(performance.now() - mula);
+    const lama = d.ada.find((u) => u.muridId === murid.id);
+    const namaLain = d.murid.filter((m) => m.id !== murid.id).map((m) => m.nama);
+    const putaran = o.hanya ? Date.now() : 0;
+    await simpan(binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal, masa_ms, putaran, id: lama?.id }));
+    masaJumlah += masa_ms;
+    dijana++;
+    s.selesai++;
+    s.purata_ms = Math.round(masaJumlah / dijana);
+  }
+  tetap(kelasId, { status: 'siap', ...s, semasa: null });
+  return keadaan.get(kelasId)!;
+}
+
+/** Jeda selepas murid semasa (Nano tidak boleh dihentikan di tengah jawapan tanpa membuang kerja). */
+export function jedaJana(kelasId: string): void {
+  jeda.add(kelasId);
+}
+
+/** Anggaran baki saat: purata sebenar bila ada, jika tidak anggaran config (D34). */
+export function anggaranBaki(k: KeadaanBaris): number | null {
+  if (k.status === 'rehat' || k.status === 'gagal') return null;
+  const setiap = k.purata_ms > 0 ? k.purata_ms / 1000 : k.mod === 'peranti' ? ulasanConfig.anggaran_saat_peranti : ulasanConfig.anggaran_saat_templat;
+  return Math.ceil((k.jumlah - k.selesai) * setiap);
+}
+
+export function useBaris(kelasId: string): KeadaanBaris {
+  return useSyncExternalStore(
+    (f) => {
+      pendengar.add(f);
+      return () => pendengar.delete(f);
+    },
+    () => keadaan.get(kelasId) ?? REHAT,
+  );
+}
+
+/** Ujian sahaja: ganti penulis peranti dan kosongkan keadaan. */
+export function setKilangPenulisUjian(k: KilangPenulis): void {
+  kilang = k;
+  keadaan.clear();
+  jeda.clear();
+}

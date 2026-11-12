@@ -69,15 +69,33 @@ export interface Kit {
   gaya: { orang: 'ketiga'; nama: 'pertama' | 'penuh' };
 }
 
+export type KategoriKehadiran = 'baik' | 'sederhana' | 'rendah';
+
+/** Pilihan ulasan (PRD §4.5): `kehadiran` null = kehadiran tidak direkod, ayat kehadiran ditinggalkan (D40). */
+export interface Pilihan {
+  band: string;
+  kekuatan: string[];
+  langkah: string;
+  kehadiran: KategoriKehadiran | null;
+}
+
+/** Bendera pengesah: `tahap` ditambah pada bentuk PRD §4.2 supaya amaran (kuning) dan ralat dibezakan (D40). */
+export interface Bendera {
+  kod: string;
+  tahap: 'amaran' | 'ralat';
+  mesej_ms: string;
+  mesej_en: string;
+}
+
 export interface Ulasan {
   id: string;
   kelasId: string;
   muridId: string;
   kitId: string;
   sumber: Exclude<Sumber, 'IN_CLOUD'>;
-  pilihan: { band: string; kekuatan: string[]; langkah: string; kehadiran: 'baik' | 'sederhana' | 'rendah' };
+  pilihan: Pilihan;
   teks: { ms: string; en: string };
-  bendera: { kod: string; mesej_ms: string; mesej_en: string }[];
+  bendera: Bendera[];
   disunting: boolean;
   masa_ms: number;
 }

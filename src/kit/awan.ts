@@ -5,6 +5,18 @@ import { skemaJson } from './skema';
 
 let appCheckSedia = false;
 
+/** Satu apl Firebase untuk kit (awan) dan ulasan (peranti). Tiada pengepala X-Firebase-Appid, tiada pengumpulan data automatik (D9). */
+export async function apFirebase(f: FirebaseWeb = firebaseWeb) {
+  const { getApps, initializeApp } = await import('firebase/app');
+  return (
+    getApps()[0] ??
+    initializeApp(
+      { apiKey: f.apiKey, authDomain: f.authDomain, projectId: f.projectId, appId: f.appId, messagingSenderId: f.messagingSenderId },
+      { automaticDataCollectionEnabled: false },
+    )
+  );
+}
+
 /**
  * Penghantar awan kit (PRD §4.4, D6, D7, D8): Firebase AI Logic `PREFER_IN_CLOUD` dengan sandaran peranti SDK. Ia hanya dipanggil oleh
  * `hantarAwan` (D5) dengan JSON yang sudah lulus gerbang. Konfigurasi web belum dipasang = `null` (kit jatuh ke templat, tiada rangkaian).
@@ -12,14 +24,7 @@ let appCheckSedia = false;
  */
 export async function binaPenghantarAwan(f: FirebaseWeb = firebaseWeb): Promise<PenghantarAwan | null> {
   if (!awanDipasang(f)) return null;
-  const [{ getApps, initializeApp }, appCheck, ai] = await Promise.all([import('firebase/app'), import('firebase/app-check'), import('firebase/ai')]);
-  const app =
-    getApps()[0] ??
-    initializeApp(
-      { apiKey: f.apiKey, authDomain: f.authDomain, projectId: f.projectId, appId: f.appId, messagingSenderId: f.messagingSenderId },
-      // Tiada pengepala X-Firebase-Appid dan tiada pengumpulan data automatik (D9).
-      { automaticDataCollectionEnabled: false },
-    );
+  const [app, appCheck, ai] = await Promise.all([apFirebase(f), import('firebase/app-check'), import('firebase/ai')]);
   if (f.app_check.site_key && !appCheckSedia) {
     // Token debug hanya dari env dev tempatan (D8); tidak pernah dikomit atau dibina ke produksi.
     const debug = import.meta.env.DEV ? (import.meta.env.VITE_APPCHECK_DEBUG_TOKEN as string | undefined) : undefined;
