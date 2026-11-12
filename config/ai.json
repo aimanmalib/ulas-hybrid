@@ -1,0 +1,8 @@
+{
+  "model_awan": "gemini-3.5-flash-lite",
+  "suhu": 0.7,
+  "bahasa_peranti": ["en"],
+  "variasi": { "min": 4, "maks": 6 },
+  "teks_maks_aksara": 300,
+  "larangan_maks": 40
+}

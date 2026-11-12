@@ -1,0 +1,77 @@
+import { z } from 'zod';
+import mentahAi from '../../config/ai.json';
+import mentahFirebase from '../../config/firebase.web.json';
+import mentahKit from '../../config/kit.json';
+import mentahLalai from '../../config/kit-lalai.json';
+
+const Teks = z.string().min(1);
+const Dwi = <T extends z.ZodType>(s: T) => z.object({ ms: s, en: s }).strict();
+const DwiSenarai = Dwi(z.array(Teks).min(1));
+
+/** Model awan dan had kit (PRD §4.4, D7): model ditukar di sini, bukan dalam kod. */
+export const SkemaAiConfig = z
+  .object({
+    model_awan: Teks,
+    suhu: z.number().min(0).max(2),
+    bahasa_peranti: z.array(z.enum(['en', 'ja', 'es', 'de', 'fr'])).min(1),
+    variasi: z
+      .object({ min: z.number().int().positive(), maks: z.number().int().positive() })
+      .strict()
+      .refine((v) => v.min <= v.maks, 'variasi.min mesti <= variasi.maks'),
+    teks_maks_aksara: z.number().int().positive(),
+    larangan_maks: z.number().int().positive(),
+  })
+  .strict();
+
+/** Konfigurasi web Firebase = nilai awam (CLAUDE.md). Kosong = awan belum dipasang (P3b); kit jatuh ke templat. */
+export const SkemaFirebaseWeb = z
+  .object({
+    apiKey: z.string(),
+    authDomain: z.string(),
+    projectId: z.string(),
+    appId: z.string(),
+    messagingSenderId: z.string(),
+    app_check: z
+      .object({ pembekal: z.enum(['recaptcha-enterprise', 'recaptcha-v3']), site_key: z.string(), wajib: z.boolean() })
+      .strict(),
+  })
+  .strict();
+
+const Band = z
+  .object({ kod: Teks, label_ms: Teks, label_en: Teks, julat: z.tuple([z.number(), z.number()]) })
+  .strict()
+  .refine((b) => b.julat[0] <= b.julat[1], 'julat terbalik');
+
+/** Band tahap penguasaan (sama dengan spike P1, D34): aplikasi memilih band, awan menulis frasa setiap band. */
+export const SkemaKitConfig = z
+  .object({ band: z.array(Band).min(2), pemegang_nama: Teks, pemegang_komponen: Teks })
+  .strict()
+  .refine((k) => new Set(k.band.map((b) => b.kod)).size === k.band.length, 'kod band berulang');
+
+const KunciKehadiran = z.object({ baik: Dwi(Teks), sederhana: Dwi(Teks), rendah: Dwi(Teks) }).strict();
+
+/** Kit templat (PRD §4.4 sandaran terakhir): BM + EN, `{komponen}` diganti nama komponen kelas. */
+export const SkemaKitLalai = z
+  .object({
+    pembuka: z.record(z.string(), DwiSenarai),
+    kekuatan: z.object({ rendah: DwiSenarai, tinggi: DwiSenarai }).strict(),
+    langkah: z.object({ rendah: DwiSenarai, tinggi: DwiSenarai }).strict(),
+    kehadiran: KunciKehadiran,
+    band_rendah: z.array(Teks),
+    larangan: z.array(Teks).min(1),
+    gaya: z.object({ orang: z.literal('ketiga'), nama: z.enum(['pertama', 'penuh']) }).strict(),
+  })
+  .strict();
+
+export const aiConfig = SkemaAiConfig.parse(mentahAi);
+export const firebaseWeb = SkemaFirebaseWeb.parse(mentahFirebase);
+export const kitConfig = SkemaKitConfig.parse(mentahKit);
+export const kitLalai = SkemaKitLalai.parse(mentahLalai);
+
+export type FirebaseWeb = z.infer<typeof SkemaFirebaseWeb>;
+
+/** Awan dipasang bila medan wajib initializeApp ada; App Check wajib (D8) kecuali binaan ujian e2e. */
+export function awanDipasang(f: FirebaseWeb = firebaseWeb): boolean {
+  const asas = [f.apiKey, f.projectId, f.appId].every((v) => v.trim() !== '');
+  return asas && (!f.app_check.wajib || f.app_check.site_key.trim() !== '');
+}

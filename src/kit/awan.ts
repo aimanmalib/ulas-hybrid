@@ -1,0 +1,56 @@
+import type { PenghantarAwan } from '../keluar/hantarAwan';
+import { aiConfig, awanDipasang, firebaseWeb, type FirebaseWeb } from './config';
+import { binaPrompt } from './prompt';
+import { skemaJson } from './skema';
+
+let appCheckSedia = false;
+
+/**
+ * Penghantar awan kit (PRD §4.4, D6, D7, D8): Firebase AI Logic `PREFER_IN_CLOUD` dengan sandaran peranti SDK. Ia hanya dipanggil oleh
+ * `hantarAwan` (D5) dengan JSON yang sudah lulus gerbang. Konfigurasi web belum dipasang = `null` (kit jatuh ke templat, tiada rangkaian).
+ * Firebase dimuat malas supaya binaan awal dan mod templat tidak membawanya.
+ */
+export async function binaPenghantarAwan(f: FirebaseWeb = firebaseWeb): Promise<PenghantarAwan | null> {
+  if (!awanDipasang(f)) return null;
+  const [{ getApps, initializeApp }, appCheck, ai] = await Promise.all([import('firebase/app'), import('firebase/app-check'), import('firebase/ai')]);
+  const app =
+    getApps()[0] ??
+    initializeApp(
+      { apiKey: f.apiKey, authDomain: f.authDomain, projectId: f.projectId, appId: f.appId, messagingSenderId: f.messagingSenderId },
+      // Tiada pengepala X-Firebase-Appid dan tiada pengumpulan data automatik (D9).
+      { automaticDataCollectionEnabled: false },
+    );
+  if (f.app_check.site_key && !appCheckSedia) {
+    // Token debug hanya dari env dev tempatan (D8); tidak pernah dikomit atau dibina ke produksi.
+    const debug = import.meta.env.DEV ? (import.meta.env.VITE_APPCHECK_DEBUG_TOKEN as string | undefined) : undefined;
+    if (debug) (globalThis as { FIREBASE_APPCHECK_DEBUG_TOKEN?: string }).FIREBASE_APPCHECK_DEBUG_TOKEN = debug;
+    const provider =
+      f.app_check.pembekal === 'recaptcha-enterprise'
+        ? new appCheck.ReCaptchaEnterpriseProvider(f.app_check.site_key)
+        : new appCheck.ReCaptchaV3Provider(f.app_check.site_key);
+    appCheck.initializeAppCheck(app, { provider, isTokenAutoRefreshEnabled: true });
+    appCheckSedia = true;
+  }
+  const skema = skemaJson();
+  const model = ai.getGenerativeModel(ai.getAI(app, { backend: new ai.GoogleAIBackend() }), {
+    mode: ai.InferenceMode.PREFER_IN_CLOUD,
+    inCloudParams: {
+      model: aiConfig.model_awan,
+      generationConfig: { responseMimeType: 'application/json', responseJsonSchema: skema, temperature: aiConfig.suhu },
+    },
+    onDeviceParams: {
+      createOptions: {
+        expectedInputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+        expectedOutputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+      },
+      promptOptions: { responseConstraint: skema },
+    },
+  });
+  return {
+    model: aiConfig.model_awan,
+    hantar: async (json) => {
+      const { response } = await model.generateContent(binaPrompt(json));
+      return { teks: response.text(), sumber: response.inferenceSource === ai.InferenceSource.ON_DEVICE ? 'ON_DEVICE' : 'IN_CLOUD' };
+    },
+  };
+}

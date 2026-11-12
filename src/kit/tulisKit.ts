@@ -1,0 +1,92 @@
+import { appConfig } from '../config';
+import { db } from '../kelas/db';
+import type { Kit } from '../kelas/skema';
+import { hantarAwan, type PenghantarAwan } from '../keluar/hantarAwan';
+import type { Padanan } from '../keluar/semak';
+import { binaKitRequest } from '../keluar/permintaan';
+import { huraiKit } from './skema';
+import { binaKit } from './templat';
+
+/** Kenapa kit jatuh ke TEMPLAT (dipapar kepada guru; kunci i18n `kit.sebab.*`). */
+export type SebabTemplat = 'tiada_awan' | 'awan_gagal' | 'jawapan_tidak_sah';
+
+export type HasilKit =
+  | { status: 'siap'; kit: Kit; tempoh_ms: number; sebab?: SebabTemplat }
+  | { status: 'had_kadar'; baki_s: number }
+  | { status: 'disekat'; padanan: Padanan[] }
+  | { status: 'tidak_sah' | 'terlalu_besar' | 'tiada_kelas' | 'ralat' };
+
+export interface PilihanTulis {
+  /** "Tulis semula kit" = tindakan sedar (PRD §4.4); tanpanya kit cache dipulangkan. */
+  paksa?: boolean;
+  /** Dibina malas (Firebase dimuat hanya bila perlu); `null` = awan belum dipasang. */
+  penghantar: () => Promise<PenghantarAwan | null>;
+  jam?: () => number;
+}
+
+const MODEL_TEMPLAT = 'templat';
+
+/** Had kadar klien 1 kit setiap `had_kadar_kit_saat` (PRD §7 kuota). Disimpan di localStorage supaya muat semula tidak memintasnya. */
+function bakiHad(sekarang: number): number {
+  const terakhir = Number(globalThis.localStorage?.getItem(appConfig.kunci_storan.kit_terakhir) ?? 0);
+  const baki = terakhir + appConfig.had_kadar_kit_saat * 1000 - sekarang;
+  return baki > 0 ? Math.ceil(baki / 1000) : 0;
+}
+
+export async function kitKelas(kelasId: string): Promise<Kit | undefined> {
+  const kelas = await db.kelas.get(kelasId);
+  return kelas?.kitId ? db.kit.get(kelas.kitId) : undefined;
+}
+
+async function simpan(kit: Kit): Promise<void> {
+  await db.transaction('rw', db.kit, db.kelas, async () => {
+    const lama = await db.kit.where('kelasId').equals(kit.kelasId).primaryKeys();
+    await db.kit.bulkDelete(lama);
+    await db.kit.add(kit);
+    await db.kelas.update(kit.kelasId, { kitId: kit.id, dikemaskini: kit.dicipta });
+  });
+}
+
+/**
+ * Tulis kit kelas (PRD §4.4): cache → had kadar → gerbang keluar (`hantarAwan`, D5) → `SkemaKit` → simpan. Awan belum dipasang,
+ * gagal, atau jawapan tidak sah = kit TEMPLAT (sandaran peranti berlaku di dalam SDK, `PREFER_IN_CLOUD`). Disekat atau konteks
+ * tidak sah = TIADA kit dan tiada permintaan: guru membetulkan konteks dahulu.
+ */
+export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilKit> {
+  const jam = p.jam ?? Date.now;
+  const kelas = await db.kelas.get(kelasId);
+  if (!kelas) return { status: 'tiada_kelas' };
+  if (!p.paksa) {
+    const ada = await kitKelas(kelasId);
+    if (ada) return { status: 'siap', kit: ada, tempoh_ms: 0 };
+  }
+  const mula = jam();
+  const templat = async (sebab: SebabTemplat): Promise<HasilKit> => {
+    const kit = binaKit(kelas, { sumber: 'TEMPLAT', model: MODEL_TEMPLAT });
+    await simpan(kit);
+    return { status: 'siap', kit, tempoh_ms: jam() - mula, sebab };
+  };
+
+  const penghantar = await p.penghantar();
+  if (!penghantar) return templat('tiada_awan');
+  const baki = bakiHad(mula);
+  if (baki > 0) return { status: 'had_kadar', baki_s: baki };
+
+  const murid = await db.murid.where('kelasId').equals(kelasId).toArray();
+  const kunci = appConfig.kunci_storan.kit_terakhir;
+  const sebelum = globalThis.localStorage?.getItem(kunci) ?? null;
+  globalThis.localStorage?.setItem(kunci, String(mula));
+  const hasil = await hantarAwan(binaKitRequest(kelas, murid), murid.map((m) => m.nama), penghantar);
+  if (hasil.status === 'disekat' || hasil.status === 'tidak_sah' || hasil.status === 'terlalu_besar') {
+    // Tiada permintaan dibuat: had kadar tidak dikira.
+    if (sebelum === null) globalThis.localStorage?.removeItem(kunci);
+    else globalThis.localStorage?.setItem(kunci, sebelum);
+    return hasil.status === 'disekat' ? { status: 'disekat', padanan: hasil.padanan } : { status: hasil.status };
+  }
+  if (hasil.status === 'gagal') return templat('awan_gagal');
+  const awan = huraiKit(hasil.jawapan.teks);
+  if (!awan) return templat('jawapan_tidak_sah');
+  const kit = binaKit(kelas, { sumber: hasil.jawapan.sumber, model: penghantar.model }, awan);
+  await simpan(kit);
+  return { status: 'siap', kit, tempoh_ms: jam() - mula };
+}

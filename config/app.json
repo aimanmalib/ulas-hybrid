@@ -12,6 +12,7 @@
   },
   "kunci_storan": {
     "bahasa": "ulas.bahasa",
-    "tema": "ulas.tema"
+    "tema": "ulas.tema",
+    "kit_terakhir": "ulas.kit_terakhir"
   }
 }

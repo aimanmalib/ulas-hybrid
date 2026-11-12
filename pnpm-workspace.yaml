@@ -1,3 +1,7 @@
-# Pakej berskrip binaan dibenarkan secara sengaja (D27). Tambah entri dalam komit yang sama dengan pakej.
-# Vite 8 memakai rolldown (binari prabina), jadi esbuild tiada dalam pokok: tiada pakej perlu skrip binaan buat masa ini.
-allowBuilds: {}
+# Pakej berskrip binaan diputuskan secara sengaja (D27). Tambah entri dalam komit yang sama dengan pakej.
+# Vite 8 memakai rolldown (binari prabina), jadi esbuild tiada dalam pokok.
+# firebase (D39): kedua-dua skrip DITOLAK. @firebase/util postinstall hanya mengisi konfigurasi auto Firebase App Hosting dari
+# FIREBASE_WEBAPP_CONFIG (kita membaca config/firebase.web.json); protobufjs postinstall hanya amaran versi (dipakai Firestore, bukan kita).
+allowBuilds:
+  '@firebase/util': false
+  protobufjs: false

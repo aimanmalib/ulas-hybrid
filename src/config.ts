@@ -18,7 +18,7 @@ export const SkemaAppConfig = z
     had_murid_kelas: z.number().int().positive(),
     had_kadar_kit_saat: z.number().int().positive(),
     panjang_ulasan: z.object({ pendek: Julat, sederhana: Julat, panjang: Julat }).strict(),
-    kunci_storan: z.object({ bahasa: z.string().min(1), tema: z.string().min(1) }).strict(),
+    kunci_storan: z.object({ bahasa: z.string().min(1), tema: z.string().min(1), kit_terakhir: z.string().min(1) }).strict(),
   })
   .strict();
 

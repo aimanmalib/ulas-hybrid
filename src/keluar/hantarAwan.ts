@@ -9,11 +9,17 @@ import { semakPayload, type Padanan } from './semak';
  */
 export interface PenghantarAwan {
   model: string;
-  hantar: (json: string) => Promise<string>;
+  hantar: (json: string) => Promise<JawapanAwan>;
+}
+
+/** `sumber` = `inferenceSource` SDK: `PREFER_IN_CLOUD` boleh dijawab Nano bila awan tidak tersedia (D6). */
+export interface JawapanAwan {
+  teks: string;
+  sumber: 'IN_CLOUD' | 'ON_DEVICE';
 }
 
 export type HasilKeluar =
-  | { status: 'berjaya'; jawapan: string; json: string; bait: number }
+  | { status: 'berjaya'; jawapan: JawapanAwan; json: string; bait: number }
   | { status: 'tidak_sah'; isu: string[] }
   | { status: 'disekat'; padanan: Padanan[]; json: string; bait: number }
   | { status: 'terlalu_besar'; bait: number; had: number }
@@ -60,7 +66,7 @@ export async function hantarAwan(calon: unknown, senaraiNama: string[], penghant
   const id = await tulisLog({ ...asas, saiz: p.bait, payload: p.json, status: 'menghantar' });
   try {
     const jawapan = await penghantar.hantar(p.json);
-    await kemaskiniLog(id, 'berjaya');
+    await kemaskiniLog(id, jawapan.sumber === 'ON_DEVICE' ? 'peranti' : 'berjaya');
     return { status: 'berjaya', jawapan, json: p.json, bait: p.bait };
   } catch (e) {
     await kemaskiniLog(id, 'gagal');

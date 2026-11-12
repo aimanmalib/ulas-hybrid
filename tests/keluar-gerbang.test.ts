@@ -3,7 +3,7 @@ import contoh from '../config/contoh.json';
 import { keluarConfig } from '../src/config';
 import { db } from '../src/kelas/db';
 import { muatContoh, namaContoh } from '../src/kelas/repo';
-import { hantarAwan, pratonton, type PenghantarAwan } from '../src/keluar/hantarAwan';
+import { hantarAwan, pratonton, type JawapanAwan, type PenghantarAwan } from '../src/keluar/hantarAwan';
 import { logSesi } from '../src/keluar/log';
 import { MEDAN_DIBENARKAN, SkemaKitRequest, binaKitRequest, histogram, kiraMedanMurid } from '../src/keluar/permintaan';
 import { namaDisekat, semakTeks } from '../src/keluar/semak';
@@ -91,8 +91,8 @@ describe('KitRequest .strict()', () => {
   });
 });
 
-function penghantarPalsu(jawapan = '{"ok":true}') {
-  const hantar = vi.fn<(json: string) => Promise<string>>(async () => jawapan);
+function penghantarPalsu(jawapan: JawapanAwan = { teks: '{"ok":true}', sumber: 'IN_CLOUD' }) {
+  const hantar = vi.fn<(json: string) => Promise<JawapanAwan>>(async () => jawapan);
   return { model: 'model-ujian', hantar } satisfies PenghantarAwan;
 }
 
@@ -104,7 +104,7 @@ describe('hantarAwan', () => {
     let statusSemasa: string | undefined;
     p.hantar.mockImplementation(async () => {
       statusSemasa = (await logSesi(0))[0]?.status;
-      return 'jawapan';
+      return { teks: 'jawapan', sumber: 'IN_CLOUD' };
     });
     const hasil = await hantarAwan(binaKitRequest(konteks, []), ['Adam bin Rahman'], p);
     expect(hasil.status).toBe('berjaya');
@@ -144,6 +144,13 @@ describe('hantarAwan', () => {
     const hasil = await hantarAwan(binaKitRequest({ ...konteks, komponen }, []), [], p);
     expect(hasil.status).toBe('terlalu_besar');
     expect(p.hantar).not.toHaveBeenCalled();
+  });
+
+  it('sandaran peranti SDK: log ditanda peranti, sumber diteruskan', async () => {
+    const p = penghantarPalsu({ teks: '{}', sumber: 'ON_DEVICE' });
+    const hasil = await hantarAwan(binaKitRequest(konteks, []), [], p);
+    expect(hasil).toMatchObject({ status: 'berjaya', jawapan: { sumber: 'ON_DEVICE' } });
+    expect((await logSesi(0))[0]?.status).toBe('peranti');
   });
 
   it('penghantar gagal: log dikemas kini ke gagal', async () => {

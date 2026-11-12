@@ -4,7 +4,7 @@ import type { LogKeluar } from '../kelas/skema';
 /** Mula sesi = muat halaman. Skrin /keluar menunjukkan log sejak saat ini (PRD §4.1 skrin 7). */
 export const MULA_SESI = Date.now();
 
-export type StatusLog = 'menghantar' | 'berjaya' | 'gagal' | 'disekat' | 'tidak_sah';
+export type StatusLog = 'menghantar' | 'berjaya' | 'peranti' | 'gagal' | 'disekat' | 'tidak_sah';
 
 export async function tulisLog(rekod: Omit<LogKeluar, 'id' | 'masa' | 'medan_murid'> & { status: StatusLog }): Promise<string> {
   const id = globalThis.crypto.randomUUID();

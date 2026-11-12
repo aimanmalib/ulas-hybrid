@@ -1,0 +1,12 @@
+{
+  "band": [
+    { "kod": "TP1", "label_ms": "Tahap Penguasaan 1", "label_en": "Mastery level 1", "julat": [0, 39] },
+    { "kod": "TP2", "label_ms": "Tahap Penguasaan 2", "label_en": "Mastery level 2", "julat": [40, 49] },
+    { "kod": "TP3", "label_ms": "Tahap Penguasaan 3", "label_en": "Mastery level 3", "julat": [50, 59] },
+    { "kod": "TP4", "label_ms": "Tahap Penguasaan 4", "label_en": "Mastery level 4", "julat": [60, 69] },
+    { "kod": "TP5", "label_ms": "Tahap Penguasaan 5", "label_en": "Mastery level 5", "julat": [70, 84] },
+    { "kod": "TP6", "label_ms": "Tahap Penguasaan 6", "label_en": "Mastery level 6", "julat": [85, 100] }
+  ],
+  "pemegang_nama": "{nama}",
+  "pemegang_komponen": "{komponen}"
+}

@@ -1,0 +1,8 @@
+{
+  "apiKey": "",
+  "authDomain": "",
+  "projectId": "",
+  "appId": "",
+  "messagingSenderId": "",
+  "app_check": { "pembekal": "recaptcha-enterprise", "site_key": "", "wajib": true }
+}

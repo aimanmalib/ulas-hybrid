@@ -1,0 +1,56 @@
+{
+  "pembuka": {
+    "TP1": {
+      "ms": ["{nama} sedang membina asas dalam subjek ini.", "{nama} mula menunjukkan usaha untuk memahami kandungan asas."],
+      "en": ["{nama} is building the foundations in this subject.", "{nama} is starting to show effort in understanding the basic content."]
+    },
+    "TP2": {
+      "ms": ["{nama} sudah memahami sebahagian kandungan asas.", "{nama} menunjukkan kemajuan awal dalam subjek ini."],
+      "en": ["{nama} understands part of the basic content.", "{nama} is showing early progress in this subject."]
+    },
+    "TP3": {
+      "ms": ["{nama} memahami kandungan utama dengan baik.", "{nama} menunjukkan kefahaman yang stabil dalam subjek ini."],
+      "en": ["{nama} understands the main content well.", "{nama} shows a steady understanding of this subject."]
+    },
+    "TP4": {
+      "ms": ["{nama} mengaplikasikan kefahamannya dengan yakin.", "{nama} menunjukkan prestasi yang baik dan konsisten."],
+      "en": ["{nama} applies their understanding with confidence.", "{nama} shows good and consistent performance."]
+    },
+    "TP5": {
+      "ms": ["{nama} menunjukkan penguasaan yang sangat baik.", "{nama} menguasai kandungan dengan mantap dan teliti."],
+      "en": ["{nama} shows very good mastery.", "{nama} has a solid and careful grasp of the content."]
+    },
+    "TP6": {
+      "ms": ["{nama} menunjukkan penguasaan cemerlang dan boleh membimbing rakan.", "{nama} menguasai kandungan dengan cemerlang dan kreatif."],
+      "en": ["{nama} shows excellent mastery and can support classmates.", "{nama} has an excellent and creative command of the content."]
+    }
+  },
+  "kekuatan": {
+    "rendah": {
+      "ms": ["Usahanya dalam {komponen} patut dipuji.", "Ada kemajuan yang jelas dalam {komponen}."],
+      "en": ["The effort shown in {komponen} deserves praise.", "There is clear progress in {komponen}."]
+    },
+    "tinggi": {
+      "ms": ["Prestasinya dalam {komponen} amat memberangsangkan.", "{komponen} ialah kekuatan yang menonjol."],
+      "en": ["The work in {komponen} is very encouraging.", "{komponen} is a clear strength."]
+    }
+  },
+  "langkah": {
+    "rendah": {
+      "ms": ["Latihan berpandu dalam {komponen} beberapa kali seminggu akan membantunya maju.", "Fokus seterusnya ialah mengukuhkan asas {komponen} dengan bantuan guru."],
+      "en": ["Guided practice in {komponen} a few times a week will help them progress.", "The next focus is to strengthen the basics of {komponen} with teacher support."]
+    },
+    "tinggi": {
+      "ms": ["Tugasan {komponen} yang lebih mencabar akan mengembangkan lagi potensinya.", "Fokus seterusnya ialah menghaluskan {komponen} supaya lebih tepat."],
+      "en": ["More challenging {komponen} tasks will stretch them further.", "The next focus is to refine {komponen} for greater accuracy."]
+    }
+  },
+  "kehadiran": {
+    "baik": { "ms": "Kehadirannya yang konsisten menyokong pembelajaran.", "en": "Consistent attendance supports their learning." },
+    "sederhana": { "ms": "Kehadiran yang lebih kerap akan membantu kemajuannya.", "en": "More regular attendance will help their progress." },
+    "rendah": { "ms": "Kehadiran ke kelas perlu ditingkatkan supaya tidak tertinggal.", "en": "Attendance needs to improve so that they do not fall behind." }
+  },
+  "band_rendah": ["TP1", "TP2", "TP3"],
+  "larangan": ["malas", "bodoh", "lembap", "nakal", "degil", "lemah otak", "lazy", "stupid", "slow learner", "naughty", "stubborn", "ADHD", "disleksia", "dyslexia", "autisme", "autism", "berbanding rakan", "compared to classmates"],
+  "gaya": { "orang": "ketiga", "nama": "pertama" }
+}

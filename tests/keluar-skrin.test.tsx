@@ -69,7 +69,7 @@ describe('skrin /keluar', () => {
     expect(await screen.findByText(ms['keluar.log_kosong'])).toBeTruthy();
     for (const m of ['subjek', 'topik', 'taburan', 'bilangan_murid']) expect(screen.getByText(m, { selector: 'code' })).toBeTruthy();
     const konteks = { subjek: 'Sains', tahap: 'Tahun 4', penggal: 'Penggal 2', topik: 'Tumbuhan', nada: 'mesra', bahasa: 'en' as const, panjang: 'pendek' as const, komponen: [] };
-    await hantarAwan(binaKitRequest(konteks, []), [], { model: 'model-ujian', hantar: async () => '{}' });
+    await hantarAwan(binaKitRequest(konteks, []), [], { model: 'model-ujian', hantar: async () => ({ teks: '{}', sumber: 'IN_CLOUD' as const }) });
     expect(await screen.findByText(ms['keluar.log_status.berjaya'])).toBeTruthy();
     expect(screen.getByText(ms['keluar.medan_murid_dihantar']).nextElementSibling?.textContent).toBe('0');
     expect(screen.getByText(ms['keluar.kiraan_permintaan']).nextElementSibling?.textContent).toBe('1');
