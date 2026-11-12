@@ -31,6 +31,8 @@ export const SkemaUlasanConfig = z
     anggaran_saat_peranti: z.number().positive(),
     anggaran_saat_templat: z.number().positive(),
     had_masa_peranti_s: z.number().int().positive(),
+    /** Teks butang "Sediakan model, kira-kira N minit" (PRD §4.7; D34 diukur 80 s di hos, rangkaian rumah lebih perlahan). */
+    anggaran_minit_muat_turun: z.number().int().positive(),
   })
   .strict();
 

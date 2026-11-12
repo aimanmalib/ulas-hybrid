@@ -1,6 +1,7 @@
 // e2e kanari gerbang keluar (PRD §4.3): kelas contoh dengan 6 kanari, setiap skrin yang ada dijalankan, `page.route` merekod
 // SETIAP badan permintaan dan memalsukan awan. Tegaskan: tiada nama murid atau nilai kanari dalam mana-mana badan permintaan,
-// nama kanari dalam topik disekat oleh panel "Semak apa yang keluar", dan "Tulis kit" (P3a) membuat SATU permintaan awan sahaja.
+// nama kanari dalam topik disekat oleh panel "Semak apa yang keluar", "Tulis kit" (P3a) membuat SATU permintaan awan sahaja, dan
+// menjana ulasan (P4a, mod templat) tidak menambah sebarang permintaan.
 // Binaan mod `e2e` memakai konfigurasi Firebase sintetik (e2e/firebase.web.e2e.json); tiada permintaan sampai ke internet.
 import { expect, test, type Page } from '@playwright/test';
 import contoh from '../config/contoh.json' with { type: 'json' };
@@ -9,6 +10,7 @@ import en from '../src/i18n/en.json' with { type: 'json' };
 import kelasCfg from '../config/kelas.json' with { type: 'json' };
 import kitCfg from '../config/kit.json' with { type: 'json' };
 import keluarCfg from '../config/keluar.json' with { type: 'json' };
+import modelCfg from '../config/ulasan.json' with { type: 'json' };
 import { readFileSync } from 'node:fs';
 
 const kamus = { ms, en };
@@ -103,6 +105,27 @@ for (const bahasa of ['ms', 'en'] as const) {
     const semuaBadan = rekod.map((r) => r.badan + ' ' + r.url).join('\n').toLowerCase();
     for (const n of nama) expect(semuaBadan).not.toContain(n.toLowerCase());
     for (const k of contoh.kanari) expect(semuaBadan).not.toContain(k.nilai.toLowerCase());
+
+    // Ulasan (P4a): pelayar ujian tiada model peranti = mod templat; semua murid dijana tanpa sebarang permintaan baharu.
+    await page.getByRole('link', { name: isi(t['kit.jana_ulasan'], { n: nama.length }) }).click();
+    await expect(page.getByRole('heading', { level: 1, name: t['ulasan.tajuk'] })).toBeVisible();
+    // Chromium Playwright melapor model `downloadable`, WebKit iPhone = telefon: kedua-duanya menawarkan mod templat.
+    const teksModel = test.info().project.name === 'webkit' ? t['ulasan.model.telefon'] : t['ulasan.model.downloadable'];
+    await expect(page.getByText(isi(teksModel, { n: modelCfg.anggaran_minit_muat_turun }))).toBeVisible();
+    await page.getByRole('button', { name: isi(t['ulasan.jana.templat'], { n: nama.length }) }).click();
+    await expect(page.getByText(isi(t['ulasan.kemajuan.siap'], { selesai: nama.length, jumlah: nama.length }))).toBeVisible();
+    await expect(page.getByRole('textbox', { name: t['ulasan.teks.ms'] })).toHaveValue(/\S{3}/);
+    await expect(page.getByRole('textbox', { name: t['ulasan.teks.en'] })).toHaveValue(/\S{3}/);
+    await page.getByRole('button', { name: new RegExp(nama[nama.length - 1]!.split(' ')[0]!) }).first().click();
+    expect(luar(), 'ulasan tidak membuat permintaan ke luar').toHaveLength(1);
+    if (bahasa === 'en') await page.emulateMedia({ colorScheme: 'dark' });
+    for (const lebarUji of [undefined, 320]) {
+      if (lebarUji) await page.setViewportSize({ width: lebarUji, height: 800 });
+      const l = await page.evaluate<number[]>('[document.documentElement.scrollWidth, document.documentElement.clientWidth]');
+      expect(l[0], `limpahan ulasan pada ${l[1]} px`).toBeLessThanOrEqual(l[1]!);
+      const dir = process.env.AUTOPILOT_BUKTI_DIR;
+      if (dir) await page.screenshot({ path: `${dir}/ulasan-p4a-${test.info().project.name}-${bahasa}-${lebarUji ?? 'asal'}.png`, fullPage: false });
+    }
     expect(konsol).toEqual([]);
   });
 }

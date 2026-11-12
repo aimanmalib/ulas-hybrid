@@ -63,10 +63,10 @@ async function simpan(u: Ulasan): Promise<void> {
 
 /**
  * Jana ulasan kelas. Murid yang sudah ada ulasan untuk kit semasa dilangkau (sambung selepas jeda atau muat semula); `hanya` = jana semula
- * satu murid dengan putaran frasa baharu. Mod peranti: model disediakan dahulu (muat turun dengan kemajuan); satu murid gagal = teks kit
+ * satu murid dengan putaran frasa baharu; `semua` = jana semula seluruh kelas. Mod peranti: model disediakan dahulu (muat turun dengan kemajuan); satu murid gagal = teks kit
  * dengan bendera, baris tidak berhenti.
  */
-export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string } = {}): Promise<KeadaanBaris> {
+export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; semua?: boolean } = {}): Promise<KeadaanBaris> {
   const kini = keadaan.get(kelasId);
   if (kini && (kini.status === 'berjalan' || kini.status === 'menyediakan')) return kini;
   jeda.delete(kelasId);
@@ -77,7 +77,7 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string } 
   }
   const { kelas, kit } = d;
   const siapId = new Set(d.ada.filter((u) => u.kitId === kit.id).map((u) => u.muridId));
-  const sasaran = o.hanya ? d.murid.filter((m) => m.id === o.hanya) : d.murid.filter((m) => !siapId.has(m.id));
+  const sasaran = o.hanya ? d.murid.filter((m) => m.id === o.hanya) : o.semua ? d.murid : d.murid.filter((m) => !siapId.has(m.id));
   const asas = { mod, jumlah: o.hanya ? 1 : d.murid.length, selesai: o.hanya ? 0 : d.murid.length - sasaran.length, dilangkau: 0, semasa: null, purata_ms: 0 };
   let penulis: PenulisPeranti | null = null;
   if (mod === 'peranti') {

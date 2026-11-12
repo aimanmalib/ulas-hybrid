@@ -190,3 +190,15 @@ describe('skema dan prompt Nano', () => {
     expect(promptMurid(murid(), kelas, kit, p)).toContain('band: TP5. kekuatan: BACA, LISAN. langkah: TULIS. kehadiran: baik.');
   });
 });
+
+describe('pemasang: dua kekuatan tidak berulang', () => {
+  it('setiap murid kelas contoh menerima ayat kekuatan berbeza untuk dua komponen', () => {
+    const p: Pilihan = { band: 'TP3', kekuatan: ['BACA', 'TULIS'], langkah: 'LISAN', kehadiran: null };
+    for (const m of contoh.murid) {
+      // Nama komponen dibuang supaya yang dibanding ialah bentuk ayat templat, bukan komponen.
+      const teks = pasangDariKit(kit, p, 'ms', { nama: 'X', panjang: 'sederhana', benih: `${m.id}|0` }).replace(/Membaca|Menulis/g, '#');
+      const ayat = teks.split('. ');
+      expect(new Set(ayat).size).toBe(ayat.length);
+    }
+  });
+});

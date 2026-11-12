@@ -1,0 +1,117 @@
+import { forwardRef } from 'react';
+import { binaLaluan } from '../app/laluan';
+import { Pautan } from '../app/navigasi';
+import { useI18n, type KunciTeks } from '../i18n';
+import { db } from '../kelas/db';
+import { tulisKehadiran } from '../kelas/kehadiran';
+import type { Kelas, Kit, Murid, Ulasan } from '../kelas/skema';
+import { bahasaKelas } from '../pengesah';
+import { kiraPilihan, purataPeratus } from '../templat/pilihan';
+import { mulaJana, type Mod } from './baris';
+import { suntingUlasan } from './jana';
+import gayaKelas from '../kelas/Kelas.module.css';
+import gaya from './Ulasan.module.css';
+
+/** Tinggi awal medan ikut panjang teks (WebKit tiada `field-sizing`); medan masih boleh diregang. */
+const barisTeks = (s: string) => Math.max(4, Math.ceil(s.length / 32) + 1);
+
+interface Prop {
+  kelas: Kelas;
+  kit: Kit;
+  murid: Murid;
+  ulasan: Ulasan | undefined;
+  namaLain: string[];
+  mod: Mod;
+  sibuk: boolean;
+}
+
+/** Pandangan satu murid (PRD §4.1 skrin 5): rekod di kiri, ulasan BM dan EN di kanan, bendera dengan sebab, jana semula, sunting terus. */
+export const PaparanMurid = forwardRef<HTMLElement, Prop>(function PaparanMurid({ kelas, kit, murid, ulasan, namaLain, mod, sibuk }, ref) {
+  const { t, bahasa } = useI18n();
+  const purata = purataPeratus(murid, kelas.komponen);
+  const pilihan = kiraPilihan(murid, kelas, kit.band);
+  const band = kit.band.find((b) => b.kod === pilihan?.band);
+  const simpanTeks = async (b: 'ms' | 'en', nilai: string) => {
+    if (!ulasan || nilai === ulasan.teks[b]) return;
+    await db.ulasan.put(suntingUlasan(ulasan, { ...ulasan.teks, [b]: nilai }, { kelas, kit, murid, namaLain }));
+  };
+  const nama = murid.nama.trim() || t('ulasan.tanpa_nama');
+  return (
+    <section ref={ref} className={gaya.butiran} aria-labelledby="tajuk-murid-ulasan" tabIndex={-1}>
+      <header className={gaya.kepalaMurid}>
+        <h2 id="tajuk-murid-ulasan" className={gaya.subtajuk}>
+          {nama}
+        </h2>
+        {ulasan ? (
+          <span className={gaya.lencanaSumber} data-sumber={ulasan.sumber}>
+            {t(`ulasan.sumber.${ulasan.sumber}` as KunciTeks)}
+            {ulasan.disunting ? ` · ${t('ulasan.disunting')}` : ''}
+          </span>
+        ) : null}
+      </header>
+      <div className={gaya.duaLajur}>
+        <dl className={gaya.rekod} aria-label={t('ulasan.rekod')}>
+          {kelas.komponen.map((k) => (
+            <div key={k.kod}>
+              <dt>{k.nama}</dt>
+              <dd>
+                {murid.markah[k.kod] ?? t('ulasan.kosong')} / {k.maks}
+              </dd>
+            </div>
+          ))}
+          <div>
+            <dt>{t('ulasan.purata')}</dt>
+            <dd>{purata === null ? t('ulasan.kosong') : `${purata}%`}</dd>
+          </div>
+          <div>
+            <dt>{t('ulasan.band')}</dt>
+            <dd>{band ? (bahasa === 'ms' ? band.label_ms : band.label_en) : t('ulasan.kosong')}</dd>
+          </div>
+          <div>
+            <dt>{t('ulasan.kehadiran')}</dt>
+            <dd>{tulisKehadiran(murid.kehadiran) || t('ulasan.kosong')}</dd>
+          </div>
+          {murid.nota.trim() ? (
+            <div className={gaya.penuh}>
+              <dt>{t('ulasan.nota')}</dt>
+              <dd>{murid.nota}</dd>
+            </div>
+          ) : null}
+        </dl>
+        <div className={gaya.teks}>
+          {!pilihan ? (
+            <p className={gaya.mesej} data-jenis="ralat">
+              {t('ulasan.perlu_dibetulkan')}{' '}
+              <Pautan href={binaLaluan('murid', { id: kelas.id })}>{t('ulasan.ke_murid')}</Pautan>
+            </p>
+          ) : !ulasan ? (
+            <p className={gayaKelas.lembut}>{t('ulasan.belum')}</p>
+          ) : (
+            bahasaKelas(kelas.bahasa).map((b) => (
+              <label key={`${ulasan.id}-${b}-${ulasan.teks[b]}`} className={gaya.medanTeks}>
+                <span>{t(`ulasan.teks.${b}` as KunciTeks)}</span>
+                <textarea lang={b} defaultValue={ulasan.teks[b]} rows={barisTeks(ulasan.teks[b])} onBlur={(e) => void simpanTeks(b, e.currentTarget.value)} />
+              </label>
+            ))
+          )}
+          {ulasan && ulasan.bendera.length > 0 ? (
+            <ul className={gaya.bendera} aria-label={t('ulasan.bendera')}>
+              {ulasan.bendera.map((f, i) => (
+                <li key={i} data-tahap={f.tahap}>
+                  {bahasa === 'ms' ? f.mesej_ms : f.mesej_en}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {pilihan ? (
+            <div className={gayaKelas.barisButang}>
+              <button type="button" className={gayaKelas.butangKedua} disabled={sibuk} onClick={() => void mulaJana(kelas.id, mod, { hanya: murid.id })}>
+                {t((ulasan ? `ulasan.jana_semula.${mod}` : `ulasan.jana_satu.${mod}`) as KunciTeks)}
+              </button>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+});

@@ -55,7 +55,12 @@ export function pasangDariKit(
   const s = cfg.susunan[o.panjang];
   const ayat: string[] = [];
   ayat.push(...ambil(f.pembuka[bahasa], `${o.benih}|pembuka`, s.pembuka));
-  for (const k of pilihan.kekuatan.slice(0, s.kekuatan)) ayat.push(...ambil(f.kekuatan[k]?.[bahasa] ?? [], `${o.benih}|kekuatan|${k}`, 1));
+  // Satu titik mula untuk semua kekuatan, kemudian variasi berturutan: dua komponen tidak menerima ayat templat yang sama.
+  const mulaKekuatan = cincang(`${o.benih}|kekuatan`);
+  pilihan.kekuatan.slice(0, s.kekuatan).forEach((k, i) => {
+    const senarai = f.kekuatan[k]?.[bahasa] ?? [];
+    if (senarai.length > 0) ayat.push(senarai[(mulaKekuatan + i) % senarai.length]!);
+  });
   ayat.push(...ambil(f.langkah[pilihan.langkah]?.[bahasa] ?? [], `${o.benih}|langkah`, s.langkah));
   if (s.kehadiran && pilihan.kehadiran) ayat.push(f.kehadiran[pilihan.kehadiran][bahasa]);
   return gantiNama(sambung(ayat), namaPaparan(o.nama, kit.gaya.nama));
