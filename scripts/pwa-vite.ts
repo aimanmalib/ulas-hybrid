@@ -33,7 +33,7 @@ export function binaPrecache(failBundle: string[], awam: string[], indexHtml: st
 }
 
 /**
- * Pemalam PWA (PRD §4.9): `src/pwa/sw.ts` dibina sebagai `/sw.js` (entri berasingan, tanpa import), kemudian pemegang
+ * Pemalam PWA (PRD §4.9): `src/sw.ts` dibina sebagai `/sw.js` (entri berasingan, tanpa import), kemudian pemegang
  * `__ULAS_PRECACHE__` diganti dengan senarai fail binaan. Binaan gagal jika sw.js berkongsi chunk atau pemegang hilang.
  */
 export function pwaUlas(akar: string): Plugin {

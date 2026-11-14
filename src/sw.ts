@@ -1,9 +1,9 @@
 /*
  * Service worker Ulas (PRD §4.9). Dibina sebagai `sw.js` di akar oleh pemalam `pwaUlas` dalam vite.config.ts, yang menggantikan
  * pemegang di bawah dengan senarai fail binaan + versi. Aset dicache semasa pasang; navigasi = rangkaian dahulu, sandaran
- * `index.html` dari cache (luar talian); aset = cache dahulu. Asal lain tidak disentuh (strategi.ts).
+ * `index.html` dari cache (luar talian); aset = cache dahulu. Asal lain tidak disentuh (pwa/strategi.ts).
  */
-import { AWALAN_CACHE, cacheLama, pilihStrategi } from './strategi';
+import { AWALAN_CACHE, cacheLama, pilihStrategi } from './pwa/strategi';
 
 interface DataPrecache {
   versi: string;

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const SAMBUNGAN = /\.(ts|tsx|js|mjs|css|html)$/;
 const LALUAN_AWAN = 'src/keluar/hantarAwan.ts';
-export const LALUAN_SW = 'src/pwa/sw.ts';
+export const LALUAN_SW = 'src/sw.ts';
 
 /** Setiap peraturan: corak, fail yang terlibat (fungsi laluan), fail dikecualikan, sebab. */
 export const PERATURAN = [
