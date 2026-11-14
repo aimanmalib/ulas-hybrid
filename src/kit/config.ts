@@ -44,7 +44,13 @@ const Band = z
 
 /** Band tahap penguasaan (sama dengan spike P1, D34): aplikasi memilih band, awan menulis frasa setiap band. */
 export const SkemaKitConfig = z
-  .object({ band: z.array(Band).min(2), pemegang_nama: Teks, pemegang_komponen: Teks })
+  .object({
+    band: z.array(Band).min(2),
+    pemegang_nama: Teks,
+    pemegang_komponen: Teks,
+    /** Subrentetan mesej ralat SDK yang menandakan sebab kegagalan awan (dipadan tanpa kira huruf besar; urutan = keutamaan). */
+    corak_ralat_awan: z.object({ kuota: z.array(Teks).min(1), app_check: z.array(Teks).min(1) }).strict(),
+  })
   .strict()
   .refine((k) => new Set(k.band.map((b) => b.kod)).size === k.band.length, 'kod band berulang');
 

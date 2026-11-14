@@ -86,6 +86,7 @@ export function SkrinUlasan({ id }: { id: string }) {
         </section>
         {dipilih ? (
           <PaparanMurid
+            key={dipilih.id}
             ref={butiran}
             kelas={kelas}
             kit={kit}
@@ -124,7 +125,7 @@ function StatusMurid({ status }: { status: Status }) {
   );
 }
 
-function teksModel(m: StatusModel): KunciTeks {
+export function teksModel(m: StatusModel): KunciTeks {
   if (m.status === 'unavailable') return `ulasan.model.${m.sebab}` as KunciTeks;
   if (m.status !== 'menyemak' && !firebaseAsas()) return 'ulasan.model.belum_dipasang';
   return `ulasan.model.${m.status}` as KunciTeks;

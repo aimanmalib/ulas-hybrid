@@ -4,11 +4,12 @@ import type { Kit } from '../kelas/skema';
 import { hantarAwan, type PenghantarAwan } from '../keluar/hantarAwan';
 import type { Padanan } from '../keluar/semak';
 import { binaKitRequest } from '../keluar/permintaan';
+import { kelasRalatAwan, type SebabGagalAwan } from './ralat';
 import { huraiKit } from './skema';
 import { binaKit } from './templat';
 
 /** Kenapa kit jatuh ke TEMPLAT (dipapar kepada guru; kunci i18n `kit.sebab.*`). */
-export type SebabTemplat = 'tiada_awan' | 'awan_gagal' | 'jawapan_tidak_sah';
+export type SebabTemplat = 'tiada_awan' | SebabGagalAwan | 'jawapan_tidak_sah';
 
 export type HasilKit =
   | { status: 'siap'; kit: Kit; tempoh_ms: number; sebab?: SebabTemplat }
@@ -22,6 +23,8 @@ export interface PilihanTulis {
   /** Dibina malas (Firebase dimuat hanya bila perlu); `null` = awan belum dipasang. */
   penghantar: () => Promise<PenghantarAwan | null>;
   jam?: () => number;
+  /** Keadaan talian pelayar (lalai `navigator.onLine`); diganti dalam ujian. */
+  dalamTalian?: () => boolean;
 }
 
 const MODEL_TEMPLAT = 'templat';
@@ -76,14 +79,23 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
   const kunci = appConfig.kunci_storan.kit_terakhir;
   const sebelum = globalThis.localStorage?.getItem(kunci) ?? null;
   globalThis.localStorage?.setItem(kunci, String(mula));
+  const pulihHad = () => {
+    if (sebelum === null) globalThis.localStorage?.removeItem(kunci);
+    else globalThis.localStorage?.setItem(kunci, sebelum);
+  };
   const hasil = await hantarAwan(binaKitRequest(kelas, murid), murid.map((m) => m.nama), penghantar);
   if (hasil.status === 'disekat' || hasil.status === 'tidak_sah' || hasil.status === 'terlalu_besar') {
     // Tiada permintaan dibuat: had kadar tidak dikira.
-    if (sebelum === null) globalThis.localStorage?.removeItem(kunci);
-    else globalThis.localStorage?.setItem(kunci, sebelum);
+    pulihHad();
     return hasil.status === 'disekat' ? { status: 'disekat', padanan: hasil.padanan } : { status: hasil.status };
   }
-  if (hasil.status === 'gagal') return templat('awan_gagal');
+  if (hasil.status === 'gagal') {
+    const dalamTalian = p.dalamTalian ?? (() => globalThis.navigator?.onLine !== false);
+    const sebab = kelasRalatAwan(hasil.ralat, dalamTalian());
+    // Permintaan yang tidak sampai (luar talian) tidak dikira dalam had kadar: guru boleh cuba semula sebaik talian pulih.
+    if (sebab === 'luar_talian') pulihHad();
+    return templat(sebab);
+  }
   const awan = huraiKit(hasil.jawapan.teks);
   if (!awan) return templat('jawapan_tidak_sah');
   const kit = binaKit(kelas, { sumber: hasil.jawapan.sumber, model: penghantar.model }, awan);

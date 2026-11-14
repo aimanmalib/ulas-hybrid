@@ -29,6 +29,9 @@ describe('semak-larangan', () => {
     expect(id('src/keluar/hantarAwan.ts', 'await fetch(url)')).toEqual([]);
     expect(id('src/kelas/x.ts', 'await fetch(url)')).toEqual(['d5-rangkaian']);
     expect(id('src/kelas/x.ts', 'navigator.sendBeacon(u)')).toEqual(['d5-rangkaian']);
+    // Pengecualian service worker SEMPIT (D44): fail itu sahaja, bukan folder pwa.
+    expect(id('src/pwa/sw.ts', 'fetch(e.request)')).toEqual([]);
+    expect(id('src/pwa/daftar.ts', 'fetch(u)')).toEqual(['d5-rangkaian']);
   });
 
   it('melaporkan nombor baris', () => {

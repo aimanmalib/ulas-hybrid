@@ -1,4 +1,6 @@
-import { forwardRef } from 'react';
+import { forwardRef, useState } from 'react';
+import { teksSatuMurid } from '../eksport/jadual';
+import { salinTeks } from '../eksport/salin';
 import { binaLaluan } from '../app/laluan';
 import { Pautan } from '../app/navigasi';
 import { useI18n, type KunciTeks } from '../i18n';
@@ -28,6 +30,7 @@ interface Prop {
 /** Pandangan satu murid (PRD §4.1 skrin 5): rekod di kiri, ulasan BM dan EN di kanan, bendera dengan sebab, jana semula, sunting terus. */
 export const PaparanMurid = forwardRef<HTMLElement, Prop>(function PaparanMurid({ kelas, kit, murid, ulasan, namaLain, mod, sibuk }, ref) {
   const { t, bahasa } = useI18n();
+  const [salin, setSalin] = useState<'ok' | 'ralat' | null>(null);
   const purata = purataPeratus(murid, kelas.komponen);
   const pilihan = kiraPilihan(murid, kelas, kit.band);
   const band = kit.band.find((b) => b.kod === pilihan?.band);
@@ -105,6 +108,11 @@ export const PaparanMurid = forwardRef<HTMLElement, Prop>(function PaparanMurid(
           ) : null}
           {pilihan ? (
             <div className={gayaKelas.barisButang}>
+              {ulasan ? (
+                <button type="button" className={gayaKelas.butangKedua} onClick={() => void salinTeks(teksSatuMurid(kelas, ulasan)).then((ok) => setSalin(ok ? 'ok' : 'ralat'))}>
+                  {t('ulasan.salin')}
+                </button>
+              ) : null}
               <button type="button" className={gayaKelas.butangKedua} disabled={sibuk} onClick={() => {
                   if (!ulasan?.disunting || window.confirm(t('ulasan.jana_semula.sahkan'))) void mulaJana(kelas.id, mod, { hanya: murid.id });
                 }}>
@@ -112,6 +120,9 @@ export const PaparanMurid = forwardRef<HTMLElement, Prop>(function PaparanMurid(
               </button>
             </div>
           ) : null}
+          <p role="status" className={gayaKelas.nota}>
+            {salin === 'ok' ? t('eksport.salin_satu_siap') : salin === 'ralat' ? t('eksport.salin_gagal') : ''}
+          </p>
         </div>
       </div>
     </section>

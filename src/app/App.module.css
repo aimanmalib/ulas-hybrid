@@ -109,3 +109,27 @@
 .pautan {
   color: var(--warna-utama);
 }
+
+/* Jalur luar talian: warna amaran (bukan ralat); bekas role=status sentiasa ada supaya pembaca skrin mengumumkan perubahan. */
+.luarTalian {
+  margin: 0;
+  padding: var(--ruang-2) var(--ruang-4);
+  background: var(--warna-amaran-latar);
+  border-bottom: 2px solid var(--warna-amaran);
+  font-size: var(--saiz-kecil);
+}
+
+/* Paparan cetak (skrin Eksport): kandungan sahaja. */
+@media print {
+  .langkau,
+  .kepala,
+  .talian,
+  .kaki {
+    display: none;
+  }
+
+  .utama {
+    max-width: none;
+    padding: 0;
+  }
+}

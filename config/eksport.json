@@ -1,0 +1,9 @@
+{
+  "lajur": ["nama", "band", "ms", "en", "sumber", "disunting", "bendera"],
+  "pemisah_csv": ",",
+  "bom": true,
+  "baris_baharu": "\r\n",
+  "nama_fail": "ulas-{kelas}-{tarikh}.csv",
+  "awalan_formula": ["=", "+", "-", "@", "\t", "\r"],
+  "status_mesej_ms": 4000
+}

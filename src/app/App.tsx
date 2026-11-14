@@ -3,6 +3,7 @@ import { appConfig } from '../config';
 import { useI18n, type KunciTeks } from '../i18n';
 import { binaLaluan, type Padanan } from './laluan';
 import { Pautan, useLaluan } from './navigasi';
+import { useDalamTalian } from './talian';
 import { useTema } from './tema';
 import { Laman } from './skrin/Laman';
 import { SkrinRangka } from './skrin/SkrinRangka';
@@ -11,12 +12,15 @@ import { SkrinKonteks } from '../kelas/SkrinKonteks';
 import { SkrinKeluar } from '../keluar/SkrinKeluar';
 import { SkrinKit } from '../kit/SkrinKit';
 import { SkrinUlasan } from '../ulasan/SkrinUlasan';
+import { SkrinEksport } from '../eksport/SkrinEksport';
+import { SkrinHad } from './skrin/SkrinHad';
 import gaya from './App.module.css';
 
 export function App() {
   const { t, bahasa, tukarBahasa } = useI18n();
   const [tema, tukarTema] = useTema();
   const padanan = useLaluan();
+  const dalamTalian = useDalamTalian();
   const utama = useRef<HTMLElement>(null);
   const laluanAwal = useRef(padanan.laluan);
 
@@ -71,6 +75,9 @@ export function App() {
           </div>
         </div>
       </header>
+      <div role="status" className={gaya.talian}>
+        {dalamTalian ? null : <p className={gaya.luarTalian}>{t('app.luar_talian')}</p>}
+      </div>
       <main id="kandungan" ref={utama} tabIndex={-1} className={gaya.utama}>
         <Skrin nama={padanan.nama} param={padanan.param} laluan={padanan.laluan} />
       </main>
@@ -90,6 +97,8 @@ function Skrin({ nama, param, laluan }: Padanan) {
   if (nama === 'konteks') return <SkrinKonteks id={param.id!} />;
   if (nama === 'kit') return <SkrinKit id={param.id!} />;
   if (nama === 'ulasan') return <SkrinUlasan id={param.id!} />;
+  if (nama === 'eksport') return <SkrinEksport id={param.id!} />;
   if (nama === 'keluar') return <SkrinKeluar />;
+  if (nama === 'had') return <SkrinHad />;
   return <SkrinRangka nama={nama} laluan={laluan} />;
 }

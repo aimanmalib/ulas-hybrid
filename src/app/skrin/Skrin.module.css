@@ -76,3 +76,31 @@
 .pautan {
   color: var(--warna-utama);
 }
+
+/* Skrin Had dan privasi: teks panjang, lebar baris terhad supaya mudah dibaca. */
+.had {
+  max-width: 68ch;
+}
+
+.had .kotak {
+  margin: 0 0 var(--ruang-6);
+  padding: var(--ruang-4);
+}
+
+.had .kotak p {
+  margin: 0;
+}
+
+.bahagianHad {
+  margin: 0 0 var(--ruang-6);
+}
+
+.bahagianHad h2 {
+  font-size: 1.1rem;
+  margin: 0 0 var(--ruang-2);
+}
+
+.bahagianHad p {
+  margin: 0 0 var(--ruang-3);
+  line-height: 1.6;
+}

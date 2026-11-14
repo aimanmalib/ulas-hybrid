@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const SAMBUNGAN = /\.(ts|tsx|js|mjs|css|html)$/;
 const LALUAN_AWAN = 'src/keluar/hantarAwan.ts';
+export const LALUAN_SW = 'src/pwa/sw.ts';
 
 /** Setiap peraturan: corak, fail yang terlibat (fungsi laluan), fail dikecualikan, sebab. */
 export const PERATURAN = [
@@ -36,7 +37,8 @@ export const PERATURAN = [
   {
     id: 'd5-rangkaian',
     corak: /\bfetch\s*\(|\bXMLHttpRequest\b|\bsendBeacon\b|\bnew\s+WebSocket\b|\bEventSource\b/,
-    kena: (l) => l.startsWith('src/') && l !== LALUAN_AWAN,
+    // Pengecualian kedua SEMPIT: service worker aset hanya mengambil asal sama (src/pwa/strategi.ts, diuji), bukan awan (D44).
+    kena: (l) => l.startsWith('src/') && l !== LALUAN_AWAN && l !== LALUAN_SW,
     sebab: `D5: ${LALUAN_AWAN} satu-satunya laluan rangkaian`,
   },
 ];

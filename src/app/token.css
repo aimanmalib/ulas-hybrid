@@ -81,3 +81,11 @@ body {
     transition: none !important;
   }
 }
+
+/* Cetakan sentiasa terang (dakwat hitam atas kertas putih), walau tema gelap dipilih. */
+@media print {
+  :root,
+  :root[data-tema] {
+    color-scheme: light;
+  }
+}

@@ -1,7 +1,7 @@
 // e2e kanari gerbang keluar (PRD §4.3): kelas contoh dengan 6 kanari, setiap skrin yang ada dijalankan, `page.route` merekod
 // SETIAP badan permintaan dan memalsukan awan. Tegaskan: tiada nama murid atau nilai kanari dalam mana-mana badan permintaan,
 // nama kanari dalam topik disekat oleh panel "Semak apa yang keluar", "Tulis kit" (P3a) membuat SATU permintaan awan sahaja, dan
-// menjana ulasan (P4a, mod templat) tidak menambah sebarang permintaan.
+// menjana ulasan (P4a, mod templat), eksport dan skrin Had (P5) tidak menambah sebarang permintaan.
 // Binaan mod `e2e` memakai konfigurasi Firebase sintetik (e2e/firebase.web.e2e.json); tiada permintaan sampai ke internet.
 import { expect, test, type Page } from '@playwright/test';
 import contoh from '../config/contoh.json' with { type: 'json' };
@@ -53,6 +53,8 @@ async function rakam(page: Page): Promise<Rekod[]> {
 
 for (const bahasa of ['ms', 'en'] as const) {
   test(`kanari tidak keluar (${bahasa})`, async ({ page }) => {
+    // Aliran penuh lima skrin + Had: 20 hingga 32 s di WebKit bila hos sarat, melebihi had lalai 30 s (D44).
+    test.setTimeout(90_000);
     const t = kamus[bahasa];
     const rekod = await rakam(page);
     const konsol: string[] = [];
@@ -126,6 +128,37 @@ for (const bahasa of ['ms', 'en'] as const) {
       const dir = process.env.AUTOPILOT_BUKTI_DIR;
       if (dir) await page.screenshot({ path: `${dir}/ulasan-p4a-${test.info().project.name}-${bahasa}-${lebarUji ?? 'asal'}.png`, fullPage: false });
     }
+
+    // Eksport (P5): pratonton semua murid, CSV ber-BOM dibina dalam pelayar, tiada permintaan baharu; Had; jalur luar talian.
+    const projek = test.info().project.name;
+    const dir = process.env.AUTOPILOT_BUKTI_DIR;
+    await page.getByRole('link', { name: t['ulasan.ke_eksport'] }).click();
+    await expect(page.getByRole('heading', { level: 1, name: t['eksport.tajuk'] })).toBeVisible();
+    await expect(page.getByRole('table').getByRole('row')).toHaveCount(nama.length + 1);
+    const muatTurun = page.waitForEvent('download');
+    await page.getByRole('button', { name: t['eksport.csv'] }).click();
+    const csv = readFileSync((await (await muatTurun).path())!);
+    expect([...csv.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    expect(csv.toString('utf8').trimEnd().split('\r\n').length).toBeGreaterThanOrEqual(nama.length + 1);
+    await page.getByRole('button', { name: t['eksport.salin_semua'] }).click();
+    await expect(page.getByRole('status').filter({ hasText: /\S/ }).last()).toBeVisible();
+    for (const lebarUji of [390, 320]) {
+      await page.setViewportSize({ width: lebarUji, height: 800 });
+      const l = await page.evaluate<number[]>('[document.documentElement.scrollWidth, document.documentElement.clientWidth]');
+      expect(l[0], `limpahan eksport pada ${l[1]} px`).toBeLessThanOrEqual(l[1]!);
+    }
+    if (projek === 'chromium') await page.setViewportSize({ width: 1440, height: 900 });
+    if (dir) await page.screenshot({ path: `${dir}/eksport-p5-${projek}-${bahasa}.png`, fullPage: false });
+    await page.getByRole('link', { name: t['nav.had'] }).click();
+    await expect(page.getByRole('heading', { level: 1, name: t['had.tajuk'] })).toBeVisible();
+    await page.context().setOffline(true);
+    await expect(page.getByText(t['app.luar_talian'])).toBeVisible();
+    const lh = await page.evaluate<number[]>('[document.documentElement.scrollWidth, document.documentElement.clientWidth]');
+    expect(lh[0], 'limpahan had').toBeLessThanOrEqual(lh[1]!);
+    if (dir) await page.screenshot({ path: `${dir}/had-p5-${projek}-${bahasa}.png`, fullPage: false });
+    await page.context().setOffline(false);
+    await expect(page.getByText(t['app.luar_talian'])).toHaveCount(0);
+    expect(luar(), 'eksport dan had tidak membuat permintaan ke luar').toHaveLength(1);
     expect(konsol).toEqual([]);
   });
 }

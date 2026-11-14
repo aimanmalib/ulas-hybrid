@@ -8,5 +8,9 @@
     { "kod": "TP6", "label_ms": "Tahap Penguasaan 6", "label_en": "Mastery level 6", "julat": [85, 100] }
   ],
   "pemegang_nama": "{nama}",
-  "pemegang_komponen": "{komponen}"
+  "pemegang_komponen": "{komponen}",
+  "corak_ralat_awan": {
+    "kuota": ["429", "RESOURCE_EXHAUSTED", "quota"],
+    "app_check": ["appCheck/", "App Check", "app-check", "401", "403"]
+  }
 }
