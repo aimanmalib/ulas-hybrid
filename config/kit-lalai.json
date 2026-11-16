@@ -5,8 +5,8 @@
       "en": ["{nama} is building the foundations in this subject.", "{nama} is starting to show effort in understanding the basic content."]
     },
     "TP2": {
-      "ms": ["{nama} sudah memahami sebahagian kandungan asas.", "{nama} menunjukkan kemajuan awal dalam subjek ini."],
-      "en": ["{nama} understands part of the basic content.", "{nama} is showing early progress in this subject."]
+      "ms": ["{nama} sudah memahami sebahagian kandungan asas.", "{nama} sedang berusaha menguasai kandungan asas subjek ini."],
+      "en": ["{nama} understands part of the basic content.", "{nama} is working towards the basic content of this subject."]
     },
     "TP3": {
       "ms": ["{nama} memahami kandungan utama dengan baik.", "{nama} menunjukkan kefahaman yang stabil dalam subjek ini."],
@@ -27,8 +27,8 @@
   },
   "kekuatan": {
     "rendah": {
-      "ms": ["Usahanya dalam {komponen} patut dipuji.", "Ada kemajuan yang jelas dalam {komponen}."],
-      "en": ["The effort shown in {komponen} deserves praise.", "There is clear progress in {komponen}."]
+      "ms": ["{komponen} antara bahagian yang lebih kukuh setakat ini.", "Kerjanya dalam {komponen} menjadi asas untuk dibina seterusnya."],
+      "en": ["{komponen} is one of the more secure areas so far.", "The work in {komponen} gives a base to build on next."]
     },
     "tinggi": {
       "ms": ["Prestasinya dalam {komponen} amat memberangsangkan.", "{komponen} ialah kekuatan yang menonjol."],
@@ -37,8 +37,8 @@
   },
   "langkah": {
     "rendah": {
-      "ms": ["Latihan berpandu dalam {komponen} beberapa kali seminggu akan membantunya maju.", "Fokus seterusnya ialah mengukuhkan asas {komponen} dengan bantuan guru."],
-      "en": ["Guided practice in {komponen} a few times a week will help them progress.", "The next focus is to strengthen the basics of {komponen} with teacher support."]
+      "ms": ["Latihan berpandu dalam {komponen} beberapa kali seminggu akan mengukuhkan keyakinannya.", "Fokus seterusnya ialah mengukuhkan asas {komponen} dengan bantuan guru."],
+      "en": ["Guided practice in {komponen} a few times a week will build their confidence.", "The next focus is to strengthen the basics of {komponen} with teacher support."]
     },
     "tinggi": {
       "ms": ["Tugasan {komponen} yang lebih mencabar akan mengembangkan lagi potensinya.", "Fokus seterusnya ialah menghaluskan {komponen} supaya lebih tepat."],
@@ -47,7 +47,7 @@
   },
   "kehadiran": {
     "baik": { "ms": "Kehadirannya yang konsisten menyokong pembelajaran.", "en": "Consistent attendance supports their learning." },
-    "sederhana": { "ms": "Kehadiran yang lebih kerap akan membantu kemajuannya.", "en": "More regular attendance will help their progress." },
+    "sederhana": { "ms": "Kehadiran yang lebih kerap akan membantu pembelajarannya.", "en": "More regular attendance will help their learning." },
     "rendah": { "ms": "Kehadiran ke kelas perlu ditingkatkan supaya tidak tertinggal.", "en": "Attendance needs to improve so that they do not fall behind." }
   },
   "band_rendah": ["TP1", "TP2", "TP3"],

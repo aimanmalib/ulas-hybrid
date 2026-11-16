@@ -7,9 +7,9 @@
   "had_murid_kelas": 45,
   "had_kadar_kit_saat": 30,
   "panjang_ulasan": {
-    "pendek": { "min_perkataan": 25, "maks_perkataan": 45 },
-    "sederhana": { "min_perkataan": 45, "maks_perkataan": 80 },
-    "panjang": { "min_perkataan": 80, "maks_perkataan": 130 }
+    "pendek": { "min_perkataan": 15, "maks_perkataan": 40 },
+    "sederhana": { "min_perkataan": 25, "maks_perkataan": 55 },
+    "panjang": { "min_perkataan": 40, "maks_perkataan": 80 }
   },
   "kunci_storan": {
     "bahasa": "ulas.bahasa",

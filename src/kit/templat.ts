@@ -1,11 +1,29 @@
+import { adaPerkataan } from '../kelas/sahkan';
 import type { Kelas, Kit, Sumber } from '../kelas/skema';
+import { pengesahConfig } from '../pengesah/config';
 import { aiConfig, kitConfig, kitLalai } from './config';
 import type { KitAwan } from './skema';
 
 type Dwi<T> = { ms: T; en: T };
 type BandKit = Kit['frasa'][string];
 
-const potong = (s: string[]) => s.map((x) => x.trim()).filter(Boolean).slice(0, aiConfig.variasi.maks);
+const kenaLarang = (x: string, larang: string[]) => larang.some((p) => adaPerkataan(x, p));
+
+/** J5b: frasa awan yang memakai perkataan `larang` dibuang sebelum dipilih (sel kosong jatuh ke templat). */
+const potong = (s: string[], larang: string[]) =>
+  s
+    .map((x) => x.trim())
+    .filter((x) => x && !kenaLarang(x, larang))
+    .slice(0, aiConfig.variasi.maks);
+
+/**
+ * J5b: perkataan yang tidak boleh ada dalam frasa awan satu band. Dakwaan kemajuan sentiasa (tiada data penggal lepas); pujian bila band
+ * bermula di bawah `pujian_purata_maks` (murid dengan purata serendah itu boleh menerima frasa band ini).
+ */
+export function laranganFrasa(band: { julat: [number, number] }): string[] {
+  const c = pengesahConfig;
+  return band.julat[0] < c.pujian_purata_maks ? [...c.frasa_kemajuan, ...c.pujian_kuat, ...c.pujian_umum] : c.frasa_kemajuan;
+}
 const ganti = (s: string[], komponen: string) => s.map((x) => x.split(kitConfig.pemegang_komponen).join(komponen));
 
 function selTemplat(jenis: 'kekuatan' | 'langkah', band: string, komponen: string): Dwi<string[]> {
@@ -15,10 +33,10 @@ function selTemplat(jenis: 'kekuatan' | 'langkah', band: string, komponen: strin
 }
 
 /** Sel awan dipakai bila ada sekurang-kurangnya satu frasa dalam KEDUA-DUA bahasa; jika tidak, sel templat (kit sentiasa lengkap). */
-function pilih(awan: Dwi<string[]> | undefined, templat: Dwi<string[]>): Dwi<string[]> {
+function pilih(awan: Dwi<string[]> | undefined, templat: Dwi<string[]>, larang: string[]): Dwi<string[]> {
   if (awan) {
-    const ms = potong(awan.ms);
-    const en = potong(awan.en);
+    const ms = potong(awan.ms, larang);
+    const en = potong(awan.en, larang);
     if (ms.length > 0 && en.length > 0) return { ms, en };
   }
   return templat;
@@ -47,13 +65,15 @@ export function binaKit(kelas: Pick<Kelas, 'id' | 'komponen'>, asal: Asal, awan?
   for (const b of kitConfig.band) {
     const a = awan?.frasa.find((f) => f.band === b.kod);
     const pembuka = kitLalai.pembuka[b.kod] ?? kitLalai.pembuka[kitConfig.band[0]!.kod]!;
+    const larang = laranganFrasa(b);
     const sel = (jenis: 'kekuatan' | 'langkah') =>
-      Object.fromEntries(kelas.komponen.map((k) => [k.kod, pilih(cariSel(a?.[jenis], k), selTemplat(jenis, b.kod, k.nama))]));
+      Object.fromEntries(kelas.komponen.map((k) => [k.kod, pilih(cariSel(a?.[jenis], k), selTemplat(jenis, b.kod, k.nama), larang)]));
+    const hadir = a?.kehadiran;
     frasa[b.kod] = {
-      pembuka: pilih(a?.pembuka, pembuka),
+      pembuka: pilih(a?.pembuka, pembuka, larang),
       kekuatan: sel('kekuatan'),
       langkah: sel('langkah'),
-      kehadiran: a?.kehadiran ?? kitLalai.kehadiran,
+      kehadiran: hadir && !Object.values(hadir).some((d) => kenaLarang(d.ms, larang) || kenaLarang(d.en, larang)) ? hadir : kitLalai.kehadiran,
     };
   }
   const larangan = [...new Set([...kitLalai.larangan, ...(awan?.larangan ?? []).map((x) => x.trim()).filter(Boolean)])];

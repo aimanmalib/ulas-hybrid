@@ -23,6 +23,19 @@ export const SkemaPengesahConfig = z
      * kategori LAIN daripada kategori murid (atau apa-apa frasa bila kehadiran tiada direkod) ditolak.
      */
     frasa_kehadiran: z.object({ baik: Senarai, sederhana: Senarai, rendah: Senarai }).strict(),
+    /** J5b: purata markah di bawah nilai ini = tiada pujian langsung (pujian_kuat + pujian_umum) dalam draf; band yang bermula di bawahnya tidak menerima frasa awan berpujian. */
+    pujian_purata_maks: z.number().min(0).max(100),
+    pujian_umum: Senarai,
+    /** J5b: dakwaan kemajuan dari masa ke masa (EN + BM). Tiada data penggal lepas, jadi ditolak kecuali nota guru sendiri menyebutnya. */
+    frasa_kemajuan: Senarai,
+    /** J5a: nota guru yang mengandungi salah satu perkataan ini (atau `perkataan_bm`) dianggap bukan English; perkataannya tidak boleh muncul dalam draf EN. */
+    nota_penanda_bm: Senarai,
+    /** J5a: perkataan nota yang lebih pendek daripada ini tidak disemak (elak padanan kebetulan). */
+    nota_min_aksara: z.number().int().min(1),
+    /** J5d: frasa pembuka = bilangan perkataan pertama ini (nama diganti pemegang). */
+    pembuka_perkataan: z.number().int().min(1),
+    /** J5d: paling banyak murid berturut (ikut nama) dengan frasa pembuka sama; draf yang menjadi murid seterusnya dalam larian ditolak. */
+    pembuka_berturut_maks: z.number().int().min(1),
   })
   .strict();
 

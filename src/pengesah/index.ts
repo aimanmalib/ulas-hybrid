@@ -3,6 +3,7 @@ import { terjemah, type KunciTeks } from '../i18n';
 import { adaPerkataan, bentukNama } from '../kelas/sahkan';
 import type { Bendera, KategoriKehadiran, Kelas, Kit, Murid, Pilihan } from '../kelas/skema';
 import { kategoriKehadiran } from '../templat/pilihan';
+import { ulasanConfig } from '../ulasan/config';
 import { pengesahConfig, type PengesahConfig } from './config';
 
 /** Konteks satu murid untuk pengesah. `namaLain` = nama murid lain dalam kelas (bukan murid ini). */
@@ -12,6 +13,8 @@ export interface KonteksSemak {
   murid: Pick<Murid, 'nama' | 'markah' | 'kehadiran' | 'nota'>;
   namaLain: string[];
   purata: number;
+  /** J5d: frasa pembuka teks EN murid sebelum ini dalam tertib nama (terdekat di hujung); tiada = tiada semakan larian. */
+  pembukaSebelum?: string[];
 }
 
 export type SebabDraf =
@@ -27,7 +30,11 @@ export type SebabDraf =
   | 'pilihan_tidak_disalin'
   | 'kehadiran_tidak_disalin'
   | 'kehadiran_bercanggah'
-  | 'band_jauh';
+  | 'band_jauh'
+  | 'nota_bukan_en'
+  | 'kemajuan_tanpa_data'
+  | 'pujian_purata_rendah'
+  | 'pembuka_berulang';
 
 /** Bendera dengan mesej BM dan EN dari fail bahasa (CLAUDE.md: teks hanya dalam ms.json + en.json). */
 type Nilai = Record<string, string | number>;
@@ -80,6 +87,33 @@ export function frasaKehadiranBercanggah(teks: string, kategori: KategoriKehadir
 }
 
 /**
+ * J5a: perkataan nota guru yang bukan English. Senarai datang dari nota murid itu sendiri (bukan kamus): nota yang mengandungi penanda
+ * BM (`nota_penanda_bm` atau `perkataan_bm`) menyumbang setiap perkataannya yang cukup panjang. Nota English = senarai kosong.
+ */
+export function perkataanNotaBukanEn(nota: string, cfg: PengesahConfig = pengesahConfig): string[] {
+  const kata = nota.toLocaleLowerCase().match(/\p{L}+/gu) ?? [];
+  const penanda = new Set([...cfg.nota_penanda_bm, ...cfg.perkataan_bm].map((x) => x.toLocaleLowerCase()));
+  if (!kata.some((k) => penanda.has(k))) return [];
+  return [...new Set(kata.filter((k) => k.length >= cfg.nota_min_aksara))];
+}
+
+/** J5b: dakwaan kemajuan yang tidak berasas: teks menyebutnya tetapi nota guru tidak (tiada data penggal lepas dalam rekod). */
+export const kemajuanTanpaData = (teks: string, nota: string, cfg: PengesahConfig = pengesahConfig): string | null =>
+  cariPerkataan(nota, cfg.frasa_kemajuan) ? null : cariPerkataan(teks, cfg.frasa_kemajuan);
+
+/** J5d: frasa pembuka teks (perkataan pertama, nama diganti `#`, huruf kecil) untuk mengesan murid berturut yang bermula sama. */
+export function frasaPembuka(teks: string, nama: string, cfg: PengesahConfig = pengesahConfig): string {
+  const t = nama ? teks.split(nama).join(' # ') : teks;
+  return (t.toLocaleLowerCase().match(/[\p{L}\p{N}#']+/gu) ?? []).slice(0, cfg.pembuka_perkataan).join(' ');
+}
+
+/** J5d: true bila `pembuka_berturut_maks` murid terdekat sebelum ini semuanya bermula dengan frasa yang sama. */
+export function pembukaBerulang(pembuka: string, sebelum: string[] | undefined, cfg: PengesahConfig = pengesahConfig): boolean {
+  const n = cfg.pembuka_berturut_maks;
+  return !!pembuka && !!sebelum && sebelum.length >= n && sebelum.slice(-n).every((s) => s === pembuka);
+}
+
+/**
  * Semak draf EN Nano (PRD §4.5, D34). Senarai kosong = draf boleh dipakai; jika tidak, teks EN diambil dari bank frasa kit.
  * Draf masih memakai pemegang nama (Nano tidak pernah melihat nama), jadi semakan nama lain dibuat atas draf mentah.
  */
@@ -98,6 +132,10 @@ export function semakDraf(draf: string, bandKod: string, k: KonteksSemak, cfg: P
   if (namaLainDisebut(t, k)) sebab.push('nama_lain');
   if (angkaAsing(t, k).length > 0) sebab.push('angka_asing');
   if (frasaKehadiranBercanggah(t, kategoriKehadiran(k.murid), cfg)) sebab.push('kehadiran_bercanggah');
+  if (cariPerkataan(t, perkataanNotaBukanEn(k.murid.nota, cfg))) sebab.push('nota_bukan_en');
+  if (kemajuanTanpaData(t, k.murid.nota, cfg)) sebab.push('kemajuan_tanpa_data');
+  if (k.purata < cfg.pujian_purata_maks && cariPerkataan(t, [...cfg.pujian_kuat, ...cfg.pujian_umum])) sebab.push('pujian_purata_rendah');
+  if (pembukaBerulang(frasaPembuka(t, ulasanConfig.pemegang_nama_draf, cfg), k.pembukaSebelum, cfg)) sebab.push('pembuka_berulang');
   return sebab;
 }
 

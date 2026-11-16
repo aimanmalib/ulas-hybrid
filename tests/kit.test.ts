@@ -34,7 +34,7 @@ function kitAwan(u: Partial<KitAwan['frasa'][number]> = {}): KitAwan {
       {
         band: BAND[0]!,
         pembuka: { ms: ['{nama} awan ms'], en: ['{nama} cloud en'] },
-        kekuatan: [{ komponen: 'BACA', ms: ['Kuat membaca'], en: ['Strong reading'] }],
+        kekuatan: [{ komponen: 'BACA', ms: ['Membaca dengan teliti'], en: ['Reads aloud with care'] }],
         langkah: [{ komponen: 'TULIS', ms: ['Latih menulis'], en: ['Practise writing'] }],
         kehadiran: { baik: { ms: 'b', en: 'b' }, sederhana: { ms: 's', en: 's' }, rendah: { ms: 'r', en: 'r' } },
         ...u,
@@ -106,7 +106,7 @@ describe('binaKit', () => {
     const kit = binaKit(kelasUjian(), { sumber: 'IN_CLOUD', model: 'm' }, awan);
     const b0 = kit.frasa[BAND[0]!]!;
     expect(b0.pembuka.ms).toEqual(['{nama} awan ms']);
-    expect(b0.kekuatan.BACA!.en).toEqual(['Strong reading']);
+    expect(b0.kekuatan.BACA!.en).toEqual(['Reads aloud with care']);
     expect(b0.kekuatan.TULIS!.ms[0]).toContain('Menulis');
     expect(b0.kehadiran.baik).toEqual({ ms: 'b', en: 'b' });
     expect(kit.frasa[BAND[1]!]!.pembuka).toEqual(kitLalai.pembuka[BAND[1]!]);

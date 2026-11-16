@@ -1,7 +1,11 @@
 import { useSyncExternalStore } from 'react';
 import { db } from '../kelas/db';
+import { ikutNama } from '../kelas/guna';
 import type { Kelas, Kit, Murid, Ulasan } from '../kelas/skema';
 import { segarStatusModel, tetapStatusModel } from '../model/status';
+import { frasaPembuka } from '../pengesah';
+import { pengesahConfig } from '../pengesah/config';
+import { namaPaparan } from '../templat/pasang';
 import { kiraPilihan } from '../templat/pilihan';
 import { ulasanConfig } from './config';
 import { binaUlasan } from './jana';
@@ -80,7 +84,15 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
   const siapId = new Set(semasa.map((u) => u.muridId));
   const disuntingId = new Set(semasa.filter((u) => u.disunting).map((u) => u.muridId));
   const kekal = o.semua ? disuntingId : siapId;
-  const sasaran = o.hanya ? d.murid.filter((m) => m.id === o.hanya) : d.murid.filter((m) => !kekal.has(m.id));
+  // Tertib nama = tertib guru membaca (J5d): pembuka berulang dikesan merentas murid bersebelahan, termasuk ulasan sedia ada.
+  const tertib = [...d.murid].sort(ikutNama);
+  const sasaran = o.hanya ? tertib.filter((m) => m.id === o.hanya) : tertib.filter((m) => !kekal.has(m.id));
+  const pembuka = new Map(semasa.map((u) => [u.muridId, u.teks.en]));
+  const sebelum = (m: Murid) =>
+    tertib.slice(Math.max(0, tertib.indexOf(m) - pengesahConfig.pembuka_berturut_maks), tertib.indexOf(m)).map((x) => {
+      const en = pembuka.get(x.id);
+      return en ? frasaPembuka(en, namaPaparan(x.nama, kit.gaya.nama)) : '';
+    });
   const asas = { mod, jumlah: o.hanya ? 1 : d.murid.length, selesai: o.hanya ? 0 : d.murid.length - sasaran.length, dilangkau: 0, semasa: null, purata_ms: 0 };
   let penulis: PenulisPeranti | null = null;
   if (mod === 'peranti') {
@@ -129,7 +141,9 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
     const lama = d.ada.find((u) => u.muridId === murid.id);
     const namaLain = d.murid.filter((m) => m.id !== murid.id).map((m) => m.nama);
     const putaran = o.hanya ? Date.now() : 0;
-    await simpan(binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal, masa_ms, putaran, id: lama?.id }));
+    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal, masa_ms, putaran, pembukaSebelum: sebelum(murid), id: lama?.id });
+    pembuka.set(murid.id, u.teks.en);
+    await simpan(u);
     masaJumlah += masa_ms;
     dijana++;
     s.selesai++;

@@ -10,5 +10,12 @@
     "baik": ["excellent attendance", "consistent attendance", "perfect attendance", "full attendance", "good attendance", "attends consistently", "rarely absent", "never absent", "always present"],
     "sederhana": ["fair attendance", "moderate attendance", "occasional absences", "occasionally absent", "mostly present"],
     "rendah": ["poor attendance", "low attendance", "frequent absences", "frequently absent", "often absent", "many absences", "irregular attendance"]
-  }
+  },
+  "pujian_purata_maks": 20,
+  "pujian_umum": ["dipuji", "memberangsangkan", "cemerlang", "bagus", "tahniah", "praise", "praised", "praiseworthy", "deserves", "commendable", "encouraging", "good", "great", "wonderful", "well done", "fantastic", "amazing", "proud"],
+  "frasa_kemajuan": ["progress", "progressed", "progressing", "improved", "improvement", "improvements", "improving", "has grown", "better than before", "since last term", "since the start of term", "kemajuan", "maju", "bertambah baik", "meningkat", "peningkatan", "semakin", "sejak awal penggal"],
+  "nota_penanda_bm": ["di", "ke", "pada", "setiap", "akan", "telah", "dapat", "tetapi", "perlu", "lebih", "kurang", "sudah", "belum", "masih", "boleh", "sangat", "dan", "yang", "dengan", "untuk", "dalam", "tidak", "sering", "suka", "semakin", "bertambah", "sejak", "ini", "itu", "agak", "kerap", "faham"],
+  "nota_min_aksara": 4,
+  "pembuka_perkataan": 3,
+  "pembuka_berturut_maks": 3
 }

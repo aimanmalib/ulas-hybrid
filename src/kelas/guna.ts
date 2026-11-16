@@ -19,7 +19,8 @@ export function useKueri<T>(kueri: () => Promise<T>, kebergantungan: unknown[]):
   return muatan;
 }
 
-const ikutNama = (a: Murid, b: Murid) =>
+/** Tertib paparan murid: ikut nama (BM), baris tanpa nama di hujung. */
+export const ikutNama = (a: Murid, b: Murid) =>
   (a.nama.trim() === '' ? 1 : 0) - (b.nama.trim() === '' ? 1 : 0) || a.nama.localeCompare(b.nama, 'ms');
 
 export function useKelas(id: string): Muatan<{ kelas: Kelas | undefined; murid: Murid[] }> {

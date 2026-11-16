@@ -21,6 +21,8 @@ export interface InputUlasan {
   masa_ms: number;
   /** Putaran variasi frasa bila guru menjana semula satu murid. */
   putaran?: number;
+  /** J5d: frasa pembuka EN murid sebelum ini dalam tertib nama (`frasaPembuka`). */
+  pembukaSebelum?: string[];
   id?: string;
 }
 
@@ -34,7 +36,7 @@ export function binaUlasan(i: InputUlasan): Ulasan {
   const { kelas, kit, murid, pilihan } = i;
   const benih = `${murid.id}|${i.putaran ?? 0}`;
   const o = { nama: murid.nama, panjang: kelas.panjang, benih };
-  const k: KonteksSemak = { kelas, kit, murid, namaLain: i.namaLain, purata: purataPeratus(murid, kelas.komponen) ?? 0 };
+  const k: KonteksSemak = { kelas, kit, murid, namaLain: i.namaLain, purata: purataPeratus(murid, kelas.komponen) ?? 0, pembukaSebelum: i.pembukaSebelum };
   const flag: Bendera[] = [];
   let en = pasangDariKit(kit, pilihan, 'en', o);
   let sumber: Ulasan['sumber'] = 'TEMPLAT';
