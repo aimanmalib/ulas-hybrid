@@ -55,32 +55,40 @@ describe('binaPenghantarAwan', () => {
 
   it('PREFER_IN_CLOUD dengan model dari config, JSON Schema kit, parameter peranti EN; App Check reCAPTCHA; tiada pengumpulan data', async () => {
     const p = await bina(dipasang);
-    expect(p?.model).toBe(aiConfig.model_awan);
+    // J2: satu penghantar setiap model config, urutan sama; App Check dimulakan sekali sahaja.
+    expect(p?.map((x) => x.model)).toEqual(aiConfig.model_awan);
+    expect(palsu.getGenerativeModel).toHaveBeenCalledTimes(aiConfig.model_awan.length);
+    expect(palsu.initializeAppCheck).toHaveBeenCalledTimes(1);
     expect(palsu.initializeApp).toHaveBeenCalledWith(expect.objectContaining({ apiKey: 'kunci-ujian' }), { automaticDataCollectionEnabled: false });
     const [, opsyen] = palsu.initializeAppCheck.mock.calls[0] as unknown as [unknown, { provider: { kunci: string } }];
     expect(opsyen.provider.kunci).toBe('site-ujian');
-    const [, param] = palsu.getGenerativeModel.mock.calls[0] as unknown as [unknown, Record<string, never>];
-    expect(param).toEqual({
-      mode: 'prefer_in_cloud',
-      inCloudParams: {
-        model: aiConfig.model_awan,
-        generationConfig: { responseMimeType: 'application/json', responseJsonSchema: skemaJson(), temperature: aiConfig.suhu },
-      },
-      onDeviceParams: {
-        createOptions: {
-          expectedInputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
-          expectedOutputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+    aiConfig.model_awan.forEach((model, i) => {
+      const [, param] = palsu.getGenerativeModel.mock.calls[i] as unknown as [unknown, Record<string, never>];
+      expect(param).toEqual({
+        mode: 'prefer_in_cloud',
+        inCloudParams: {
+          model,
+          generationConfig: { responseMimeType: 'application/json', responseJsonSchema: skemaJson(), temperature: aiConfig.suhu },
         },
-        promptOptions: { responseConstraint: skemaJson() },
-      },
+        onDeviceParams: {
+          createOptions: {
+            expectedInputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+            expectedOutputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+          },
+          promptOptions: { responseConstraint: skemaJson() },
+        },
+      });
     });
   });
 
   it('hantar: prompt mengandungi JSON gerbang; inferenceSource dipetakan ke lencana', async () => {
-    const p = (await bina(dipasang))!;
+    const p = (await bina(dipasang))![0]!;
     palsu.generateContent.mockResolvedValueOnce({ response: { text: () => '{"a":1}', inferenceSource: 'in_cloud' } });
-    expect(await p.hantar('{"subjek":"Sains"}')).toEqual({ teks: '{"a":1}', sumber: 'IN_CLOUD' });
+    const isyarat = new AbortController().signal;
+    expect(await p.hantar('{"subjek":"Sains"}', isyarat)).toEqual({ teks: '{"a":1}', sumber: 'IN_CLOUD' });
     expect(palsu.generateContent.mock.calls[0]![0]).toContain('{"subjek":"Sains"}');
+    // J2: isyarat had masa diteruskan ke fetch SDK (SingleRequestOptions.signal).
+    expect(palsu.generateContent.mock.calls[0]![1]).toEqual({ signal: isyarat });
     palsu.generateContent.mockResolvedValueOnce({ response: { text: () => '{}', inferenceSource: 'on_device' } });
     expect((await p.hantar('{}')).sumber).toBe('ON_DEVICE');
   });

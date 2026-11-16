@@ -1,5 +1,10 @@
 {
-  "model_awan": "gemini-3.5-flash-lite",
+  "model_awan": ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
+  "cuba_semula": 2,
+  "had_masa_s": 45,
+  "undur": { "asas_ms": 1000, "maks_ms": 8000, "jitter": 0.2 },
+  "http_cuba_semula": [408, 429, 500, 502, 503, 504],
+  "corak_ralat_rangkaian": ["Failed to fetch", "NetworkError", "Load failed", "network error", "ERR_"],
   "suhu": 0.7,
   "bahasa_peranti": ["en"],
   "variasi": { "min": 4, "maks": 6 },

@@ -9,7 +9,8 @@ import { semakPayload, type Padanan } from './semak';
  */
 export interface PenghantarAwan {
   model: string;
-  hantar: (json: string) => Promise<JawapanAwan>;
+  /** `isyarat` dibatalkan bila had masa cubaan tamat (J2): pelaksana memberikannya kepada `fetch` SDK. */
+  hantar: (json: string, isyarat?: AbortSignal) => Promise<JawapanAwan>;
 }
 
 /** `sumber` = `inferenceSource` SDK: `PREFER_IN_CLOUD` boleh dijawab Nano bila awan tidak tersedia (D6). */
@@ -23,7 +24,12 @@ export type HasilKeluar =
   | { status: 'tidak_sah'; isu: string[] }
   | { status: 'disekat'; padanan: Padanan[]; json: string; bait: number }
   | { status: 'terlalu_besar'; bait: number; had: number }
-  | { status: 'gagal'; ralat: string };
+  | { status: 'gagal'; ralat: string; http?: number; tamat_masa?: boolean };
+
+export interface PilihanHantar {
+  /** Had masa SATU cubaan (J2, `config/ai.json` `had_masa_s`); tiada = tiada had di sini (SDK memakai lalainya). */
+  had_masa_ms?: number;
+}
 
 export type Pratonton =
   | { status: 'tidak_sah'; isu: string[] }
@@ -47,7 +53,7 @@ export function pratonton(calon: unknown, senaraiNama: string[]): Pratonton {
  * SATU-SATUNYA laluan ke awan (PRD §4.3, D5): sahkan `.strict()`, serikan, semak nama kelas + MyKad + telefon + e-mel, SEKAT bila ada
  * padanan (tiada permintaan), tulis `log_keluar` sebelum dan selepas.
  */
-export async function hantarAwan(calon: unknown, senaraiNama: string[], penghantar: PenghantarAwan): Promise<HasilKeluar> {
+export async function hantarAwan(calon: unknown, senaraiNama: string[], penghantar: PenghantarAwan, pilihan: PilihanHantar = {}): Promise<HasilKeluar> {
   const p = pratonton(calon, senaraiNama);
   const asas = { url: keluarConfig.url_awan, model: penghantar.model };
   if (p.status === 'tidak_sah') {
@@ -65,11 +71,41 @@ export async function hantarAwan(calon: unknown, senaraiNama: string[], penghant
   }
   const id = await tulisLog({ ...asas, saiz: p.bait, payload: p.json, status: 'menghantar' });
   try {
-    const jawapan = await penghantar.hantar(p.json);
+    const jawapan = await denganHadMasa((isyarat) => penghantar.hantar(p.json, isyarat), pilihan.had_masa_ms);
     await kemaskiniLog(id, jawapan.sumber === 'ON_DEVICE' ? 'peranti' : 'berjaya');
     return { status: 'berjaya', jawapan, json: p.json, bait: p.bait };
   } catch (e) {
     await kemaskiniLog(id, 'gagal');
-    return { status: 'gagal', ralat: e instanceof Error ? e.message : String(e) };
+    return { status: 'gagal', ...butiranRalat(e) };
   }
+}
+
+const TAMAT_MASA = 'TimeoutError';
+
+/** Had masa dikuatkuasakan di sini (bukan hanya dalam SDK) supaya sandaran peranti SDK yang tidak membaca isyarat juga dihadkan. */
+async function denganHadMasa<T>(kerja: (isyarat: AbortSignal) => Promise<T>, ms?: number): Promise<T> {
+  const pengawal = new AbortController();
+  if (ms === undefined) return kerja(pengawal.signal);
+  let pemasa: ReturnType<typeof setTimeout> | undefined;
+  const tamat = new Promise<never>((_, tolak) => {
+    pemasa = setTimeout(() => {
+      const e = new DOMException(`had masa ${ms} ms tamat`, TAMAT_MASA);
+      pengawal.abort(e);
+      tolak(e);
+    }, ms);
+  });
+  try {
+    return await Promise.race([kerja(pengawal.signal), tamat]);
+  } finally {
+    clearTimeout(pemasa);
+  }
+}
+
+/** Kod HTTP dari `AIError.customErrorData.status` SDK; tamat masa = had kita atau `fetch` SDK yang dibatalkan kerana masa. */
+function butiranRalat(e: unknown): { ralat: string; http?: number; tamat_masa?: boolean } {
+  const ralat = e instanceof Error ? e.message : String(e);
+  const kod = (e as { customErrorData?: { status?: unknown } } | null)?.customErrorData?.status;
+  const nama = (e as { name?: unknown } | null)?.name;
+  const tamat_masa = nama === TAMAT_MASA || (nama === 'AbortError' && /timeout/i.test(ralat));
+  return { ralat, ...(typeof kod === 'number' ? { http: kod } : {}), ...(tamat_masa ? { tamat_masa } : {}) };
 }

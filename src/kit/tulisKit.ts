@@ -1,9 +1,10 @@
 import { appConfig } from '../config';
 import { db } from '../kelas/db';
 import type { Kit } from '../kelas/skema';
-import { hantarAwan, type PenghantarAwan } from '../keluar/hantarAwan';
+import type { PenghantarAwan } from '../keluar/hantarAwan';
 import type { Padanan } from '../keluar/semak';
 import { binaKitRequest } from '../keluar/permintaan';
+import { hantarDenganCubaSemula, type PilihanCuba } from './cubaSemula';
 import { kelasRalatAwan, type SebabGagalAwan } from './ralat';
 import { huraiKit } from './skema';
 import { binaKit } from './templat';
@@ -17,11 +18,11 @@ export type HasilKit =
   | { status: 'disekat'; padanan: Padanan[] }
   | { status: 'tidak_sah' | 'terlalu_besar' | 'tiada_kelas' | 'ralat' };
 
-export interface PilihanTulis {
+export interface PilihanTulis extends Pick<PilihanCuba, 'tidur' | 'rawak' | 'kemajuan'> {
   /** "Tulis semula kit" = tindakan sedar (PRD §4.4); tanpanya kit cache dipulangkan. */
   paksa?: boolean;
-  /** Dibina malas (Firebase dimuat hanya bila perlu); `null` = awan belum dipasang. */
-  penghantar: () => Promise<PenghantarAwan | null>;
+  /** Dibina malas (Firebase dimuat hanya bila perlu); `null` = awan belum dipasang. Senarai = model ikut keutamaan (J2). */
+  penghantar: () => Promise<PenghantarAwan | PenghantarAwan[] | null>;
   jam?: () => number;
   /** Keadaan talian pelayar (lalai `navigator.onLine`); diganti dalam ujian. */
   dalamTalian?: () => boolean;
@@ -51,7 +52,7 @@ async function simpan(kit: Kit): Promise<void> {
 }
 
 /**
- * Tulis kit kelas (PRD §4.4): cache → had kadar → gerbang keluar (`hantarAwan`, D5) → `SkemaKit` → simpan. Awan belum dipasang,
+ * Tulis kit kelas (PRD §4.4): cache → had kadar → gerbang keluar (`hantarAwan`, D5; cuba semula + model kedua J2) → `SkemaKit` → simpan. Awan belum dipasang,
  * gagal, atau jawapan tidak sah = kit TEMPLAT (sandaran peranti berlaku di dalam SDK, `PREFER_IN_CLOUD`). Disekat atau konteks
  * tidak sah = TIADA kit dan tiada permintaan: guru membetulkan konteks dahulu.
  */
@@ -70,8 +71,9 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
     return { status: 'siap', kit, tempoh_ms: jam() - mula, sebab };
   };
 
-  const penghantar = await p.penghantar();
-  if (!penghantar) return templat('tiada_awan');
+  const dibina = await p.penghantar();
+  const senarai = dibina === null ? [] : Array.isArray(dibina) ? dibina : [dibina];
+  if (senarai.length === 0) return templat('tiada_awan');
   const baki = bakiHad(mula);
   if (baki > 0) return { status: 'had_kadar', baki_s: baki };
 
@@ -83,14 +85,19 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
     if (sebelum === null) globalThis.localStorage?.removeItem(kunci);
     else globalThis.localStorage?.setItem(kunci, sebelum);
   };
-  const hasil = await hantarAwan(binaKitRequest(kelas, murid), murid.map((m) => m.nama), penghantar);
+  const dalamTalian = p.dalamTalian ?? (() => globalThis.navigator?.onLine !== false);
+  const hasil = await hantarDenganCubaSemula(binaKitRequest(kelas, murid), murid.map((m) => m.nama), senarai, {
+    tidur: p.tidur,
+    rawak: p.rawak,
+    kemajuan: p.kemajuan,
+    dalamTalian,
+  });
   if (hasil.status === 'disekat' || hasil.status === 'tidak_sah' || hasil.status === 'terlalu_besar') {
     // Tiada permintaan dibuat: had kadar tidak dikira.
     pulihHad();
     return hasil.status === 'disekat' ? { status: 'disekat', padanan: hasil.padanan } : { status: hasil.status };
   }
   if (hasil.status === 'gagal') {
-    const dalamTalian = p.dalamTalian ?? (() => globalThis.navigator?.onLine !== false);
     const sebab = kelasRalatAwan(hasil.ralat, dalamTalian());
     // Permintaan yang tidak sampai (luar talian) tidak dikira dalam had kadar: guru boleh cuba semula sebaik talian pulih.
     if (sebab === 'luar_talian') pulihHad();
@@ -98,7 +105,8 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
   }
   const awan = huraiKit(hasil.jawapan.teks);
   if (!awan) return templat('jawapan_tidak_sah');
-  const kit = binaKit(kelas, { sumber: hasil.jawapan.sumber, model: penghantar.model }, awan);
+  // Model sebenar yang menjawab (J2: boleh jadi model kedua dalam senarai) dipapar pada lencana kit.
+  const kit = binaKit(kelas, { sumber: hasil.jawapan.sumber, model: hasil.model }, awan);
   await simpan(kit);
   return { status: 'siap', kit, tempoh_ms: jam() - mula };
 }

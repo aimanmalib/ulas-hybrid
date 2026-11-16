@@ -38,6 +38,7 @@
   "kit.model": "Model",
   "kit.dicipta": "Ditulis",
   "kit.tempoh": "{s} s",
+  "kit.cubaan": "Cubaan {n} daripada {m} · {model} · {s} s",
   "kit.sebab.tiada_awan": "Awan belum disambungkan, jadi kit templat dipakai. Ulasan masih boleh dijana di peranti.",
   "kit.sebab.awan_gagal": "Awan dan model peranti tidak dapat menulis kit sekarang, jadi kit templat dipakai. Cuba tulis semula kemudian.",
   "kit.sebab.jawapan_tidak_sah": "Jawapan model tidak mengikut bentuk kit, jadi kit templat dipakai. Cuba tulis semula.",

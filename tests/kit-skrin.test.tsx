@@ -76,4 +76,19 @@ describe('skrin Kit', () => {
     expect(screen.getByText(ms['kit.sebab.tiada_awan'])).toBeTruthy();
     expect(screen.getAllByRole('group').length).toBeGreaterThan(kitConfig.band.length);
   });
+
+  it('J2: semasa menulis, skrin memapar cubaan n daripada m dan model yang sedang dicuba', async () => {
+    let lepas: (j: JawapanAwan) => void = () => {};
+    const hantar = vi.fn(() => new Promise<JawapanAwan>((r) => (lepas = r)));
+    setKilangUjian(async () => [
+      { model: 'model-pertama', hantar },
+      { model: 'model-kedua', hantar },
+    ]);
+    await tulisDariKonteks();
+    const m = 2 * (1 + (await import('../src/kit/config')).aiConfig.cuba_semula);
+    const kemajuan = await screen.findByText(isi(ms['kit.cubaan'], { n: 1, m, model: 'model-pertama', s: 0 }), {}, { timeout: 5000 });
+    expect(kemajuan.getAttribute('data-ujian')).toBe('kemajuan-kit');
+    await act(async () => lepas({ teks: '{"x":1}', sumber: 'IN_CLOUD' }));
+    await waitFor(() => expect(screen.queryByText(/model-pertama ·/)).toBeNull());
+  });
 });

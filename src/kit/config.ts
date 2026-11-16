@@ -8,10 +8,22 @@ const Teks = z.string().min(1);
 const Dwi = <T extends z.ZodType>(s: T) => z.object({ ms: s, en: s }).strict();
 const DwiSenarai = Dwi(z.array(Teks).min(1));
 
-/** Model awan dan had kit (PRD §4.4, D7): model ditukar di sini, bukan dalam kod. */
+/**
+ * Model awan dan had kit (PRD §4.4, D7): model ditukar di sini, bukan dalam kod. J2: `model_awan` = senarai ikut keutamaan; setiap model
+ * dicuba `1 + cuba_semula` kali dengan undur eksponen + jitter, hanya pada kod HTTP `http_cuba_semula`, ralat rangkaian atau tamat masa.
+ */
 export const SkemaAiConfig = z
   .object({
-    model_awan: Teks,
+    model_awan: z.array(Teks).min(1).refine((m) => new Set(m).size === m.length, 'model_awan berulang'),
+    cuba_semula: z.number().int().min(0).max(5),
+    had_masa_s: z.number().positive(),
+    undur: z
+      .object({ asas_ms: z.number().int().min(0), maks_ms: z.number().int().min(0), jitter: z.number().min(0).max(1) })
+      .strict()
+      .refine((u) => u.asas_ms <= u.maks_ms, 'undur.asas_ms mesti <= undur.maks_ms'),
+    http_cuba_semula: z.array(z.number().int().min(400).max(599)),
+    /** Subrentetan mesej ralat `fetch` (tanpa kod HTTP) yang bermaksud rangkaian gagal; dipadan tanpa kira huruf besar. */
+    corak_ralat_rangkaian: z.array(Teks),
     suhu: z.number().min(0).max(2),
     bahasa_peranti: z.array(z.enum(['en', 'ja', 'es', 'de', 'fr'])).min(1),
     variasi: z

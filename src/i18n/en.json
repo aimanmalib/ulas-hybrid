@@ -38,6 +38,7 @@
   "kit.model": "Model",
   "kit.dicipta": "Written",
   "kit.tempoh": "{s} s",
+  "kit.cubaan": "Attempt {n} of {m} · {model} · {s} s",
   "kit.sebab.tiada_awan": "The cloud is not connected yet, so the template kit is used. Comments can still be generated on this device.",
   "kit.sebab.awan_gagal": "Neither the cloud nor the on-device model could write the kit right now, so the template kit is used. Try rewriting later.",
   "kit.sebab.jawapan_tidak_sah": "The model reply did not match the kit format, so the template kit is used. Try rewriting.",

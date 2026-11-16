@@ -32,6 +32,14 @@
   background: var(--warna-ralat-latar);
 }
 
+.status p.kemajuan {
+  font-weight: 400;
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
 .status ul {
   margin: 0 0 var(--ruang-3);
   padding-left: var(--ruang-6);

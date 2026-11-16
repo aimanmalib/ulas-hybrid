@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useI18n, type KunciTeks } from '../i18n';
 import { binaLaluan } from '../app/laluan';
 import { Pautan } from '../app/navigasi';
@@ -58,6 +59,7 @@ function StatusKerja({ kerja, id }: { kerja: KeadaanKerja; id: string }) {
   return (
     <div role="status" className={gaya.status} data-jenis={mesej ? jenis : undefined}>
       {mesej ? <p>{mesej}</p> : null}
+      {kerja.status === 'menulis' ? <KemajuanKerja kerja={kerja} /> : null}
       {h?.status === 'disekat' ? (
         <ul>
           {h.padanan.map((m, i) => (
@@ -71,6 +73,23 @@ function StatusKerja({ kerja, id }: { kerja: KeadaanKerja; id: string }) {
         </Pautan>
       ) : null}
     </div>
+  );
+}
+
+/** Kiraan saat + "cubaan n daripada m" + model yang dicuba (J2): guru nampak awan sedang mencuba semula, bukan tergantung. */
+function KemajuanKerja({ kerja }: { kerja: Extract<KeadaanKerja, { status: 'menulis' }> }) {
+  const { t } = useI18n();
+  const [sekarang, setSekarang] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setSekarang(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const s = Math.max(0, Math.floor((sekarang - kerja.mula) / 1000));
+  const k = kerja.kemajuan;
+  return (
+    <p className={gaya.kemajuan} data-ujian="kemajuan-kit">
+      {k ? t('kit.cubaan', { n: k.cubaan, m: k.jumlah, model: k.model, s }) : t('kit.tempoh', { s })}
+    </p>
   );
 }
 

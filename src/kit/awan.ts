@@ -18,11 +18,12 @@ export async function apFirebase(f: FirebaseWeb = firebaseWeb) {
 }
 
 /**
- * Penghantar awan kit (PRD §4.4, D6, D7, D8): Firebase AI Logic `PREFER_IN_CLOUD` dengan sandaran peranti SDK. Ia hanya dipanggil oleh
- * `hantarAwan` (D5) dengan JSON yang sudah lulus gerbang. Konfigurasi web belum dipasang = `null` (kit jatuh ke templat, tiada rangkaian).
+ * Penghantar awan kit (PRD §4.4, D6, D7, D8): Firebase AI Logic `PREFER_IN_CLOUD` dengan sandaran peranti SDK, SATU penghantar setiap
+ * model dalam `config/ai.json` `model_awan` (J2: urutan = keutamaan; skema JSON dan prompt sama). Ia hanya dipanggil oleh `hantarAwan`
+ * (D5) dengan JSON yang sudah lulus gerbang. Konfigurasi web belum dipasang = `null` (kit jatuh ke templat, tiada rangkaian).
  * Firebase dimuat malas supaya binaan awal dan mod templat tidak membawanya.
  */
-export async function binaPenghantarAwan(f: FirebaseWeb = firebaseWeb): Promise<PenghantarAwan | null> {
+export async function binaPenghantarAwan(f: FirebaseWeb = firebaseWeb, senaraiModel: string[] = aiConfig.model_awan): Promise<PenghantarAwan[] | null> {
   if (!awanDipasang(f)) return null;
   const [app, appCheck, ai] = await Promise.all([apFirebase(f), import('firebase/app-check'), import('firebase/ai')]);
   if (f.app_check.site_key && !appCheckSedia) {
@@ -37,25 +38,28 @@ export async function binaPenghantarAwan(f: FirebaseWeb = firebaseWeb): Promise<
     appCheckSedia = true;
   }
   const skema = skemaJson();
-  const model = ai.getGenerativeModel(ai.getAI(app, { backend: new ai.GoogleAIBackend() }), {
-    mode: ai.InferenceMode.PREFER_IN_CLOUD,
-    inCloudParams: {
-      model: aiConfig.model_awan,
-      generationConfig: { responseMimeType: 'application/json', responseJsonSchema: skema, temperature: aiConfig.suhu },
-    },
-    onDeviceParams: {
-      createOptions: {
-        expectedInputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
-        expectedOutputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+  const backend = ai.getAI(app, { backend: new ai.GoogleAIBackend() });
+  return senaraiModel.map((namaModel) => {
+    const model = ai.getGenerativeModel(backend, {
+      mode: ai.InferenceMode.PREFER_IN_CLOUD,
+      inCloudParams: {
+        model: namaModel,
+        generationConfig: { responseMimeType: 'application/json', responseJsonSchema: skema, temperature: aiConfig.suhu },
       },
-      promptOptions: { responseConstraint: skema },
-    },
+      onDeviceParams: {
+        createOptions: {
+          expectedInputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+          expectedOutputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+        },
+        promptOptions: { responseConstraint: skema },
+      },
+    });
+    return {
+      model: namaModel,
+      hantar: async (json, isyarat) => {
+        const { response } = await model.generateContent(binaPrompt(json), isyarat ? { signal: isyarat } : undefined);
+        return { teks: response.text(), sumber: response.inferenceSource === ai.InferenceSource.ON_DEVICE ? 'ON_DEVICE' : 'IN_CLOUD' };
+      },
+    };
   });
-  return {
-    model: aiConfig.model_awan,
-    hantar: async (json) => {
-      const { response } = await model.generateContent(binaPrompt(json));
-      return { teks: response.text(), sumber: response.inferenceSource === ai.InferenceSource.ON_DEVICE ? 'ON_DEVICE' : 'IN_CLOUD' };
-    },
-  };
 }
