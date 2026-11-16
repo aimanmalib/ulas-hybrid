@@ -70,9 +70,14 @@ export const SkemaKitLalai = z
   .strict();
 
 export const aiConfig = SkemaAiConfig.parse(mentahAi);
-/** apiKey tidak dikomit (D48): binaan `production` menyuntiknya dari `state/` atau `ULAS_FIREBASE_API_KEY` (vite.config.ts). */
+/** apiKey dan site key App Check tidak dikomit (D48, D49): binaan `production` menyuntiknya dari `state/` atau env (vite.config.ts). */
 const kunciBinaan: string = import.meta.env.VITE_ULAS_FIREBASE_API_KEY ?? '';
-export const firebaseWeb = SkemaFirebaseWeb.parse({ ...mentahFirebase, apiKey: mentahFirebase.apiKey || kunciBinaan });
+const siteKeyBinaan: string = import.meta.env.VITE_ULAS_APPCHECK_SITE_KEY ?? '';
+export const firebaseWeb = SkemaFirebaseWeb.parse({
+  ...mentahFirebase,
+  apiKey: mentahFirebase.apiKey || kunciBinaan,
+  app_check: { ...mentahFirebase.app_check, site_key: mentahFirebase.app_check.site_key || siteKeyBinaan },
+});
 export const kitConfig = SkemaKitConfig.parse(mentahKit);
 export const kitLalai = SkemaKitLalai.parse(mentahLalai);
 

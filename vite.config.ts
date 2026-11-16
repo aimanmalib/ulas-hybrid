@@ -9,32 +9,57 @@ import { pwaUlas } from './scripts/pwa-vite.ts';
 const firebaseE2e = fileURLToPath(new URL('./e2e/firebase.web.e2e.json', import.meta.url));
 const akar = fileURLToPath(new URL('.', import.meta.url));
 
-// apiKey web Firebase tidak dikomit (D48; pagar menolak bentuk kunci dalam pohon). Binaan `production` sahaja membacanya dari
-// ULAS_FIREBASE_API_KEY atau fail pemilik state/hackathon-ulas-firebase-config.json (diabaikan git). Tiada = kosong = kit templat.
-export function kunciWebFirebase(mode: string, env: Record<string, string | undefined> = process.env, fail = `${akar}state/hackathon-ulas-firebase-config.json`): string {
-  if (mode !== 'production') return '';
-  if (env.ULAS_FIREBASE_API_KEY) return env.ULAS_FIREBASE_API_KEY;
+// apiKey web Firebase dan site key App Check tidak dikomit (D48, D49; pagar menolak bentuk kunci dalam pohon). Binaan
+// `production` sahaja membacanya dari env (ULAS_FIREBASE_API_KEY, ULAS_APPCHECK_SITE_KEY) atau fail pemilik
+// state/hackathon-ulas-firebase-config.json (diabaikan git; medan apiKey, recaptchaSiteKey). Kedua-dua kosong = kit templat.
+export type KunciBinaan = { apiKey: string; siteKey: string };
+
+function medanFail(fail: string, medan: string): string {
   if (!existsSync(fail)) return '';
-  const k: unknown = (JSON.parse(readFileSync(fail, 'utf8')) as { apiKey?: unknown }).apiKey;
-  return typeof k === 'string' ? k : '';
+  const v: unknown = (JSON.parse(readFileSync(fail, 'utf8')) as Record<string, unknown>)[medan];
+  return typeof v === 'string' ? v : '';
 }
 
-export default defineConfig(({ mode }) => ({
-  plugins: [react(), pwaUlas(akar)],
-  define: { 'import.meta.env.VITE_ULAS_FIREBASE_API_KEY': JSON.stringify(kunciWebFirebase(mode)) },
-  resolve: {
-    alias: mode === 'e2e' ? [{ find: /^.*\/config\/firebase\.web\.json$/, replacement: firebaseE2e }] : [],
-  },
-  build: {
-    target: 'es2022',
-    sourcemap: false,
-    rollupOptions: {
-      // Service worker = entri kedua, keluar sebagai /sw.js tanpa hash (skop akar, PRD §4.9).
-      input: { index: fileURLToPath(new URL('./index.html', import.meta.url)), sw: fileURLToPath(new URL('./src/sw.ts', import.meta.url)) },
-      output: { entryFileNames: (c) => (c.name === 'sw' ? 'sw.js' : 'assets/[name]-[hash].js') },
+export function kunciBinaanFirebase(
+  mode: string,
+  env: Record<string, string | undefined> = process.env,
+  fail = `${akar}state/hackathon-ulas-firebase-config.json`,
+): KunciBinaan {
+  if (mode !== 'production') return { apiKey: '', siteKey: '' };
+  const apiKey = env.ULAS_FIREBASE_API_KEY || medanFail(fail, 'apiKey');
+  const siteKey = env.ULAS_APPCHECK_SITE_KEY || medanFail(fail, 'recaptchaSiteKey');
+  // App Check ENFORCED: awan tanpa site key = 401 senyap di laman hidup. Gagalkan binaan, jangan terbitkan separuh.
+  if (apiKey && !siteKey) {
+    throw new Error(
+      'Binaan production: apiKey Firebase ada tetapi site key App Check kosong. Tetapkan ULAS_APPCHECK_SITE_KEY atau ' +
+        'recaptchaSiteKey dalam state/hackathon-ulas-firebase-config.json.',
+    );
+  }
+  return { apiKey, siteKey };
+}
+
+export default defineConfig(({ mode }) => {
+  const kunci = kunciBinaanFirebase(mode);
+  return {
+    plugins: [react(), pwaUlas(akar)],
+    define: {
+      'import.meta.env.VITE_ULAS_FIREBASE_API_KEY': JSON.stringify(kunci.apiKey),
+      'import.meta.env.VITE_ULAS_APPCHECK_SITE_KEY': JSON.stringify(kunci.siteKey),
     },
-  },
-  css: {
-    modules: { localsConvention: 'camelCaseOnly' },
-  },
-}));
+    resolve: {
+      alias: mode === 'e2e' ? [{ find: /^.*\/config\/firebase\.web\.json$/, replacement: firebaseE2e }] : [],
+    },
+    build: {
+      target: 'es2022',
+      sourcemap: false,
+      rollupOptions: {
+        // Service worker = entri kedua, keluar sebagai /sw.js tanpa hash (skop akar, PRD §4.9).
+        input: { index: fileURLToPath(new URL('./index.html', import.meta.url)), sw: fileURLToPath(new URL('./src/sw.ts', import.meta.url)) },
+        output: { entryFileNames: (c) => (c.name === 'sw' ? 'sw.js' : 'assets/[name]-[hash].js') },
+      },
+    },
+    css: {
+      modules: { localsConvention: 'camelCaseOnly' },
+    },
+  };
+});

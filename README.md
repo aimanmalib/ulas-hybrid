@@ -9,7 +9,6 @@ Status: in development. This README is a placeholder and will be replaced before
 ## Built during #BuildHybridAI 2026
 
 This repository was created for #BuildHybridAI 2026 (Google Firebase, Devpost).
-The submission period opened on 9 Nov 2026, 08:00 PST.
 
 - First commit: `93f7ff058e31115612e1245bfd8d14a900dc0a57` (2026-11-09T16:06:19Z, which is 2026-11-09 08:06 PST)
 - All code in this repository was written after that commit.
