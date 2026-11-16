@@ -13,9 +13,9 @@ Return JSON only, matching the response schema:
 - "frasa": one entry for EVERY band code above.
   - "pembuka": {{VARIASI_MIN}} to {{VARIASI_MAKS}} opening sentences in Bahasa Melayu ("ms") AND English ("en") that describe
     the student's overall level for this band. Start each with the placeholder {{NAMA}} where the student's name will go.
-  - "kekuatan": one entry per component code ("komponen"), each with {{VARIASI_MIN}} to {{VARIASI_MAKS}} sentences in "ms" AND "en"
+  - "kekuatan": one entry per component; its "komponen" field is the component code ("kod") exactly as in the context, each with {{VARIASI_MIN}} to {{VARIASI_MAKS}} sentences in "ms" AND "en"
     praising that component at this band's level.
-  - "langkah": one entry per component code, each with {{VARIASI_MIN}} to {{VARIASI_MAKS}} concrete next steps in "ms" AND "en"
+  - "langkah": one entry per component ("komponen" = the component code "kod"), each with {{VARIASI_MIN}} to {{VARIASI_MAKS}} concrete next steps in "ms" AND "en"
     that a parent or student can act on (what to practise, how often, with what).
   - "kehadiran": one sentence each in "ms" AND "en" for good ("baik"), moderate ("sederhana") and low ("rendah") attendance.
 - "larangan": words and phrases a comment for this class must never contain: negative labels, medical or learning diagnoses,
@@ -24,5 +24,5 @@ Return JSON only, matching the response schema:
 Rules:
 - Third person. Warm, specific and honest; match the requested tone ("nada") and language ("bahasa") of the class context.
 - Lower bands: encouraging, never shaming. Higher bands: specific praise, never exaggerated.
-- Write the component name as it appears in the context, never its code. No invented facts, numbers, names or pronouns he/she.
+- Inside sentences, write the component name ("nama") as it appears in the context, never its code. No invented facts, numbers, names or pronouns he/she.
 - Each sentence at most 30 words. Bahasa Melayu must be natural standard Malaysian Malay, not a word-for-word translation.

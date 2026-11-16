@@ -116,6 +116,24 @@ describe('binaKit', () => {
     expect(kit.sumber).toBe('IN_CLOUD');
   });
 
+  it('sel awan dikenal melalui kod ATAU nama komponen (huruf besar/kecil, ruang); kod didahulukan (D47, bukti hidup P3b)', () => {
+    // Model sebenar (gemini-3.5-flash-lite, 16 Nov) menulis "komponen": "Membaca", bukan kod "BACA"; dahulu sel itu dibuang ke templat.
+    const kit = binaKit(
+      kelasUjian(),
+      { sumber: 'IN_CLOUD', model: 'm' },
+      kitAwan({
+        kekuatan: [{ komponen: ' membaca ', ms: ['Ikut nama'], en: ['By name'] }],
+        langkah: [
+          { komponen: 'Menulis', ms: ['Nama dahulu'], en: ['Name first'] },
+          { komponen: 'TULIS', ms: ['Kod menang'], en: ['Code wins'] },
+        ],
+      }),
+    );
+    const b0 = kit.frasa[BAND[0]!]!;
+    expect(b0.kekuatan.BACA!.ms).toEqual(['Ikut nama']);
+    expect(b0.langkah.TULIS!.en).toEqual(['Code wins']);
+  });
+
   it('sel awan dengan satu bahasa sahaja = templat; variasi dipotong pada had config', () => {
     const banyak = Array.from({ length: aiConfig.variasi.maks + 3 }, (_, i) => `v${i}`);
     const kit = binaKit(kelasUjian(), { sumber: 'IN_CLOUD', model: 'm' }, kitAwan({ pembuka: { ms: banyak, en: banyak }, kekuatan: [{ komponen: 'BACA', ms: ['x'], en: [] }] }));

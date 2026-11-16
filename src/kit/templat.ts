@@ -24,6 +24,15 @@ function pilih(awan: Dwi<string[]> | undefined, templat: Dwi<string[]>): Dwi<str
   return templat;
 }
 
+const kunci = (s: string) => s.trim().toLocaleLowerCase();
+
+/** Sel awan untuk satu komponen: padanan kod tepat didahulukan, kemudian kod atau nama tanpa kira huruf/ruang (model menulis nama, D47). */
+function cariSel<S extends { komponen: string }>(sel: S[] | undefined, k: { kod: string; nama: string }): S | undefined {
+  if (!sel) return undefined;
+  const sasaran = new Set([kunci(k.kod), kunci(k.nama)]);
+  return sel.find((s) => s.komponen === k.kod) ?? sel.find((s) => sasaran.has(kunci(s.komponen)));
+}
+
 export interface Asal {
   sumber: Sumber;
   model: string;
@@ -39,7 +48,7 @@ export function binaKit(kelas: Pick<Kelas, 'id' | 'komponen'>, asal: Asal, awan?
     const a = awan?.frasa.find((f) => f.band === b.kod);
     const pembuka = kitLalai.pembuka[b.kod] ?? kitLalai.pembuka[kitConfig.band[0]!.kod]!;
     const sel = (jenis: 'kekuatan' | 'langkah') =>
-      Object.fromEntries(kelas.komponen.map((k) => [k.kod, pilih(a?.[jenis].find((s) => s.komponen === k.kod), selTemplat(jenis, b.kod, k.nama))]));
+      Object.fromEntries(kelas.komponen.map((k) => [k.kod, pilih(cariSel(a?.[jenis], k), selTemplat(jenis, b.kod, k.nama))]));
     frasa[b.kod] = {
       pembuka: pilih(a?.pembuka, pembuka),
       kekuatan: sel('kekuatan'),
