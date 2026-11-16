@@ -70,7 +70,9 @@ export const SkemaKitLalai = z
   .strict();
 
 export const aiConfig = SkemaAiConfig.parse(mentahAi);
-export const firebaseWeb = SkemaFirebaseWeb.parse(mentahFirebase);
+/** apiKey tidak dikomit (D48): binaan `production` menyuntiknya dari `state/` atau `ULAS_FIREBASE_API_KEY` (vite.config.ts). */
+const kunciBinaan: string = import.meta.env.VITE_ULAS_FIREBASE_API_KEY ?? '';
+export const firebaseWeb = SkemaFirebaseWeb.parse({ ...mentahFirebase, apiKey: mentahFirebase.apiKey || kunciBinaan });
 export const kitConfig = SkemaKitConfig.parse(mentahKit);
 export const kitLalai = SkemaKitLalai.parse(mentahLalai);
 

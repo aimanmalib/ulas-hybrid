@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -8,8 +9,19 @@ import { pwaUlas } from './scripts/pwa-vite.ts';
 const firebaseE2e = fileURLToPath(new URL('./e2e/firebase.web.e2e.json', import.meta.url));
 const akar = fileURLToPath(new URL('.', import.meta.url));
 
+// apiKey web Firebase tidak dikomit (D48; pagar menolak bentuk kunci dalam pohon). Binaan `production` sahaja membacanya dari
+// ULAS_FIREBASE_API_KEY atau fail pemilik state/hackathon-ulas-firebase-config.json (diabaikan git). Tiada = kosong = kit templat.
+export function kunciWebFirebase(mode: string, env: Record<string, string | undefined> = process.env, fail = `${akar}state/hackathon-ulas-firebase-config.json`): string {
+  if (mode !== 'production') return '';
+  if (env.ULAS_FIREBASE_API_KEY) return env.ULAS_FIREBASE_API_KEY;
+  if (!existsSync(fail)) return '';
+  const k: unknown = (JSON.parse(readFileSync(fail, 'utf8')) as { apiKey?: unknown }).apiKey;
+  return typeof k === 'string' ? k : '';
+}
+
 export default defineConfig(({ mode }) => ({
   plugins: [react(), pwaUlas(akar)],
+  define: { 'import.meta.env.VITE_ULAS_FIREBASE_API_KEY': JSON.stringify(kunciWebFirebase(mode)) },
   resolve: {
     alias: mode === 'e2e' ? [{ find: /^.*\/config\/firebase\.web\.json$/, replacement: firebaseE2e }] : [],
   },
