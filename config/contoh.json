@@ -52,8 +52,10 @@
     {
       "fail": "kelas-4-amanah-english.json",
       "benih": 20261104,
+      "nota_bahasa": "en",
+      "nota_ms_indeks": [7, 12, 18],
       "kelas": {
-        "id": "kelas-4-amanah", "nama": "4 Amanah", "subjek": "English", "tahap": "Tahun 4", "penggal": "Penggal 2",
+        "id": "kelas-4-amanah", "nama": "3 Amanah", "subjek": "English", "tahap": "Year 3", "penggal": "Term 2",
         "topik": "Describing people and places", "nada": "mesra", "bahasa": "both", "panjang": "sederhana",
         "komponen": [
           { "kod": "READ", "nama": "Reading", "min": 0, "maks": 100 },

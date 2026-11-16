@@ -1,9 +1,6 @@
 import { db } from '../kelas/db';
 import type { LogKeluar } from '../kelas/skema';
 
-/** Mula sesi = muat halaman. Skrin /keluar menunjukkan log sejak saat ini (PRD §4.1 skrin 7). */
-export const MULA_SESI = Date.now();
-
 export type StatusLog = 'menghantar' | 'berjaya' | 'peranti' | 'gagal' | 'disekat' | 'tidak_sah';
 
 export async function tulisLog(rekod: Omit<LogKeluar, 'id' | 'masa' | 'medan_murid'> & { status: StatusLog }): Promise<string> {
@@ -16,7 +13,14 @@ export async function kemaskiniLog(id: string, status: StatusLog): Promise<void>
   await db.log_keluar.update(id, { status });
 }
 
-export async function logSesi(sejak = MULA_SESI): Promise<LogKeluar[]> {
-  const rekod = await db.log_keluar.where('masa').aboveOrEqual(sejak).toArray();
-  return rekod.sort((a, b) => b.masa - a.masa);
+/**
+ * Semua entri log, terbaru dahulu (J4): log kekal dalam IndexedDB merentas muat semula supaya guru (dan juri) boleh menyemak
+ * apa yang keluar selepas menutup tab. Guru mengosongkannya sendiri dengan `kosongkanLog`.
+ */
+export async function senaraiLog(): Promise<LogKeluar[]> {
+  return db.log_keluar.orderBy('masa').reverse().toArray();
+}
+
+export async function kosongkanLog(): Promise<void> {
+  await db.log_keluar.clear();
 }

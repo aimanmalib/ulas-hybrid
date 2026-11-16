@@ -4,7 +4,7 @@ import { keluarConfig } from '../src/config';
 import { db } from '../src/kelas/db';
 import { muatContoh, namaContoh } from '../src/kelas/repo';
 import { hantarAwan, pratonton, type JawapanAwan, type PenghantarAwan } from '../src/keluar/hantarAwan';
-import { logSesi } from '../src/keluar/log';
+import { senaraiLog } from '../src/keluar/log';
 import { MEDAN_DIBENARKAN, SkemaKitRequest, binaKitRequest, histogram, kiraMedanMurid } from '../src/keluar/permintaan';
 import { namaDisekat, semakTeks } from '../src/keluar/semak';
 
@@ -103,14 +103,14 @@ describe('hantarAwan', () => {
     const p = penghantarPalsu();
     let statusSemasa: string | undefined;
     p.hantar.mockImplementation(async () => {
-      statusSemasa = (await logSesi(0))[0]?.status;
+      statusSemasa = (await senaraiLog())[0]?.status;
       return { teks: 'jawapan', sumber: 'IN_CLOUD' };
     });
     const hasil = await hantarAwan(binaKitRequest(konteks, []), ['Adam bin Rahman'], p);
     expect(hasil.status).toBe('berjaya');
     expect(p.hantar).toHaveBeenCalledTimes(1);
     expect(statusSemasa).toBe('menghantar');
-    const [log] = await logSesi(0);
+    const [log] = await senaraiLog();
     expect(log).toMatchObject({ status: 'berjaya', model: 'model-ujian', medan_murid: 0, payload: p.hantar.mock.calls[0]![0] });
     expect(log!.saiz).toBe(new TextEncoder().encode(log!.payload).length);
   });
@@ -120,7 +120,7 @@ describe('hantarAwan', () => {
     const hasil = await hantarAwan(binaKitRequest({ ...konteks, topik: 'Puisi Adam' }, []), ['Adam bin Rahman'], p);
     expect(hasil).toMatchObject({ status: 'disekat', padanan: [{ jenis: 'nama', medan: 'topik', nilai: 'Adam' }] });
     expect(p.hantar).not.toHaveBeenCalled();
-    expect(await logSesi(0)).toMatchObject([{ status: 'disekat', payload: '' }]);
+    expect(await senaraiLog()).toMatchObject([{ status: 'disekat', payload: '' }]);
   });
 
   it('MyKad dalam nama komponen: disekat dengan lokasi komponen[0].nama', async () => {
@@ -135,7 +135,7 @@ describe('hantarAwan', () => {
     const hasil = await hantarAwan({ ...binaKitRequest(konteks, []), murid: [{ nama: 'Adam' }] }, [], p);
     expect(hasil.status).toBe('tidak_sah');
     expect(p.hantar).not.toHaveBeenCalled();
-    expect(await logSesi(0)).toMatchObject([{ status: 'tidak_sah', payload: '' }]);
+    expect(await senaraiLog()).toMatchObject([{ status: 'tidak_sah', payload: '' }]);
   });
 
   it('melebihi had bait: tiada permintaan', async () => {
@@ -150,14 +150,14 @@ describe('hantarAwan', () => {
     const p = penghantarPalsu({ teks: '{}', sumber: 'ON_DEVICE' });
     const hasil = await hantarAwan(binaKitRequest(konteks, []), [], p);
     expect(hasil).toMatchObject({ status: 'berjaya', jawapan: { sumber: 'ON_DEVICE' } });
-    expect((await logSesi(0))[0]?.status).toBe('peranti');
+    expect((await senaraiLog())[0]?.status).toBe('peranti');
   });
 
   it('penghantar gagal: log dikemas kini ke gagal', async () => {
     const p = penghantarPalsu();
     p.hantar.mockRejectedValue(new Error('kuota'));
     expect(await hantarAwan(binaKitRequest(konteks, []), [], p)).toEqual({ status: 'gagal', ralat: 'kuota' });
-    expect(await logSesi(0)).toMatchObject([{ status: 'gagal' }]);
+    expect(await senaraiLog()).toMatchObject([{ status: 'gagal' }]);
   });
 });
 

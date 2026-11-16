@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '../src/kelas/db';
 import type { Kelas } from '../src/kelas/skema';
 import type { JawapanAwan, PenghantarAwan } from '../src/keluar/hantarAwan';
-import { logSesi } from '../src/keluar/log';
+import { senaraiLog } from '../src/keluar/log';
 import { aiConfig, kitConfig, SkemaAiConfig } from '../src/kit/config';
 import { hantarDenganCubaSemula, masaUndur, type KemajuanAwan } from '../src/kit/cubaSemula';
 import { binaKitRequest } from '../src/keluar/permintaan';
@@ -54,7 +54,7 @@ describe('hantarDenganCubaSemula', () => {
     expect(b.p.hantar).not.toHaveBeenCalled();
     expect(tidur.mock.calls).toEqual([[1000], [2000]]);
     expect(kemajuan).toEqual([1, 2, 3].map((cubaan) => ({ cubaan, jumlah: 6, model: 'model-a' })));
-    const log = (await logSesi(0)).sort((x, y) => x.masa - y.masa);
+    const log = (await senaraiLog()).sort((x, y) => x.masa - y.masa);
     expect(log.map((l) => l.status).sort()).toEqual(['berjaya', 'gagal', 'gagal']);
     expect(new Set(log.map((l) => l.payload))).toEqual(new Set([JSON.stringify(calon)]));
   });
@@ -66,7 +66,7 @@ describe('hantarDenganCubaSemula', () => {
     expect(h).toMatchObject({ status: 'berjaya', model: 'model-b', cubaan: 4 });
     expect(a.p.hantar).toHaveBeenCalledTimes(3);
     expect(b.p.hantar.mock.calls[0]![0]).toBe(a.p.hantar.mock.calls[0]![0]);
-    const model = (await logSesi(0)).map((l) => `${l.model}:${l.status}`).sort();
+    const model = (await senaraiLog()).map((l) => `${l.model}:${l.status}`).sort();
     expect(model).toEqual(['model-a:gagal', 'model-a:gagal', 'model-a:gagal', 'model-b:berjaya']);
   });
 
@@ -75,7 +75,7 @@ describe('hantarDenganCubaSemula', () => {
     const b = penghantar('model-b', [500]);
     const h = await hantarDenganCubaSemula(calon, [], [a.p, b.p], { config: C, tidur: async () => {} });
     expect(h).toMatchObject({ status: 'gagal', http: 500, model: 'model-b', cubaan: 6 });
-    expect(await logSesi(0)).toHaveLength(6);
+    expect(await senaraiLog()).toHaveLength(6);
   });
 
   it('tamat masa: cubaan yang tergantung dibatalkan (isyarat abort) dan dicuba semula', async () => {

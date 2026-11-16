@@ -63,7 +63,7 @@ describe('panel Semak apa yang keluar', () => {
 });
 
 describe('skrin /keluar', () => {
-  it('kosong pada mula sesi; selepas satu permintaan, log + medan murid dihantar 0', async () => {
+  it('kosong pada mula; selepas satu permintaan, log + medan murid dihantar 0', async () => {
     window.history.replaceState(null, '', '/keluar');
     lukis();
     expect(await screen.findByText(ms['keluar.log_kosong'])).toBeTruthy();
@@ -74,5 +74,24 @@ describe('skrin /keluar', () => {
     expect(screen.getByText(ms['keluar.medan_murid_dihantar']).nextElementSibling?.textContent).toBe('0');
     expect(screen.getByText(ms['keluar.kiraan_permintaan']).nextElementSibling?.textContent).toBe('1');
     expect(screen.getByText('model-ujian')).toBeTruthy();
+  });
+
+  it('log kekal merentas muat semula (entri sesi lepas dipapar) dan guru boleh mengosongkannya', async () => {
+    // Entri sehari lalu = ditulis sebelum halaman ini dimuat. Kod lama (log sejak muat halaman) tidak memaparkannya.
+    const semalam = Date.now() - 86_400_000;
+    await db.log_keluar.add({ id: 'lama', masa: semalam, url: 'https://contoh.invalid/x', model: 'model-semalam', saiz: 10, medan_murid: 0, status: 'berjaya', payload: '{}' });
+    window.history.replaceState(null, '', '/keluar');
+    lukis();
+    expect(await screen.findByText('model-semalam')).toBeTruthy();
+    expect(screen.getByText(ms['keluar.kiraan_permintaan']).nextElementSibling?.textContent).toBe('1');
+    expect(document.querySelector('time')?.getAttribute('dateTime')).toBe(new Date(semalam).toISOString());
+    fireEvent.click(screen.getByRole('button', { name: ms['keluar.kosongkan'] }));
+    expect(screen.getByText(isi(ms['keluar.kosongkan_soal'], { n: 1 }))).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: ms['keluar.kosongkan_batal'] }));
+    expect(await db.log_keluar.count()).toBe(1);
+    fireEvent.click(screen.getByRole('button', { name: ms['keluar.kosongkan'] }));
+    fireEvent.click(screen.getByRole('button', { name: ms['keluar.kosongkan_ya'] }));
+    expect(await screen.findByText(ms['keluar.log_kosong'])).toBeTruthy();
+    expect(await db.log_keluar.count()).toBe(0);
   });
 });

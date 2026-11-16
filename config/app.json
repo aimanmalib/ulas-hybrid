@@ -1,6 +1,7 @@
 {
   "nama_produk": "Ulas",
-  "bahasa_lalai": "ms",
+  "bahasa_lalai": "en",
+  "bahasa_pelayar": { "ms": ["ms", "id"] },
   "bahasa": ["ms", "en"],
   "tema": ["auto", "terang", "gelap"],
   "had_murid_kelas": 45,

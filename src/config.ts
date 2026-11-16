@@ -14,6 +14,8 @@ export const SkemaAppConfig = z
     nama_produk: z.string().min(1),
     bahasa_lalai: z.enum(['ms', 'en']),
     bahasa: z.array(z.enum(['ms', 'en'])).min(1),
+    /** Awalan `navigator.languages` → bahasa UI (J4). Tiada padanan = `bahasa_lalai`. */
+    bahasa_pelayar: z.partialRecord(z.enum(['ms', 'en']), z.array(z.string().regex(/^[a-z]{2,3}$/)).min(1)),
     tema: z.array(z.enum(['auto', 'terang', 'gelap'])).min(1),
     had_murid_kelas: z.number().int().positive(),
     had_kadar_kit_saat: z.number().int().positive(),

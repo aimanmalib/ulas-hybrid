@@ -13,9 +13,25 @@ export function terjemah(bahasa: Bahasa, kunci: KunciTeks, nilai?: Record<string
   return teks.replace(/\{(\w+)\}/g, (asal, nama: string) => (nama in nilai ? String(nilai[nama]) : asal));
 }
 
+/**
+ * Bahasa awal (J4): pilihan guru yang disimpan menang; jika tiada, bahasa pertama dalam `navigator.languages` yang awalannya
+ * ada dalam `bahasa_pelayar` (cth `ms-MY`, `id` → BM); tiada padanan = `bahasa_lalai` (EN). Fungsi tulen supaya boleh diuji.
+ */
+export function pilihBahasa(simpan: string | null | undefined, pelayar: readonly string[] | undefined): Bahasa {
+  const disimpan = appConfig.bahasa.find((b) => b === simpan);
+  if (disimpan) return disimpan;
+  for (const tag of pelayar ?? []) {
+    const awalan = tag.toLowerCase().split('-')[0] ?? '';
+    const padan = appConfig.bahasa.find((b) => appConfig.bahasa_pelayar[b]?.includes(awalan));
+    if (padan) return padan;
+  }
+  return appConfig.bahasa_lalai;
+}
+
 function bahasaAwal(): Bahasa {
-  const simpan = globalThis.localStorage?.getItem(appConfig.kunci_storan.bahasa);
-  return appConfig.bahasa.find((b) => b === simpan) ?? appConfig.bahasa_lalai;
+  const nav = globalThis.navigator;
+  const pelayar = nav?.languages?.length ? nav.languages : nav?.language ? [nav.language] : [];
+  return pilihBahasa(globalThis.localStorage?.getItem(appConfig.kunci_storan.bahasa), pelayar);
 }
 
 interface NilaiI18n {

@@ -32,4 +32,20 @@ describe('kelas contoh sintetik', () => {
     }
     expect(cfg.kanari).toHaveLength(6);
   });
+
+  it('kelas nota EN (J4): nota guru EN kecuali murid nota_ms_indeks yang kekal BM; kelas nota BM tidak berubah', () => {
+    for (const k of cfg.kelas) {
+      const { murid } = janaKelas(cfg, k);
+      const notaBm = murid.map((m, i) => [i, cfg.nota.some((n: { ms: string }) => m.nota.startsWith(n.ms))] as const);
+      if (k.nota_bahasa === 'en') {
+        expect(k.nota_ms_indeks?.length).toBeGreaterThan(0);
+        expect(notaBm.filter(([, b]) => b).map(([i]) => i)).toEqual(k.nota_ms_indeks);
+        murid.forEach((m, i) => k.nota_ms_indeks.includes(i) || expect(m.nota.startsWith(m.nota_en.split(' ')[0]!)).toBe(true));
+      } else {
+        expect(notaBm.every(([, b]) => b)).toBe(true);
+      }
+    }
+    expect(cfg.kelas.some((k: { nota_bahasa?: string }) => k.nota_bahasa === 'en')).toBe(true);
+  });
 });
+

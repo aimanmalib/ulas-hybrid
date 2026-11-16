@@ -4,7 +4,7 @@ import { appConfig } from '../src/config';
 import { db } from '../src/kelas/db';
 import type { Kelas, Murid } from '../src/kelas/skema';
 import type { JawapanAwan, PenghantarAwan } from '../src/keluar/hantarAwan';
-import { logSesi } from '../src/keluar/log';
+import { senaraiLog } from '../src/keluar/log';
 import { aiConfig, awanDipasang, firebaseWeb, kitConfig, kitLalai } from '../src/kit/config';
 import { binaPrompt } from '../src/kit/prompt';
 import { huraiKit, skemaJson, type KitAwan } from '../src/kit/skema';
@@ -185,7 +185,7 @@ describe('tulisKit', () => {
     const kelas = await db.kelas.get('k1');
     const kit = await db.kit.get(kelas!.kitId!);
     expect(kit).toMatchObject({ sumber: 'IN_CLOUD', model: 'model-ujian', kelasId: 'k1' });
-    expect((await logSesi(0))[0]?.status).toBe('berjaya');
+    expect((await senaraiLog())[0]?.status).toBe('berjaya');
   });
 
   it('kit cache dipulangkan tanpa permintaan; tulis semula dalam had kadar ditolak, selepasnya dibenarkan dan menggantikan kit lama', async () => {

@@ -9,6 +9,9 @@ type Komponen = { kod: string; nama: string; min: number; maks: number };
 type KelasConfig = {
   fail: string;
   benih: number;
+  /** Bahasa nota guru (`nota`); lalai `ms`. Kelas EN (J4) = nota EN, kecuali murid `nota_ms_indeks` (selepas susun nama) kekal BM. */
+  nota_bahasa?: 'ms' | 'en';
+  nota_ms_indeks?: number[];
   kelas: { id: string; nama: string; subjek: string; tahap: string; penggal: string; topik: string; nada: string;
     bahasa: 'ms' | 'en' | 'both'; panjang: string; komponen: Komponen[] };
 };
@@ -81,6 +84,12 @@ export function janaKelas(cfg: ContohConfig, k: KelasConfig): { kelas: KelasConf
   }
   // Susun ikut nama (seperti senarai kelas sebenar) supaya band tidak berurutan.
   murid.sort((a, b) => a.nama.localeCompare(b.nama));
+  if (k.nota_bahasa === 'en') {
+    const kekalMs = new Set(k.nota_ms_indeks ?? []);
+    murid.forEach((m, i) => {
+      if (!kekalMs.has(i)) m.nota = m.nota_en;
+    });
+  }
   for (const c of cfg.kanari.filter((x) => x.kelas === k.kelas.id)) {
     const m = murid[c.indeks];
     if (!m) throw new Error(`kanari ${c.nilai}: indeks ${c.indeks} tiada`);

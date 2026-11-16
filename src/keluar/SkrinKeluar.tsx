@@ -1,17 +1,19 @@
+import { useState } from 'react';
 import { useI18n, type KunciTeks } from '../i18n';
 import { useKueri } from '../kelas/guna';
 import gayaKelas from '../kelas/Kelas.module.css';
-import { logSesi } from './log';
+import { kosongkanLog, senaraiLog } from './log';
 import { MEDAN_DIBENARKAN } from './permintaan';
 import gaya from './Keluar.module.css';
 
-/** Skrin `/keluar` (PRD §4.1 skrin 7): log setiap permintaan awan sesi ini dan senarai medan yang dibenarkan keluar. */
+/** Skrin `/keluar` (PRD §4.1 skrin 7): log setiap permintaan awan (kekal merentas muat semula, J4) dan medan yang dibenarkan keluar. */
 export function SkrinKeluar() {
   const { t, bahasa } = useI18n();
-  const muatan = useKueri(() => logSesi(), []);
+  const muatan = useKueri(() => senaraiLog(), []);
+  const [soalKosong, setSoalKosong] = useState(false);
   const log = muatan.status === 'sedia' ? muatan.nilai : [];
   const medanMurid = log.reduce((j, r) => j + r.medan_murid, 0);
-  const masa = new Intl.DateTimeFormat(bahasa === 'ms' ? 'ms-MY' : 'en-GB', { timeStyle: 'medium' });
+  const masa = new Intl.DateTimeFormat(bahasa === 'ms' ? 'ms-MY' : 'en-GB', { dateStyle: 'medium', timeStyle: 'medium' });
   return (
     <>
       <h1 className={gayaKelas.tajuk}>{t('keluar.tajuk')}</h1>
@@ -28,6 +30,23 @@ export function SkrinKeluar() {
       </dl>
       <section className={gaya.seksyen} aria-labelledby="keluar-log">
         <h2 id="keluar-log">{t('keluar.log_tajuk')}</h2>
+        {log.length === 0 ? null : soalKosong ? (
+          <div className={gayaKelas.barisButang} role="group" aria-label={t('keluar.kosongkan')}>
+            <p className={gayaKelas.nota}>{t('keluar.kosongkan_soal', { n: log.length })}</p>
+            <button type="button" className={gayaKelas.butangKedua} onClick={() => void kosongkanLog().then(() => setSoalKosong(false))}>
+              {t('keluar.kosongkan_ya')}
+            </button>
+            <button type="button" className={gayaKelas.butangTeks} onClick={() => setSoalKosong(false)}>
+              {t('keluar.kosongkan_batal')}
+            </button>
+          </div>
+        ) : (
+          <div className={gayaKelas.barisButang}>
+            <button type="button" className={gayaKelas.butangKedua} onClick={() => setSoalKosong(true)}>
+              {t('keluar.kosongkan')}
+            </button>
+          </div>
+        )}
         {muatan.status === 'memuat' ? null : log.length === 0 ? (
           <p className={gayaKelas.nota}>{t('keluar.log_kosong')}</p>
         ) : (
