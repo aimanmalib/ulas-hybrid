@@ -344,5 +344,16 @@
   "kit.sebab.luar_talian": "Pelayar ini luar talian, jadi kit templat dipakai. Tulis semula kit bila sambungan pulih; ulasan masih boleh dijana di peranti.",
   "kit.sebab.kuota": "Kuota awan percuma untuk hari ini sudah habis, jadi kit templat dipakai. Cuba tulis semula kemudian atau esok.",
   "kit.sebab.app_check": "Awan menolak permintaan kerana pengesahan aplikasi (App Check) gagal, jadi kit templat dipakai. Muat semula halaman dan cuba lagi.",
-  "app.luar_talian": "Luar talian. Kit awan tidak tersedia; ulasan di peranti, mod templat dan eksport masih berjalan."
+  "app.luar_talian": "Luar talian. Kit awan tidak tersedia; ulasan di peranti, mod templat dan eksport masih berjalan.",
+  "keluar.log_status.pengawal": "Disekat oleh pengawal rangkaian",
+  "keluar.pengawal_tajuk": "Pengawal rangkaian",
+  "keluar.pengawal_ringkasan": "Ulas memeriksa setiap permintaan ke model awan sebelum ia keluar dari pelayar. Hanya permintaan kit yang lulus semakan di atas dibenarkan; apa-apa lagi, termasuk rekod murid, disekat dan direkod di sini. Butang ini cuba menghantar rekod murid kanari (rekaan) di bawah supaya anda boleh melihat ia disekat.",
+  "keluar.pengawal_rekod": "Rekod murid kanari (rekaan)",
+  "keluar.pengawal_uji": "Uji pengawal",
+  "keluar.pengawal_hasil.disekat": "Disekat: rekod kanari tidak meninggalkan pelayar ini. Lihat entri baharu dalam log.",
+  "keluar.pengawal_hasil.terlepas": "Tidak disekat: permintaan itu keluar. Jangan guna Ulas untuk data murid dalam pelayar ini dan laporkan isu ini.",
+  "had.pengawal.tajuk": "Bagaimana rekod murid kekal di peranti",
+  "had.pengawal.1": "Ulasan murid ditulis dengan mod ONLY_ON_DEVICE Firebase AI Logic. Mod itu sahaja bukan jaminan: dalam @firebase/ai 3.1.0, jika pelayar tiada API LanguageModel, SDK menghantar permintaan itu ke awan (isu firebase-js-sdk 10635).",
+  "had.pengawal.2": "Jadi Ulas tidak membina penulis peranti tanpa LanguageModel, menyemaknya semula sebelum setiap murid, dan menolak jawapan yang tidak datang dari peranti. Pengawal rangkaian juga menyekat setiap permintaan model awan yang bukan permintaan kit yang lulus semakan.",
+  "had.pengawal.3": "Ujian automatik membuktikan rekod kanari tidak sampai ke rangkaian dalam keadaan itu, dan anda boleh mencubanya sendiri di skrin Apa yang keluar. Ini bukti tentang kod Ulas, bukan jaminan tentang pelayar atau sambungan pelayar anda."
 }

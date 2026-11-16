@@ -2,5 +2,10 @@
   "bilangan_band_histogram": 6,
   "had_bait_permintaan": 8192,
   "url_awan": "firebasevertexai.googleapis.com",
-  "model_tiada": "-"
+  "model_tiada": "-",
+  "pengawal": {
+    "corak_url": "[:/](stream)?generatecontent\\b",
+    "ujian_url": "https://firebasevertexai.googleapis.com/v1beta/projects/ulas-ujian-pengawal/models/ujian-pengawal:generateContent",
+    "ujian_rekod": "{\"nama\":\"Kanariah binti Ujiman\",\"purata\":42,\"kehadiran\":0.91,\"nota\":\"Canary pupil record for the guard test.\"}"
+  }
 }

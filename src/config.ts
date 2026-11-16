@@ -89,6 +89,10 @@ export const SkemaKeluarConfig = z
     had_bait_permintaan: z.number().int().positive(),
     url_awan: Teks,
     model_tiada: Teks,
+    /** Pengawal `fetch` J6 (D55): corak laluan panggilan model (tanpa kira huruf) dan rekod kanari butang "Uji pengawal". */
+    pengawal: z
+      .object({ corak_url: Teks, ujian_url: z.string().url(), ujian_rekod: Teks })
+      .strict(),
   })
   .strict();
 export const keluarConfig = SkemaKeluarConfig.parse(mentahKeluar);

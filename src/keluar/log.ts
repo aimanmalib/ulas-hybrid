@@ -1,7 +1,7 @@
 import { db } from '../kelas/db';
 import type { LogKeluar } from '../kelas/skema';
 
-export type StatusLog = 'menghantar' | 'berjaya' | 'peranti' | 'gagal' | 'disekat' | 'tidak_sah';
+export type StatusLog = 'menghantar' | 'berjaya' | 'peranti' | 'gagal' | 'disekat' | 'tidak_sah' | 'pengawal';
 
 export async function tulisLog(rekod: Omit<LogKeluar, 'id' | 'masa' | 'medan_murid'> & { status: StatusLog }): Promise<string> {
   const id = globalThis.crypto.randomUUID();

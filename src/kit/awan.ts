@@ -56,6 +56,7 @@ export async function binaPenghantarAwan(f: FirebaseWeb = firebaseWeb, senaraiMo
     });
     return {
       model: namaModel,
+      prompt: binaPrompt,
       hantar: async (json, isyarat) => {
         const { response } = await model.generateContent(binaPrompt(json), isyarat ? { signal: isyarat } : undefined);
         return { teks: response.text(), sumber: response.inferenceSource === ai.InferenceSource.ON_DEVICE ? 'ON_DEVICE' : 'IN_CLOUD' };

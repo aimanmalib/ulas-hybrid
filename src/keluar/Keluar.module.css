@@ -57,13 +57,15 @@
   font-weight: 600;
 }
 
-.status[data-status='sedia'] {
+.status[data-status='sedia'],
+.status[data-status='pengawal_disekat'] {
   color: var(--warna-ok);
 }
 
 .status[data-status='disekat'],
 .status[data-status='tidak_sah'],
-.status[data-status='terlalu_besar'] {
+.status[data-status='terlalu_besar'],
+.status[data-status='pengawal_terlepas'] {
   color: var(--warna-ralat);
 }
 
@@ -131,7 +133,8 @@
   color: var(--warna-ralat);
 }
 
-.rekod[data-status='berjaya'] .lencana {
+.rekod[data-status='berjaya'] .lencana,
+.rekod[data-status='pengawal'] .lencana {
   color: var(--warna-ok);
 }
 

@@ -10,12 +10,23 @@ export interface PenulisPeranti {
 }
 
 /**
- * Gemini Nano melalui Firebase AI Logic `ONLY_ON_DEVICE` (PRD §4.5, D3, D4): tiada laluan awan sama sekali; rekod murid kekal dalam pelayar.
+ * `LanguageModel` (Prompt API Chrome) wujud dalam konteks ini (J6). Objek yang dibaca = objek yang SDK baca (`window` jika ada, jika
+ * tidak `globalThis`; `chromeAdapterFactory` 3.1.0), supaya pengawal dan SDK tidak pernah berbeza pendapat.
+ */
+export const adaModelPeranti = (): boolean =>
+  typeof ((typeof window === 'undefined' ? globalThis : window) as { LanguageModel?: unknown }).LanguageModel !== 'undefined';
+
+/**
+ * Gemini Nano melalui Firebase AI Logic `ONLY_ON_DEVICE` (PRD §4.5, D3, D4). SDK sendiri BUKAN jaminan: dalam `@firebase/ai` 3.1.0,
+ * tanpa `LanguageModel` SDK tidak membina penyesuai Chrome dan `callCloudOrDevice` menghantar permintaan ke AWAN
+ * (`firebase-js-sdk#10635`). Pengawal J6 (D55): penulis tidak dibina tanpa `LanguageModel`, setiap `tulis` menyemaknya semula, dan
+ * jawapan yang `inferenceSource`-nya bukan `ON_DEVICE` ditolak. Pengawal `fetch` (`src/keluar/pengawalFetch.ts`) lapisan kedua.
  * SDK membina sesi baharu (dengan `initialPrompts`) setiap panggilan, jadi konteks satu murid tidak dibawa ke murid lain.
  * Konfigurasi web belum dipasang = null (SDK mewajibkan apiKey/projectId/appId walaupun tiada rangkaian; mod templat dipakai, D40).
  */
 export async function binaPenulisPeranti(sistem: string, skema: Record<string, unknown>, f: FirebaseWeb = firebaseWeb): Promise<PenulisPeranti | null> {
   if (!firebaseAsas(f)) return null;
+  if (!adaModelPeranti()) return null;
   const [app, ai] = await Promise.all([apFirebase(f), import('firebase/ai')]);
   const bahasa = ulasanConfig.bahasa_peranti;
   const model = ai.getGenerativeModel(ai.getAI(app, { backend: new ai.GoogleAIBackend() }), {
@@ -31,6 +42,11 @@ export async function binaPenulisPeranti(sistem: string, skema: Record<string, u
   });
   return {
     sediakan: (kemajuan) => model.initializeDeviceModel(kemajuan),
-    tulis: async (rekod) => (await model.generateContent(rekod)).response.text(),
+    tulis: async (rekod) => {
+      if (!adaModelPeranti()) throw new Error('peranti_tiada');
+      const { response } = await model.generateContent(rekod);
+      if (response.inferenceSource !== ai.InferenceSource.ON_DEVICE) throw new Error('bukan_peranti');
+      return response.text();
+    },
   };
 }

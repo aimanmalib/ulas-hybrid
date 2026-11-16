@@ -344,5 +344,16 @@
   "kit.sebab.luar_talian": "This browser is offline, so the template kit is used. Rewrite the kit when the connection is back; comments can still be generated on this device.",
   "kit.sebab.kuota": "The free cloud quota for today has run out, so the template kit is used. Try rewriting later or tomorrow.",
   "kit.sebab.app_check": "The cloud refused the request because app verification (App Check) failed, so the template kit is used. Reload the page and try again.",
-  "app.luar_talian": "Offline. The cloud kit is unavailable; on-device comments, template mode and export still work."
+  "app.luar_talian": "Offline. The cloud kit is unavailable; on-device comments, template mode and export still work.",
+  "keluar.log_status.pengawal": "Blocked by the network guard",
+  "keluar.pengawal_tajuk": "Network guard",
+  "keluar.pengawal_ringkasan": "Ulas inspects every request to a cloud model before it leaves the browser. Only a kit request that passed the check above is allowed; anything else, including a student record, is blocked and logged here. This button tries to send the made-up canary student record below so you can see it blocked.",
+  "keluar.pengawal_rekod": "Canary student record (made up)",
+  "keluar.pengawal_uji": "Test the guard",
+  "keluar.pengawal_hasil.disekat": "Blocked: the canary record did not leave this browser. See the new entry in the log.",
+  "keluar.pengawal_hasil.terlepas": "Not blocked: the request went out. Do not use Ulas for student data in this browser, and report this issue.",
+  "had.pengawal.tajuk": "How student records stay on the device",
+  "had.pengawal.1": "Student comments are written with the Firebase AI Logic ONLY_ON_DEVICE mode. The mode alone is not a guarantee: in @firebase/ai 3.1.0, if the browser has no LanguageModel API, the SDK sends the request to the cloud (firebase-js-sdk issue 10635).",
+  "had.pengawal.2": "So Ulas does not build the on-device writer without LanguageModel, checks again before every student, and rejects any answer that did not come from the device. A network guard also blocks every cloud model request that is not a kit request that passed the check.",
+  "had.pengawal.3": "An automated test shows the canary record never reaches the network in that situation, and you can try it yourself on the What leaves the device screen. This is evidence about Ulas's code, not a guarantee about your browser or its extensions."
 }

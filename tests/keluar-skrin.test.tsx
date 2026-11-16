@@ -1,9 +1,9 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/app/App';
 import { PembekalI18n } from '../src/i18n';
 import { db } from '../src/kelas/db';
-import { hantarAwan } from '../src/keluar/hantarAwan';
+import { hantarAwan, pasangPengawalFetch } from '../src/keluar/hantarAwan';
 import { binaKitRequest } from '../src/keluar/permintaan';
 import ms from '../src/i18n/ms.json';
 
@@ -93,5 +93,23 @@ describe('skrin /keluar', () => {
     fireEvent.click(screen.getByRole('button', { name: ms['keluar.kosongkan_ya'] }));
     expect(await screen.findByText(ms['keluar.log_kosong'])).toBeTruthy();
     expect(await db.log_keluar.count()).toBe(0);
+  });
+
+  it('J6: butang Uji pengawal menyekat rekod kanari, tiada rangkaian, entri log pengawal', async () => {
+    const rangkaian = vi.fn(async () => new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', rangkaian);
+    const tanggal = pasangPengawalFetch();
+    try {
+      window.history.replaceState(null, '', '/keluar');
+      lukis();
+      fireEvent.click(await screen.findByRole('button', { name: ms['keluar.pengawal_uji'] }));
+      expect(await screen.findByText(ms['keluar.pengawal_hasil.disekat'])).toBeTruthy();
+      expect(await screen.findByText(ms['keluar.log_status.pengawal'])).toBeTruthy();
+      expect(rangkaian).not.toHaveBeenCalled();
+      expect(await db.log_keluar.toArray()).toEqual([expect.objectContaining({ status: 'pengawal', payload: '' })]);
+    } finally {
+      tanggal();
+      vi.unstubAllGlobals();
+    }
   });
 });

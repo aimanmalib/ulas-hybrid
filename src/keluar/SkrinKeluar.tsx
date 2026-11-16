@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useI18n, type KunciTeks } from '../i18n';
 import { useKueri } from '../kelas/guna';
 import gayaKelas from '../kelas/Kelas.module.css';
+import { keluarConfig } from '../config';
+import { ujiPengawal, type HasilUjianPengawal } from './hantarAwan';
 import { kosongkanLog, senaraiLog } from './log';
 import { MEDAN_DIBENARKAN } from './permintaan';
 import gaya from './Keluar.module.css';
@@ -11,6 +13,7 @@ export function SkrinKeluar() {
   const { t, bahasa } = useI18n();
   const muatan = useKueri(() => senaraiLog(), []);
   const [soalKosong, setSoalKosong] = useState(false);
+  const [ujian, setUjian] = useState<HasilUjianPengawal | 'menguji' | null>(null);
   const log = muatan.status === 'sedia' ? muatan.nilai : [];
   const medanMurid = log.reduce((j, r) => j + r.medan_murid, 0);
   const masa = new Intl.DateTimeFormat(bahasa === 'ms' ? 'ms-MY' : 'en-GB', { dateStyle: 'medium', timeStyle: 'medium' });
@@ -28,6 +31,29 @@ export function SkrinKeluar() {
           <dd className={medanMurid === 0 ? gaya.sifar : undefined}>{medanMurid}</dd>
         </div>
       </dl>
+      <section className={gaya.seksyen} aria-labelledby="keluar-pengawal">
+        <h2 id="keluar-pengawal">{t('keluar.pengawal_tajuk')}</h2>
+        <p className={gayaKelas.lembut}>{t('keluar.pengawal_ringkasan')}</p>
+        <pre className={gaya.payload} tabIndex={0} aria-label={t('keluar.pengawal_rekod')}>
+          {JSON.stringify(JSON.parse(keluarConfig.pengawal.ujian_rekod), null, 2)}
+        </pre>
+        <div className={gayaKelas.barisButang}>
+          <button
+            type="button"
+            className={gayaKelas.butangKedua}
+            disabled={ujian === 'menguji'}
+            onClick={() => {
+              setUjian('menguji');
+              void ujiPengawal().then(setUjian);
+            }}
+          >
+            {t('keluar.pengawal_uji')}
+          </button>
+        </div>
+        <p className={gaya.status} role="status" data-status={ujian === null || ujian === 'menguji' ? undefined : `pengawal_${ujian.status}`}>
+          {ujian === null || ujian === 'menguji' ? null : t(`keluar.pengawal_hasil.${ujian.status}`)}
+        </p>
+      </section>
       <section className={gaya.seksyen} aria-labelledby="keluar-log">
         <h2 id="keluar-log">{t('keluar.log_tajuk')}</h2>
         {log.length === 0 ? null : soalKosong ? (
