@@ -1,13 +1,14 @@
-// Bukti P3b (PRD §2.2, §4.3): kit sebenar dari URL hidup dalam konteks pelayar baharu (inkognito). Merekod HAR, mengira permintaan ke
+// Bukti P3b + J1h (PRD §2.2, §4.3): kit sebenar dari URL hidup dalam konteks pelayar baharu (inkognito). Merekod HAR, mengira permintaan ke
 // hos AI Logic, saiz badan dan medan murid, dan mengambil tangkapan skrin Kit. Tiada awan dipalsukan: ini memanggil projek Firebase sebenar.
 // Guna (di hos): node scripts/bukti-kit-hidup.ts [url] [folder-keluar]
-// HAR yang disimpan ditapis: pengepala token (App Check, kuki) dibuang dan badan jawapan dikekalkan hanya untuk permintaan AI Logic.
+// HAR yang disimpan ditapis: pengepala token (App Check, kuki) dan nilai kunci dalam URL (`key=`, `k=`) dibuang dan badan jawapan dikekalkan hanya untuk permintaan AI Logic.
 import { chromium } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import ms from '../src/i18n/ms.json' with { type: 'json' };
 import kelasCfg from '../config/kelas.json' with { type: 'json' };
 import keluarCfg from '../config/keluar.json' with { type: 'json' };
 import contoh from '../config/contoh.json' with { type: 'json' };
+import { tapisKunciHar } from './tapis-har.ts';
 
 const url = process.argv[2] ?? readFileSync(new URL('../deploy/url-hantar.txt', import.meta.url), 'utf8').trim();
 const keluar = process.argv[3] ?? 'docs/bukti/p3b';
@@ -50,6 +51,9 @@ interface Entri {
 }
 const har = JSON.parse(readFileSync(harMentah, 'utf8')) as { log: { entries: Entri[] } };
 const ai = har.log.entries.filter((e) => new URL(e.request.url).hostname === keluarCfg.url_awan);
+// J1h: pertukaran token App Check (reCAPTCHA Enterprise) dan bundle utama yang dihidang (versi deploy).
+const appCheck = har.log.entries.filter((e) => new URL(e.request.url).hostname.endsWith('firebaseappcheck.googleapis.com'));
+const bundle = [...new Set(har.log.entries.map((e) => new URL(e.request.url)).filter((u) => u.href.startsWith(new URL('/assets/index-', url).href) && u.pathname.endsWith('.js')).map((u) => u.pathname))];
 const sulit = /^(x-firebase-appcheck|cookie|set-cookie|authorization|x-goog-api-key)$/i;
 for (const e of har.log.entries) {
   e.request.headers = e.request.headers.map((h) => (sulit.test(h.name) ? { ...h, value: '[dibuang]' } : h));
@@ -61,6 +65,7 @@ for (const e of har.log.entries) {
     if (e.request.postData) e.request.postData.text = '[dibuang]';
   }
 }
+tapisKunciHar(har);
 writeFileSync(`${keluar}/kit-hidup.har`, JSON.stringify(har, null, 1) + '\n');
 
 const semua = ai.map((e) => (e.request.postData?.text ?? '') + ' ' + e.request.url).join('\n').toLowerCase();
@@ -68,6 +73,8 @@ const ringkasan = {
   url,
   masa: new Date(mula).toISOString(),
   sumber_kit: sumber,
+  bundle_utama: bundle,
+  status_app_check: appCheck.map((e) => `${e.request.method} ${new URL(e.request.url).pathname.split(':').pop()} ${e.response.status}`),
   permintaan_jumlah: har.log.entries.length,
   hos: [...new Set(har.log.entries.map((e) => new URL(e.request.url).hostname))].sort(),
   permintaan_ai_logic: ai.length,

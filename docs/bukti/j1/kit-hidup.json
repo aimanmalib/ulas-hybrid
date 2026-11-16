@@ -1,0 +1,33 @@
+{
+  "url": "https://ulas-hybrid.web.app",
+  "masa": "2026-11-16T19:47:09.063Z",
+  "sumber_kit": "IN_CLOUD",
+  "bundle_utama": [
+    "/assets/index-CFd6Y7tE.js"
+  ],
+  "status_app_check": [
+    "POST exchangeRecaptchaEnterpriseToken 200"
+  ],
+  "permintaan_jumlah": 32,
+  "hos": [
+    "content-firebaseappcheck.googleapis.com",
+    "firebasevertexai.googleapis.com",
+    "ulas-hybrid.web.app",
+    "www.google.com",
+    "www.gstatic.com"
+  ],
+  "permintaan_ai_logic": 1,
+  "status_ai_logic": [
+    200
+  ],
+  "bait_badan_ai_logic": [
+    5221
+  ],
+  "had_bait": 8192,
+  "medan_murid_dalam_badan": 0,
+  "kanari_dalam_badan": 0,
+  "ralat_konsol": [
+    "requestStorageAccess: Permission denied."
+  ],
+  "ralat": ""
+}
