@@ -66,4 +66,5 @@ deploy/chrome/spike.sh <label> [VARIAN=pilihan_diberi] [HAD_PERMINTAAN=n] [FASA=
 ```
 
 Output ke `state/spike-nano/<label>/` (diabaikan git; boleh disambung). Profil Chrome dan model pada volum `ulas-chrome-profil`
-(kira-kira 3 GB); buang selepas acara (PRD §7).
+(kira-kira 3 GB); buang selepas acara (PRD §7). Volum dipadam 16 Nov 2026 (#2524, D46); `spike.sh` menciptanya semula sendiri
+(model dimuat turun semula, kira-kira 80 s).
