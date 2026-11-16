@@ -8,7 +8,8 @@ import { db } from '../kelas/db';
 import type { Kelas, Kit } from '../kelas/skema';
 import { kunciJenis, kunciMedan } from '../keluar/teks';
 import { BankFrasa } from './BankFrasa';
-import { mulaTulisKit, useKerjaKit, type KeadaanKerja } from './kerja';
+import { aiConfig } from './config';
+import { batalKit, mulaTulisKit, useKerjaKit, type KeadaanKerja } from './kerja';
 import gayaKelas from '../kelas/Kelas.module.css';
 import gaya from './Kit.module.css';
 
@@ -52,14 +53,24 @@ function StatusKerja({ kerja, id }: { kerja: KeadaanKerja; id: string }) {
   const h = kerja.status === 'selesai' ? kerja.hasil : null;
   let mesej: string | null = null;
   let jenis: 'info' | 'amaran' | 'ralat' = 'info';
-  if (kerja.status === 'menulis') mesej = t('kit.menulis');
-  else if (h?.status === 'siap' && h.sebab) [mesej, jenis] = [t(`kit.sebab.${h.sebab}` as KunciTeks), 'amaran'];
+  if (kerja.status === 'menulis') mesej = t(kerja.peranti ? 'kit.peranti.menulis' : 'kit.menulis');
+  else if (h?.status === 'siap' && h.sandaran)
+    [mesej, jenis] = [
+      h.sandaran.siap === h.sandaran.jumlah ? t('kit.sandaran.penuh') : t('kit.sandaran.separa', { n: h.sandaran.siap, m: h.sandaran.jumlah }),
+      'amaran',
+    ];
+  else if (h?.status === 'siap' && h.sebab) [mesej, jenis] = [t(`kit.sebab.${h.sebab}` as KunciTeks, { s: aiConfig.sandaran_peranti.had_masa_s }), 'amaran'];
   else if (h?.status === 'had_kadar') [mesej, jenis] = [t('kit.had_kadar', { n: h.baki_s }), 'amaran'];
   else if (h && h.status !== 'siap') [mesej, jenis] = [t(`kit.gagal.${h.status}` as KunciTeks, h.status === 'disekat' ? { n: h.padanan.length } : undefined), 'ralat'];
   return (
     <div role="status" className={gaya.status} data-jenis={mesej ? jenis : undefined}>
       {mesej ? <p>{mesej}</p> : null}
       {kerja.status === 'menulis' ? <KemajuanKerja kerja={kerja} /> : null}
+      {kerja.status === 'menulis' && kerja.peranti ? (
+        <button type="button" className={gayaKelas.butangKedua} onClick={() => batalKit(id)}>
+          {t('kit.peranti.batal')}
+        </button>
+      ) : null}
       {h?.status === 'disekat' ? (
         <ul>
           {h.padanan.map((m, i) => (
@@ -76,7 +87,10 @@ function StatusKerja({ kerja, id }: { kerja: KeadaanKerja; id: string }) {
   );
 }
 
-/** Kiraan saat + "cubaan n daripada m" + model yang dicuba (J2): guru nampak awan sedang mencuba semula, bukan tergantung. */
+/**
+ * Kiraan saat + "cubaan n daripada m" + model yang dicuba (J2): guru nampak awan sedang mencuba semula, bukan tergantung. Sandaran peranti
+ * (J7): band semasa, "n daripada m" dan saat terhadap had config.
+ */
 function KemajuanKerja({ kerja }: { kerja: Extract<KeadaanKerja, { status: 'menulis' }> }) {
   const { t } = useI18n();
   const [sekarang, setSekarang] = useState(() => Date.now());
@@ -84,11 +98,15 @@ function KemajuanKerja({ kerja }: { kerja: Extract<KeadaanKerja, { status: 'menu
     const id = setInterval(() => setSekarang(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
-  const s = Math.max(0, Math.floor((sekarang - kerja.mula) / 1000));
+  const saat = (dari: number) => Math.max(0, Math.floor((sekarang - dari) / 1000));
+  const s = saat(kerja.mula);
   const k = kerja.kemajuan;
+  const d = kerja.peranti;
+  let teks = k ? t('kit.cubaan', { n: k.cubaan, m: k.jumlah, model: k.model, s }) : t('kit.tempoh', { s });
+  if (d) teks = t('kit.peranti.kemajuan', { band: d.band, n: d.peringkat, m: d.jumlah, s: Math.min(saat(kerja.mula_peranti ?? kerja.mula), d.had_s), had: d.had_s });
   return (
     <p className={gaya.kemajuan} data-ujian="kemajuan-kit">
-      {k ? t('kit.cubaan', { n: k.cubaan, m: k.jumlah, model: k.model, s }) : t('kit.tempoh', { s })}
+      {teks}
     </p>
   );
 }

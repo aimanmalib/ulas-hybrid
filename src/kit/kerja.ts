@@ -2,11 +2,19 @@ import { useSyncExternalStore } from 'react';
 import type { PenghantarAwan } from '../keluar/hantarAwan';
 import { binaPenghantarAwan } from './awan';
 import type { KemajuanAwan } from './cubaSemula';
+import { binaPenulisKitPeranti, type PenulisKitPeranti } from './peranti';
+import type { KemajuanPeranti } from './sandaranPeranti';
 import { tulisKit, type HasilKit } from './tulisKit';
 
 /** Keadaan kerja kit setiap kelas, hidup merentas skrin (butang di Konteks, hasil di skrin Kit). */
-/** `mula` = jam dinding (skrin mengira saat); `kemajuan` = cubaan semasa (J2), tiada sebelum permintaan pertama. */
-export type KeadaanKerja = { status: 'rehat' } | { status: 'menulis'; mula: number; kemajuan?: KemajuanAwan } | { status: 'selesai'; hasil: HasilKit };
+/**
+ * `mula` = jam dinding (skrin mengira saat); `kemajuan` = cubaan awan semasa (J2), tiada sebelum permintaan pertama; `peranti` = peringkat
+ * sandaran peranti (J7) dengan `mula_peranti` untuk kiraan saat terhadap had.
+ */
+export type KeadaanKerja =
+  | { status: 'rehat' }
+  | { status: 'menulis'; mula: number; kemajuan?: KemajuanAwan; peranti?: KemajuanPeranti; mula_peranti?: number }
+  | { status: 'selesai'; hasil: HasilKit };
 
 const REHAT: KeadaanKerja = { status: 'rehat' };
 const keadaan = new Map<string, KeadaanKerja>();
@@ -14,6 +22,9 @@ const pendengar = new Set<() => void>();
 type Kilang = () => Promise<PenghantarAwan | PenghantarAwan[] | null>;
 let penghantarJanji: Promise<PenghantarAwan[] | null> | null = null;
 let kilang: Kilang = () => (penghantarJanji ??= binaPenghantarAwan());
+type KilangPeranti = () => Promise<PenulisKitPeranti | null>;
+let kilangPeranti: KilangPeranti = () => binaPenulisKitPeranti();
+const pembatal = new Map<string, AbortController>();
 
 function tetap(id: string, k: KeadaanKerja) {
   keadaan.set(id, k);
@@ -24,16 +35,36 @@ function tetap(id: string, k: KeadaanKerja) {
 export async function mulaTulisKit(kelasId: string, paksa = false): Promise<HasilKit | null> {
   if (keadaan.get(kelasId)?.status === 'menulis') return null;
   const mula = Date.now();
+  const batal = new AbortController();
+  pembatal.set(kelasId, batal);
   tetap(kelasId, { status: 'menulis', mula });
   let hasil: HasilKit;
+  let mulaPeranti: number | undefined;
   try {
-    hasil = await tulisKit(kelasId, { paksa, penghantar: kilang, kemajuan: (kemajuan) => tetap(kelasId, { status: 'menulis', mula, kemajuan }) });
+    hasil = await tulisKit(kelasId, {
+      paksa,
+      penghantar: kilang,
+      peranti: kilangPeranti,
+      isyarat: batal.signal,
+      kemajuan: (kemajuan) => tetap(kelasId, { status: 'menulis', mula, kemajuan }),
+      kemajuanPeranti: (peranti) => {
+        mulaPeranti ??= Date.now();
+        tetap(kelasId, { status: 'menulis', mula, peranti, mula_peranti: mulaPeranti });
+      },
+    });
   } catch (e) {
     console.error(e);
     hasil = { status: 'ralat' };
+  } finally {
+    pembatal.delete(kelasId);
   }
   tetap(kelasId, { status: 'selesai', hasil });
   return hasil;
+}
+
+/** Butang "Berhenti" (J7): hentikan sandaran peranti; band yang sudah siap dikekalkan, selebihnya templat. */
+export function batalKit(kelasId: string): void {
+  pembatal.get(kelasId)?.abort();
 }
 
 export function useKerjaKit(kelasId: string): KeadaanKerja {
@@ -46,8 +77,9 @@ export function useKerjaKit(kelasId: string): KeadaanKerja {
   );
 }
 
-/** Ujian sahaja: ganti penghantar awan dan kosongkan keadaan. */
-export function setKilangUjian(k: Kilang): void {
+/** Ujian sahaja: ganti penghantar awan (dan penulis peranti J7; lalai tiada) dan kosongkan keadaan. */
+export function setKilangUjian(k: Kilang, kp: KilangPeranti = async () => null): void {
   kilang = k;
+  kilangPeranti = kp;
   keadaan.clear();
 }

@@ -18,7 +18,7 @@ export async function apFirebase(f: FirebaseWeb = firebaseWeb) {
 }
 
 /**
- * Penghantar awan kit (PRD §4.4, D6, D7, D8): Firebase AI Logic `PREFER_IN_CLOUD` dengan sandaran peranti SDK, SATU penghantar setiap
+ * Penghantar awan kit (PRD §4.4, D6, D7, D8): Firebase AI Logic `PREFER_IN_CLOUD` (sandaran peranti SDK ditolak untuk kit dwibahasa, D56), SATU penghantar setiap
  * model dalam `config/ai.json` `model_awan` (J2: urutan = keutamaan; skema JSON dan prompt sama). Ia hanya dipanggil oleh `hantarAwan`
  * (D5) dengan JSON yang sudah lulus gerbang. Konfigurasi web belum dipasang = `null` (kit jatuh ke templat, tiada rangkaian).
  * Firebase dimuat malas supaya binaan awal dan mod templat tidak membawanya.
@@ -49,7 +49,9 @@ export async function binaPenghantarAwan(f: FirebaseWeb = firebaseWeb, senaraiMo
       onDeviceParams: {
         createOptions: {
           expectedInputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
-          expectedOutputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+          // J7 (D56): kit ditulis dalam BM + EN; Nano tiada BM, jadi semakan ketersediaan SDK menolak sandaran peranti untuk kit penuh.
+          // Sandaran peranti kit = kit padat EN berperingkat (`src/kit/peranti.ts`), bukan permintaan ini.
+          expectedOutputs: [{ type: 'text', languages: aiConfig.bahasa_kit }],
         },
         promptOptions: { responseConstraint: skema },
       },

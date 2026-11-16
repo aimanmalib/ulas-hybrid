@@ -32,11 +32,15 @@ function selTemplat(jenis: 'kekuatan' | 'langkah', band: string, komponen: strin
   return { ms: ganti(sel.ms, komponen), en: ganti(sel.en, komponen) };
 }
 
-/** Sel awan dipakai bila ada sekurang-kurangnya satu frasa dalam KEDUA-DUA bahasa; jika tidak, sel templat (kit sentiasa lengkap). */
-function pilih(awan: Dwi<string[]> | undefined, templat: Dwi<string[]>, larang: string[]): Dwi<string[]> {
+/**
+ * Sel awan dipakai bila ada sekurang-kurangnya satu frasa dalam KEDUA-DUA bahasa; jika tidak, sel templat (kit sentiasa lengkap).
+ * `bmTemplat` (sandaran peranti J7, Nano tiada BM): frasa EN model + BM templat.
+ */
+function pilih(awan: Dwi<string[]> | undefined, templat: Dwi<string[]>, larang: string[], bmTemplat = false): Dwi<string[]> {
   if (awan) {
     const ms = potong(awan.ms, larang);
     const en = potong(awan.en, larang);
+    if (bmTemplat && en.length > 0) return { ms: templat.ms, en };
     if (ms.length > 0 && en.length > 0) return { ms, en };
   }
   return templat;
@@ -60,17 +64,23 @@ export interface Asal {
  * Bina kit simpanan (PRD §4.2) untuk kelas ini. `awan` tiada = kit TEMPLAT penuh (PRD §4.4 sandaran terakhir). Band dan label
  * sentiasa dari `config/kit.json`; band atau komponen yang awan tidak tulis diisi templat; band atau komponen asing diabaikan.
  */
-export function binaKit(kelas: Pick<Kelas, 'id' | 'komponen'>, asal: Asal, awan?: KitAwan, id: string = globalThis.crypto.randomUUID()): Kit {
+export function binaKit(
+  kelas: Pick<Kelas, 'id' | 'komponen'>,
+  asal: Asal,
+  awan?: KitAwan,
+  id: string = globalThis.crypto.randomUUID(),
+  bmTemplat = false,
+): Kit {
   const frasa: Record<string, BandKit> = {};
   for (const b of kitConfig.band) {
     const a = awan?.frasa.find((f) => f.band === b.kod);
     const pembuka = kitLalai.pembuka[b.kod] ?? kitLalai.pembuka[kitConfig.band[0]!.kod]!;
     const larang = laranganFrasa(b);
     const sel = (jenis: 'kekuatan' | 'langkah') =>
-      Object.fromEntries(kelas.komponen.map((k) => [k.kod, pilih(cariSel(a?.[jenis], k), selTemplat(jenis, b.kod, k.nama), larang)]));
+      Object.fromEntries(kelas.komponen.map((k) => [k.kod, pilih(cariSel(a?.[jenis], k), selTemplat(jenis, b.kod, k.nama), larang, bmTemplat)]));
     const hadir = a?.kehadiran;
     frasa[b.kod] = {
-      pembuka: pilih(a?.pembuka, pembuka, larang),
+      pembuka: pilih(a?.pembuka, pembuka, larang, bmTemplat),
       kekuatan: sel('kekuatan'),
       langkah: sel('langkah'),
       kehadiran: hadir && !Object.values(hadir).some((d) => kenaLarang(d.ms, larang) || kenaLarang(d.en, larang)) ? hadir : kitLalai.kehadiran,

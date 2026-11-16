@@ -6,14 +6,24 @@ import type { Padanan } from '../keluar/semak';
 import { binaKitRequest } from '../keluar/permintaan';
 import { hantarDenganCubaSemula, type PilihanCuba } from './cubaSemula';
 import { kelasRalatAwan, type SebabGagalAwan } from './ralat';
+import type { PenulisKitPeranti } from './peranti';
+import { tulisKitPeranti, type HentiPeranti, type KemajuanPeranti, type PilihanPeranti } from './sandaranPeranti';
 import { huraiKit } from './skema';
 import { binaKit } from './templat';
 
 /** Kenapa kit jatuh ke TEMPLAT (dipapar kepada guru; kunci i18n `kit.sebab.*`). */
-export type SebabTemplat = 'tiada_awan' | SebabGagalAwan | 'jawapan_tidak_sah';
+export type SebabTemplat = 'tiada_awan' | SebabGagalAwan | 'jawapan_tidak_sah' | 'peranti_batal' | 'peranti_tamat';
+
+/** Kit dari sandaran peranti (J7): berapa band Nano tulis, kenapa berhenti, dan kenapa awan gagal dahulu. */
+export interface SandaranKit {
+  siap: number;
+  jumlah: number;
+  henti?: HentiPeranti;
+  sebab_awan: SebabTemplat;
+}
 
 export type HasilKit =
-  | { status: 'siap'; kit: Kit; tempoh_ms: number; sebab?: SebabTemplat }
+  | { status: 'siap'; kit: Kit; tempoh_ms: number; sebab?: SebabTemplat; sandaran?: SandaranKit }
   | { status: 'had_kadar'; baki_s: number }
   | { status: 'disekat'; padanan: Padanan[] }
   | { status: 'tidak_sah' | 'terlalu_besar' | 'tiada_kelas' | 'ralat' };
@@ -26,6 +36,12 @@ export interface PilihanTulis extends Pick<PilihanCuba, 'tidur' | 'rawak' | 'kem
   jam?: () => number;
   /** Keadaan talian pelayar (lalai `navigator.onLine`); diganti dalam ujian. */
   dalamTalian?: () => boolean;
+  /** J7: penulis kit padat di peranti bila awan gagal; `null` = Nano tidak sedia (terus templat). Tiada = tiada sandaran peranti. */
+  peranti?: () => Promise<PenulisKitPeranti | null>;
+  /** Butang "Berhenti" guru semasa sandaran peranti. */
+  isyarat?: AbortSignal;
+  kemajuanPeranti?: (k: KemajuanPeranti) => void;
+  configPeranti?: PilihanPeranti['config'];
 }
 
 const MODEL_TEMPLAT = 'templat';
@@ -52,9 +68,9 @@ async function simpan(kit: Kit): Promise<void> {
 }
 
 /**
- * Tulis kit kelas (PRD §4.4): cache → had kadar → gerbang keluar (`hantarAwan`, D5; cuba semula + model kedua J2) → `SkemaKit` → simpan. Awan belum dipasang,
- * gagal, atau jawapan tidak sah = kit TEMPLAT (sandaran peranti berlaku di dalam SDK, `PREFER_IN_CLOUD`). Disekat atau konteks
- * tidak sah = TIADA kit dan tiada permintaan: guru membetulkan konteks dahulu.
+ * Tulis kit kelas (PRD §4.4): cache → had kadar → gerbang keluar (`hantarAwan`, D5; cuba semula + model kedua J2) → `SkemaKit` → simpan. Awan
+ * gagal atau jawapan tidak sah = sandaran peranti J7 (kit padat EN berperingkat, BM templat, D56) bila Nano sedia, jika tidak kit TEMPLAT.
+ * Awan belum dipasang = TEMPLAT. Disekat atau konteks tidak sah = TIADA kit dan tiada permintaan: guru membetulkan konteks dahulu.
  */
 export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilKit> {
   const jam = p.jam ?? Date.now;
@@ -97,14 +113,23 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
     pulihHad();
     return hasil.status === 'disekat' ? { status: 'disekat', padanan: hasil.padanan } : { status: hasil.status };
   }
+  const sandaran = async (sebab: SebabTemplat): Promise<HasilKit> => {
+    const penulis = p.peranti ? await p.peranti().catch(() => null) : null;
+    if (!penulis) return templat(sebab);
+    const r = await tulisKitPeranti(kelas, murid, penulis, { isyarat: p.isyarat, kemajuan: p.kemajuanPeranti, config: p.configPeranti });
+    if (!r.awan) return templat(r.henti === 'batal' ? 'peranti_batal' : r.henti === 'tamat' ? 'peranti_tamat' : sebab);
+    const kit = binaKit(kelas, { sumber: 'ON_DEVICE', model: penulis.model }, r.awan, undefined, true);
+    await simpan(kit);
+    return { status: 'siap', kit, tempoh_ms: jam() - mula, sandaran: { siap: r.siap, jumlah: r.jumlah, henti: r.henti, sebab_awan: sebab } };
+  };
   if (hasil.status === 'gagal') {
     const sebab = kelasRalatAwan(hasil.ralat, dalamTalian());
     // Permintaan yang tidak sampai (luar talian) tidak dikira dalam had kadar: guru boleh cuba semula sebaik talian pulih.
     if (sebab === 'luar_talian') pulihHad();
-    return templat(sebab);
+    return sandaran(sebab);
   }
   const awan = huraiKit(hasil.jawapan.teks);
-  if (!awan) return templat('jawapan_tidak_sah');
+  if (!awan) return sandaran('jawapan_tidak_sah');
   // Model sebenar yang menjawab (J2: boleh jadi model kedua dalam senarai) dipapar pada lencana kit.
   const kit = binaKit(kelas, { sumber: hasil.jawapan.sumber, model: hasil.model }, awan);
   await simpan(kit);

@@ -91,4 +91,23 @@ describe('skrin Kit', () => {
     await act(async () => lepas({ teks: '{"x":1}', sumber: 'IN_CLOUD' }));
     await waitFor(() => expect(screen.queryByText(/model-pertama ·/)).toBeNull());
   });
+
+  it('J7: awan gagal + Nano: skrin memapar band n daripada m dan had saat; Berhenti = kit templat dengan sebab yang jelas', async () => {
+    const { aiConfig } = await import('../src/kit/config');
+    const tulis = vi.fn((_p: string, _s: Record<string, unknown>, isyarat: AbortSignal) => new Promise<string>((_, tolak) => isyarat.addEventListener('abort', () => tolak(new Error('AbortError')))));
+    setKilangUjian(
+      async () => ({ model: 'awan-ujian', hantar: async () => Promise.reject(Object.assign(new Error('[400 ] ujian'), { customErrorData: { status: 400 } })) }),
+      async () => ({ model: 'nano-ujian', tulis }),
+    );
+    await tulisDariKonteks();
+    await screen.findByText(ms['kit.peranti.menulis'], {}, { timeout: 5000 });
+    const kemajuan = screen.getByText((_, el) => el?.getAttribute('data-ujian') === 'kemajuan-kit');
+    const had = aiConfig.sandaran_peranti.had_masa_s;
+    expect(kemajuan.textContent).toMatch(new RegExp(`^Band \\S+ · 1 daripada \\d+ · \\d+ s daripada had ${had} s$`));
+    fireEvent.click(screen.getByRole('button', { name: ms['kit.peranti.batal'] }));
+    await screen.findByText(isi(ms['kit.sebab.peranti_batal'], {}), {}, { timeout: 5000 });
+    expect((await screen.findAllByText(ms['kit.sumber.TEMPLAT'], {}, { timeout: 5000 })).length).toBeGreaterThan(0);
+    expect(tulis.mock.calls[0]![2].aborted).toBe(true);
+    expect(screen.queryByRole('button', { name: ms['kit.peranti.batal'] })).toBeNull();
+  });
 });

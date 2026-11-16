@@ -7,7 +7,9 @@
   "corak_ralat_rangkaian": ["Failed to fetch", "NetworkError", "Load failed", "network error", "ERR_"],
   "suhu": 0.7,
   "bahasa_peranti": ["en"],
+  "bahasa_kit": ["en", "ms"],
   "variasi": { "min": 4, "maks": 6 },
   "teks_maks_aksara": 300,
-  "larangan_maks": 40
+  "larangan_maks": 40,
+  "sandaran_peranti": { "model": "gemini-nano", "had_masa_s": 90, "variasi": 2 }
 }

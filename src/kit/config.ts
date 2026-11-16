@@ -26,12 +26,21 @@ export const SkemaAiConfig = z
     corak_ralat_rangkaian: z.array(Teks),
     suhu: z.number().min(0).max(2),
     bahasa_peranti: z.array(z.enum(['en', 'ja', 'es', 'de', 'fr'])).min(1),
+    /**
+     * J7 (D56): bahasa OUTPUT sebenar kit awan (BM + EN). Diisytihar kepada sandaran peranti SDK `PREFER_IN_CLOUD`: Nano tiada BM, jadi
+     * semakan ketersediaan SDK sendiri menolak sandaran peranti untuk kit penuh dwibahasa (U7: > 300 s tanpa kemajuan).
+     */
+    bahasa_kit: z.array(Teks).min(1),
     variasi: z
       .object({ min: z.number().int().positive(), maks: z.number().int().positive() })
       .strict()
       .refine((v) => v.min <= v.maks, 'variasi.min mesti <= variasi.maks'),
     teks_maks_aksara: z.number().int().positive(),
     larangan_maks: z.number().int().positive(),
+    /** J7 (D56): kit padat EN di peranti bila awan gagal. Satu peringkat setiap band dalam kelas; `had_masa_s` = had SEMUA peringkat. */
+    sandaran_peranti: z
+      .object({ model: Teks, had_masa_s: z.number().positive(), variasi: z.number().int().positive() })
+      .strict(),
   })
   .strict();
 

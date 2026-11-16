@@ -53,6 +53,11 @@ describe('binaPenghantarAwan', () => {
     expect(palsu.initializeApp).not.toHaveBeenCalled();
   });
 
+  it('J7: bahasa output kit yang diisytihar kepada SDK termasuk BM (ms), jadi sandaran peranti SDK menolak kit dwibahasa', () => {
+    expect(aiConfig.bahasa_kit).toContain('ms');
+    expect(aiConfig.bahasa_kit).toContain('en');
+  });
+
   it('PREFER_IN_CLOUD dengan model dari config, JSON Schema kit, parameter peranti EN; App Check reCAPTCHA; tiada pengumpulan data', async () => {
     const p = await bina(dipasang);
     // J2: satu penghantar setiap model config, urutan sama; App Check dimulakan sekali sahaja.
@@ -73,7 +78,8 @@ describe('binaPenghantarAwan', () => {
         onDeviceParams: {
           createOptions: {
             expectedInputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
-            expectedOutputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+            // J7 (D56): output kit = BM + EN; Nano tiada BM, jadi SDK tidak menyerahkan kit penuh kepada Nano (U7).
+            expectedOutputs: [{ type: 'text', languages: aiConfig.bahasa_kit }],
           },
           promptOptions: { responseConstraint: skemaJson() },
         },
@@ -91,5 +97,50 @@ describe('binaPenghantarAwan', () => {
     expect(palsu.generateContent.mock.calls[0]![1]).toEqual({ signal: isyarat });
     palsu.generateContent.mockResolvedValueOnce({ response: { text: () => '{}', inferenceSource: 'on_device' } });
     expect((await p.hantar('{}')).sumber).toBe('ON_DEVICE');
+  });
+});
+
+describe('binaPenulisKitPeranti (J7)', () => {
+  const tetapLM = (availability: () => Promise<string>) => vi.stubGlobal('LanguageModel', { availability: vi.fn(availability) });
+  async function binaP(f: FirebaseWeb = dipasang) {
+    const { binaPenulisKitPeranti } = await import('../src/kit/peranti');
+    return binaPenulisKitPeranti(f);
+  }
+
+  it('tanpa LanguageModel, model belum available, atau konfigurasi kosong: null dan tiada model dibina', async () => {
+    vi.unstubAllGlobals();
+    palsu.getGenerativeModel.mockClear();
+    expect(await binaP()).toBeNull();
+    tetapLM(async () => 'downloadable');
+    expect(await binaP()).toBeNull();
+    tetapLM(async () => 'available');
+    expect(await binaP({ ...dipasang, apiKey: '' })).toBeNull();
+    tetapLM(async () => {
+      throw new Error('NotSupportedError');
+    });
+    expect(await binaP()).toBeNull();
+    expect(palsu.getGenerativeModel).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+
+  it('ONLY_ON_DEVICE EN, responseConstraint + isyarat batal diberi kepada prompt Chrome; jawapan bukan peranti ditolak', async () => {
+    tetapLM(async () => 'available');
+    palsu.getGenerativeModel.mockClear();
+    const p = (await binaP())!;
+    expect(p.model).toBe(aiConfig.sandaran_peranti.model);
+    const isyarat = new AbortController().signal;
+    palsu.generateContent.mockResolvedValueOnce({ response: { text: () => '{"pembuka":[]}', inferenceSource: 'on_device' } });
+    expect(await p.tulis('prompt satu band', { type: 'object' }, isyarat)).toBe('{"pembuka":[]}');
+    const [, param] = palsu.getGenerativeModel.mock.calls.at(-1) as unknown as [unknown, { mode: string; onDeviceParams: { createOptions: unknown; promptOptions: { signal: AbortSignal } } }];
+    expect(param.mode).toBe('only_on_device');
+    expect(param.onDeviceParams.createOptions).toEqual({
+      expectedInputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+      expectedOutputs: [{ type: 'text', languages: aiConfig.bahasa_peranti }],
+    });
+    expect(param.onDeviceParams.promptOptions).toEqual({ responseConstraint: { type: 'object' }, signal: isyarat });
+    palsu.generateContent.mockResolvedValueOnce({ response: { text: () => '{}', inferenceSource: 'in_cloud' } });
+    await expect(p.tulis('x', {}, isyarat)).rejects.toThrow('bukan_peranti');
+    vi.unstubAllGlobals();
+    await expect(p.tulis('x', {}, isyarat)).rejects.toThrow('peranti_tiada');
   });
 });
