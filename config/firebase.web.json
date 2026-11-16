@@ -1,8 +1,8 @@
 {
-  "apiKey": "",
-  "authDomain": "",
-  "projectId": "",
-  "appId": "",
-  "messagingSenderId": "",
-  "app_check": { "pembekal": "recaptcha-enterprise", "site_key": "", "wajib": true }
+  "apiKey": "REDACTED_FIREBASE_WEB_API_KEY",
+  "authDomain": "ulas-hybrid.firebaseapp.com",
+  "projectId": "ulas-hybrid",
+  "appId": "1:647915410527:web:6ecaaa009785033eccf7ea",
+  "messagingSenderId": "647915410527",
+  "app_check": { "pembekal": "recaptcha-enterprise", "site_key": "REDACTED_RECAPTCHA_SITE_KEY", "wajib": true }
 }
