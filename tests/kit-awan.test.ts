@@ -65,8 +65,10 @@ describe('binaPenghantarAwan', () => {
     expect(palsu.getGenerativeModel).toHaveBeenCalledTimes(aiConfig.model_awan.length);
     expect(palsu.initializeAppCheck).toHaveBeenCalledTimes(1);
     expect(palsu.initializeApp).toHaveBeenCalledWith(expect.objectContaining({ apiKey: 'kunci-ujian' }), { automaticDataCollectionEnabled: false });
-    const [, opsyen] = palsu.initializeAppCheck.mock.calls[0] as unknown as [unknown, { provider: { kunci: string } }];
+    const [, opsyen] = palsu.initializeAppCheck.mock.calls[0] as unknown as [unknown, { provider: { kunci: string }; isTokenAutoRefreshEnabled: boolean }];
     expect(opsyen.provider.kunci).toBe('site-ujian');
+    // J17: segar automatik mesti selari dengan automaticDataCollectionEnabled: false, jika tidak App Check mencetak amaran konsol.
+    expect(opsyen.isTokenAutoRefreshEnabled).toBe(false);
     aiConfig.model_awan.forEach((model, i) => {
       const [, param] = palsu.getGenerativeModel.mock.calls[i] as unknown as [unknown, Record<string, never>];
       expect(param).toEqual({

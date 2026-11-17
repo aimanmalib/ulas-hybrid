@@ -34,7 +34,9 @@ export async function binaPenghantarAwan(f: FirebaseWeb = firebaseWeb, senaraiMo
       f.app_check.pembekal === 'recaptcha-enterprise'
         ? new appCheck.ReCaptchaEnterpriseProvider(f.app_check.site_key)
         : new appCheck.ReCaptchaV3Provider(f.app_check.site_key);
-    appCheck.initializeAppCheck(app, { provider, isTokenAutoRefreshEnabled: true });
+    // J17: tiada segar semula token automatik. Firebase hanya menyegar bila `automaticDataCollectionEnabled` juga benar, dan apl ini
+    // mematikannya (D9), jadi `true` di sini tidak berkesan dan hanya mencetak amaran konsol. Token diambil bila kit dihantar.
+    appCheck.initializeAppCheck(app, { provider, isTokenAutoRefreshEnabled: false });
     appCheckSedia = true;
   }
   const skema = skemaJson();
