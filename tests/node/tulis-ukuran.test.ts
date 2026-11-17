@@ -1,11 +1,12 @@
 // @vitest-environment node
 // J9 (D60): docs/MEASUREMENTS.md is generated from raw files; every number links to evidence; missing measurements are said plainly.
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { bacaInput, janaUkuran, median, type Input, type Peranti } from '../../scripts/tulis-ukuran.ts';
 
-const ringkasan = (o: Partial<Peranti['ringkasan']> = {}): Peranti => ({ ringkasan: {
+const ringkasan = (o: Partial<Peranti['ringkasan']> = {}, draf_ms = [30000, 10000, 20000]): Peranti => ({ draf_ms, pengesah: { murid: 3, lulus: 2, ditolak: 1 }, ringkasan: {
   chrome: 'Chrome/1.2.3', model: 'not exposed', model_dipasang: [{ komponen: '2025.1.1', asas: 'v3Nano', versi_asas: '2025.01.01' }], baris_arahan: '--enable-features=AIApiFoundationalModel:model_version/v4,X', status_awal: 'available',
   status_akhir: 'available', muat_turun_s: null, murid: 3, draf: 3, ralat: [], masa_draf_s: [30, 10, 20],
   pengesah: { murid: 3, lulus: 2, ditolak: 1 }, kit_peranti: { siap: 2, jumlah: 3, henti: 'tamat', masa_s: 90.2, had_s: 90 },
@@ -40,6 +41,44 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     expect(janaUkuran(asas({ peranti: { lalai: ringkasan(), gemma4: ringkasan() } }))).toContain('same installed base model');
     const lain = ringkasan({ model_dipasang: [{ komponen: '2026.1.1', asas: 'v4', versi_asas: '2026.01.01' }] });
     expect(janaUkuran(asas({ peranti: { lalai: ringkasan(), gemma4: lain } }))).not.toContain('same installed base model');
+  });
+
+  it('per-draft median comes from unrounded milliseconds (no double rounding)', () => {
+    const t = janaUkuran(asas({ peranti: { lalai: ringkasan({}, [23756, 23890]), gemma4: null } }));
+    expect(t).toContain('[23.8 / 23.9](bukti/j9/peranti-lalai/draf.jsonl)');
+  });
+
+  it('device numbers are read from the linked files, not from ringkasan.json', () => {
+    const akar = join(import.meta.dirname, '..', '..');
+    const tmp = mkdtempSync(join(tmpdir(), 'ukur-'));
+    try {
+      cpSync(join(akar, 'config/ukuran.json'), join(tmp, 'config/ukuran.json'));
+      cpSync(join(akar, 'docs/bukti/j9/peranti-lalai'), join(tmp, 'docs/bukti/j9/peranti-lalai'), { recursive: true });
+      const f = join(tmp, 'docs/bukti/j9/peranti-lalai/pengesah.json');
+      const pg = JSON.parse(readFileSync(f, 'utf8')) as { murid: number; lulus: number };
+      const asal = janaUkuran(bacaInput(tmp));
+      expect(asal).toContain(`[${pg.lulus} of ${pg.murid}](bukti/j9/peranti-lalai/pengesah.json)`);
+      writeFileSync(f, JSON.stringify({ ...pg, lulus: pg.lulus - 5 }));
+      expect(janaUkuran(bacaInput(tmp))).toContain(`[${pg.lulus - 5} of ${pg.murid}](bukti/j9/peranti-lalai/pengesah.json)`);
+      const fd = join(tmp, 'docs/bukti/j9/peranti-lalai/draf.jsonl');
+      const baris = readFileSync(fd, 'utf8').split('\n').filter((x) => x.trim());
+      writeFileSync(fd, baris.slice(1).join('\n'));
+      expect(janaUkuran(bacaInput(tmp))).toContain(`[${baris.length - 1} / `);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it('every evidence link in MEASUREMENTS.md points to a file that git keeps (not ignored)', () => {
+    const akar = join(import.meta.dirname, '..', '..');
+    const abai = readFileSync(join(akar, '.gitignore'), 'utf8').split('\n').map((x) => /^\*(\.[\w.]+)$/.exec(x.trim())?.[1]).filter(Boolean) as string[];
+    const t = readFileSync(join(akar, 'docs/MEASUREMENTS.md'), 'utf8');
+    const fail = [...t.matchAll(/\]\((bukti\/[^)]+)\)/g)].map((m) => m[1]);
+    expect(fail.length).toBeGreaterThan(0);
+    for (const f of fail) {
+      expect(abai.some((e) => f.endsWith(e)), f).toBe(false);
+      expect(existsSync(join(akar, 'docs', f)), f).toBe(true);
+    }
   });
 
   it('cloud success rate only from the 20-attempt file; without it no rate is claimed', () => {

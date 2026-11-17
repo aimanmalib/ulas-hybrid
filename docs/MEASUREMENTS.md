@@ -39,7 +39,7 @@ Device runs: real Google Chrome in a container on a 4-core CPU host with no GPU,
 | Students in the class | [30](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Drafts written on device / errors | [30 / 0](bukti/j9/peranti-gemma4/draf.jsonl) |
 | Drafts that pass the current validator | [29 of 30](bukti/j9/peranti-gemma4/pengesah.json) |
-| Seconds per draft, median / max | [23.9 / 30.5](bukti/j9/peranti-gemma4/draf.jsonl) |
+| Seconds per draft, median / max | [23.8 / 30.5](bukti/j9/peranti-gemma4/draf.jsonl) |
 | Seconds for all 30 drafts (sum) | [728](bukti/j9/peranti-gemma4/draf.jsonl) |
 | Device kit fallback (J7): bands done / bands, seconds, limit | [0 / 6, 90.0 s (stopped: time limit reached), 90 s](bukti/j9/peranti-gemma4/kit-peranti.json) |
 | Page requests (http) / hosts | [67 / localhost:8124](bukti/j9/peranti-gemma4/rangkaian.json) |
@@ -58,8 +58,8 @@ All 30 reviews built and saved from the class kit in [0.1 s](bukti/j9/peranti-la
 | --- | --- |
 | URL, time (UTC) | [https://ulas-hybrid.web.app, 2026-11-17T02:50:49.286Z](bukti/j9/awan/kit-hidup.json) |
 | Kit source shown | [`IN_CLOUD`](bukti/j9/awan/kit-hidup.json) |
-| AI Logic requests and HTTP status | [200](bukti/j9/awan/kit-hidup.har) |
-| Request body bytes (limit 8192) | [5478](bukti/j9/awan/kit-hidup.har) |
+| AI Logic requests and HTTP status | [200](bukti/j9/awan/kit-hidup.json) |
+| Request body bytes (limit 8192) | [5478](bukti/j9/awan/kit-hidup.json) |
 | Student names found in the request body | [0](bukti/j9/awan/kit-hidup.json) |
 | Canary values found in the request body | [0](bukti/j9/awan/kit-hidup.json) |
 | Seconds from opening the URL to the kit on screen | [36](bukti/j9/awan/kit-hidup.json) |

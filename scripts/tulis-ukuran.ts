@@ -8,9 +8,13 @@ import { join } from 'node:path';
 export type Bendera = { label: string; chrome: string[]; nama: string };
 export type Peranti = {
   ringkasan: { chrome: string; model: string; model_dipasang?: { komponen?: string; asas: string | null; versi_asas: string | null }[]; baris_arahan: string; status_awal: string; status_akhir: string; muat_turun_s: number | null;
-    murid?: number; draf?: number; ralat?: unknown[]; masa_draf_s?: number[]; pengesah?: { murid: number; lulus: number; ditolak: number };
+    murid?: number; draf?: number; ralat?: unknown[]; masa_draf_s?: number[]; masa_draf_ms?: number[]; pengesah?: { murid: number; lulus: number; ditolak: number };
     kit_peranti?: { siap: number; jumlah: number; henti: string | null; masa_s: number; had_s: number };
     templat: { murid: number; masa_ms: number }[]; permintaan_http: number; hos: string[]; kanari_diuji: number; kanari_jumpa: string[]; tamat: string };
+  /** Per-draft milliseconds read from the linked draf.jsonl (not the rounded copy in ringkasan.json). */
+  draf_ms?: number[];
+  /** Validator result read from the linked pengesah.json. */
+  pengesah?: { murid: number; lulus: number; ditolak: number };
 };
 export type KitHidup = { url: string; masa: string; sumber_kit: string | null; saat_ke_kit?: number | null; status_ai_logic: number[];
   bait_badan_ai_logic: number[]; had_bait: number; medan_murid_dalam_badan: number; kanari_dalam_badan: number };
@@ -52,14 +56,15 @@ function seksyenPeranti(b: Bendera, p: Peranti | null): string[] {
     `| Base model installed in the Chrome profile (component manifest) | ${r.model_dipasang?.length
       ? pautan(r.model_dipasang.map((x) => `\`${x.asas}\` ${x.versi_asas} (component ${x.komponen})`).join('; '), `${d}/model-manifest.json`) : 'not recorded'} |`,
     `| Model availability at start | ${pautan(`\`${r.status_awal}\``, `${d}/ringkasan.json`)}${r.muat_turun_s === null ? '' : `, downloaded in ${pautan(`${r.muat_turun_s} s`, `${d}/muat-turun.json`)}`} |`];
-  if (r.masa_draf_s?.length && r.pengesah) {
+  if (p.draf_ms?.length && p.pengesah) {
     const kp = r.kit_peranti;
+    const ms = p.draf_ms;
     out.push(
       `| Students in the class | ${pautan(r.murid ?? 0, `${d}/ringkasan.json`)} |`,
-      `| Drafts written on device / errors | ${pautan(`${r.draf} / ${r.ralat?.length ?? 0}`, `${d}/draf.jsonl`)} |`,
-      `| Drafts that pass the current validator | ${pautan(`${r.pengesah.lulus} of ${r.pengesah.murid}`, `${d}/pengesah.json`)} |`,
-      `| Seconds per draft, median / max | ${pautan(`${s1(median(r.masa_draf_s))} / ${s1(Math.max(...r.masa_draf_s))}`, `${d}/draf.jsonl`)} |`,
-      `| Seconds for all ${r.draf} drafts (sum) | ${pautan(Math.round(r.masa_draf_s.reduce((a, x) => a + x, 0)), `${d}/draf.jsonl`)} |`);
+      `| Drafts written on device / errors | ${pautan(`${ms.length} / ${r.ralat?.length ?? 0}`, `${d}/draf.jsonl`)} |`,
+      `| Drafts that pass the current validator | ${pautan(`${p.pengesah.lulus} of ${p.pengesah.murid}`, `${d}/pengesah.json`)} |`,
+      `| Seconds per draft, median / max | ${pautan(`${s1(median(ms) / 1000)} / ${s1(Math.max(...ms) / 1000)}`, `${d}/draf.jsonl`)} |`,
+      `| Seconds for all ${ms.length} drafts (sum) | ${pautan(Math.round(ms.reduce((a, x) => a + x, 0) / 1000), `${d}/draf.jsonl`)} |`);
     if (kp) out.push(`| Device kit fallback (J7): bands done / bands, seconds, limit | ${pautan(`${kp.siap} / ${kp.jumlah}, ${s1(kp.masa_s)} s${kp.henti ? ` (stopped: ${HENTI[kp.henti] ?? kp.henti})` : ''}, ${kp.had_s} s`, `${d}/kit-peranti.json`)} |`);
   } else {
     out.push(`| Drafts | none: model status \`${r.status_akhir}\` |`);
@@ -99,8 +104,8 @@ export function janaUkuran(i: Input): string {
     out.push('| Measure | Value |', '| --- | --- |',
       `| URL, time (UTC) | ${pautan(`${a.url}, ${a.masa}`, 'j9/awan/kit-hidup.json')} |`,
       `| Kit source shown | ${pautan(`\`${a.sumber_kit}\``, 'j9/awan/kit-hidup.json')} |`,
-      `| AI Logic requests and HTTP status | ${pautan(a.status_ai_logic.join(', '), 'j9/awan/kit-hidup.har')} |`,
-      `| Request body bytes (limit ${a.had_bait}) | ${pautan(a.bait_badan_ai_logic.join(', '), 'j9/awan/kit-hidup.har')} |`,
+      `| AI Logic requests and HTTP status | ${pautan(a.status_ai_logic.join(', '), 'j9/awan/kit-hidup.json')} |`,
+      `| Request body bytes (limit ${a.had_bait}) | ${pautan(a.bait_badan_ai_logic.join(', '), 'j9/awan/kit-hidup.json')} |`,
       `| Student names found in the request body | ${pautan(a.medan_murid_dalam_badan, 'j9/awan/kit-hidup.json')} |`,
       `| Canary values found in the request body | ${pautan(a.kanari_dalam_badan, 'j9/awan/kit-hidup.json')} |`);
     if (a.saat_ke_kit != null) out.push(`| Seconds from opening the URL to the kit on screen | ${pautan(a.saat_ke_kit, 'j9/awan/kit-hidup.json')} |`);
@@ -129,9 +134,19 @@ export function janaUkuran(i: Input): string {
 export function bacaInput(akar: string): Input {
   const baca = <T>(f: string): T | null => (existsSync(join(akar, f)) ? (JSON.parse(readFileSync(join(akar, f), 'utf8')) as T) : null);
   const bendera = (baca<{ bendera: Bendera[] }>('config/ukuran.json') ?? { bendera: [] }).bendera;
-  const peranti = Object.fromEntries(bendera.map((b) => {
-    const ringkasan = baca<Peranti['ringkasan']>(`docs/bukti/j9/peranti-${b.label}/ringkasan.json`);
-    return [b.label, ringkasan ? { ringkasan } : null];
+  const peranti = Object.fromEntries(bendera.map((b): [string, Peranti | null] => {
+    const d = `docs/bukti/j9/peranti-${b.label}`;
+    const ringkasan = baca<Peranti['ringkasan']>(`${d}/ringkasan.json`);
+    if (!ringkasan) return [b.label, null];
+    // Numbers come from the files the table links to, so editing a linked file changes the table (drift test).
+    const p: Peranti = { ringkasan };
+    if (existsSync(join(akar, d, 'draf.jsonl'))) {
+      p.draf_ms = readFileSync(join(akar, d, 'draf.jsonl'), 'utf8').split('\n').filter((x) => x.trim())
+        .map((x) => Number((JSON.parse(x) as { masa_ms: number }).masa_ms));
+    }
+    const pg = baca<{ murid: number; lulus: number; ditolak: unknown[] }>(`${d}/pengesah.json`);
+    if (pg) p.pengesah = { murid: pg.murid, lulus: pg.lulus, ditolak: pg.ditolak.length };
+    return [b.label, p];
   }));
   const a20 = baca<{ cubaan: CubaanAwan[] } | CubaanAwan[]>('docs/bukti/j2/awan-20.json');
   const awanLain: Input['awanLain'] = [];

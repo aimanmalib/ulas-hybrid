@@ -41,7 +41,7 @@ test('awan gagal + tiada Nano: main larian rakaman, label recorded, Run live ins
   await expect(page.getByText(en['ulasan.status.rakaman'], { exact: true }).first()).toBeVisible();
   expect(generate, 'main semula tidak memanggil awan').toBe(dimintaSebelum);
   await expect(page.getByRole('button', { name: en['rakaman.langsung'] })).toBeVisible();
-  // Lencana sumber murid pertama: "<model> · recorded (tarikh, Chrome n)", cth "Gemma 4 · recorded" atau Template bila pengesah semasa menolak draf itu.
+  // Lencana sumber murid pertama: "<model> · recorded (tarikh, Chrome n)", cth "Gemini Nano · recorded" atau Template bila pengesah semasa menolak draf itu.
   await expect(page.getByText(en['ulasan.sumber.ON_DEVICE'], { exact: true })).toHaveCount(0);
   await limpah(page);
   const dir = process.env.AUTOPILOT_BUKTI_DIR;

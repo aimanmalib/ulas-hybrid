@@ -52,7 +52,8 @@ if (m.akhir === 'available') {
   ringkasan.murid = sesi.n;
   ringkasan.draf = draf.length;
   ringkasan.ralat = ralat;
-  ringkasan.masa_draf_s = draf.map((d) => Math.round(d.masa_ms / 100) / 10);
+  // Unrounded ms: the report computes median/max from these (rounding first = rounding twice).
+  ringkasan.masa_draf_ms = draf.map((d) => d.masa_ms);
   const pengesah = await nilai<{ murid: number; lulus: number; ditolak: unknown[] }>(
     `pengukur.semakDraf(window.sesi, ${JSON.stringify(kit)}, ${JSON.stringify(draf)})`, false, 120);
   simpan('pengesah.json', pengesah);
