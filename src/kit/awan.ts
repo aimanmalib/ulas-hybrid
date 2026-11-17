@@ -18,13 +18,10 @@ export async function apFirebase(f: FirebaseWeb = firebaseWeb) {
 }
 
 /**
- * Penghantar awan kit (PRD §4.4, D6, D7, D8): Firebase AI Logic `PREFER_IN_CLOUD` (sandaran peranti SDK ditolak untuk kit dwibahasa, D56), SATU penghantar setiap
- * model dalam `config/ai.json` `model_awan` (J2: urutan = keutamaan; skema JSON dan prompt sama). Ia hanya dipanggil oleh `hantarAwan`
- * (D5) dengan JSON yang sudah lulus gerbang. Konfigurasi web belum dipasang = `null` (kit jatuh ke templat, tiada rangkaian).
- * Firebase dimuat malas supaya binaan awal dan mod templat tidak membawanya.
+ * Apl Firebase + App Check (D8) + `firebase/ai` dengan backend Google AI: dikongsi oleh kit (`binaPenghantarAwan`) dan tulis semula frasa
+ * (J10, `ubahFrasa.ts`). App Check dipasang sekali bila site key ada.
  */
-export async function binaPenghantarAwan(f: FirebaseWeb = firebaseWeb, senaraiModel: string[] = aiConfig.model_awan): Promise<PenghantarAwan[] | null> {
-  if (!awanDipasang(f)) return null;
+export async function sediaAI(f: FirebaseWeb = firebaseWeb) {
   const [app, appCheck, ai] = await Promise.all([apFirebase(f), import('firebase/app-check'), import('firebase/ai')]);
   if (f.app_check.site_key && !appCheckSedia) {
     // Token debug hanya dari env dev tempatan (D8); tidak pernah dikomit atau dibina ke produksi.
@@ -39,8 +36,19 @@ export async function binaPenghantarAwan(f: FirebaseWeb = firebaseWeb, senaraiMo
     appCheck.initializeAppCheck(app, { provider, isTokenAutoRefreshEnabled: false });
     appCheckSedia = true;
   }
+  return { ai, backend: ai.getAI(app, { backend: new ai.GoogleAIBackend() }) };
+}
+
+/**
+ * Penghantar awan kit (PRD §4.4, D6, D7, D8): Firebase AI Logic `PREFER_IN_CLOUD` (sandaran peranti SDK ditolak untuk kit dwibahasa, D56), SATU penghantar setiap
+ * model dalam `config/ai.json` `model_awan` (J2: urutan = keutamaan; skema JSON dan prompt sama). Ia hanya dipanggil oleh `hantarAwan`
+ * (D5) dengan JSON yang sudah lulus gerbang. Konfigurasi web belum dipasang = `null` (kit jatuh ke templat, tiada rangkaian).
+ * Firebase dimuat malas supaya binaan awal dan mod templat tidak membawanya.
+ */
+export async function binaPenghantarAwan(f: FirebaseWeb = firebaseWeb, senaraiModel: string[] = aiConfig.model_awan): Promise<PenghantarAwan[] | null> {
+  if (!awanDipasang(f)) return null;
+  const { ai, backend } = await sediaAI(f);
   const skema = skemaJson();
-  const backend = ai.getAI(app, { backend: new ai.GoogleAIBackend() });
   return senaraiModel.map((namaModel) => {
     const model = ai.getGenerativeModel(backend, {
       mode: ai.InferenceMode.PREFER_IN_CLOUD,

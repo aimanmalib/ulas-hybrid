@@ -37,8 +37,29 @@ export const SkemaKitRequest = z
 
 export type KitRequest = z.infer<typeof SkemaKitRequest>;
 
+/**
+ * J10 (D63): permintaan "tulis semula frasa" = SATU frasa bank kit (teks tanpa data murid; pemegang `{nama}` kekal pemegang) + gaya +
+ * bahasa. `tugas` literal membezakannya daripada `KitRequest`; kedua-duanya `.strict()`, jadi tiada payload lulus sebagai kedua-duanya.
+ * Ia melalui semakan nama kelas, MyKad, telefon dan e-mel yang sama (guru boleh menyunting frasa bank).
+ */
+export const SkemaUbahFrasaRequest = z
+  .object({
+    tugas: z.literal('ubah_frasa'),
+    frasa: Teks.min(1),
+    gaya: z.string().regex(/^[a-z_]{1,20}$/),
+    bahasa: z.enum(['ms', 'en']),
+  })
+  .strict();
+
+export type UbahFrasaRequest = z.infer<typeof SkemaUbahFrasaRequest>;
+
+/** Semua bentuk yang `hantarAwan` terima (D5): kit kelas atau satu frasa. Tiada bentuk lain sampai ke awan. */
+export const SkemaPermintaanAwan = z.union([SkemaKitRequest, SkemaUbahFrasaRequest]);
+export type PermintaanAwan = z.infer<typeof SkemaPermintaanAwan>;
+
 /** Medan yang dibenarkan keluar, ikut urutan skema (dipapar sebagai senarai benar di /keluar). */
 export const MEDAN_DIBENARKAN = Object.keys(SkemaKitRequest.shape) as (keyof KitRequest)[];
+export const MEDAN_DIBENARKAN_UBAH_FRASA = Object.keys(SkemaUbahFrasaRequest.shape) as (keyof UbahFrasaRequest)[];
 
 /** Kunci rekod murid dan ulasan (PRD §4.2). Kiraan kunci ini di aras atas payload = "medan murid" (mesti 0). */
 const MEDAN_MURID = new Set(['id', 'kelasId', 'muridId', 'nama', 'markah', 'kehadiran', 'nota', 'murid', 'ulasan', 'teks', 'pilihan']);

@@ -1,6 +1,7 @@
 import { keluarConfig } from '../config';
 import type * as Log from './log';
-import { SkemaKitRequest, kiraMedanMurid, type KitRequest } from './permintaan';
+import type { z } from 'zod';
+import { SkemaKitRequest, SkemaPermintaanAwan, kiraMedanMurid, type KitRequest, type PermintaanAwan } from './permintaan';
 import { semakPayload, type Padanan } from './semak';
 
 // P5h: log keluar (Dexie) dimuat bila diperlukan, bukan dalam bundle awal; pengawal fetch dipasang dari main.tsx sebelum Firebase.
@@ -41,15 +42,21 @@ export interface PilihanHantar {
   had_masa_ms?: number;
 }
 
-export type Pratonton =
+type PratontonUmum<T> =
   | { status: 'tidak_sah'; isu: string[] }
-  | { status: 'sedia' | 'disekat' | 'terlalu_besar'; payload: KitRequest; json: string; bait: number; padanan: Padanan[]; medanMurid: number };
+  | { status: 'sedia' | 'disekat' | 'terlalu_besar'; payload: T; json: string; bait: number; padanan: Padanan[]; medanMurid: number };
+export type Pratonton = PratontonUmum<KitRequest>;
 
 const bait = (s: string) => new TextEncoder().encode(s).length;
 
-/** Langkah (1) hingga (3) PRD §4.3 tanpa rangkaian: dipakai oleh panel "Semak apa yang keluar" dan oleh `hantarAwan`. */
+/** Langkah (1) hingga (3) PRD §4.3 tanpa rangkaian: dipakai oleh panel "Semak apa yang keluar" (kit sahaja). */
 export function pratonton(calon: unknown, senaraiNama: string[]): Pratonton {
-  const sah = SkemaKitRequest.safeParse(calon);
+  return semakCalon(SkemaKitRequest, calon, senaraiNama);
+}
+
+/** Sama dengan `pratonton` bagi setiap bentuk yang `hantarAwan` terima (kit kelas, atau satu frasa J10). */
+function semakCalon<T extends PermintaanAwan>(skema: z.ZodType<T>, calon: unknown, senaraiNama: string[]): PratontonUmum<T> {
+  const sah = skema.safeParse(calon);
   if (!sah.success) return { status: 'tidak_sah', isu: sah.error.issues.map((i) => `${i.path.join('.') || '$'}: ${i.code}`) };
   const json = JSON.stringify(sah.data);
   const padanan = semakPayload(sah.data, json, senaraiNama);
@@ -64,7 +71,7 @@ export function pratonton(calon: unknown, senaraiNama: string[]): Pratonton {
  * padanan (tiada permintaan), tulis `log_keluar` sebelum dan selepas.
  */
 export async function hantarAwan(calon: unknown, senaraiNama: string[], penghantar: PenghantarAwan, pilihan: PilihanHantar = {}): Promise<HasilKeluar> {
-  const p = pratonton(calon, senaraiNama);
+  const p = semakCalon(SkemaPermintaanAwan, calon, senaraiNama);
   const asas = { url: keluarConfig.url_awan, model: penghantar.model };
   if (p.status === 'tidak_sah') {
     await tulisLog({ ...asas, saiz: 0, payload: '', status: 'tidak_sah' });

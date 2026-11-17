@@ -41,6 +41,19 @@ export const SkemaAiConfig = z
     sandaran_peranti: z
       .object({ model: Teks, had_masa_s: z.number().positive(), variasi: z.number().int().positive() })
       .strict(),
+    /**
+     * J10 (D63): "tulis semula frasa ini" pada bank frasa kit, `PREFER_ON_DEVICE`. `gaya` = kunci (butang, urutan dikekalkan) → arahan
+     * EN dalam prompt; label butang = kunci i18n `kit.ubah_frasa.gaya.<kunci>`. Model awan = `model_awan` di atas.
+     */
+    ubah_frasa: z
+      .object({
+        gaya: z.record(z.string().regex(/^[a-z_]{1,20}$/), Teks).refine((g) => Object.keys(g).length > 0, 'ubah_frasa.gaya kosong'),
+        model_peranti: Teks,
+        cuba_semula: z.number().int().min(0).max(5),
+        had_masa_s: z.number().positive(),
+        suhu: z.number().min(0).max(2),
+      })
+      .strict(),
   })
   .strict();
 

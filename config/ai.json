@@ -11,5 +11,16 @@
   "variasi": { "min": 4, "maks": 6 },
   "teks_maks_aksara": 300,
   "larangan_maks": 40,
-  "sandaran_peranti": { "model": "gemini-nano", "had_masa_s": 90, "variasi": 2 }
+  "sandaran_peranti": { "model": "gemini-nano", "had_masa_s": 90, "variasi": 2 },
+  "ubah_frasa": {
+    "gaya": {
+      "warmer": "Make it warmer and more encouraging, while staying honest about the level it describes.",
+      "shorter": "Make it shorter: keep the same meaning in fewer words.",
+      "simpler": "Make it simpler: plain everyday words a parent with little schooling would understand."
+    },
+    "model_peranti": "gemini-nano",
+    "cuba_semula": 1,
+    "had_masa_s": 30,
+    "suhu": 0.8
+  }
 }
