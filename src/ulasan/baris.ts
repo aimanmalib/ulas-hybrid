@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { db } from '../kelas/db';
 import { ikutNama } from '../kelas/guna';
-import type { Kelas, Kit, Murid, Ulasan } from '../kelas/skema';
+import type { Kelas, Kit, Murid, Pilihan, Ulasan } from '../kelas/skema';
 import { segarStatusModel, tetapStatusModel } from '../model/status';
 import { frasaPembuka } from '../pengesah';
 import { pengesahConfig } from '../pengesah/config';
@@ -9,6 +9,7 @@ import { namaPaparan } from '../templat/pasang';
 import { kiraPilihan } from '../templat/pilihan';
 import { ulasanConfig } from './config';
 import { binaUlasan } from './jana';
+import { binaPengelas, pemerhatianConfig, type Pengelas } from './pemerhatian';
 import { binaPenulisPeranti, type PenulisPeranti } from './peranti';
 import { promptMurid, promptSistem } from './prompt';
 import { huraiJawapan, skemaPilihanUlasan } from './skema';
@@ -37,6 +38,8 @@ const pendengar = new Set<() => void>();
 
 type KilangPenulis = (kelas: Kelas, kit: Kit) => Promise<PenulisPeranti | null>;
 let kilang: KilangPenulis = (kelas, kit) => binaPenulisPeranti(promptSistem(kelas, kit), skemaPilihanUlasan(kelas, kit.band));
+type KilangPengelas = () => Promise<Pengelas | null>;
+let kilangPengelas: KilangPengelas = () => binaPengelas();
 
 function tetap(id: string, k: KeadaanBaris) {
   keadaan.set(id, k);
@@ -106,6 +109,7 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
   const pembuka = penjejakPembuka(tertib, kit, semasa);
   const asas = { mod, jumlah: o.hanya ? 1 : d.murid.length, selesai: o.hanya ? 0 : d.murid.length - sasaran.length, dilangkau: 0, semasa: null, purata_ms: 0 };
   let penulis: PenulisPeranti | null = null;
+  let pengelas: Pengelas | null = null;
   if (mod === 'peranti') {
     tetap(kelasId, { status: 'menyediakan', ...asas });
     try {
@@ -113,6 +117,8 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
       if (!penulis) throw new Error('belum_dipasang');
       await penulis.sediakan((p) => tetapStatusModel({ status: 'downloading', pecahan: p }));
       await segarStatusModel();
+      // J11: pengelas nota memakai model yang sama (sudah disediakan); tiada = ulasan tanpa ayat pemerhatian, bukan ralat.
+      pengelas = await kilangPengelas().catch(() => null);
     } catch (e) {
       console.error(e);
       await segarStatusModel().catch(() => undefined);
@@ -129,13 +135,14 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
       return keadaan.get(kelasId)!;
     }
     tetap(kelasId, { status: 'berjalan', ...s, semasa: murid.id });
-    const pilihan = kiraPilihan(murid, kelas, kit.band);
-    if (!pilihan) {
+    const dikira = kiraPilihan(murid, kelas, kit.band);
+    if (!dikira) {
       s.dilangkau++;
       s.selesai++;
       continue;
     }
     const mula = performance.now();
+    const { pilihan, pemerhatianGagal } = await denganPemerhatian(dikira, murid.nota, pengelas);
     let jawapan = null;
     let perantiGagal = false;
     if (penulis) {
@@ -154,7 +161,7 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
     const lama = d.ada.find((u) => u.muridId === murid.id);
     const namaLain = d.murid.filter((m) => m.id !== murid.id).map((m) => m.nama);
     const putaran = o.hanya ? Date.now() : 0;
-    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal, masa_ms, putaran, pembukaSebelum: pembuka.sebelum(murid), id: lama?.id });
+    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal, pemerhatianGagal, masa_ms, putaran, pembukaSebelum: pembuka.sebelum(murid), id: lama?.id });
     pembuka.catat(murid.id, u.teks.en);
     await simpan(u);
     masaJumlah += masa_ms;
@@ -164,6 +171,21 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
   }
   tetap(kelasId, { status: 'siap', ...s, semasa: null });
   return keadaan.get(kelasId)!;
+}
+
+/**
+ * J11 (D64): Nano membaca nota guru SATU murid di peranti dan memilih kod pemerhatian (panggilan berasingan dari draf, prompt sama
+ * dengan gerbang 60 nota berlabel). Nota kosong = tiada panggilan. Gagal = tiada pemerhatian + bendera, baris tidak berhenti.
+ */
+async function denganPemerhatian(pilihan: Pilihan, nota: string, pengelas: Pengelas | null): Promise<{ pilihan: Pilihan; pemerhatianGagal: boolean }> {
+  if (!pengelas || !nota.trim()) return { pilihan, pemerhatianGagal: false };
+  try {
+    const kod = await tamatMasa(pengelas.kelas(nota), pemerhatianConfig.had_masa_s);
+    return { pilihan: kod.length ? { ...pilihan, pemerhatian: kod } : pilihan, pemerhatianGagal: false };
+  } catch (e) {
+    console.warn('pemerhatian peranti gagal; ulasan tanpa ayat pemerhatian', e);
+    return { pilihan, pemerhatianGagal: true };
+  }
 }
 
 /** Jeda selepas murid semasa (Nano tidak boleh dihentikan di tengah jawapan tanpa membuang kerja). */
@@ -189,8 +211,9 @@ export function useBaris(kelasId: string): KeadaanBaris {
 }
 
 /** Ujian sahaja: ganti penulis peranti dan kosongkan keadaan. */
-export function setKilangPenulisUjian(k: KilangPenulis): void {
+export function setKilangPenulisUjian(k: KilangPenulis, p: KilangPengelas = async () => null): void {
   kilang = k;
+  kilangPengelas = p;
   keadaan.clear();
   jeda.clear();
 }

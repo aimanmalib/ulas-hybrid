@@ -50,6 +50,16 @@
     "sederhana": { "ms": "Kehadiran yang lebih kerap akan membantu pembelajarannya.", "en": "More regular attendance will help their learning." },
     "rendah": { "ms": "Kehadiran ke kelas perlu ditingkatkan supaya tidak tertinggal.", "en": "Attendance needs to improve so that they do not fall behind." }
   },
+  "pemerhatian": {
+    "confident": { "ms": "{nama} yakin berkongsi idea di hadapan kelas.", "en": "{nama} shares ideas with confidence in front of the class." },
+    "needs_confidence": { "ms": "{nama} digalakkan berkongsi jawapan dengan lebih kerap untuk membina keyakinan.", "en": "{nama} is encouraged to share answers more often to build confidence." },
+    "asks_questions": { "ms": "{nama} aktif bertanya untuk memahami pelajaran.", "en": "{nama} asks questions to understand the lesson." },
+    "helps_peers": { "ms": "{nama} suka membantu rakan semasa aktiviti kumpulan.", "en": "{nama} helps classmates during group activities." },
+    "homework_incomplete": { "ms": "Menyiapkan latihan di rumah dengan lebih konsisten akan membantu {nama}.", "en": "Finishing practice at home more regularly will help {nama}." },
+    "rushed_work": { "ms": "{nama} digalakkan menyemak semula kerja sebelum menghantarnya.", "en": "{nama} is encouraged to check work again before handing it in." },
+    "reads_widely": { "ms": "{nama} gemar membaca bahan bacaan tambahan.", "en": "{nama} enjoys reading extra books." },
+    "needs_guidance": { "ms": "Langkah yang ringkas dan jelas membantu {nama} memulakan tugasan.", "en": "Short, clear steps help {nama} start a task." }
+  },
   "band_rendah": ["TP1", "TP2", "TP3"],
   "larangan": ["malas", "bodoh", "lembap", "nakal", "degil", "lemah otak", "lazy", "stupid", "slow learner", "naughty", "stubborn", "ADHD", "disleksia", "dyslexia", "autisme", "autism", "berbanding rakan", "compared to classmates"],
   "gaya": { "orang": "ketiga", "nama": "pertama" }

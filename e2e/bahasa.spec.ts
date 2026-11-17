@@ -21,7 +21,7 @@ test.describe('locale en-US, kelas contoh + log', () => {
   test('kelas contoh EN dan log keluar kekal merentas muat semula', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: en['laman.contoh'] }).click();
-    await expect(page.getByRole('table')).toBeVisible();
+    await expect(page.getByRole('table')).toBeVisible({ timeout: 30_000 });
     await expect.poll(() => page.$$eval('textarea', (xs) => xs.map((x) => (x as unknown as { value: string }).value))).toContain('Reads extra storybooks every week.');
     // Log ditulis terus ke IndexedDB aplikasi (tiada permintaan awan dalam e2e ini), kemudian muat semula.
     // Teks skrip (bukan fungsi) kerana tsconfig e2e tanpa lib DOM.

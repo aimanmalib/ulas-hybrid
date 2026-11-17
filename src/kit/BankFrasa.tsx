@@ -2,6 +2,8 @@ import { useId, useState } from 'react';
 import { useI18n, type KunciTeks } from '../i18n';
 import { db } from '../kelas/db';
 import type { Kelas, Kit } from '../kelas/skema';
+import { pemerhatianConfig } from '../ulasan/configPemerhatian';
+import { kitLalai } from './config';
 import gayaKelas from '../kelas/Kelas.module.css';
 import gaya from './Kit.module.css';
 import { AlatUbah, gantiBaris, pilihBaris, type KonteksUbah } from './UbahFrasa';
@@ -145,6 +147,29 @@ export function BankFrasa({ kit, kelas }: { kit: Kit; kelas: Kelas }) {
           </details>
         );
       })}
+      <details className={gaya.band}>
+        <summary>
+          <span>{t('kit.pemerhatian')}</span>
+        </summary>
+        <p className={gayaKelas.nota}>{t('kit.pemerhatian_nota', { n: pemerhatianConfig.maks })}</p>
+        {pemerhatianConfig.kod.map(({ kod }) => (
+          <Dwi
+            band={t('kit.pemerhatian')}
+            key={kod}
+            tajuk={t(`pemerhatian.kod.${kod}` as KunciTeks)}
+            nilai={kit.pemerhatian?.[kod] ?? kitLalai.pemerhatian[kod]!}
+            simpan={(b, v) =>
+              ubahKit(kit.id, (k) => {
+                // J11: kit lama tanpa medan ini disalin dari templat dahulu supaya suntingan satu kod tidak membuang yang lain.
+                const p = { ...kitLalai.pemerhatian, ...k.pemerhatian };
+                p[kod] = { ...p[kod]!, [b]: v.trim() };
+                k.pemerhatian = p;
+              })
+            }
+            ubah={ubah}
+          />
+        ))}
+      </details>
       <h2 className={gaya.subtajuk}>{t('kit.larangan')}</h2>
       <Medan label={t('kit.larangan_nota')} fokus={() => setAktif(null)} nilai={kit.larangan} simpan={(v) => ubahKit(kit.id, (k) => void (k.larangan = baris(v)))} />
     </section>

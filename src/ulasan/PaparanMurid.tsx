@@ -81,6 +81,12 @@ export const PaparanMurid = forwardRef<HTMLElement, Prop>(function PaparanMurid(
               <dd>{murid.nota}</dd>
             </div>
           ) : null}
+          {ulasan?.pilihan.pemerhatian?.length ? (
+            <div className={gaya.penuh}>
+              <dt>{t('ulasan.pemerhatian')}</dt>
+              <dd data-ujian="pemerhatian">{ulasan.pilihan.pemerhatian.map((k) => t(`pemerhatian.kod.${k}` as KunciTeks)).join(' · ')}</dd>
+            </div>
+          ) : null}
         </dl>
         <div className={gaya.teks}>
           {!pilihan ? (

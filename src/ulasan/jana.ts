@@ -1,7 +1,8 @@
 import { terjemah, type KunciTeks } from '../i18n';
 import type { Bendera, Kelas, Kit, Murid, Pilihan, Ulasan } from '../kelas/skema';
 import { bahasaKelas, bendera, semakDraf, semakSalinan, semakTeks, type KonteksSemak, type SebabDraf } from '../pengesah';
-import { gantiNama, namaPaparan, pasangDariKit } from '../templat/pasang';
+import { appConfig } from '../config';
+import { ayatPemerhatian, gantiNama, namaPaparan, pasangDariKit } from '../templat/pasang';
 import { purataPeratus } from '../templat/pilihan';
 import { ulasanConfig } from './config';
 import type { JawapanPeranti } from './skema';
@@ -18,6 +19,8 @@ export interface InputUlasan {
   jawapan?: JawapanPeranti | null;
   /** Nano dicuba tetapi gagal (ralat, tamat masa, jawapan bukan skema). */
   perantiGagal?: boolean;
+  /** J11: Nano dicuba untuk membaca nota guru tetapi gagal (ulasan tanpa ayat pemerhatian, bendera amaran). */
+  pemerhatianGagal?: boolean;
   masa_ms: number;
   /** Putaran variasi frasa bila guru menjana semula satu murid. */
   putaran?: number;
@@ -27,6 +30,20 @@ export interface InputUlasan {
 }
 
 const sebabTeks = (s: SebabDraf[], b: 'ms' | 'en') => s.map((x) => terjemah(b, `pengesah.sebab.${x}` as KunciTeks)).join(', ');
+
+const kiraPerkataan = (s: string) => s.split(/\s+/).filter(Boolean).length;
+
+/**
+ * J11 (D64): ayat pemerhatian disambung ke draf EN Nano supaya BM dan EN membawa pemerhatian yang sama, tetapi HANYA bila jumlahnya masih
+ * dalam had panjang kelas (draf sudah memakai nota sebagai konteks; ulasan tidak dipanjangkan melebihi had untuk itu).
+ */
+function denganPemerhatian(draf: string, kit: Kit, pilihan: Pilihan, panjang: Kelas['panjang'], nama: string): string {
+  const ayat = ayatPemerhatian(kit, pilihan, 'en', panjang).map((a) => gantiNama(a, nama));
+  if (ayat.length === 0) return draf;
+  const d = draf.trim();
+  const teks = [/[.!?]$/.test(d) ? d : `${d}.`, ...ayat].join(' ');
+  return kiraPerkataan(teks) <= appConfig.panjang_ulasan[panjang].maks_perkataan ? teks : draf;
+}
 
 /**
  * Bina satu ulasan (PRD §4.5): BM sentiasa dari frasa kit (`nano_tulis_ms` false, D34), EN = draf Nano jika lulus pengesah, jika tidak
@@ -45,12 +62,14 @@ export function binaUlasan(i: InputUlasan): Ulasan {
     flag.push(...salin.bendera);
     const tolak = [...salin.tolak, ...semakDraf(i.jawapan.draf_en, pilihan.band, k)];
     if (tolak.length === 0) {
-      en = gantiNama(i.jawapan.draf_en.trim(), namaPaparan(murid.nama, kit.gaya.nama), ulasanConfig.pemegang_nama_draf);
+      const nama = namaPaparan(murid.nama, kit.gaya.nama);
+      en = denganPemerhatian(gantiNama(i.jawapan.draf_en.trim(), nama, ulasanConfig.pemegang_nama_draf), kit, pilihan, kelas.panjang, nama);
       sumber = 'ON_DEVICE';
     } else {
       flag.push(bendera('draf_ditolak', 'amaran', (b) => ({ sebab: sebabTeks(tolak, b) })));
     }
   } else if (i.perantiGagal) flag.push(bendera('peranti_gagal', 'amaran'));
+  if (i.pemerhatianGagal) flag.push(bendera('pemerhatian_gagal', 'amaran'));
   const teks = { ms: pasangDariKit(kit, pilihan, 'ms', o), en };
   for (const b of bahasaKelas(kelas.bahasa)) flag.push(...semakTeks(teks[b], b, k));
   return {

@@ -62,7 +62,7 @@ for (const bahasa of ['ms', 'en'] as const) {
     await page.goto('/');
     await page.getByRole('button', { name: ms['app.bahasa.' + bahasa as keyof typeof ms] }).click();
     await page.getByRole('button', { name: t['laman.contoh'] }).click();
-    await expect(page.getByRole('table')).toBeVisible();
+    await expect(page.getByRole('table')).toBeVisible({ timeout: 30_000 });
     const fail = new URL(`../data/contoh/${kelasCfg.contoh_ikut_bahasa[bahasa]}.json`, import.meta.url);
     const nama = (JSON.parse(readFileSync(fail, 'utf8')) as { murid: { nama: string }[] }).murid.map((m) => m.nama);
     expect(nama.length).toBeGreaterThan(0);

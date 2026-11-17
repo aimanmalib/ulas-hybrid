@@ -14,19 +14,22 @@
       "pembuka": 1,
       "kekuatan": 1,
       "langkah": 1,
-      "kehadiran": false
+      "kehadiran": false,
+      "pemerhatian": 1
     },
     "sederhana": {
       "pembuka": 1,
       "kekuatan": 2,
       "langkah": 1,
-      "kehadiran": true
+      "kehadiran": true,
+      "pemerhatian": 1
     },
     "panjang": {
       "pembuka": 2,
       "kekuatan": 2,
       "langkah": 2,
-      "kehadiran": true
+      "kehadiran": true,
+      "pemerhatian": 2
     }
   },
   "aksara_setiap_perkataan_draf": 8,

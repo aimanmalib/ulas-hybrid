@@ -52,7 +52,7 @@ test('senarai murid telefon dilipat: tidak 12,000 px; "with warnings" membuka ka
   test.skip(!isMobile, 'kad dilipat hanya di telefon; desktop = jadual penuh');
   await sediakan(page, 'tiada');
   await page.getByRole('button', { name: new RegExp(en['laman.contoh']) }).click();
-  await expect(page.getByRole('table')).toBeVisible();
+  await expect(page.getByRole('table')).toBeVisible({ timeout: 30_000 });
   const tinggi = await page.evaluate<number>('document.documentElement.scrollHeight');
   expect(tinggi, 'senarai 30 murid di iPhone 13').toBeLessThan(6000);
   // Kad dilipat: medan markah tersembunyi; Butiran membukanya.

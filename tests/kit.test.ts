@@ -77,7 +77,7 @@ describe('SkemaKit', () => {
   it('JSON Schema untuk model: tiada $schema, objek tertutup', () => {
     const s = skemaJson();
     expect(s.$schema).toBeUndefined();
-    expect(s).toMatchObject({ type: 'object', additionalProperties: false, required: ['frasa', 'larangan'] });
+    expect(s).toMatchObject({ type: 'object', additionalProperties: false, required: ['frasa', 'pemerhatian', 'larangan'] });
   });
 });
 

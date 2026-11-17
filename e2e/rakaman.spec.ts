@@ -5,6 +5,7 @@
 import { existsSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import en from '../src/i18n/en.json' with { type: 'json' };
+import app from '../config/app.json' with { type: 'json' };
 
 const FAIL = 'data/rakaman/kelas-4-amanah.json';
 
@@ -17,11 +18,13 @@ test('awan gagal + tiada Nano: main larian rakaman, label recorded, Run live ins
   test.skip(!existsSync(FAIL), 'rakaman sebenar belum ada (J3h)');
   test.setTimeout(90_000);
   let generate = 0;
+  let awanTerakhir = 0;
   await page.route('**/*', async (route) => {
     const req = route.request();
     if (new URL(req.url()).hostname === '127.0.0.1') return route.continue();
     if (/generatecontent/i.test(req.url())) {
       generate += 1;
+      awanTerakhir = Date.now();
       return route.fulfill({ status: 400, contentType: 'application/json', body: '{"error":{"code":400,"message":"e2e"}}' });
     }
     return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
@@ -29,7 +32,7 @@ test('awan gagal + tiada Nano: main larian rakaman, label recorded, Run live ins
   await page.goto('/');
   await page.getByRole('button', { name: en['app.bahasa.en'] }).click();
   await page.getByRole('button', { name: en['laman.contoh'] }).click();
-  await expect(page.getByRole('table')).toBeVisible();
+  await expect(page.getByRole('table')).toBeVisible({ timeout: 30_000 });
   await page.getByRole('link', { name: en['murid.seterusnya'] }).click();
   await page.getByRole('button', { name: en['konteks.simpan'] }).click();
   await page.getByRole('button', { name: en['konteks.tulis_kit'] }).click();
@@ -60,6 +63,8 @@ test('awan gagal + tiada Nano: main larian rakaman, label recorded, Run live ins
   if (dir) await page.screenshot({ path: `${dir}/rakaman-j3-kit-${nama}-320.png` });
   await page.getByRole('button', { name: en['rakaman.langsung'] }).click();
   await expect(page).toHaveURL(/\/kit$/);
-  // Larian langsung melalui laluan biasa: had kadar kit (config) masih terpakai sejak permintaan awan yang gagal tadi.
-  await expect(page.getByText(new RegExp('^' + en['kit.had_kadar'].split('{n}')[0]!))).toBeVisible();
+  // Larian langsung melalui laluan biasa: had kadar kit (config) masih terpakai sejak permintaan awan yang gagal tadi. Hos sibuk boleh
+  // melepasi tetingkap itu sebelum langkah ini (WebKit diukur > 30 s): mesej hanya dituntut bila masih dalam tetingkap dengan jidar 5 s.
+  if (Date.now() - awanTerakhir < (app.had_kadar_kit_saat - 5) * 1000)
+    await expect(page.getByText(new RegExp('^' + en['kit.had_kadar'].split('{n}')[0]!))).toBeVisible();
 });

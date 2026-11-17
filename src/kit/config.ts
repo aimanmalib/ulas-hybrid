@@ -97,6 +97,8 @@ export const SkemaKitLalai = z
     kekuatan: z.object({ rendah: DwiSenarai, tinggi: DwiSenarai }).strict(),
     langkah: z.object({ rendah: DwiSenarai, tinggi: DwiSenarai }).strict(),
     kehadiran: KunciKehadiran,
+    /** J11 (D64): satu ayat BM + EN setiap kod `config/pemerhatian.json` (`{nama}` = pemegang nama), dipakai bila kit awan tiada ayat itu. */
+    pemerhatian: z.record(z.string(), Dwi(Teks)),
     band_rendah: z.array(Teks),
     larangan: z.array(Teks).min(1),
     gaya: z.object({ orang: z.literal('ketiga'), nama: z.enum(['pertama', 'penuh']) }).strict(),

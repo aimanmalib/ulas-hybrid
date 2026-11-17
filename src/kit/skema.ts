@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { pemerhatianConfig } from '../ulasan/configPemerhatian';
 import { aiConfig } from './config';
 
 /**
@@ -10,6 +11,8 @@ const Senarai = z.array(Frasa).max(aiConfig.variasi.maks * 2);
 const Dwi = z.object({ ms: Senarai, en: Senarai }).strict();
 const DwiSatu = z.object({ ms: Frasa, en: Frasa }).strict();
 const Sel = z.object({ komponen: z.string().min(1), ms: Senarai, en: Senarai }).strict();
+/** J11 (D64): satu ayat BM + EN setiap kod pemerhatian (tiada data murid: kod dan huraian datang dari config). */
+const Pemerhatian = z.array(z.object({ kod: z.string().min(1), ms: Frasa, en: Frasa }).strict()).max(pemerhatianConfig.kod.length * 2);
 
 export const SkemaKit = z
   .object({
@@ -26,6 +29,8 @@ export const SkemaKit = z
           .strict(),
       )
       .min(1),
+    /** Pilihan semasa menghurai: kit yang dirakam sebelum J11 tiada medan ini (ayat templat dipakai). Wajib dalam skema yang dihantar. */
+    pemerhatian: Pemerhatian.optional(),
     larangan: z.array(z.string().min(1).max(60)).max(aiConfig.larangan_maks),
   })
   .strict();
@@ -34,7 +39,7 @@ export type KitAwan = z.infer<typeof SkemaKit>;
 
 /** JSON Schema untuk `responseJsonSchema` (awan) dan `responseConstraint` (peranti). */
 export function skemaJson(): Record<string, unknown> {
-  const skema = z.toJSONSchema(SkemaKit, { target: 'draft-7' }) as Record<string, unknown>;
+  const skema = z.toJSONSchema(SkemaKit.extend({ pemerhatian: Pemerhatian }), { target: 'draft-7' }) as Record<string, unknown>;
   delete skema.$schema;
   return skema;
 }

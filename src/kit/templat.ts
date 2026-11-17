@@ -1,6 +1,7 @@
 import { adaPerkataan } from '../kelas/sahkan';
 import type { Kelas, Kit, Sumber } from '../kelas/skema';
 import { pengesahConfig } from '../pengesah/config';
+import { pemerhatianConfig } from '../ulasan/configPemerhatian';
 import { aiConfig, kitConfig, kitLalai } from './config';
 import type { KitAwan } from './skema';
 
@@ -47,6 +48,20 @@ function pilih(awan: Dwi<string[]> | undefined, templat: Dwi<string[]>, larang: 
 }
 
 const kunci = (s: string) => s.trim().toLocaleLowerCase();
+
+/**
+ * J11 (D64): ayat setiap kod pemerhatian. Ayat awan dipakai bila kedua-dua bahasa ada dan tiada dakwaan kemajuan atau perkataan larangan
+ * (ayat ini boleh jatuh ke murid band mana-mana); jika tidak, ayat templat. `bmTemplat` (sandaran peranti J7) = templat sahaja.
+ */
+function pemerhatianKit(awan: KitAwan['pemerhatian'], larang: string[], bmTemplat: boolean): NonNullable<Kit['pemerhatian']> {
+  return Object.fromEntries(
+    pemerhatianConfig.kod.map(({ kod }) => {
+      const a = bmTemplat ? undefined : awan?.find((p) => p.kod === kod);
+      const sah = a && a.ms.trim() && a.en.trim() && !kenaLarang(a.ms, larang) && !kenaLarang(a.en, larang);
+      return [kod, sah ? { ms: a.ms.trim(), en: a.en.trim() } : kitLalai.pemerhatian[kod]!];
+    }),
+  );
+}
 
 /** Sel awan untuk satu komponen: padanan kod tepat didahulukan, kemudian kod atau nama tanpa kira huruf/ruang (model menulis nama, D47). */
 function cariSel<S extends { komponen: string }>(sel: S[] | undefined, k: { kod: string; nama: string }): S | undefined {
@@ -95,6 +110,7 @@ export function binaKit(
     dicipta: Date.now(),
     band: kitConfig.band.map(({ kod, label_ms, label_en, julat }) => ({ kod, label_ms, label_en, julat })),
     frasa,
+    pemerhatian: pemerhatianKit(awan?.pemerhatian, [...pengesahConfig.frasa_kemajuan, ...larangan], bmTemplat),
     larangan,
     gaya: kitLalai.gaya,
   };

@@ -1,6 +1,6 @@
 import { corakConfig } from '../config';
 import type { Kelas, Kit, Pilihan } from '../kelas/skema';
-import { kitConfig } from '../kit/config';
+import { kitConfig, kitLalai } from '../kit/config';
 import { ulasanConfig, type UlasanConfig } from '../ulasan/config';
 
 type Bahasa = 'ms' | 'en';
@@ -41,6 +41,17 @@ const sambung = (ayat: string[]) =>
 export const gantiNama = (teks: string, nama: string, pemegang = kitConfig.pemegang_nama) => teks.split(pemegang).join(nama);
 
 /**
+ * J11 (D64): ayat pemerhatian untuk kod yang Nano baca dari nota guru (≤ `susunan[panjang].pemerhatian`). Ayat kit (awan) didahulukan;
+ * kit lama tanpa medan itu = ayat templat. Nama BELUM disuntik (pemanggil menggantikan pemegang).
+ */
+export function ayatPemerhatian(kit: Pick<Kit, 'pemerhatian'>, pilihan: Pick<Pilihan, 'pemerhatian'>, bahasa: Bahasa, panjang: Kelas['panjang'], cfg: UlasanConfig = ulasanConfig): string[] {
+  return (pilihan.pemerhatian ?? [])
+    .slice(0, cfg.susunan[panjang].pemerhatian)
+    .map((k) => (kit.pemerhatian?.[k] ?? kitLalai.pemerhatian[k])?.[bahasa] ?? '')
+    .filter(Boolean);
+}
+
+/**
  * Pemasang teks (PRD §4.5): ayat dari bank frasa kit mengikut pilihan, bilangan ayat ikut `susunan[panjang]`, nama disuntik di peranti.
  * `benih` = id murid (+ putaran bila guru menjana semula) supaya murid sekelas tidak menerima ayat yang sama.
  */
@@ -61,6 +72,7 @@ export function pasangDariKit(
     const senarai = f.kekuatan[k]?.[bahasa] ?? [];
     if (senarai.length > 0) ayat.push(senarai[(mulaKekuatan + i) % senarai.length]!);
   });
+  ayat.push(...ayatPemerhatian(kit, pilihan, bahasa, o.panjang, cfg));
   ayat.push(...ambil(f.langkah[pilihan.langkah]?.[bahasa] ?? [], `${o.benih}|langkah`, s.langkah));
   if (s.kehadiran && pilihan.kehadiran) ayat.push(f.kehadiran[pilihan.kehadiran][bahasa]);
   return gantiNama(sambung(ayat), namaPaparan(o.nama, kit.gaya.nama));

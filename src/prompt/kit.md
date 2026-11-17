@@ -18,8 +18,14 @@ Return JSON only, matching the response schema:
   - "langkah": one entry per component ("komponen" = the component code "kod"), each with {{VARIASI_MIN}} to {{VARIASI_MAKS}} concrete next steps in "ms" AND "en"
     that a parent or student can act on (what to practise, how often, with what).
   - "kehadiran": one sentence each in "ms" AND "en" for good ("baik"), moderate ("sederhana") and low ("rendah") attendance.
+- "pemerhatian": one entry for EVERY observation code below; "kod" is the code exactly as listed, with ONE sentence in "ms" AND "en"
+  (at most 15 words) that the teacher can add to a comment when their own note says this about a student. Include the placeholder
+  {{NAMA}}. Positive or constructive: a need is written as encouragement or a next step, never as a label. Not tied to a band or a component.
 - "larangan": words and phrases a comment for this class must never contain: negative labels, medical or learning diagnoses,
   comparisons between students. Include both languages.
+
+Observation codes (a general list from the app settings; it says nothing about any student in this class):
+{{PEMERHATIAN}}
 
 Rules:
 - Third person. Warm, specific and honest; match the requested tone ("nada") and language ("bahasa") of the class context.

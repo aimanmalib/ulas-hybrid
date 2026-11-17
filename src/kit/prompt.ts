@@ -1,4 +1,5 @@
 import templat from '../prompt/kit.md?raw';
+import { pemerhatianConfig } from '../ulasan/configPemerhatian';
 import { aiConfig, kitConfig } from './config';
 
 /** Templat mentah (J3: cap jari versi prompt dalam rakaman). */
@@ -16,6 +17,7 @@ export function binaPrompt(jsonKelas: string): string {
     VARIASI_MIN: String(aiConfig.variasi.min),
     VARIASI_MAKS: String(aiConfig.variasi.maks),
     NAMA: kitConfig.pemegang_nama,
+    PEMERHATIAN: pemerhatianConfig.kod.map((k) => `- ${k.kod}: the student ${k.huraian_en}`).join('\n'),
   };
   return templat.replace(/\{\{(\w+)\}\}/g, (asal, k: string) => nilai[k] ?? asal);
 }

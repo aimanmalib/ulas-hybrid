@@ -7,6 +7,8 @@ const Susunan = z
     kekuatan: z.number().int().min(0),
     langkah: z.number().int().min(1),
     kehadiran: z.boolean(),
+    /** J11 (D64): bilangan maks ayat pemerhatian (dari nota guru) setiap ulasan. */
+    pemerhatian: z.number().int().min(0),
   })
   .strict();
 

@@ -45,7 +45,7 @@ async function pasang(page: Page, badan: string[]) {
   await page.goto('/');
   await page.getByRole('button', { name: en['app.bahasa.en'] }).click();
   await page.getByRole('button', { name: en['laman.contoh'] }).click();
-  await expect(page.getByRole('table')).toBeVisible();
+  await expect(page.getByRole('table')).toBeVisible({ timeout: 30_000 });
   await page.getByRole('link', { name: en['murid.seterusnya'] }).click();
   await page.getByRole('button', { name: en['konteks.simpan'] }).click();
   await page.getByRole('button', { name: en['konteks.tulis_kit'] }).click();

@@ -65,6 +65,8 @@ export interface Kit {
       kehadiran: { baik: Dwi<string>; sederhana: Dwi<string>; rendah: Dwi<string> };
     }
   >;
+  /** J11 (D64): ayat setiap kod pemerhatian. Tiada (kit lama dalam IndexedDB) = ayat templat `kitLalai.pemerhatian`. */
+  pemerhatian?: Record<string, Dwi<string>>;
   larangan: string[];
   gaya: { orang: 'ketiga'; nama: 'pertama' | 'penuh' };
   /** J3: kit dimain semula dari rakaman (`data/rakaman/`), bukan ditulis sekarang. `prompt_sama` = prompt semasa sama dengan prompt rakaman. */
@@ -79,6 +81,8 @@ export interface Pilihan {
   kekuatan: string[];
   langkah: string;
   kehadiran: KategoriKehadiran | null;
+  /** J11 (D64): kod pemerhatian yang Gemini Nano baca dari nota guru di peranti (tiada = tiada ayat pemerhatian). */
+  pemerhatian?: string[];
 }
 
 /** Bendera pengesah: `tahap` ditambah pada bentuk PRD §4.2 supaya amaran (kuning) dan ralat dibezakan (D40). */
