@@ -18,11 +18,11 @@ Device runs: real Google Chrome in a container on a 4-core CPU host with no GPU,
 | Base model installed in the Chrome profile (component manifest) | [`v3Nano` 2025.08.14.1358 (component 2025.8.21.1028)](bukti/j9/peranti-lalai/model-manifest.json) |
 | Model availability at start | [`available`](bukti/j9/peranti-lalai/ringkasan.json) |
 | Students in the class | [30](bukti/j9/peranti-lalai/ringkasan.json) |
-| Drafts written on device / errors | [30 / 0](bukti/j9/peranti-lalai/draf.jsonl) |
+| Drafts written on device / errors | [30](bukti/j9/peranti-lalai/draf.jsonl) / [0](bukti/j9/peranti-lalai/ringkasan.json) |
 | Drafts that pass the current validator | [25 of 30](bukti/j9/peranti-lalai/pengesah.json) |
 | Seconds per draft, median / max | [26.0 / 33.3](bukti/j9/peranti-lalai/draf.jsonl) |
 | Seconds for all 30 drafts (sum) | [791](bukti/j9/peranti-lalai/draf.jsonl) |
-| Device kit fallback (J7): bands done / bands, seconds, limit | [2 / 6, 90.0 s (stopped: time limit reached), 90 s](bukti/j9/peranti-lalai/kit-peranti.json) |
+| Device kit fallback (J7): bands done / bands, seconds, limit | [2 / 6, 90.0 s (stopped: time limit reached)](bukti/j9/peranti-lalai/kit-peranti.json), [90 s](bukti/j9/peranti-lalai/ringkasan.json) |
 | Page requests (http) / hosts | [67 / localhost:8124](bukti/j9/peranti-lalai/rangkaian.json) |
 | Canary values found in any request | [0 of 6](bukti/j9/peranti-lalai/ringkasan.json) |
 
@@ -37,11 +37,11 @@ Device runs: real Google Chrome in a container on a 4-core CPU host with no GPU,
 | Base model installed in the Chrome profile (component manifest) | [`v3Nano` 2025.08.14.1358 (component 2025.8.21.1028)](bukti/j9/peranti-gemma4/model-manifest.json) |
 | Model availability at start | [`available`](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Students in the class | [30](bukti/j9/peranti-gemma4/ringkasan.json) |
-| Drafts written on device / errors | [30 / 0](bukti/j9/peranti-gemma4/draf.jsonl) |
+| Drafts written on device / errors | [30](bukti/j9/peranti-gemma4/draf.jsonl) / [0](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Drafts that pass the current validator | [29 of 30](bukti/j9/peranti-gemma4/pengesah.json) |
 | Seconds per draft, median / max | [23.8 / 30.5](bukti/j9/peranti-gemma4/draf.jsonl) |
 | Seconds for all 30 drafts (sum) | [728](bukti/j9/peranti-gemma4/draf.jsonl) |
-| Device kit fallback (J7): bands done / bands, seconds, limit | [0 / 6, 90.0 s (stopped: time limit reached), 90 s](bukti/j9/peranti-gemma4/kit-peranti.json) |
+| Device kit fallback (J7): bands done / bands, seconds, limit | [0 / 6, 90.0 s (stopped: time limit reached)](bukti/j9/peranti-gemma4/kit-peranti.json), [90 s](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Page requests (http) / hosts | [67 / localhost:8124](bukti/j9/peranti-gemma4/rangkaian.json) |
 | Canary values found in any request | [0 of 6](bukti/j9/peranti-gemma4/ringkasan.json) |
 

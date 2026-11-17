@@ -3,6 +3,7 @@
 // per student of a sample class (resumable from a jsonl file). The page is e2e/nano/rakam.html served by the Vite dev server (mode e2e).
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { namaModelDari } from '../../scripts/tulis-ukuran.ts';
 import { createServer } from 'vite';
 import { log, tidur, type bukaChrome } from './chrome.ts';
 
@@ -83,7 +84,7 @@ export function sesiNano(c: Chrome, o: { port: number; bahasa: string[]; hadDraf
     await c.buka('chrome://on-device-internals', 4000);
     const dalaman = await c.nilai<string>(`(() => { const t = []; const jalan = (n) => { if (n.shadowRoot) jalan(n.shadowRoot); for (const c of n.children ?? []) jalan(c); if (!n.children?.length && n.textContent) t.push(n.textContent.trim()); }; jalan(document.body); return t.filter(Boolean).join('\\n'); })()`).catch((e) => `ralat ${e}`);
     tulis(join(keluar, 'on-device-internals.txt'), dalaman);
-    return { dalaman, model: (/Gemma[\w .-]*\d[\w.-]*|Gemini Nano[\w .-]*/i.exec(dalaman)?.[0] ?? 'not exposed').trim() };
+    return { dalaman, model: namaModelDari(dalaman) };
   }
 
   /** Real Chrome command line (proof that a Local State flag was applied: --enable-features=...). */

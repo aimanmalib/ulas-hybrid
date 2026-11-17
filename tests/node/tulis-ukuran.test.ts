@@ -4,14 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { bacaInput, janaUkuran, median, type Input, type Peranti } from '../../scripts/tulis-ukuran.ts';
+import { bacaInput, janaUkuran, median, namaModelDari, type Input, type Peranti } from '../../scripts/tulis-ukuran.ts';
 
-const ringkasan = (o: Partial<Peranti['ringkasan']> = {}, draf_ms = [30000, 10000, 20000]): Peranti => ({ draf_ms, pengesah: { murid: 3, lulus: 2, ditolak: 1 }, ringkasan: {
-  chrome: 'Chrome/1.2.3', model: 'not exposed', model_dipasang: [{ komponen: '2025.1.1', asas: 'v3Nano', versi_asas: '2025.01.01' }], baris_arahan: '--enable-features=AIApiFoundationalModel:model_version/v4,X', status_awal: 'available',
-  status_akhir: 'available', muat_turun_s: null, murid: 3, draf: 3, ralat: [], masa_draf_s: [30, 10, 20],
-  pengesah: { murid: 3, lulus: 2, ditolak: 1 }, kit_peranti: { siap: 2, jumlah: 3, henti: 'tamat', masa_s: 90.2, had_s: 90 },
+const ringkasan = (o: Partial<Peranti> = {}, draf_ms = [30000, 10000, 20000]): Peranti => ({ draf_ms, pengesah: { murid: 3, lulus: 2, ditolak: 1 },
+  ringkasan: { chrome: 'Chrome/1.2.3', baris_arahan: '--enable-features=AIApiFoundationalModel:model_version/v4,X', status_awal: 'available',
+    status_akhir: 'available', murid: 3, ralat: [], kit_peranti: { had_s: 90 }, kanari_diuji: 6, kanari_jumpa: [] },
+  kit: { siap: 2, jumlah: 3, henti: 'tamat', masa_ms: 90200 },
   templat: [{ murid: 3, masa_ms: 400 }, { murid: 3, masa_ms: 200 }, { murid: 3, masa_ms: 300 }],
-  permintaan_http: 5, hos: ['localhost:8124'], kanari_diuji: 6, kanari_jumpa: [], tamat: 'x', ...o } });
+  http: 5, hos: ['localhost:8124'], model: 'not exposed', dipasang: [{ komponen: '2025.1.1', asas: 'v3Nano', versi_asas: '2025.01.01' }], muat_turun_s: null, ...o });
 const asas = (o: Partial<Input> = {}): Input => ({
   bendera: [{ label: 'lalai', chrome: [], nama: 'Default' }, { label: 'gemma4', chrome: ['gemma4-for-built-in-ai@1'], nama: 'Gemma' }],
   peranti: { lalai: ringkasan(), gemma4: null },
@@ -39,7 +39,7 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     expect(t).not.toMatch(/TBD/);
     expect(t).not.toContain('same installed base model'); // only one flag set has files
     expect(janaUkuran(asas({ peranti: { lalai: ringkasan(), gemma4: ringkasan() } }))).toContain('same installed base model');
-    const lain = ringkasan({ model_dipasang: [{ komponen: '2026.1.1', asas: 'v4', versi_asas: '2026.01.01' }] });
+    const lain = ringkasan({ dipasang: [{ komponen: '2026.1.1', asas: 'v4', versi_asas: '2026.01.01' }] });
     expect(janaUkuran(asas({ peranti: { lalai: ringkasan(), gemma4: lain } }))).not.toContain('same installed base model');
   });
 
@@ -63,10 +63,58 @@ describe('MEASUREMENTS.md generator (J9)', () => {
       const fd = join(tmp, 'docs/bukti/j9/peranti-lalai/draf.jsonl');
       const baris = readFileSync(fd, 'utf8').split('\n').filter((x) => x.trim());
       writeFileSync(fd, baris.slice(1).join('\n'));
-      expect(janaUkuran(bacaInput(tmp))).toContain(`[${baris.length - 1} / `);
+      expect(janaUkuran(bacaInput(tmp))).toContain(`[${baris.length - 1}](bukti/j9/peranti-lalai/draf.jsonl) / `);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
+  });
+
+  it('every number in a device table changes when the one file its cell links to changes (per-link drift)', () => {
+    const akar = join(import.meta.dirname, '..', '..');
+    const label = (JSON.parse(readFileSync(join(akar, 'config/ukuran.json'), 'utf8')) as { bendera: { label: string }[] }).bendera
+      .map((b) => b.label).filter((l) => existsSync(join(akar, `docs/bukti/j9/peranti-${l}/draf.jsonl`)));
+    expect(label.length).toBeGreaterThan(0);
+    // Distorts every value of one file: numbers x3+7, strings prefixed (an http URL stops being http, the command line gains another
+    // model feature), an empty list gains one item, a jsonl file loses its first line, plain text = another model name.
+    const ubah = (v: unknown): unknown => (typeof v === 'number' ? v * 3 + 7 : typeof v === 'string' ? `AIApiFoundationalModelZ X${v}` : Array.isArray(v) ? (v.length ? v.map(ubah) : ['Z'])
+      : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ubah(x)])) : v);
+    const rosak = (f: string, t: string) => (f.endsWith('.jsonl') ? t.split('\n').filter((x) => x.trim()).slice(1).map((x) => JSON.stringify(ubah(JSON.parse(x)))).join('\n')
+      : f.endsWith('.json') ? JSON.stringify(ubah(JSON.parse(t))) : 'Gemini Nano Z9');
+    // Cells (table cell or template sentence) per linked file: the text of each link [..](bukti/<d>/<file>) in the section of this flag set.
+    const sel = (t: string, d: string, f: string) => [...t.matchAll(new RegExp(`\\[([^\\]]*)\\]\\(bukti/${d}/${f.replace('.', '\\.')}\\)`, 'g'))].map((m) => m[1]);
+    const tmp = mkdtempSync(join(tmpdir(), 'ukur-'));
+    try {
+      cpSync(join(akar, 'config/ukuran.json'), join(tmp, 'config/ukuran.json'));
+      cpSync(join(akar, 'docs/bukti/j9'), join(tmp, 'docs/bukti/j9'), { recursive: true });
+      for (const d of label.map((l) => `j9/peranti-${l}`)) {
+      const asal = janaUkuran(bacaInput(tmp));
+      const fail = [...new Set([...asal.matchAll(new RegExp(`\\]\\(bukti/${d}/([^)]+)\\)`, 'g'))].map((m) => m[1]))];
+      // The template sentence is written once, from the first measured flag set.
+      for (const f of ['templat.json', 'kit-peranti.json', 'rangkaian.json', 'draf.jsonl', 'on-device-internals.txt', 'model-manifest.json', 'pengesah.json']
+        .filter((x) => d === `j9/peranti-${label[0]}` || x !== 'templat.json')) {
+        expect(fail, f).toContain(f);
+      }
+      for (const f of fail) {
+        const laluan = join(tmp, `docs/bukti/${d}/${f}`);
+        const simpan = readFileSync(laluan, 'utf8');
+        writeFileSync(laluan, rosak(f, simpan));
+        const baru = janaUkuran(bacaInput(tmp));
+        const [s0, s1] = [sel(asal, d, f), sel(baru, d, f)];
+        expect(s0.length, f).toBeGreaterThan(0);
+        // Every cell linked to this file changed; no cell linked to another file changed.
+        s0.forEach((x, k) => expect(s1[k], `${f}: ${x}`).not.toBe(x));
+        for (const g of fail.filter((x) => x !== f)) expect(sel(baru, d, g), `${f} -> ${g}`).toEqual(sel(asal, d, g));
+        writeFileSync(laluan, simpan);
+      }
+      }
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it('model name parser matches the raw page text and says "not exposed" otherwise', () => {
+    expect(namaModelDari('Internal debugging pages are currently disabled.')).toBe('not exposed');
+    expect(namaModelDari('Base model\nGemini Nano v3 \nx')).toBe('Gemini Nano v3');
   });
 
   it('every evidence link in MEASUREMENTS.md points to a file that git keeps (not ignored)', () => {
