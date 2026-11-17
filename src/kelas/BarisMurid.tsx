@@ -26,6 +26,8 @@ const dariMurid = (m: Murid): Draf => ({
 export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Murid; komponen: Komponen[]; isu: Isu[] }) {
   const { t } = useI18n();
   const [draf, setDraf] = useState<Draf>(() => dariMurid(murid));
+  // J8: kad telefon dilipat (nama + ringkasan) supaya 30 murid tidak setinggi 12,000 px; desktop sentiasa penuh (CSS).
+  const [buka, setBuka] = useState(false);
   const nota = useRef<HTMLTextAreaElement>(null);
   useLayoutEffect(() => besarIkutKandungan(nota.current), [draf.nota]);
   // Data tersimpan berubah (import, muat semula) = draf ikut; kueri langsung yang memulangkan nilai sama tidak menyentuh draf.
@@ -71,7 +73,7 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
 
   // Satu tbody setiap murid: baris medan + baris semakan selebar jadual (sentiasa kelihatan tanpa tatal; kad di telefon).
   return (
-    <tbody id={idBaris(murid.id)} className={gaya.murid} data-isu={tahap}>
+    <tbody id={idBaris(murid.id)} className={gaya.murid} data-isu={tahap} data-buka={buka || undefined}>
       <tr>
         <td className={gaya.no} data-label={t('murid.lajur.no')}>
           {no}
@@ -88,8 +90,21 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
             onBlur={simpan}
           />
         </td>
+        <td className={gaya.selButiran}>
+          <span className={gaya.ringkas}>{ringkasMurid(t, komponen, draf)}</span>
+          <button
+            type="button"
+            className={gaya.butangTeks}
+            aria-expanded={buka}
+            aria-label={t('murid.butiran_label', { no })}
+            data-butiran
+            onClick={() => setBuka(!buka)}
+          >
+            {t('murid.butiran')}
+          </button>
+        </td>
         {komponen.map((k) => (
-          <td key={k.kod} data-label={k.nama} data-julat={julat(k)}>
+          <td key={k.kod} className={gaya.lipat} data-label={k.nama} data-julat={julat(k)}>
             <input
               className={gaya.medanNombor}
               inputMode="decimal"
@@ -102,7 +117,7 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
             />
           </td>
         ))}
-        <td data-label={t('murid.lajur.kehadiran')}>
+        <td className={gaya.lipat} data-label={t('murid.lajur.kehadiran')}>
           <input
             className={gaya.medanKehadiran}
             value={draf.kehadiran}
@@ -113,7 +128,7 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
             onBlur={simpan}
           />
         </td>
-        <td className={gaya.selNota} data-label={t('murid.lajur.nota')}>
+        <td className={`${gaya.selNota} ${gaya.lipat}`} data-label={t('murid.lajur.nota')}>
           <textarea
             ref={nota}
             className={gaya.medanNota}
@@ -127,7 +142,7 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
             onBlur={simpan}
           />
         </td>
-        <td className={gaya.selBuang}>
+        <td className={`${gaya.selBuang} ${gaya.lipat}`}>
           <button type="button" className={gaya.butangTeks} aria-label={t('murid.buang_label', { no })} onClick={() => void buangMurid(murid.id)}>
             {t('murid.buang')}
           </button>
@@ -153,6 +168,14 @@ export function BarisMurid({ no, murid, komponen, isu }: { no: number; murid: Mu
       )}
     </tbody>
   );
+}
+
+/** Ringkasan satu baris kad telefon yang dilipat: markah, kehadiran, ada nota. */
+function ringkasMurid(t: ReturnType<typeof useI18n>['t'], komponen: Komponen[], d: Draf): string {
+  const bahagian = komponen.filter((k) => (d.markah[k.kod] ?? '').trim() !== '').map((k) => `${k.nama} ${d.markah[k.kod]!.trim()}`);
+  if (d.kehadiran.trim()) bahagian.push(t('murid.ringkas_kehadiran', { nilai: d.kehadiran.trim() }));
+  if (d.nota.trim()) bahagian.push(t('murid.ringkas_nota'));
+  return bahagian.length ? bahagian.join(', ') : t('murid.ringkas_kosong');
 }
 
 export const idBaris = (id: string) => `murid-${id}`;

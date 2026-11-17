@@ -424,7 +424,53 @@ textarea[data-isu='amaran']:focus-visible {
 
 /* Telefon: setiap murid = kad bertindan (Nama, markah, kehadiran, nota, semakan); tiada tatal mendatar.
    40rem = titik putus reka (media query tidak menerima var()). */
+/* J8: ringkasan + butang Butiran hanya untuk kad telefon. */
+.selButiran {
+  display: none;
+}
+
 @media (max-width: 40rem) {
+  .murid .selButiran {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ruang-3);
+  }
+
+  .ringkas {
+    min-width: 0;
+    font-size: var(--saiz-kecil);
+    color: var(--warna-teks-lembut);
+  }
+
+  .murid:not([data-buka]) .lipat {
+    display: none;
+  }
+
+  /* Dilipat: nombor + nama sebaris, ringkasan + Butiran di bawah; Buang hanya dalam butiran. */
+  .murid:not([data-buka]) tr {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .murid:not([data-buka]) td.no {
+    grid-column: 1;
+  }
+
+  .murid:not([data-buka]) td.no::before {
+    content: none;
+  }
+
+  .murid:not([data-buka]) td.selNama {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .murid:not([data-buka]) td.selNama::before {
+    content: none;
+  }
+
   .bungkusJadual {
     border: 0;
     background: transparent;

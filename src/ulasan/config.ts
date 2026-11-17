@@ -33,6 +33,8 @@ export const SkemaUlasanConfig = z
     had_masa_peranti_s: z.number().int().positive(),
     /** Teks butang "Sediakan model, kira-kira N minit" (PRD §4.7; D34 diukur 80 s di hos, rangkaian rumah lebih perlahan). */
     anggaran_minit_muat_turun: z.number().int().positive(),
+    /** J8: bendera Chrome untuk Gemini Nano 4 (nama boleh berubah ikut versi Chrome; teks arahan dalam fail bahasa). */
+    bendera_chrome: z.object({ url: z.string().startsWith('chrome://'), nama: z.string().min(1) }).strict(),
   })
   .strict();
 

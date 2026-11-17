@@ -33,5 +33,9 @@
   "anggaran_saat_peranti": 20,
   "anggaran_saat_templat": 0.05,
   "had_masa_peranti_s": 120,
-  "anggaran_minit_muat_turun": 5
+  "anggaran_minit_muat_turun": 5,
+  "bendera_chrome": {
+    "url": "chrome://flags",
+    "nama": "Gemma 4 for Built-in AI"
+  }
 }

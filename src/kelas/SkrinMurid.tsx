@@ -130,9 +130,17 @@ export function SkrinMurid({ id }: { id: string }) {
 function lompat(id: string) {
   const baris = document.getElementById(idBaris(id));
   if (!baris) return;
-  const medan = baris.querySelector<HTMLElement>('[data-isu="ralat"]') ??
-    baris.querySelector<HTMLElement>('[data-isu="amaran"]') ??
-    baris.querySelector<HTMLElement>('input');
-  baris.scrollIntoView({ block: 'center' });
-  medan?.focus({ preventScroll: true });
+  // Kad telefon yang dilipat dibuka dahulu (J8): medan berisu mesti kelihatan sebelum menerima fokus.
+  const butiran = baris.querySelector<HTMLButtonElement>('[data-butiran]');
+  const lipat = !baris.hasAttribute('data-buka') && butiran !== null && butiran.getClientRects().length > 0;
+  if (lipat) butiran.click();
+  const fokus = () => {
+    const medan = baris.querySelector<HTMLElement>('[data-isu="ralat"]') ??
+      baris.querySelector<HTMLElement>('[data-isu="amaran"]') ??
+      baris.querySelector<HTMLElement>('input');
+    baris.scrollIntoView({ block: 'center' });
+    medan?.focus({ preventScroll: true });
+  };
+  if (lipat) requestAnimationFrame(fokus);
+  else fokus();
 }

@@ -1,0 +1,329 @@
+/* Laman utama (J8, docs/RUPA.md). Warna melalui token sahaja; satu detik gerak (panah data), dihormati prefers-reduced-motion. */
+.laman {
+  display: grid;
+  gap: var(--ruang-8);
+  padding-block: var(--ruang-4) var(--ruang-8);
+}
+
+.wira {
+  display: grid;
+  gap: var(--ruang-6);
+  max-width: 46rem;
+}
+
+.janji {
+  margin: 0;
+  font-size: var(--saiz-janji);
+  line-height: 1.18;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+.tindakan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-3);
+}
+
+.cta,
+.ctaKedua {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: 3rem;
+  max-width: 100%;
+  padding: var(--ruang-2) var(--ruang-6);
+  border-radius: var(--jejari);
+  border: 1px solid var(--warna-utama);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--tempoh-pantas) ease-out;
+}
+
+.cta {
+  background: var(--warna-utama);
+  color: var(--warna-utama-teks);
+}
+
+.cta:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--warna-utama) 88%, var(--warna-teks));
+}
+
+.ctaBilangan {
+  font-weight: 400;
+  white-space: pre;
+}
+
+.ctaKedua {
+  background: transparent;
+  color: var(--warna-utama);
+}
+
+.ctaKedua:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--warna-utama) 8%, transparent);
+}
+
+.cta:disabled,
+.ctaKedua:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.ralat {
+  margin: 0;
+  color: var(--warna-ralat);
+}
+
+/* Status Nano: titik warna ikut maksud status (peranti = sedia, templat = tiada), teks sentiasa menyatakan keadaan. */
+.status {
+  --warna-status: var(--warna-teks-lembut);
+  display: grid;
+  gap: var(--ruang-1);
+  padding-left: var(--ruang-4);
+  border-left: 3px solid var(--warna-status);
+}
+
+.status[data-keadaan='available'] {
+  --warna-status: var(--warna-peranti);
+}
+
+.status[data-keadaan='downloadable'],
+.status[data-keadaan='downloading'] {
+  --warna-status: var(--warna-awan);
+}
+
+.status[data-keadaan='tiada'] {
+  --warna-status: var(--warna-templat);
+}
+
+.statusBaris {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ruang-1) var(--ruang-2);
+  margin: 0;
+}
+
+.titik {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--warna-status);
+  flex: none;
+  align-self: center;
+}
+
+.statusLabel {
+  color: var(--warna-teks-lembut);
+}
+
+.statusNilai {
+  font-weight: 600;
+}
+
+.statusNota {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--warna-teks-lembut);
+}
+
+.butangPautan {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--warna-utama);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pautanKecil {
+  justify-self: start;
+  font-size: var(--saiz-kecil);
+  color: var(--warna-utama);
+}
+
+/* Rajah aliran data: komputer ini (tegas, sempadan peranti) → awan (garis putus, jauh). */
+.rajah {
+  margin: 0;
+  display: grid;
+  gap: var(--ruang-4);
+}
+
+.rajahTajuk {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.rajahGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(13rem, auto) minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--ruang-4);
+}
+
+.lajurKomputer,
+.lajurAwan {
+  min-width: 0;
+  padding: var(--ruang-4) var(--ruang-6) var(--ruang-6);
+  border-radius: calc(var(--jejari) * 2);
+}
+
+.lajurKomputer {
+  background: color-mix(in srgb, var(--warna-peranti) 7%, var(--warna-permukaan));
+  border: 2px solid var(--warna-peranti);
+}
+
+.lajurAwan {
+  background: var(--warna-permukaan);
+  border: 2px dashed var(--warna-awan);
+}
+
+.lajurKomputer h3,
+.lajurAwan h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.lajurKomputer h3 {
+  color: var(--warna-peranti);
+}
+
+.lajurAwan h3 {
+  color: var(--warna-awan);
+}
+
+.alat {
+  margin: 0 0 var(--ruang-3);
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+}
+
+.lajurKomputer ul,
+.lajurAwan ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: var(--ruang-1);
+}
+
+.panah {
+  display: grid;
+  justify-items: center;
+  gap: var(--ruang-2);
+  align-content: center;
+  color: var(--warna-awan);
+  min-width: 0;
+}
+
+.labelPanah {
+  margin: 0;
+  padding: var(--ruang-1) var(--ruang-3);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: var(--warna-permukaan);
+  font-size: var(--saiz-kecil);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--warna-teks);
+}
+
+.panahMendatar {
+  width: 100%;
+  max-width: 10rem;
+  height: 1.5rem;
+}
+
+.panahMenegak {
+  display: none;
+  width: 1.5rem;
+  height: 4.5rem;
+}
+
+.garisPanah {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  animation: alir 1.2s linear 3;
+}
+
+@keyframes alir {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garisPanah {
+    animation: none;
+  }
+}
+
+/* Privasi ringkas: tenang, satu lajur bacaan. */
+.privasi {
+  max-width: 60ch;
+}
+
+.privasi h2 {
+  margin: 0 0 var(--ruang-2);
+  font-size: 1.125rem;
+}
+
+.privasi ul {
+  margin: 0 0 var(--ruang-3);
+  padding-left: 1.1rem;
+}
+
+.pautanPrivasi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2) var(--ruang-6);
+  margin: 0;
+}
+
+.pautanPrivasi a {
+  color: var(--warna-utama);
+}
+
+@media (max-width: 48rem) {
+  .rajahGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ruang-2);
+  }
+
+  .panahMendatar {
+    display: none;
+  }
+
+  .panahMenegak {
+    display: block;
+  }
+
+  .panah {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .labelPanah {
+    order: 2;
+    white-space: normal;
+  }
+
+  .janji {
+    font-size: var(--saiz-janji-telefon);
+  }
+
+  .cta,
+  .ctaKedua {
+    width: 100%;
+  }
+}

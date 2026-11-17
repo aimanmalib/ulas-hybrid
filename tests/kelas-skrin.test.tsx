@@ -28,7 +28,7 @@ afterEach(cleanup);
 describe('skrin murid', () => {
   it('Muat kelas contoh: ke /kelas/:id/murid, jadual penuh, amaran kanari dipapar', async () => {
     lukis();
-    fireEvent.click(screen.getByRole('button', { name: ms['laman.contoh'] }));
+    fireEvent.click(screen.getByRole('button', { name: new RegExp('^' + ms['laman.contoh']) }));
     const jadual = await screen.findByRole('table', {}, { timeout: 5000 });
     const kelas = await db.kelas.toArray();
     expect(kelas).toHaveLength(1);
@@ -121,7 +121,7 @@ describe('skrin murid', () => {
 describe('skrin konteks', () => {
   it('nilai dari kelas, ubah nada dan topik, simpan ke IndexedDB', async () => {
     lukis();
-    fireEvent.click(screen.getByRole('button', { name: ms['laman.contoh'] }));
+    fireEvent.click(screen.getByRole('button', { name: new RegExp('^' + ms['laman.contoh']) }));
     await screen.findByRole('table', {}, { timeout: 5000 });
     fireEvent.click(screen.getByRole('link', { name: ms['murid.seterusnya'] }));
     const topik = await screen.findByLabelText(ms['konteks.topik']);

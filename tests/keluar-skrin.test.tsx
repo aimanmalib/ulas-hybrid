@@ -27,7 +27,7 @@ afterEach(cleanup);
 
 async function keKonteks() {
   lukis();
-  fireEvent.click(screen.getByRole('button', { name: ms['laman.contoh'] }));
+  fireEvent.click(screen.getByRole('button', { name: new RegExp('^' + ms['laman.contoh']) }));
   await screen.findByRole('table', {}, { timeout: 5000 });
   fireEvent.click(screen.getByRole('link', { name: ms['murid.seterusnya'] }));
   return screen.findByLabelText(ms['konteks.topik']);

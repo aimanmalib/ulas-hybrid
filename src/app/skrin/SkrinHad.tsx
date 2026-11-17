@@ -3,7 +3,7 @@ import mentah from '../../../config/had.json';
 import { kamus, useI18n, type KunciTeks } from '../../i18n';
 import { useStatusModel } from '../../model/status';
 import { ulasanConfig } from '../../ulasan/config';
-import { teksModel } from '../../ulasan/SkrinUlasan';
+import { teksBendera, teksModel } from '../../ulasan/SkrinUlasan';
 import { binaLaluan } from '../laluan';
 import { Pautan } from '../navigasi';
 import gaya from './Skrin.module.css';
@@ -35,7 +35,7 @@ export function SkrinHad() {
         <section key={id} className={gaya.bahagianHad} aria-labelledby={`had-${id}`}>
           <h2 id={`had-${id}`}>{t(`had.${id}.tajuk` as KunciTeks)}</h2>
           {perenggan(id).map((k) => (
-            <p key={k}>{t(k)}</p>
+            <p key={k}>{t(k, teksBendera())}</p>
           ))}
         </section>
       ))}

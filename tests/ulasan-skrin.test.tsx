@@ -34,7 +34,7 @@ async function keUlasan() {
       <App />
     </PembekalI18n>,
   );
-  fireEvent.click(screen.getByRole('button', { name: ms['laman.contoh'] }));
+  fireEvent.click(screen.getByRole('button', { name: new RegExp('^' + ms['laman.contoh']) }));
   await screen.findByRole('table');
   const lebih = (await db.murid.toArray()).slice(MURID_UJIAN).map((m) => m.id);
   await db.murid.bulkDelete(lebih);

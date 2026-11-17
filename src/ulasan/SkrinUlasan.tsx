@@ -133,6 +133,10 @@ function StatusMurid({ status }: { status: Status }) {
   );
 }
 
+/** J8: arahan bendera Gemma 4 di panel sediakan model, kecuali di telefon (tiada Chrome desktop) dan semasa status disemak. */
+const tunjukBendera = (m: StatusModel) => m.status !== 'menyemak' && !(m.status === 'unavailable' && m.sebab === 'telefon');
+export const teksBendera = () => ({ url: ulasanConfig.bendera_chrome.url, bendera: ulasanConfig.bendera_chrome.nama });
+
 export function teksModel(m: StatusModel): KunciTeks {
   if (m.status === 'unavailable') return `ulasan.model.${m.sebab}` as KunciTeks;
   if (m.status !== 'menyemak' && !firebaseAsas()) return 'ulasan.model.belum_dipasang';
@@ -163,6 +167,7 @@ function PanelJana(p: { id: string; model: StatusModel; baris: KeadaanBaris; bil
         </span>
         <p>{t(teksModel(model), { n: ulasanConfig.anggaran_minit_muat_turun, p: pecahan ?? 0 })}</p>
       </div>
+      {tunjukBendera(model) ? <p className={gaya.nota}>{t('ulasan.bendera', teksBendera())}</p> : null}
       {jalan ? (
         <div className={gayaKelas.barisButang}>
           <button type="button" className={gayaKelas.butangKedua} onClick={() => jedaJana(id)}>

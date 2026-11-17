@@ -85,6 +85,14 @@ export function namaContoh(): string[] {
   return Object.keys(failContoh).map((l) => l.replace(/^.*\/|\.json$/g, ''));
 }
 
+/** Ringkasan kelas contoh untuk laman utama (bilangan murid dari fail, bukan nombor tertanam), tanpa menulis ke IndexedDB. */
+export async function infoContoh(nama: string): Promise<{ kelasId: string; bilangan: number }> {
+  const muat = Object.entries(failContoh).find(([l]) => l.endsWith(`/${nama}.json`))?.[1];
+  if (!muat) throw new Error(`kelas contoh tiada: ${nama}`);
+  const fail = SkemaFailContoh.parse(await muat());
+  return { kelasId: fail.kelas.id, bilangan: fail.murid.length };
+}
+
 /** Muat kelas contoh sintetik (PRD §4.6). Dimuat semula = kelas dan murid contoh diganti, bukan digandakan. */
 export async function muatContoh(nama: string): Promise<Kelas> {
   const muat = Object.entries(failContoh).find(([l]) => l.endsWith(`/${nama}.json`))?.[1];

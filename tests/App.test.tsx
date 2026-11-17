@@ -26,8 +26,9 @@ describe('shell aplikasi', () => {
     lukis();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(ms['laman.tajuk']);
     expect(screen.getByRole('button', { name: ms['laman.mula'] })).toBeTruthy();
-    expect(screen.getByRole('button', { name: ms['laman.contoh'] })).toBeTruthy();
-    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getByRole('button', { name: new RegExp('^' + ms['laman.contoh']) })).toBeTruthy();
+    const privasi = screen.getByRole('region', { name: ms['laman.privasi.tajuk'] });
+    expect(privasi.querySelectorAll('li')).toHaveLength(3);
     expect(document.documentElement.lang).toBe('ms');
   });
 
