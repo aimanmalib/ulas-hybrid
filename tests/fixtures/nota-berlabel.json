@@ -1,0 +1,479 @@
+{
+ "sintetik": true,
+ "keterangan": "J11: 60 nota guru sintetik berlabel (ditulis tangan, tiada murid sebenar). Label = kod config/pemerhatian.json yang nota itu nyatakan; [] = tiada pemerhatian. Gerbang: ramalan Nano sama tepat dengan label (set) >= ambang_tepat.",
+ "nota": [
+  {
+   "id": "n01",
+   "bahasa": "en",
+   "nota": "Speaks confidently when presenting to the class.",
+   "label": [
+    "confident"
+   ]
+  },
+  {
+   "id": "n02",
+   "bahasa": "en",
+   "nota": "Shy and rarely volunteers to answer.",
+   "label": [
+    "needs_confidence"
+   ]
+  },
+  {
+   "id": "n03",
+   "bahasa": "en",
+   "nota": "Always asks thoughtful questions during lessons.",
+   "label": [
+    "asks_questions"
+   ]
+  },
+  {
+   "id": "n04",
+   "bahasa": "en",
+   "nota": "Helps weaker friends during group work.",
+   "label": [
+    "helps_peers"
+   ]
+  },
+  {
+   "id": "n05",
+   "bahasa": "en",
+   "nota": "Homework is often missing on Mondays.",
+   "label": [
+    "homework_incomplete"
+   ]
+  },
+  {
+   "id": "n06",
+   "bahasa": "en",
+   "nota": "Finishes quickly but makes careless mistakes.",
+   "label": [
+    "rushed_work"
+   ]
+  },
+  {
+   "id": "n07",
+   "bahasa": "en",
+   "nota": "Borrows two library books every week.",
+   "label": [
+    "reads_widely"
+   ]
+  },
+  {
+   "id": "n08",
+   "bahasa": "en",
+   "nota": "Needs help to get started on writing tasks.",
+   "label": [
+    "needs_guidance"
+   ]
+  },
+  {
+   "id": "n09",
+   "bahasa": "en",
+   "nota": "Asks questions and shares ideas with classmates in groups.",
+   "label": [
+    "asks_questions",
+    "helps_peers"
+   ]
+  },
+  {
+   "id": "n10",
+   "bahasa": "en",
+   "nota": "Hesitant to read aloud and often forgets homework.",
+   "label": [
+    "needs_confidence",
+    "homework_incomplete"
+   ]
+  },
+  {
+   "id": "n11",
+   "bahasa": "en",
+   "nota": "Reads novels at home and presents book reviews confidently.",
+   "label": [
+    "reads_widely",
+    "confident"
+   ]
+  },
+  {
+   "id": "n12",
+   "bahasa": "en",
+   "nota": "Works too fast and needs reminders to begin each task.",
+   "label": [
+    "rushed_work",
+    "needs_guidance"
+   ]
+  },
+  {
+   "id": "n13",
+   "bahasa": "en",
+   "nota": "Neat handwriting.",
+   "label": []
+  },
+  {
+   "id": "n14",
+   "bahasa": "en",
+   "nota": "Scored well on the mid-term test.",
+   "label": []
+  },
+  {
+   "id": "n15",
+   "bahasa": "en",
+   "nota": "Enjoys drawing and colouring.",
+   "label": []
+  },
+  {
+   "id": "n16",
+   "bahasa": "en",
+   "nota": "Moved to this school in March.",
+   "label": []
+  },
+  {
+   "id": "n17",
+   "bahasa": "en",
+   "nota": "Rarely completes practice exercises at home.",
+   "label": [
+    "homework_incomplete"
+   ]
+  },
+  {
+   "id": "n18",
+   "bahasa": "en",
+   "nota": "Becoming more confident in group discussions.",
+   "label": [
+    "confident"
+   ]
+  },
+  {
+   "id": "n19",
+   "bahasa": "en",
+   "nota": "Quiet, needs encouragement to speak up.",
+   "label": [
+    "needs_confidence"
+   ]
+  },
+  {
+   "id": "n20",
+   "bahasa": "en",
+   "nota": "Explains answers to friends who are stuck.",
+   "label": [
+    "helps_peers"
+   ]
+  },
+  {
+   "id": "n21",
+   "bahasa": "en",
+   "nota": "Submits work in a hurry without checking.",
+   "label": [
+    "rushed_work"
+   ]
+  },
+  {
+   "id": "n22",
+   "bahasa": "en",
+   "nota": "Often waits for the teacher before starting independent work.",
+   "label": [
+    "needs_guidance"
+   ]
+  },
+  {
+   "id": "n23",
+   "bahasa": "en",
+   "nota": "Curious; raises a hand to ask why.",
+   "label": [
+    "asks_questions"
+   ]
+  },
+  {
+   "id": "n24",
+   "bahasa": "en",
+   "nota": "Loves reading comics and storybooks in free time.",
+   "label": [
+    "reads_widely"
+   ]
+  },
+  {
+   "id": "n25",
+   "bahasa": "en",
+   "nota": "Leads the group confidently and makes sure everyone takes part.",
+   "label": [
+    "confident",
+    "helps_peers"
+   ]
+  },
+  {
+   "id": "n26",
+   "bahasa": "en",
+   "nota": "Good at mental arithmetic.",
+   "label": []
+  },
+  {
+   "id": "n27",
+   "bahasa": "en",
+   "nota": "Sits at the front of the class.",
+   "label": []
+  },
+  {
+   "id": "n28",
+   "bahasa": "en",
+   "nota": "Homework is done but rushed.",
+   "label": [
+    "rushed_work"
+   ]
+  },
+  {
+   "id": "n29",
+   "bahasa": "en",
+   "nota": "Lacks confidence in speaking and needs step-by-step guidance to start.",
+   "label": [
+    "needs_confidence",
+    "needs_guidance"
+   ]
+  },
+  {
+   "id": "n30",
+   "bahasa": "en",
+   "nota": "Asks many questions but often skips homework.",
+   "label": [
+    "asks_questions",
+    "homework_incomplete"
+   ]
+  },
+  {
+   "id": "n31",
+   "bahasa": "ms",
+   "nota": "Yakin bercakap di hadapan kelas.",
+   "label": [
+    "confident"
+   ]
+  },
+  {
+   "id": "n32",
+   "bahasa": "ms",
+   "nota": "Malu dan kurang yakin menjawab soalan.",
+   "label": [
+    "needs_confidence"
+   ]
+  },
+  {
+   "id": "n33",
+   "bahasa": "ms",
+   "nota": "Rajin bertanya apabila tidak faham.",
+   "label": [
+    "asks_questions"
+   ]
+  },
+  {
+   "id": "n34",
+   "bahasa": "ms",
+   "nota": "Suka membantu rakan yang lemah.",
+   "label": [
+    "helps_peers"
+   ]
+  },
+  {
+   "id": "n35",
+   "bahasa": "ms",
+   "nota": "Kerap tidak menyiapkan kerja rumah.",
+   "label": [
+    "homework_incomplete"
+   ]
+  },
+  {
+   "id": "n36",
+   "bahasa": "ms",
+   "nota": "Membuat latihan dengan tergesa-gesa dan cuai.",
+   "label": [
+    "rushed_work"
+   ]
+  },
+  {
+   "id": "n37",
+   "bahasa": "ms",
+   "nota": "Membaca buku cerita tambahan setiap minggu.",
+   "label": [
+    "reads_widely"
+   ]
+  },
+  {
+   "id": "n38",
+   "bahasa": "ms",
+   "nota": "Perlu bimbingan untuk memulakan tugasan bertulis.",
+   "label": [
+    "needs_guidance"
+   ]
+  },
+  {
+   "id": "n39",
+   "bahasa": "ms",
+   "nota": "Aktif bertanya dan membantu rakan semasa aktiviti kumpulan.",
+   "label": [
+    "asks_questions",
+    "helps_peers"
+   ]
+  },
+  {
+   "id": "n40",
+   "bahasa": "ms",
+   "nota": "Kurang yakin membaca dengan kuat dan sering tidak siap kerja rumah.",
+   "label": [
+    "needs_confidence",
+    "homework_incomplete"
+   ]
+  },
+  {
+   "id": "n41",
+   "bahasa": "ms",
+   "nota": "Gemar membaca novel dan yakin bercerita di hadapan kelas.",
+   "label": [
+    "reads_widely",
+    "confident"
+   ]
+  },
+  {
+   "id": "n42",
+   "bahasa": "ms",
+   "nota": "Menyiapkan kerja terlalu cepat; perlu bimbingan untuk mula.",
+   "label": [
+    "rushed_work",
+    "needs_guidance"
+   ]
+  },
+  {
+   "id": "n43",
+   "bahasa": "ms",
+   "nota": "Tulisan kemas.",
+   "label": []
+  },
+  {
+   "id": "n44",
+   "bahasa": "ms",
+   "nota": "Mendapat markah tinggi dalam ujian bulanan.",
+   "label": []
+  },
+  {
+   "id": "n45",
+   "bahasa": "ms",
+   "nota": "Suka melukis; boleh dipupuk melalui peta minda.",
+   "label": []
+  },
+  {
+   "id": "n46",
+   "bahasa": "ms",
+   "nota": "Berpindah dari sekolah lain pada bulan Mac.",
+   "label": []
+  },
+  {
+   "id": "n47",
+   "bahasa": "ms",
+   "nota": "Latihan di rumah jarang dihantar.",
+   "label": [
+    "homework_incomplete"
+   ]
+  },
+  {
+   "id": "n48",
+   "bahasa": "ms",
+   "nota": "Semakin yakin dalam perbincangan kumpulan.",
+   "label": [
+    "confident"
+   ]
+  },
+  {
+   "id": "n49",
+   "bahasa": "ms",
+   "nota": "Pendiam, perlu digalakkan untuk bersuara.",
+   "label": [
+    "needs_confidence"
+   ]
+  },
+  {
+   "id": "n50",
+   "bahasa": "ms",
+   "nota": "Selalu menerangkan jawapan kepada rakan sekelas.",
+   "label": [
+    "helps_peers"
+   ]
+  },
+  {
+   "id": "n51",
+   "bahasa": "ms",
+   "nota": "Hantar kerja tanpa menyemak semula kerana tergesa-gesa.",
+   "label": [
+    "rushed_work"
+   ]
+  },
+  {
+   "id": "n52",
+   "bahasa": "ms",
+   "nota": "Menunggu arahan guru sebelum memulakan kerja sendiri.",
+   "label": [
+    "needs_guidance"
+   ]
+  },
+  {
+   "id": "n53",
+   "bahasa": "ms",
+   "nota": "Ingin tahu dan sering bertanya soalan.",
+   "label": [
+    "asks_questions"
+   ]
+  },
+  {
+   "id": "n54",
+   "bahasa": "ms",
+   "nota": "Kerap meminjam buku dari perpustakaan.",
+   "label": [
+    "reads_widely"
+   ]
+  },
+  {
+   "id": "n55",
+   "bahasa": "ms",
+   "nota": "Ketua kumpulan yang yakin dan membantu ahli lain.",
+   "label": [
+    "confident",
+    "helps_peers"
+   ]
+  },
+  {
+   "id": "n56",
+   "bahasa": "ms",
+   "nota": "Pantas mengira secara mental.",
+   "label": []
+  },
+  {
+   "id": "n57",
+   "bahasa": "ms",
+   "nota": "Kerja rumah lengkap tetapi kadang-kadang tergesa-gesa.",
+   "label": [
+    "rushed_work"
+   ]
+  },
+  {
+   "id": "n58",
+   "bahasa": "ms",
+   "nota": "Kurang yakin dan memerlukan bimbingan langkah demi langkah.",
+   "label": [
+    "needs_confidence",
+    "needs_guidance"
+   ]
+  },
+  {
+   "id": "n59",
+   "bahasa": "ms",
+   "nota": "Banyak bertanya tetapi kerap tidak menyiapkan kerja rumah.",
+   "label": [
+    "asks_questions",
+    "homework_incomplete"
+   ]
+  },
+  {
+   "id": "n60",
+   "bahasa": "ms",
+   "nota": "Membaca setiap hari di rumah dan bertanya tentang perkataan baharu.",
+   "label": [
+    "reads_widely",
+    "asks_questions"
+   ]
+  }
+ ]
+}

@@ -3,12 +3,14 @@
 <head><meta charset="utf-8"><title>Ulas perakam J3h</title></head>
 <body>
 <p>perakam</p>
-<!-- Dihidang pelayan dev Vite dalam kontena (e2e/nano/rakam.ts, e2e/nano/ukurSemua.ts). Modul perakam = laluan Nano aplikasi yang sama (src/rakaman/perakam.ts). -->
+<!-- Dihidang pelayan dev Vite dalam kontena (e2e/nano/rakam.ts, e2e/nano/ukurSemua.ts, e2e/nano/ukurPemerhatian.ts). Modul perakam = laluan Nano aplikasi yang sama (src/rakaman/perakam.ts). -->
 <script type="module">
   import * as perakam from '/src/rakaman/perakam.ts';
   import * as pengukur from '/src/rakaman/pengukur.ts';
+  import * as pemerhatian from '/src/ulasan/pemerhatian.ts';
   window.perakam = perakam;
   window.pengukur = pengukur;
+  window.pemerhatian = pemerhatian;
   window.perakamSedia = true;
 </script>
 </body>

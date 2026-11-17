@@ -1,0 +1,15 @@
+{
+  "kod": [
+    { "kod": "confident", "huraian_en": "speaks, reads aloud or presents with confidence, or is growing in confidence" },
+    { "kod": "needs_confidence", "huraian_en": "is shy, hesitant or lacks confidence when speaking or reading aloud" },
+    { "kod": "asks_questions", "huraian_en": "asks questions or is curious during lessons" },
+    { "kod": "helps_peers", "huraian_en": "helps classmates, explains to friends or works well in a group" },
+    { "kod": "homework_incomplete", "huraian_en": "often does not finish or hand in homework or practice at home" },
+    { "kod": "rushed_work", "huraian_en": "rushes work, finishes too fast or makes careless mistakes" },
+    { "kod": "reads_widely", "huraian_en": "reads extra books, borrows library books or has a reading habit" },
+    { "kod": "needs_guidance", "huraian_en": "needs guidance, reminders or support to start or carry out a task" }
+  ],
+  "maks": 2,
+  "had_masa_s": 30,
+  "ambang_tepat": 0.8
+}

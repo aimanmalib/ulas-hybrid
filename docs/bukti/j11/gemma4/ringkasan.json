@@ -1,0 +1,107 @@
+{
+  "tarikh": "2026-11-17T10:26:38.578Z",
+  "chrome": "Chrome/157.0.8103.78",
+  "bendera": [
+    "gemma4-for-built-in-ai@1"
+  ],
+  "n": 60,
+  "tepat": 51,
+  "tiada_palsu": 53,
+  "pecahan": 0.85,
+  "ambang": 0.8,
+  "lulus": true,
+  "ikut_bahasa": {
+    "ms": {
+      "n": 30,
+      "tepat": 26,
+      "tiada_palsu": 27,
+      "pecahan": 0.8666666666666667
+    },
+    "en": {
+      "n": 30,
+      "tepat": 25,
+      "tiada_palsu": 26,
+      "pecahan": 0.8333333333333334
+    }
+  },
+  "ralat": 0,
+  "median_s": 5.528,
+  "maks_s": 11.041,
+  "salah": [
+    {
+      "id": "n14",
+      "label": [],
+      "ramalan": [
+        "confident"
+      ]
+    },
+    {
+      "id": "n18",
+      "label": [
+        "confident"
+      ],
+      "ramalan": [
+        "needs_confidence"
+      ]
+    },
+    {
+      "id": "n25",
+      "label": [
+        "confident",
+        "helps_peers"
+      ],
+      "ramalan": [
+        "confident"
+      ]
+    },
+    {
+      "id": "n26",
+      "label": [],
+      "ramalan": [
+        "confident"
+      ]
+    },
+    {
+      "id": "n27",
+      "label": [],
+      "ramalan": [
+        "confident"
+      ]
+    },
+    {
+      "id": "n33",
+      "label": [
+        "asks_questions"
+      ],
+      "ramalan": [
+        "asks_questions",
+        "needs_guidance"
+      ]
+    },
+    {
+      "id": "n44",
+      "label": [],
+      "ramalan": [
+        "confident"
+      ]
+    },
+    {
+      "id": "n56",
+      "label": [],
+      "ramalan": [
+        "rushed_work"
+      ]
+    },
+    {
+      "id": "n60",
+      "label": [
+        "reads_widely",
+        "asks_questions"
+      ],
+      "ramalan": [
+        "reads_widely"
+      ]
+    }
+  ],
+  "hos_bukan_localhost": []
+}
