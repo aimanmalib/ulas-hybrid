@@ -58,7 +58,8 @@ export async function kitKelas(kelasId: string): Promise<Kit | undefined> {
   return kelas?.kitId ? db.kit.get(kelas.kitId) : undefined;
 }
 
-async function simpan(kit: Kit): Promise<void> {
+/** Simpan kit sebagai kit tunggal kelas (kit lama kelas itu dibuang dalam transaksi yang sama). */
+export async function simpanKit(kit: Kit): Promise<void> {
   await db.transaction('rw', db.kit, db.kelas, async () => {
     const lama = await db.kit.where('kelasId').equals(kit.kelasId).primaryKeys();
     await db.kit.bulkDelete(lama);
@@ -83,7 +84,7 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
   const mula = jam();
   const templat = async (sebab: SebabTemplat): Promise<HasilKit> => {
     const kit = binaKit(kelas, { sumber: 'TEMPLAT', model: MODEL_TEMPLAT });
-    await simpan(kit);
+    await simpanKit(kit);
     return { status: 'siap', kit, tempoh_ms: jam() - mula, sebab };
   };
 
@@ -119,7 +120,7 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
     const r = await tulisKitPeranti(kelas, murid, penulis, { isyarat: p.isyarat, kemajuan: p.kemajuanPeranti, config: p.configPeranti });
     if (!r.awan) return templat(r.henti === 'batal' ? 'peranti_batal' : r.henti === 'tamat' ? 'peranti_tamat' : sebab);
     const kit = binaKit(kelas, { sumber: 'ON_DEVICE', model: penulis.model }, r.awan, undefined, true);
-    await simpan(kit);
+    await simpanKit(kit);
     return { status: 'siap', kit, tempoh_ms: jam() - mula, sandaran: { siap: r.siap, jumlah: r.jumlah, henti: r.henti, sebab_awan: sebab } };
   };
   if (hasil.status === 'gagal') {
@@ -132,6 +133,6 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
   if (!awan) return sandaran('jawapan_tidak_sah');
   // Model sebenar yang menjawab (J2: boleh jadi model kedua dalam senarai) dipapar pada lencana kit.
   const kit = binaKit(kelas, { sumber: hasil.jawapan.sumber, model: hasil.model }, awan);
-  await simpan(kit);
+  await simpanKit(kit);
   return { status: 'siap', kit, tempoh_ms: jam() - mula };
 }

@@ -1,0 +1,96 @@
+import { useState } from 'react';
+import { binaLaluan } from '../app/laluan';
+import { pergi } from '../app/navigasi';
+import { useI18n } from '../i18n';
+import { useKueri } from '../kelas/guna';
+import type { Kit } from '../kelas/skema';
+import { mulaTulisKit } from '../kit/kerja';
+import { chromeUtama, tarikhRakaman } from './label';
+import { cariRakaman, mainRakaman } from './main';
+import type { Rakaman } from './skema';
+import gayaKelas from '../kelas/Kelas.module.css';
+import gaya from './Rakaman.module.css';
+
+/**
+ * Panel larian rakaman (J3). Kelas ada rakaman + `tawar` (Nano tiada di pelayar ini, atau awan tidak menulis kit) = butang "Play the recorded
+ * run". Kit semasa ialah rakaman = nota jujur (tarikh, Chrome, pengesah semasa) + butang "Run live instead" (tulis kit awan sekarang).
+ */
+export function PanelRakaman(p: {
+  kelasId: string;
+  kit?: Kit;
+  tawar: boolean;
+  tempat: 'kit' | 'ulasan';
+  /** Sumber rakaman (lalai fail `data/rakaman/`); diganti dalam ujian. */
+  cari?: (kelasId: string) => Promise<Rakaman | null>;
+}) {
+  const { kelasId, kit, tawar, tempat, cari = cariRakaman } = p;
+  const { t, bahasa } = useI18n();
+  const muatan = useKueri(() => cari(kelasId), [kelasId, cari]);
+  const [sibuk, setSibuk] = useState(false);
+  const [gagal, setGagal] = useState(false);
+  const r = muatan.status === 'sedia' ? muatan.nilai : null;
+  if (kit?.rakaman) {
+    const langsung = () => {
+      void mulaTulisKit(kelasId, true);
+      pergi(binaLaluan('kit', { id: kelasId }));
+    };
+    return (
+      <section className={gaya.panel} data-keadaan="aktif" aria-labelledby={`tajuk-rakaman-${tempat}`}>
+        <h2 id={`tajuk-rakaman-${tempat}`} className={gaya.tajuk}>
+          {t('rakaman.tajuk')}
+        </h2>
+        <p>
+          {t(r ? 'rakaman.aktif' : 'rakaman.aktif_kit', {
+            tarikh: tarikhRakaman(kit.rakaman.tarikh, bahasa),
+            chrome: r ? chromeUtama(r.nano.versi_chrome) : '',
+          })}
+        </p>
+        {kit.rakaman.prompt_sama ? null : <p className={gaya.lembut}>{t('rakaman.prompt_lama')}</p>}
+        <div className={gayaKelas.barisButang}>
+          <button type="button" className={gayaKelas.butangKedua} onClick={langsung}>
+            {t('rakaman.langsung')}
+          </button>
+        </div>
+      </section>
+    );
+  }
+  if (!r || !tawar) return null;
+  const main = async () => {
+    setSibuk(true);
+    setGagal(false);
+    try {
+      const h = await mainRakaman(kelasId, r);
+      setGagal(h.status !== 'siap');
+      if (h.status === 'siap' && tempat === 'kit') pergi(binaLaluan('ulasan', { id: kelasId }));
+    } catch (e) {
+      console.error(e);
+      setGagal(true);
+    } finally {
+      setSibuk(false);
+    }
+  };
+  return (
+    <section className={gaya.panel} data-keadaan="tawar" aria-labelledby={`tajuk-rakaman-${tempat}`}>
+      <h2 id={`tajuk-rakaman-${tempat}`} className={gaya.tajuk}>
+        {t('rakaman.tajuk')}
+      </h2>
+      <p>
+        {t(`rakaman.tawar.${tempat}`, {
+          tarikh: tarikhRakaman(r.nano.tarikh, bahasa),
+          chrome: chromeUtama(r.nano.versi_chrome),
+          n: r.nano.draf.length,
+        })}
+      </p>
+      <div className={gayaKelas.barisButang}>
+        <button type="button" className={gayaKelas.butang} disabled={sibuk} onClick={() => void main()}>
+          {t('rakaman.main')}
+        </button>
+      </div>
+      {gagal ? (
+        <p role="status" className={gaya.lembut}>
+          {t('rakaman.gagal')}
+        </p>
+      ) : null}
+    </section>
+  );
+}

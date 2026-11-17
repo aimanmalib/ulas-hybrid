@@ -1,5 +1,6 @@
 import type { Kelas, Kit, Murid, Ulasan } from '../kelas/skema';
 import { bahasaKelas } from '../pengesah';
+import { labelSumberUlasan } from '../rakaman/label';
 import { eksportConfig, type EksportConfig, type Lajur } from './config';
 
 /** Penterjemah yang skrin beri (`t` i18n), supaya modul ini tulen dan boleh diuji tanpa React. */
@@ -40,7 +41,7 @@ export function binaJadual(
       const b = kit?.band.find((x) => x.kod === u.pilihan.band);
       return b ? (bahasaUi === 'ms' ? b.label_ms : b.label_en) : u.pilihan.band;
     }
-    if (l === 'sumber') return t(`ulasan.sumber.${u.sumber}`);
+    if (l === 'sumber') return labelSumberUlasan(u, t, bahasaUi);
     if (l === 'disunting') return u.disunting ? t('eksport.ya') : '';
     return u.bendera.map((f) => (bahasaUi === 'ms' ? f.mesej_ms : f.mesej_en)).join('; ');
   };

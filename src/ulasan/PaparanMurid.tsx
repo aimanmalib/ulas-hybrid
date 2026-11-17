@@ -8,6 +8,7 @@ import { db } from '../kelas/db';
 import { tulisKehadiran } from '../kelas/kehadiran';
 import type { Kelas, Kit, Murid, Ulasan } from '../kelas/skema';
 import { bahasaKelas } from '../pengesah';
+import { labelSumberUlasan } from '../rakaman/label';
 import { kiraPilihan, purataPeratus } from '../templat/pilihan';
 import { mulaJana, type Mod } from './baris';
 import { suntingUlasan } from './jana';
@@ -46,8 +47,8 @@ export const PaparanMurid = forwardRef<HTMLElement, Prop>(function PaparanMurid(
           {nama}
         </h2>
         {ulasan ? (
-          <span className={gaya.lencanaSumber} data-sumber={ulasan.sumber}>
-            {t(`ulasan.sumber.${ulasan.sumber}` as KunciTeks)}
+          <span className={gaya.lencanaSumber} data-sumber={ulasan.sumber} data-rakaman={ulasan.rakaman ? '' : undefined}>
+            {labelSumberUlasan(ulasan, t, bahasa)}
             {ulasan.disunting ? ` · ${t('ulasan.disunting')}` : ''}
           </span>
         ) : null}

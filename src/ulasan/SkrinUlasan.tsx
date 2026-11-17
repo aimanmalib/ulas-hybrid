@@ -8,6 +8,7 @@ import { KelasTiada, LangkahKelas } from '../kelas/LangkahKelas';
 import type { Murid, Ulasan } from '../kelas/skema';
 import { firebaseAsas } from '../kit/config';
 import { useStatusModel, type StatusModel } from '../model/status';
+import { PanelRakaman } from '../rakaman/PanelRakaman';
 import { kiraPilihan } from '../templat/pilihan';
 import { anggaranBaki, jedaJana, mulaJana, useBaris, type KeadaanBaris, type Mod } from './baris';
 import { ulasanConfig } from './config';
@@ -46,6 +47,7 @@ export function SkrinUlasan({ id }: { id: string }) {
         <LangkahKelas id={id} semasa="ulasan" />
         <h1 className={gayaKelas.tajuk}>{t('ulasan.tajuk')}</h1>
         <p className={gayaKelas.lembut}>{t('ulasan.tiada_kit')}</p>
+        <PanelRakaman kelasId={id} tawar={tawarRakaman(model)} tempat="ulasan" />
         <Pautan className={gayaKelas.butang} href={binaLaluan('kit', { id })}>
           {t('ulasan.ke_kit')}
         </Pautan>
@@ -67,6 +69,9 @@ export function SkrinUlasan({ id }: { id: string }) {
       <LangkahKelas id={id} semasa="ulasan" />
       <h1 className={gayaKelas.tajuk}>{t('ulasan.tajuk')}</h1>
       <p className={gayaKelas.lembut}>{t('ulasan.ringkasan')}</p>
+      {baris.status === 'berjalan' || baris.status === 'menyediakan' ? null : (
+        <PanelRakaman kelasId={id} kit={kit} tawar={tawarRakaman(model)} tempat="ulasan" />
+      )}
       <PanelJana id={id} model={model} baris={baris} bilangan={murid.length} siap={ikutMurid.size} disunting={[...ikutMurid.values()].filter((u) => u.disunting).length} />
       <div className={gaya.susun}>
         <section aria-labelledby="tajuk-senarai-ulasan" className={gaya.lajurSenarai}>
@@ -107,13 +112,16 @@ export function SkrinUlasan({ id }: { id: string }) {
   );
 }
 
-type Status = 'menjana' | 'menunggu' | 'perlu_dibetulkan' | 'bendera' | 'ON_DEVICE' | 'TEMPLAT';
+/** J3: larian rakaman ditawarkan bila Nano tiada di pelayar ini (bukan semasa status masih disemak). */
+const tawarRakaman = (m: StatusModel) => m.status !== 'menyemak' && !perantiBoleh(m);
+
+type Status = 'menjana' | 'menunggu' | 'perlu_dibetulkan' | 'bendera' | 'rakaman' | 'ON_DEVICE' | 'TEMPLAT';
 
 function statusMurid(m: Murid, u: Ulasan | undefined, b: KeadaanBaris, kelas: Parameters<typeof kiraPilihan>[1], band: Parameters<typeof kiraPilihan>[2]): Status {
   if (b.status === 'berjalan' && b.semasa === m.id) return 'menjana';
   if (!u) return kiraPilihan(m, kelas, band) ? 'menunggu' : 'perlu_dibetulkan';
   if (u.bendera.some((x) => x.tahap === 'ralat')) return 'bendera';
-  return u.sumber;
+  return u.rakaman ? 'rakaman' : u.sumber;
 }
 
 function StatusMurid({ status }: { status: Status }) {

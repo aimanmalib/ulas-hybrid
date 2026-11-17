@@ -7,6 +7,8 @@ import { useKueri } from '../kelas/guna';
 import { db } from '../kelas/db';
 import type { Kelas, Kit } from '../kelas/skema';
 import { kunciJenis, kunciMedan } from '../keluar/teks';
+import { labelSumberKit } from '../rakaman/label';
+import { PanelRakaman } from '../rakaman/PanelRakaman';
 import { BankFrasa } from './BankFrasa';
 import { aiConfig } from './config';
 import { batalKit, mulaTulisKit, useKerjaKit, type KeadaanKerja } from './kerja';
@@ -27,12 +29,15 @@ export function SkrinKit({ id }: { id: string }) {
   const { kelas, kit, bilangan } = muatan.nilai;
   if (!kelas) return <KelasTiada />;
   const menulis = kerja.status === 'menulis';
+  // Hasil kerja untuk kit yang sudah diganti (cth larian rakaman J3 selepas awan gagal) = basi: mesejnya tidak dipapar lagi.
+  const basi = kerja.status === 'selesai' && kerja.hasil.status === 'siap' && kerja.hasil.kit.id !== kit?.id;
   return (
     <>
       <LangkahKelas id={id} semasa="kit" />
       <h1 className={gayaKelas.tajuk}>{t('kit.tajuk')}</h1>
       <p className={gayaKelas.lembut}>{t('kit.ringkasan')}</p>
-      <StatusKerja kerja={kerja} id={id} />
+      <StatusKerja kerja={basi ? { status: 'rehat' } : kerja} id={id} />
+      {menulis ? null : <PanelRakaman kelasId={id} kit={kit} tawar={!kit || kit.sumber !== 'IN_CLOUD'} tempat="kit" />}
       {kit ? (
         <KepalaKit kit={kit} kelas={kelas} bilangan={bilangan} menulis={menulis} tempoh={kerja.status === 'selesai' && kerja.hasil.status === 'siap' ? kerja.hasil.tempoh_ms : null} />
       ) : (
@@ -120,8 +125,8 @@ function KepalaKit({ kit, kelas, bilangan, menulis, tempoh }: { kit: Kit; kelas:
         <div>
           <dt>{t('kit.sumber')}</dt>
           <dd>
-            <span className={gaya.lencana} data-sumber={kit.sumber}>
-              {t(`kit.sumber.${kit.sumber}` as KunciTeks)}
+            <span className={gaya.lencana} data-sumber={kit.sumber} data-rakaman={kit.rakaman ? '' : undefined}>
+              {labelSumberKit(kit, t, bahasa)}
             </span>
           </dd>
         </div>

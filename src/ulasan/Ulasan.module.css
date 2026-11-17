@@ -47,6 +47,19 @@
   color: var(--warna-templat);
 }
 
+/* J3: draf Nano rakaman = warna peranti, sempadan putus-putus (sama dengan lencana kit rakaman). */
+.lencanaSumber[data-rakaman],
+.status[data-status='rakaman'] {
+  color: var(--warna-peranti);
+  border-style: dashed;
+}
+
+/* Label rakaman panjang (tarikh + Chrome): boleh berbalut dalam kepala murid (flex) supaya tidak melimpah pada 320 px. */
+.lencanaSumber[data-rakaman] {
+  white-space: normal;
+  max-width: 100%;
+}
+
 .lencanaModel[data-status='menyemak'],
 .status[data-status='menunggu'],
 .status[data-status='menjana'] {

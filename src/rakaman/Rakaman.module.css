@@ -1,0 +1,26 @@
+/* Panel larian rakaman (J3). Sempadan putus-putus = "dirakam", sama dengan lencana rakaman; warna melalui token sahaja. */
+.panel {
+  margin: var(--ruang-4) 0;
+  padding: var(--ruang-3) var(--ruang-4);
+  border: 2px dashed var(--warna-garis);
+  border-radius: var(--jejari);
+  background: var(--warna-permukaan);
+}
+
+.panel p {
+  margin: var(--ruang-2) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.tajuk {
+  font-size: var(--saiz-kecil);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--warna-teks-lembut);
+  margin: 0;
+}
+
+.lembut {
+  color: var(--warna-teks-lembut);
+}

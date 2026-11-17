@@ -1,0 +1,39 @@
+{
+  "versi": 1,
+  "sintetik": true,
+  "kelas": "kelas-rakaman-ujian",
+  "versi_prompt": {
+    "kit": "00000000",
+    "ulasan": "00000000"
+  },
+  "kit": {
+    "tarikh": "2026-11-21",
+    "model": "gemini-3.5-flash-lite",
+    "teks": "{\"frasa\": [{\"band\": \"TP5\", \"pembuka\": {\"ms\": [\"{nama} menunjukkan usaha yang baik penggal ini.\"], \"en\": [\"{nama} has worked well this term.\"]}, \"kekuatan\": [{\"komponen\": \"READ\", \"ms\": [\"{nama} membaca dengan teliti.\"], \"en\": [\"{nama} reads carefully.\"]}], \"langkah\": [{\"komponen\": \"WRITE\", \"ms\": [\"{nama} boleh merancang setiap perenggan.\"], \"en\": [\"{nama} can plan each paragraph.\"]}], \"kehadiran\": {\"baik\": {\"ms\": \"Kehadiran {nama} baik.\", \"en\": \"{nama} attends regularly.\"}, \"sederhana\": {\"ms\": \"Kehadiran {nama} sederhana.\", \"en\": \"{nama} attends most lessons.\"}, \"rendah\": {\"ms\": \"Kehadiran {nama} rendah.\", \"en\": \"{nama} needs to attend more often.\"}}}], \"larangan\": [\"lazy\"]}"
+  },
+  "nano": {
+    "tarikh": "2026-11-21",
+    "versi_chrome": "143.0.7499.40",
+    "model": "gemini-nano",
+    "bendera_chrome": [
+      "Gemma 4 for Built-in AI"
+    ],
+    "draf": [
+      {
+        "muridId": "kr-m1",
+        "teks": "{\"band\": \"TP5\", \"kekuatan\": [\"READ\"], \"langkah\": \"WRITE\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME] reads with care and joins every class discussion. Next, [NAME] can plan each paragraph before writing it.\"}",
+        "masa_ms": 4210
+      },
+      {
+        "muridId": "kr-m2",
+        "teks": "{\"band\": \"TP4\", \"kekuatan\": [\"READ\"], \"langkah\": \"WRITE\", \"kehadiran\": \"sederhana\", \"draf_en\": \"Faham's effort in reading shows a steady understanding of the main ideas. To grow further, Faham should practise longer sentences in writing.\"}",
+        "masa_ms": 3980
+      },
+      {
+        "muridId": "kr-m3",
+        "teks": "Sorry, I cannot help with that.",
+        "masa_ms": 2500
+      }
+    ]
+  }
+}

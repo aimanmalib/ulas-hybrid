@@ -1,0 +1,65 @@
+// J3 (D57): larian rakaman kelas contoh EN. Awan gagal (HTTP 400 dipalsukan) dan pelayar tanpa `LanguageModel` = skrin Kit menawarkan
+// "Play the recorded run"; selepas main semula, lencana "Cloud · recorded (tarikh)" dan "Nano · recorded" kelihatan, tiada lencana
+// "Cloud"/"On device" sahaja, tiada limpahan (1440, WebKit iPhone 13, 320 px), dan "Run live instead" kembali ke kit langsung.
+// Rakaman sebenar tiba dalam J3h (`data/rakaman/kelas-4-amanah.json`); tanpanya ujian ini dilangkau.
+import { existsSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+import en from '../src/i18n/en.json' with { type: 'json' };
+
+const FAIL = 'data/rakaman/kelas-4-amanah.json';
+
+const limpah = async (page: Page) => {
+  const l = await page.evaluate<number[]>('[document.documentElement.scrollWidth, document.documentElement.clientWidth]');
+  expect(l[0], 'tiada limpahan mendatar').toBeLessThanOrEqual(l[1]!);
+};
+
+test('awan gagal + tiada Nano: main larian rakaman, label recorded, Run live instead', async ({ page }) => {
+  test.skip(!existsSync(FAIL), 'rakaman sebenar belum ada (J3h)');
+  test.setTimeout(90_000);
+  let generate = 0;
+  await page.route('**/*', async (route) => {
+    const req = route.request();
+    if (new URL(req.url()).hostname === '127.0.0.1') return route.continue();
+    if (/generatecontent/i.test(req.url())) {
+      generate += 1;
+      return route.fulfill({ status: 400, contentType: 'application/json', body: '{"error":{"code":400,"message":"e2e"}}' });
+    }
+    return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: en['app.bahasa.en'] }).click();
+  await page.getByRole('button', { name: en['laman.contoh'] }).click();
+  await expect(page.getByRole('table')).toBeVisible();
+  await page.getByRole('link', { name: en['murid.seterusnya'] }).click();
+  await page.getByRole('button', { name: en['konteks.simpan'] }).click();
+  await page.getByRole('button', { name: en['konteks.tulis_kit'] }).click();
+  await expect(page.getByText(en['kit.sumber.TEMPLAT'], { exact: true })).toBeVisible({ timeout: 30_000 });
+  const dimintaSebelum = generate;
+
+  await page.getByRole('button', { name: en['rakaman.main'] }).click();
+  await expect(page).toHaveURL(/\/ulasan$/);
+  await expect(page.getByText(en['ulasan.status.rakaman'], { exact: true }).first()).toBeVisible();
+  expect(generate, 'main semula tidak memanggil awan').toBe(dimintaSebelum);
+  await expect(page.getByRole('button', { name: en['rakaman.langsung'] })).toBeVisible();
+  // Lencana sumber murid pertama: "Gemini Nano · recorded (tarikh, Chrome n)" atau Template bila pengesah semasa menolak draf itu.
+  await expect(page.getByText(en['ulasan.sumber.ON_DEVICE'], { exact: true })).toHaveCount(0);
+  await limpah(page);
+  const dir = process.env.AUTOPILOT_BUKTI_DIR;
+  const nama = test.info().project.name;
+  if (dir) await page.screenshot({ path: `${dir}/rakaman-j3-${nama}.png` });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await limpah(page);
+  if (dir) await page.screenshot({ path: `${dir}/rakaman-j3-${nama}-320.png` });
+
+  await page.getByRole('navigation', { name: en['kelas.langkah'] }).getByRole('link', { name: en['kit.tajuk'] }).click();
+  await expect(page.getByText(/^Cloud · recorded \(.+\)$/)).toBeVisible();
+  await expect(page.getByText(en['kit.sumber.IN_CLOUD'], { exact: true })).toHaveCount(0);
+  // Mesej "awan gagal, kit templat dipakai" dari kerja tadi sudah basi selepas main semula: tidak dipapar lagi.
+  for (const [k, v] of Object.entries(en)) if (k.startsWith('kit.sebab.') && !v.includes('{')) await expect(page.getByText(v, { exact: true })).toHaveCount(0);
+  await limpah(page);
+  if (dir) await page.screenshot({ path: `${dir}/rakaman-j3-kit-${nama}-320.png` });
+  await page.getByRole('button', { name: en['rakaman.langsung'] }).click();
+  await expect(page).toHaveURL(/\/kit$/);
+  // Larian langsung melalui laluan biasa: had kadar kit (config) masih terpakai sejak permintaan awan yang gagal tadi.
+  await expect(page.getByText(new RegExp('^' + en['kit.had_kadar'].split('{n}')[0]!))).toBeVisible();
+});

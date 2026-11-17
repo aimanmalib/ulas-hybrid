@@ -98,6 +98,11 @@
   color: var(--warna-templat);
 }
 
+/* J3: rakaman = sempadan putus-putus (bukan warna baharu), supaya "recorded" terbaca walau tanpa teks. */
+.lencana[data-rakaman] {
+  border-style: dashed;
+}
+
 .subtajuk {
   font-size: 1.25rem;
   margin: var(--ruang-6) 0 var(--ruang-2);

@@ -1,0 +1,66 @@
+import { db } from '../kelas/db';
+import { ikutNama } from '../kelas/guna';
+import type { Kit, Ulasan } from '../kelas/skema';
+import { huraiKit } from '../kit/skema';
+import { binaKit } from '../kit/templat';
+import { simpanKit } from '../kit/tulisKit';
+import { kiraPilihan } from '../templat/pilihan';
+import { penjejakPembuka } from '../ulasan/baris';
+import { binaUlasan } from '../ulasan/jana';
+import { huraiJawapan } from '../ulasan/skema';
+import { SkemaRakaman, type Rakaman } from './skema';
+import { versiPrompt } from './versi';
+
+const failRakaman = import.meta.glob<unknown>('../../data/rakaman/*.json', { import: 'default' });
+
+/** Rakaman untuk kelas ini (`kelas` dalam fail = id kelas contoh), atau null. Fail rosak = null + ralat konsol, bukan skrin rosak. */
+export async function cariRakaman(kelasId: string, fail: Record<string, () => Promise<unknown>> = failRakaman): Promise<Rakaman | null> {
+  for (const muat of Object.values(fail)) {
+    const r = SkemaRakaman.safeParse(await muat());
+    if (!r.success) console.error('rakaman tidak sah', r.error.issues[0]);
+    else if (r.data.kelas === kelasId) return r.data;
+  }
+  return null;
+}
+
+export type HasilMain =
+  | { status: 'siap'; kit: Kit; ulasan: Ulasan[]; prompt_sama: boolean }
+  | { status: 'tiada_kelas' | 'kelas_lain' | 'kit_tidak_sah' };
+
+/**
+ * Main semula rakaman (J3): kit awan yang dirakam dihurai `huraiKit` dan dibina `binaKit` SEMASA (lencana "Cloud · recorded"), kemudian
+ * setiap draf Nano yang dirakam dihurai dan melalui `binaUlasan`, iaitu pengesah SEMASA atas markah murid SEMASA. Draf yang ditolak
+ * menjadi teks kit dengan bendera, sama seperti larian langsung. Ulasan lama kelas ini diganti (suntingan guru juga: ini main semula sedar).
+ */
+export async function mainRakaman(kelasId: string, r: Rakaman): Promise<HasilMain> {
+  const kelas = await db.kelas.get(kelasId);
+  if (!kelas) return { status: 'tiada_kelas' };
+  if (r.kelas !== kelasId) return { status: 'kelas_lain' };
+  const awan = huraiKit(r.kit.teks);
+  if (!awan) return { status: 'kit_tidak_sah' };
+  const asas = binaKit(kelas, { sumber: 'IN_CLOUD', model: r.kit.model }, awan);
+  const v = versiPrompt(kelas, asas);
+  const prompt_sama = v.kit === r.versi_prompt.kit && v.ulasan === r.versi_prompt.ulasan;
+  const kit: Kit = { ...asas, rakaman: { tarikh: r.kit.tarikh, prompt_sama } };
+
+  const tertib = (await db.murid.where('kelasId').equals(kelasId).toArray()).sort(ikutNama);
+  const draf = new Map(r.nano.draf.map((d) => [d.muridId, d]));
+  const pembuka = penjejakPembuka(tertib, kit, []);
+  const ulasan: Ulasan[] = [];
+  for (const murid of tertib) {
+    const pilihan = kiraPilihan(murid, kelas, kit.band);
+    if (!pilihan) continue;
+    const d = draf.get(murid.id);
+    const jawapan = d ? huraiJawapan(d.teks, kelas, kit.band) : null;
+    const namaLain = tertib.filter((m) => m.id !== murid.id).map((m) => m.nama);
+    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal: !!d && !jawapan, masa_ms: d?.masa_ms ?? 0, pembukaSebelum: pembuka.sebelum(murid) });
+    pembuka.catat(murid.id, u.teks.en);
+    ulasan.push(u.sumber === 'ON_DEVICE' ? { ...u, rakaman: { tarikh: r.nano.tarikh, versi_chrome: r.nano.versi_chrome } } : u);
+  }
+  await simpanKit(kit);
+  await db.transaction('rw', db.ulasan, async () => {
+    await db.ulasan.where('kelasId').equals(kelasId).delete();
+    await db.ulasan.bulkPut(ulasan);
+  });
+  return { status: 'siap', kit, ulasan, prompt_sama };
+}

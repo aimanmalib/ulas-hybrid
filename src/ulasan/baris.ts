@@ -66,6 +66,22 @@ async function simpan(u: Ulasan): Promise<void> {
 }
 
 /**
+ * J5d: frasa pembuka EN murid sebelum ini dalam tertib nama (`tertib` sudah disusun `ikutNama`), termasuk ulasan sedia ada. Dikongsi baris gilir
+ * dan main semula rakaman (J3) supaya kedua-duanya menilai pembuka berulang dengan cara yang sama.
+ */
+export function penjejakPembuka(tertib: Murid[], kit: Kit, ada: Ulasan[]) {
+  const pembuka = new Map(ada.map((u) => [u.muridId, u.teks.en]));
+  return {
+    sebelum: (m: Murid) =>
+      tertib.slice(Math.max(0, tertib.indexOf(m) - pengesahConfig.pembuka_berturut_maks), tertib.indexOf(m)).map((x) => {
+        const en = pembuka.get(x.id);
+        return en ? frasaPembuka(en, namaPaparan(x.nama, kit.gaya.nama)) : '';
+      }),
+    catat: (muridId: string, en: string) => void pembuka.set(muridId, en),
+  };
+}
+
+/**
  * Jana ulasan kelas. Murid yang sudah ada ulasan untuk kit semasa dilangkau (sambung selepas jeda atau muat semula); `hanya` = jana semula
  * satu murid dengan putaran frasa baharu; `semua` = jana semula seluruh kelas KECUALI ulasan yang guru sunting (suntingan tidak ditindih). Mod peranti: model disediakan dahulu (muat turun dengan kemajuan); satu murid gagal = teks kit
  * dengan bendera, baris tidak berhenti.
@@ -87,12 +103,7 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
   // Tertib nama = tertib guru membaca (J5d): pembuka berulang dikesan merentas murid bersebelahan, termasuk ulasan sedia ada.
   const tertib = [...d.murid].sort(ikutNama);
   const sasaran = o.hanya ? tertib.filter((m) => m.id === o.hanya) : tertib.filter((m) => !kekal.has(m.id));
-  const pembuka = new Map(semasa.map((u) => [u.muridId, u.teks.en]));
-  const sebelum = (m: Murid) =>
-    tertib.slice(Math.max(0, tertib.indexOf(m) - pengesahConfig.pembuka_berturut_maks), tertib.indexOf(m)).map((x) => {
-      const en = pembuka.get(x.id);
-      return en ? frasaPembuka(en, namaPaparan(x.nama, kit.gaya.nama)) : '';
-    });
+  const pembuka = penjejakPembuka(tertib, kit, semasa);
   const asas = { mod, jumlah: o.hanya ? 1 : d.murid.length, selesai: o.hanya ? 0 : d.murid.length - sasaran.length, dilangkau: 0, semasa: null, purata_ms: 0 };
   let penulis: PenulisPeranti | null = null;
   if (mod === 'peranti') {
@@ -141,8 +152,8 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
     const lama = d.ada.find((u) => u.muridId === murid.id);
     const namaLain = d.murid.filter((m) => m.id !== murid.id).map((m) => m.nama);
     const putaran = o.hanya ? Date.now() : 0;
-    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal, masa_ms, putaran, pembukaSebelum: sebelum(murid), id: lama?.id });
-    pembuka.set(murid.id, u.teks.en);
+    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal, masa_ms, putaran, pembukaSebelum: pembuka.sebelum(murid), id: lama?.id });
+    pembuka.catat(murid.id, u.teks.en);
     await simpan(u);
     masaJumlah += masa_ms;
     dijana++;

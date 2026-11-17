@@ -67,6 +67,8 @@ export interface Kit {
   >;
   larangan: string[];
   gaya: { orang: 'ketiga'; nama: 'pertama' | 'penuh' };
+  /** J3: kit dimain semula dari rakaman (`data/rakaman/`), bukan ditulis sekarang. `prompt_sama` = prompt semasa sama dengan prompt rakaman. */
+  rakaman?: { tarikh: string; prompt_sama: boolean };
 }
 
 export type KategoriKehadiran = 'baik' | 'sederhana' | 'rendah';
@@ -98,6 +100,8 @@ export interface Ulasan {
   bendera: Bendera[];
   disunting: boolean;
   masa_ms: number;
+  /** J3: draf Nano dari rakaman yang lulus pengesah SEMASA (tarikh rakaman + versi Chrome yang menulisnya). */
+  rakaman?: { tarikh: string; versi_chrome: string };
 }
 
 export interface LogKeluar {
