@@ -9,3 +9,8 @@ Object.defineProperty(globalThis.navigator, 'language', { configurable: true, ge
 export function tetapkanBahasaPelayar(senarai: readonly string[]): void {
   bahasaPelayar = senarai;
 }
+
+// P5h: skrin selain Laman dimuat malas (React.lazy, chunk berasingan). Import pertama modul skrin dalam jsdom (transform Vite) boleh
+// melebihi had lalai 1 s `findBy*`/`waitFor` bila hos sarat; had ini hanya masa tunggu, bukan syarat ujian.
+import { configure } from '@testing-library/react';
+configure({ asyncUtilTimeout: 5000 });

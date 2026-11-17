@@ -133,3 +133,10 @@
     padding: 0;
   }
 }
+
+/* P5h: teks sementara semasa chunk skrin dimuat (Suspense). */
+.memuat {
+  margin: 0;
+  padding-block: var(--ruang-8);
+  color: var(--warna-teks-lembut);
+}

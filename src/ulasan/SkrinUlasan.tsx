@@ -7,7 +7,7 @@ import { useKueri } from '../kelas/guna';
 import { KelasTiada, LangkahKelas } from '../kelas/LangkahKelas';
 import type { Murid, Ulasan } from '../kelas/skema';
 import { firebaseAsas } from '../kit/config';
-import { useStatusModel, type StatusModel } from '../model/status';
+import { perantiBoleh, useStatusModel, type StatusModel } from '../model/status';
 import { PanelRakaman } from '../rakaman/PanelRakaman';
 import { kiraPilihan } from '../templat/pilihan';
 import { anggaranBaki, jedaJana, mulaJana, useBaris, type KeadaanBaris, type Mod } from './baris';
@@ -19,10 +19,6 @@ import gaya from './Ulasan.module.css';
 const ikutNama = (a: Murid, b: Murid) => a.nama.localeCompare(b.nama, 'ms');
 
 /** Laluan peranti boleh dipakai: model Chrome ada (atau boleh dimuat turun) dan SDK dipasang (D40). */
-export function perantiBoleh(m: StatusModel): boolean {
-  return firebaseAsas() && (m.status === 'available' || m.status === 'downloadable' || m.status === 'downloading');
-}
-
 /** Skrin Ulasan (PRD §4.1 skrin 5): status model, jana berturutan boleh jeda, senarai murid, pandangan satu murid. */
 export function SkrinUlasan({ id }: { id: string }) {
   const { t } = useI18n();

@@ -52,7 +52,8 @@ describe('shell aplikasi', () => {
     lukis();
     fireEvent.click(screen.getByRole('link', { name: ms['nav.had'] }));
     expect(window.location.pathname).toBe('/had');
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(ms['had.tajuk']);
+    // Skrin Had dimuat malas (P5h): tunggu tajuknya.
+    expect((await screen.findByRole('heading', { level: 1, name: ms['had.tajuk'] })).textContent).toBe(ms['had.tajuk']);
     expect(document.activeElement?.id).toBe('kandungan');
     await act(async () => {
       window.history.back();

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { firebaseAsas } from '../kit/config';
 import { ulasanConfig } from '../ulasan/config';
 
 /**
@@ -80,4 +81,10 @@ export function useStatusModel(): StatusModel {
 export function setSemulaStatusModel(): void {
   semasa = { status: 'menyemak' };
   disemak = false;
+}
+
+/** Model peranti boleh dipakai (atau dimuat turun) dan konfigurasi Firebase asas ada. Dikongsi Laman (StatusNano) dan skrin Ulasan;
+ * di sini, bukan dalam SkrinUlasan, supaya laman utama tidak memuat skrin Ulasan (P5h, pecahan bundle). */
+export function perantiBoleh(m: StatusModel): boolean {
+  return firebaseAsas() && (m.status === 'available' || m.status === 'downloadable' || m.status === 'downloading');
 }

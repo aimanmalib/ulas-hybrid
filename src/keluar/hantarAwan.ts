@@ -1,7 +1,12 @@
 import { keluarConfig } from '../config';
-import { kemaskiniLog, tulisLog } from './log';
+import type * as Log from './log';
 import { SkemaKitRequest, kiraMedanMurid, type KitRequest } from './permintaan';
 import { semakPayload, type Padanan } from './semak';
+
+// P5h: log keluar (Dexie) dimuat bila diperlukan, bukan dalam bundle awal; pengawal fetch dipasang dari main.tsx sebelum Firebase.
+const modulLog = () => import('./log');
+const tulisLog = async (...a: Parameters<typeof Log.tulisLog>) => (await modulLog()).tulisLog(...a);
+const kemaskiniLog = async (...a: Parameters<typeof Log.kemaskiniLog>) => (await modulLog()).kemaskiniLog(...a);
 
 /**
  * Pelaksana panggilan awan (P3a: dibina dalam `src/kit/` dengan model generatif Firebase AI Logic). Ia hanya menerima rentetan JSON yang

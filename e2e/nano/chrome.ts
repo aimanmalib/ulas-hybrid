@@ -36,12 +36,25 @@ export async function bukaChrome(o: { profil: string; keluar: string; bendera: s
   let idSeterus = 1;
   const menunggu = new Map<number, (v: { result?: unknown; error?: { message: string } }) => void>();
   const permintaan: Permintaan[] = [];
+  // P5h: ralat konsol halaman (Runtime + Log), dengan URL asal supaya ralat aplikasi dipisah dari bingkai pihak ketiga.
+  const konsol: { teks: string; url: string; sumber: string }[] = [];
   sock.addEventListener('message', (e) => {
     const m = JSON.parse(String(e.data));
     if (m.id && menunggu.has(m.id)) { menunggu.get(m.id)?.(m); menunggu.delete(m.id); }
     if (m.method === 'Network.requestWillBeSent') {
       const r = m.params.request;
       permintaan.push({ url: r.url, method: r.method, badan: r.postData, masa: new Date().toISOString() });
+    }
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') {
+      const f = m.params.stackTrace?.callFrames?.[0];
+      konsol.push({ teks: m.params.args.map((a: { value?: unknown; description?: string }) => String(a.value ?? a.description ?? '')).join(' ').slice(0, 300), url: f?.url ?? '', sumber: 'console' });
+    }
+    if (m.method === 'Runtime.exceptionThrown') {
+      const d = m.params.exceptionDetails;
+      konsol.push({ teks: String(d.exception?.description ?? d.text).slice(0, 300), url: d.url ?? '', sumber: 'exception' });
+    }
+    if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') {
+      konsol.push({ teks: String(m.params.entry.text).slice(0, 300), url: m.params.entry.url ?? '', sumber: `log:${m.params.entry.source}` });
     }
   });
   async function cdp(method: string, params: object = {}, sessionId?: string): Promise<Record<string, unknown>> {
@@ -57,6 +70,8 @@ export async function bukaChrome(o: { profil: string; keluar: string; bendera: s
   const { sessionId } = await cdp('Target.attachToTarget', { targetId, flatten: true }) as { sessionId: string };
   await cdp('Network.enable', {}, sessionId);
   await cdp('Page.enable', {}, sessionId);
+  await cdp('Runtime.enable', {}, sessionId);
+  await cdp('Log.enable', {}, sessionId);
 
   async function buka(url: string, tungguMs = 1500) {
     await cdp('Page.navigate', { url }, sessionId);
@@ -80,5 +95,9 @@ export async function bukaChrome(o: { profil: string; keluar: string; bendera: s
     sock.close();
     xvfb.kill();
   }
-  return { versi, permintaan, buka, nilai, tutup };
+  async function tangkap(fail: string) {
+    const { data } = await cdp('Page.captureScreenshot', { format: 'png' }, sessionId) as { data: string };
+    writeFileSync(fail, Buffer.from(data, 'base64'));
+  }
+  return { versi, permintaan, konsol, buka, nilai, tangkap, tutup };
 }

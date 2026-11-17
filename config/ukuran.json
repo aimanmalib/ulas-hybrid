@@ -3,5 +3,8 @@
   "bendera": [
     { "label": "lalai", "chrome": [], "nama": "Chrome default (no flag)" },
     { "label": "gemma4", "chrome": ["gemma4-for-built-in-ai@1"], "nama": "Flag gemma4-for-built-in-ai enabled" }
-  ]
+  ],
+  "_nota_p5h": "P5h (PRD §2.2): thresholds checked by scripts/lighthouse.sh (home page, median of runs) and scripts/bukti-22.ts (template mode, 30 students).",
+  "lighthouse": { "prestasi": 90, "kebolehcapaian": 95 },
+  "templat_30_saat_maks": 10
 }

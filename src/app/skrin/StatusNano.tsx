@@ -1,7 +1,6 @@
 import { useI18n, type KunciTeks } from '../../i18n';
-import { useStatusModel, type StatusModel } from '../../model/status';
+import { perantiBoleh, useStatusModel, type StatusModel } from '../../model/status';
 import { ulasanConfig } from '../../ulasan/config';
-import { perantiBoleh } from '../../ulasan/SkrinUlasan';
 import { binaLaluan } from '../laluan';
 import { Pautan } from '../navigasi';
 import gaya from './Laman.module.css';

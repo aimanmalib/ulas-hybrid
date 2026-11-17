@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { appConfig } from '../config';
 import { useI18n, type KunciTeks } from '../i18n';
 import { binaLaluan, type Padanan } from './laluan';
@@ -7,14 +7,16 @@ import { useDalamTalian } from './talian';
 import { useTema } from './tema';
 import { Laman } from './skrin/Laman';
 import { SkrinRangka } from './skrin/SkrinRangka';
-import { SkrinMurid } from '../kelas/SkrinMurid';
-import { SkrinKonteks } from '../kelas/SkrinKonteks';
-import { SkrinKeluar } from '../keluar/SkrinKeluar';
-import { SkrinKit } from '../kit/SkrinKit';
-import { SkrinUlasan } from '../ulasan/SkrinUlasan';
-import { SkrinEksport } from '../eksport/SkrinEksport';
-import { SkrinHad } from './skrin/SkrinHad';
 import gaya from './App.module.css';
+
+// P5h (PRD §2.2 Lighthouse): hanya Laman dalam bundle awal; skrin lain dimuat bila dibuka (Dexie, kit, pengesah, eksport).
+const SkrinMurid = lazy(() => import('../kelas/SkrinMurid').then((m) => ({ default: m.SkrinMurid })));
+const SkrinKonteks = lazy(() => import('../kelas/SkrinKonteks').then((m) => ({ default: m.SkrinKonteks })));
+const SkrinKeluar = lazy(() => import('../keluar/SkrinKeluar').then((m) => ({ default: m.SkrinKeluar })));
+const SkrinKit = lazy(() => import('../kit/SkrinKit').then((m) => ({ default: m.SkrinKit })));
+const SkrinUlasan = lazy(() => import('../ulasan/SkrinUlasan').then((m) => ({ default: m.SkrinUlasan })));
+const SkrinEksport = lazy(() => import('../eksport/SkrinEksport').then((m) => ({ default: m.SkrinEksport })));
+const SkrinHad = lazy(() => import('./skrin/SkrinHad').then((m) => ({ default: m.SkrinHad })));
 
 export function App() {
   const { t, bahasa, tukarBahasa } = useI18n();
@@ -79,7 +81,9 @@ export function App() {
         {dalamTalian ? null : <p className={gaya.luarTalian}>{t('app.luar_talian')}</p>}
       </div>
       <main id="kandungan" ref={utama} tabIndex={-1} className={gaya.utama}>
-        <Skrin nama={padanan.nama} param={padanan.param} laluan={padanan.laluan} />
+        <Suspense fallback={<p className={gaya.memuat}>{t('app.memuat')}</p>}>
+          <Skrin nama={padanan.nama} param={padanan.param} laluan={padanan.laluan} />
+        </Suspense>
       </main>
       <footer className={gaya.kaki}>
         <nav aria-label={t('app.navigasi')} className={gaya.pilihan}>

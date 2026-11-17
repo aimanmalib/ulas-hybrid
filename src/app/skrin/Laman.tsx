@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { kelasConfig } from '../../config';
 import { useI18n } from '../../i18n';
-import { cariRakaman } from '../../rakaman/main';
-import { ciptaKelas, infoContoh, muatContoh } from '../../kelas/repo';
 import { binaLaluan } from '../laluan';
 import { Pautan, pergi } from '../navigasi';
 import { RajahData } from './RajahData';
 import { StatusNano } from './StatusNano';
 import gaya from './Laman.module.css';
+
+// P5h: Dexie, kelas contoh dan rakaman dimuat selepas lukisan pertama (chunk berasingan), bukan dalam bundle awal.
+const repo = () => import('../../kelas/repo');
+const rakaman = () => import('../../rakaman/main');
 
 const PRIVASI = ['laman.privasi.1', 'laman.privasi.2', 'laman.privasi.3'] as const;
 
@@ -16,8 +18,9 @@ function useInfoContoh(nama: string) {
   const [info, setInfo] = useState<{ nama: string; bilangan: number; rakaman: boolean } | null>(null);
   useEffect(() => {
     let hidup = true;
-    void infoContoh(nama)
-      .then(async (i) => ({ nama, bilangan: i.bilangan, rakaman: (await cariRakaman(i.kelasId)) !== null }))
+    void repo()
+      .then((r) => r.infoContoh(nama))
+      .then(async (i) => ({ nama, bilangan: i.bilangan, rakaman: (await (await rakaman()).cariRakaman(i.kelasId)) !== null }))
       .then((i) => hidup && setInfo(i))
       .catch((e: unknown) => console.error(e));
     return () => {
@@ -53,11 +56,11 @@ export function Laman() {
       <div className={gaya.wira}>
         <h1 className={gaya.janji}>{t('laman.tajuk')}</h1>
         <div className={gaya.tindakan}>
-          <button type="button" className={gaya.cta} disabled={sibuk} onClick={() => void buka(() => muatContoh(namaContoh))}>
+          <button type="button" className={gaya.cta} disabled={sibuk} onClick={() => void buka(async () => (await repo()).muatContoh(namaContoh))}>
             {t('laman.contoh')}
             {info ? <span className={gaya.ctaBilangan}> {t('laman.contoh_bilangan', { n: info.bilangan })}</span> : null}
           </button>
-          <button type="button" className={gaya.ctaKedua} disabled={sibuk} onClick={() => void buka(ciptaKelas)}>
+          <button type="button" className={gaya.ctaKedua} disabled={sibuk} onClick={() => void buka(async () => (await repo()).ciptaKelas())}>
             {t('laman.mula')}
           </button>
         </div>
@@ -66,7 +69,7 @@ export function Laman() {
             {t('laman.ralat_muat')}
           </p>
         ) : null}
-        <StatusNano rakaman={info?.rakaman ?? false} sibuk={sibuk} onRakaman={() => void buka(() => muatContoh(namaContoh), 'ulasan')} />
+        <StatusNano rakaman={info?.rakaman ?? false} sibuk={sibuk} onRakaman={() => void buka(async () => (await repo()).muatContoh(namaContoh), 'ulasan')} />
       </div>
       <RajahData />
       <section className={gaya.privasi} aria-labelledby="privasi-tajuk">
