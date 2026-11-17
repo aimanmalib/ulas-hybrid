@@ -167,7 +167,7 @@ function PanelJana(p: { id: string; model: StatusModel; baris: KeadaanBaris; bil
         </span>
         <p>{t(teksModel(model), { n: ulasanConfig.anggaran_minit_muat_turun, p: pecahan ?? 0 })}</p>
       </div>
-      {tunjukBendera(model) ? <p className={gaya.nota}>{t('ulasan.bendera', teksBendera())}</p> : null}
+      {tunjukBendera(model) ? <p className={gaya.nota}>{t('ulasan.bendera_chrome', teksBendera())}</p> : null}
       {jalan ? (
         <div className={gayaKelas.barisButang}>
           <button type="button" className={gayaKelas.butangKedua} onClick={() => jedaJana(id)}>

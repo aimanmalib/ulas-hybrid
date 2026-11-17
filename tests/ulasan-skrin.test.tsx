@@ -74,5 +74,9 @@ describe('skrin Ulasan', { timeout: 60_000 }, () => {
     expect(screen.getByText(/perkataan larangan "malas"/)).toBeTruthy();
     const u = (await db.ulasan.toArray()).find((x) => x.disunting)!;
     expect(u.bendera[0]).toMatchObject({ kod: 'larangan', tahap: 'ralat' });
+    // Regresi J8: senarai bendera pengesah berlabel sendiri, bukan arahan bendera Chrome dengan placeholder mentah.
+    const label = screen.getByText(/perkataan larangan "malas"/).closest('ul')!.getAttribute('aria-label')!;
+    expect(label).toBe(ms['ulasan.bendera']);
+    expect(label).not.toContain('{');
   });
 });
