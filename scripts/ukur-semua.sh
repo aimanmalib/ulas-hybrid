@@ -3,6 +3,8 @@
 #   bash scripts/ukur-semua.sh awan      live URL, fresh browser context, one real cloud kit (run it under your own browser queue if you have one)
 #   bash scripts/ukur-semua.sh peranti   Chrome container (deploy/chrome, image ulas-chrome:spike): each flag set in config/ukuran.json,
 #                                        30 students of the English sample class each (about 15 to 30 minutes per flag set on 4 CPU cores)
+#   bash scripts/ukur-semua.sh awan20   J2h (D65): 20 timed cloud kits, 3 minutes apart, only 17:00 to 19:00 UTC; each attempt queues
+#                                        for the shared browser slot itself -> docs/bukti/j2/awan-20.json (raw lines in state/ukur/j2/)
 #   bash scripts/ukur-semua.sh tulis     regenerate docs/MEASUREMENTS.md from docs/bukti/ (also after J2h writes docs/bukti/j2/awan-20.json)
 # Flag sets come from config/ukuran.json. GPU numbers are not measured here (owner laptop, S10).
 set -euo pipefail
@@ -25,6 +27,19 @@ case "$langkah" in
       # chrome.log stays in state/ (browser internals, not evidence).
       find "$keluar" -maxdepth 1 -type f ! -name chrome.log -exec cp {} "$bukti/peranti-$label/" \;
     done
+    ;;
+  awan20)
+    jam=$(date -u +%H)
+    if [ "$jam" -lt 17 ] || [ "$jam" -ge 19 ]; then echo "di luar tetingkap 17:00 hingga 19:00 UTC" >&2; exit 3; fi
+    mentah="state/ukur/j2/awan-20-$(date -u +%Y%m%dT%H%M).jsonl"
+    mkdir -p state/ukur/j2 docs/bukti/j2
+    for i in $(seq 1 20); do
+      mula=$(date +%s)
+      node scripts/ukur-awan.ts cubaan "$mentah" </dev/null || echo "cubaan $i: rc $?" >&2
+      baki=$(( 180 - ($(date +%s) - mula) ))
+      if [ "$i" -lt 20 ] && [ "$baki" -gt 0 ]; then sleep "$baki"; fi
+    done
+    node scripts/ukur-awan.ts tulis "$mentah" docs/bukti/j2/awan-20.json
     ;;
   tulis)
     node scripts/tulis-ukuran.ts > docs/MEASUREMENTS.md

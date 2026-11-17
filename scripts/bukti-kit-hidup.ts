@@ -4,11 +4,11 @@
 // HAR yang disimpan ditapis: pengepala token (App Check, kuki) dan nilai kunci dalam URL (`key=`, `k=`) dibuang dan badan jawapan dikekalkan hanya untuk permintaan AI Logic.
 import { chromium } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import ms from '../src/i18n/ms.json' with { type: 'json' };
 import kelasCfg from '../config/kelas.json' with { type: 'json' };
 import keluarCfg from '../config/keluar.json' with { type: 'json' };
 import contoh from '../config/contoh.json' with { type: 'json' };
 import { tapisKunciHar } from './tapis-har.ts';
+import { bukaKitContoh } from './aliran-kit.ts';
 
 const url = process.argv[2] ?? readFileSync(new URL('../deploy/url-hantar.txt', import.meta.url), 'utf8').trim();
 const keluar = process.argv[3] ?? 'docs/bukti/p3b';
@@ -27,15 +27,7 @@ const mula = Date.now();
 let ralat = '';
 let saatKit: number | null = null;
 try {
-  await page.goto(url);
-  await page.getByRole('button', { name: ms['app.bahasa.ms'] }).click();
-  await page.getByRole('button', { name: ms['laman.contoh'] }).click();
-  await page.getByRole('table').waitFor();
-  await page.getByRole('link', { name: ms['murid.seterusnya'] }).click();
-  await page.getByLabel(ms['konteks.topik']).fill('Puisi');
-  await page.getByRole('button', { name: ms['konteks.simpan'] }).click();
-  await page.getByRole('button', { name: ms['konteks.tulis_kit'] }).click();
-  await page.getByRole('heading', { level: 1, name: ms['kit.tajuk'] }).waitFor();
+  await bukaKitContoh(page, url);
   await page.locator('[data-sumber]:visible').first().waitFor({ timeout: 150_000 });
   saatKit = Math.round((Date.now() - mula) / 1000);
   await page.waitForTimeout(3000);
