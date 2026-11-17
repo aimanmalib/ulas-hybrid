@@ -148,7 +148,7 @@ describe('J3: label rakaman', () => {
     expect(u).toBe('Gemini Nano · recorded (21 Nov 2026, Chrome 143)');
     expect(u).not.toMatch(/on device/i);
     expect(labelSumberUlasan(uR, tMs, 'ms')).toMatch(/^Gemini Nano · rakaman \(.+, Chrome 143\)$/);
-    // D59: model dari fail rakaman, bukan nama tertanam (rakaman J3h = Gemma 4 dengan bendera Gemma 4 for Built-in AI).
+    // D59/D60: model dari fail rakaman, bukan nama tertanam (nilai di sini sembarang; rakaman J3h = Gemini Nano mengikut manifest model).
     expect(labelSumberUlasan({ ...uR, rakaman: { ...uR.rakaman, model: 'Gemma 4' } }, tEn, 'en')).toBe('Gemma 4 · recorded (21 Nov 2026, Chrome 143)');
     // Tanpa rakaman: label biasa tidak berubah.
     expect(labelSumberKit({ sumber: 'IN_CLOUD' }, tEn, 'en')).toBe(en['kit.sumber.IN_CLOUD']);

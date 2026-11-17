@@ -14,7 +14,7 @@
   "nano": {
     "tarikh": "2026-11-17",
     "versi_chrome": "157.0.8103.78",
-    "model": "Gemma 4",
+    "model": "Gemini Nano",
     "bendera_chrome": [
       "gemma4-for-built-in-ai"
     ],

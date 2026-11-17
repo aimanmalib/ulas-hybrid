@@ -1,0 +1,12 @@
+{
+  "murid": 30,
+  "lulus": 29,
+  "ditolak": [
+    {
+      "muridId": "kelas-4-amanah-m04",
+      "kod": [
+        "draf_ditolak"
+      ]
+    }
+  ]
+}

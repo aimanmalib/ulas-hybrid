@@ -1,0 +1,87 @@
+{
+  "chrome": "Chrome/157.0.8103.78",
+  "bendera": [],
+  "kelas": "kelas-4-amanah-english",
+  "kit_dari": "data/rakaman/kelas-4-amanah.json",
+  "mula": "2026-11-17T03:09:17.904Z",
+  "baris_arahan": "/usr/bin/google-chrome --user-data-dir=/profil --remote-debugging-port=9222 --no-first-run --no-default-browser-check --no-sandbox --disable-dev-shm-usage --ozone-platform=x11 --flag-switches-begin --flag-switches-end about:blank",
+  "status_awal": "available",
+  "status_akhir": "available",
+  "muat_turun_s": null,
+  "murid": 30,
+  "draf": 30,
+  "ralat": [],
+  "masa_draf_s": [
+    29.6,
+    33.3,
+    26.5,
+    27.2,
+    26,
+    26.8,
+    25.9,
+    26,
+    25.7,
+    23.4,
+    26.3,
+    23.7,
+    30.8,
+    25.6,
+    25.9,
+    25,
+    25.4,
+    28.9,
+    26.9,
+    27.3,
+    25.2,
+    25.6,
+    23.9,
+    23.7,
+    28.9,
+    23.4,
+    25.5,
+    27.6,
+    27.5,
+    23.5
+  ],
+  "pengesah": {
+    "murid": 30,
+    "lulus": 25,
+    "ditolak": 5
+  },
+  "kit_peranti": {
+    "siap": 2,
+    "jumlah": 6,
+    "henti": "tamat",
+    "masa_s": 90,
+    "had_s": 90
+  },
+  "templat": [
+    {
+      "murid": 30,
+      "masa_ms": 125
+    },
+    {
+      "murid": 30,
+      "masa_ms": 65
+    },
+    {
+      "murid": 30,
+      "masa_ms": 124
+    }
+  ],
+  "model": "not exposed",
+  "model_dipasang": [
+    {
+      "komponen": "2025.8.21.1028",
+      "asas": "v3Nano",
+      "versi_asas": "2025.08.14.1358"
+    }
+  ],
+  "permintaan_http": 67,
+  "hos": [
+    "localhost:8124"
+  ],
+  "kanari_diuji": 6,
+  "kanari_jumpa": [],
+  "tamat": "2026-11-17T03:24:10.441Z"
+}

@@ -1,0 +1,2 @@
+Internal debugging pages are currently disabled.
+chrome://chrome-urls

@@ -1,0 +1,36 @@
+{
+  "murid": 30,
+  "lulus": 25,
+  "ditolak": [
+    {
+      "muridId": "kelas-4-amanah-m17",
+      "kod": [
+        "draf_ditolak"
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m25",
+      "kod": [
+        "draf_ditolak"
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m03",
+      "kod": [
+        "draf_ditolak"
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m14",
+      "kod": [
+        "draf_ditolak"
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m04",
+      "kod": [
+        "draf_ditolak"
+      ]
+    }
+  ]
+}
