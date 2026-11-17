@@ -11,6 +11,7 @@ export function tetapkanBahasaPelayar(senarai: readonly string[]): void {
 }
 
 // P5h: skrin selain Laman dimuat malas (React.lazy, chunk berasingan). Import pertama modul skrin dalam jsdom (transform Vite) boleh
-// melebihi had lalai 1 s `findBy*`/`waitFor` bila hos sarat; had ini hanya masa tunggu, bukan syarat ujian.
+// melebihi had lalai 1 s `findBy*`/`waitFor` bila hos sarat (diukur > 5 s pada purata beban 21, 17 Nov); had ini hanya
+// masa tunggu, bukan syarat ujian (testTimeout 20 s dalam vitest.config.ts).
 import { configure } from '@testing-library/react';
-configure({ asyncUtilTimeout: 5000 });
+configure({ asyncUtilTimeout: 15_000 });

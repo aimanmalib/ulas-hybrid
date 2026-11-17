@@ -7,9 +7,8 @@ import { RajahData } from './RajahData';
 import { StatusNano } from './StatusNano';
 import gaya from './Laman.module.css';
 
-// P5h: Dexie, kelas contoh dan rakaman dimuat selepas lukisan pertama (chunk berasingan), bukan dalam bundle awal.
+// P5h: Dexie dan kelas contoh penuh dimuat bila guru menekan butang (chunk berasingan); laman membaca ringkasan ringan sahaja.
 const repo = () => import('../../kelas/repo');
-const rakaman = () => import('../../rakaman/main');
 
 const PRIVASI = ['laman.privasi.1', 'laman.privasi.2', 'laman.privasi.3'] as const;
 
@@ -18,9 +17,9 @@ function useInfoContoh(nama: string) {
   const [info, setInfo] = useState<{ nama: string; bilangan: number; rakaman: boolean } | null>(null);
   useEffect(() => {
     let hidup = true;
-    void repo()
-      .then((r) => r.infoContoh(nama))
-      .then(async (i) => ({ nama, bilangan: i.bilangan, rakaman: (await (await rakaman()).cariRakaman(i.kelasId)) !== null }))
+    void import('../../kelas/infoContoh')
+      .then((m) => m.infoContoh(nama))
+      .then((i) => ({ nama, bilangan: i.bilangan, rakaman: i.rakaman }))
       .then((i) => hidup && setInfo(i))
       .catch((e: unknown) => console.error(e));
     return () => {

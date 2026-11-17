@@ -67,4 +67,10 @@ describe('bundle awal laman utama (P5h)', () => {
   it('tiada skrin selain Laman dalam import statik', () => {
     expect(g.modul.filter((m) => DILARANG_MODUL.includes(m))).toEqual([]);
   });
+
+  it('ringkasan laman (import dinamik pertama selepas lukisan) juga tanpa Dexie dan tanpa skema rakaman penuh', () => {
+    const r = graf(join(akar, 'src/kelas/infoContoh.ts'));
+    expect(r.pakej).not.toContain('dexie');
+    expect(r.modul.filter((m) => m === 'src/kelas/db.ts' || m === 'src/rakaman/skema.ts')).toEqual([]);
+  });
 });
