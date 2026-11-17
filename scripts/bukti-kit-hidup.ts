@@ -25,6 +25,7 @@ const konsol: string[] = [];
 page.on('console', (m) => m.type() === 'error' && konsol.push(m.text()));
 const mula = Date.now();
 let ralat = '';
+let saatKit: number | null = null;
 try {
   await page.goto(url);
   await page.getByRole('button', { name: ms['app.bahasa.ms'] }).click();
@@ -36,6 +37,7 @@ try {
   await page.getByRole('button', { name: ms['konteks.tulis_kit'] }).click();
   await page.getByRole('heading', { level: 1, name: ms['kit.tajuk'] }).waitFor();
   await page.locator('[data-sumber]:visible').first().waitFor({ timeout: 150_000 });
+  saatKit = Math.round((Date.now() - mula) / 1000);
   await page.waitForTimeout(3000);
 } catch (e) {
   ralat = String(e);
@@ -73,6 +75,8 @@ const ringkasan = {
   url,
   masa: new Date(mula).toISOString(),
   sumber_kit: sumber,
+  // J9: wall time from opening the URL to the first kit cell on screen (page load + sample class + cloud kit).
+  saat_ke_kit: saatKit,
   bundle_utama: bundle,
   status_app_check: appCheck.map((e) => `${e.request.method} ${new URL(e.request.url).pathname.split(':').pop()} ${e.response.status}`),
   permintaan_jumlah: har.log.entries.length,

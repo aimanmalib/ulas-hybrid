@@ -1,0 +1,7 @@
+{
+  "_nota": "J9 (D60): Chrome flag sets measured by scripts/ukur-semua.sh peranti. label = folder docs/bukti/j9/peranti-<label>; chrome = chrome://flags entries name@option (empty = Chrome default built-in model); nama = how docs/MEASUREMENTS.md names the run.",
+  "bendera": [
+    { "label": "lalai", "chrome": [], "nama": "Chrome default (no flag)" },
+    { "label": "gemma4", "chrome": ["gemma4-for-built-in-ai@1"], "nama": "Flag gemma4-for-built-in-ai enabled" }
+  ]
+}
