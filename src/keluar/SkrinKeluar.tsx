@@ -5,7 +5,7 @@ import gayaKelas from '../kelas/Kelas.module.css';
 import { keluarConfig } from '../config';
 import { ujiPengawal, type HasilUjianPengawal } from './hantarAwan';
 import { kosongkanLog, senaraiLog } from './log';
-import { MEDAN_DIBENARKAN } from './permintaan';
+import { MEDAN_DIBENARKAN, MEDAN_DIBENARKAN_UBAH_FRASA } from './permintaan';
 import gaya from './Keluar.module.css';
 
 /** Skrin `/keluar` (PRD §4.1 skrin 7): log setiap permintaan awan (kekal merentas muat semula, J4) dan medan yang dibenarkan keluar. */
@@ -106,6 +106,14 @@ export function SkrinKeluar() {
         <p className={gayaKelas.lembut}>{t('keluar.benar_ringkasan')}</p>
         <ul className={gaya.benar}>
           {MEDAN_DIBENARKAN.map((m) => (
+            <li key={m}>
+              <code>{m}</code> {t(`keluar.medan.${m}` as KunciTeks)}
+            </li>
+          ))}
+        </ul>
+        <p className={gayaKelas.lembut}>{t('keluar.benar_ubah')}</p>
+        <ul className={gaya.benar}>
+          {MEDAN_DIBENARKAN_UBAH_FRASA.map((m) => (
             <li key={m}>
               <code>{m}</code> {t(`keluar.medan.${m}` as KunciTeks)}
             </li>

@@ -1,0 +1,110 @@
+/* J10 (D63): alat tulis semula frasa di bawah medan bank yang aktif. Token sahaja; tiada animasi penapis (WebKit). */
+.alat {
+  margin-top: var(--ruang-2);
+  padding: var(--ruang-3);
+  border: 1px dashed var(--warna-garis);
+  border-radius: calc(var(--jejari) * 0.75);
+  background: var(--warna-latar);
+  min-width: 0;
+}
+
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ruang-2) var(--ruang-3);
+}
+
+.tajuk {
+  font-size: var(--saiz-kecil);
+  font-weight: 700;
+}
+
+.gaya {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2);
+  min-width: 0;
+}
+
+.pil {
+  min-height: 2.75rem;
+  padding: 0 var(--ruang-3);
+  border-radius: 999px;
+  border: 1px solid var(--warna-utama);
+  background: var(--warna-permukaan);
+  color: var(--warna-utama);
+  font: inherit;
+  font-size: var(--saiz-kecil);
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+  transition: background-color var(--tempoh-pantas);
+}
+
+/* Hover hanya pada penuding sebenar: pada sentuhan (iPhone) :hover melekat selepas ketik dan menyorok label butang. */
+@media (hover: hover) {
+  .pil:hover:not(:disabled) {
+    background: var(--warna-utama);
+    color: var(--warna-utama-teks);
+  }
+}
+
+.pil:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nota {
+  margin: var(--ruang-2) 0 0;
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+}
+
+.hasil:empty {
+  display: none;
+}
+
+.hasil {
+  margin-top: var(--ruang-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hasil p {
+  margin: var(--ruang-2) 0 0;
+}
+
+.menulis {
+  font-style: italic;
+  color: var(--warna-teks-lembut);
+}
+
+.cadangan {
+  padding: var(--ruang-2) var(--ruang-3);
+  border-left: var(--jalur-isu) solid var(--warna-utama);
+  background: var(--warna-permukaan);
+  border-radius: 0 calc(var(--jejari) * 0.75) calc(var(--jejari) * 0.75) 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.hasil[data-jenis='isu'] > p:last-child {
+  padding-left: var(--ruang-3);
+  border-left: var(--jalur-isu) solid var(--warna-amaran);
+}
+
+.tindakan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2);
+  margin-top: var(--ruang-3);
+}
+
+/* Lencana sumber dalam ruang sempit (320 px): pecah antara perkataan sahaja, sudut tidak menjadi kapsul dua baris. */
+.lencana {
+  max-width: 100%;
+  overflow-wrap: normal;
+  border-radius: calc(var(--jejari) * 1.5);
+}

@@ -4,6 +4,7 @@ import { db } from '../kelas/db';
 import type { Kelas, Kit } from '../kelas/skema';
 import gayaKelas from '../kelas/Kelas.module.css';
 import gaya from './Kit.module.css';
+import { AlatUbah, gantiBaris, pilihBaris, type KonteksUbah } from './UbahFrasa';
 
 type Bahasa = 'ms' | 'en';
 const BAHASA: Bahasa[] = ['ms', 'en'];
@@ -21,13 +22,24 @@ async function ubahKit(id: string, ubah: (k: Kit) => void): Promise<void> {
 
 const baris = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
 
-type PropMedan = { label: string; awalan?: string; nilai: string[] | string; simpan: (v: string) => Promise<void>; satu?: boolean };
+/** J10: medan frasa (bukan larangan) membawa bahasa + medan aktif bank; alat tulis semula hanya di bawah medan aktif. */
+interface UbahMedan {
+  bahasa: Bahasa;
+  aktif: string | null;
+  setAktif: (id: string) => void;
+  konteks: () => Promise<KonteksUbah>;
+}
+
+type PropMedan = { label: string; awalan?: string; nilai: string[] | string; simpan: (v: string) => Promise<void>; satu?: boolean; ubah?: UbahMedan; fokus?: () => void };
 
 /** `awalan` (kod band) hanya untuk pembaca skrin: label setiap medan unik walaupun setiap band mengulang tajuk yang sama. */
-function Medan({ label, awalan, nilai, simpan, satu }: PropMedan) {
+function Medan({ label, awalan, nilai, simpan, satu, ubah, fokus }: PropMedan) {
   const id = useId();
   const asal = Array.isArray(nilai) ? nilai.join('\n') : nilai;
   const [teks, setTeks] = useState(asal);
+  const [kursor, setKursor] = useState(0);
+  const pilihan = ubah?.aktif === id ? pilihBaris(teks, kursor) : null;
+  const kemasKursor = (el: HTMLTextAreaElement) => setKursor(el.value.slice(0, el.selectionStart).split('\n').length - 1);
   return (
     <div className={gaya.sel}>
       <label htmlFor={id} className={gaya.labelSel}>
@@ -40,20 +52,42 @@ function Medan({ label, awalan, nilai, simpan, satu }: PropMedan) {
         rows={satu ? 2 : Math.max(2, Array.isArray(nilai) ? nilai.length : 1)}
         value={teks}
         onChange={(e) => setTeks(e.target.value)}
+        onFocus={() => (ubah ? ubah.setAktif(id) : fokus?.())}
+        onSelect={(e) => kemasKursor(e.currentTarget)}
         onBlur={() => (teks !== asal ? void simpan(teks) : undefined)}
       />
+      {ubah && pilihan ? (
+        <AlatUbah
+          key={`${pilihan.indeks}:${pilihan.frasa}`}
+          frasa={pilihan.frasa}
+          baris={pilihan.indeks}
+          bahasa={ubah.bahasa}
+          konteks={ubah.konteks}
+          guna={(baru) => {
+            const t = satu ? baru : gantiBaris(teks, pilihan.indeks, baru);
+            setTeks(t);
+            void simpan(t);
+          }}
+        />
+      ) : null}
     </div>
   );
 }
 
-type PropDwi = { band: string; tajuk: string; nilai: Record<Bahasa, string[] | string>; simpan: (b: Bahasa, v: string) => Promise<void> };
+type PropDwi = {
+  band: string;
+  tajuk: string;
+  nilai: Record<Bahasa, string[] | string>;
+  simpan: (b: Bahasa, v: string) => Promise<void>;
+  ubah: Omit<UbahMedan, 'bahasa'>;
+};
 
-function Dwi({ band, tajuk, nilai, simpan }: PropDwi) {
+function Dwi({ band, tajuk, nilai, simpan, ubah }: PropDwi) {
   const { t } = useI18n();
   return (
     <div className={gaya.dwi} role="group" aria-label={`${band} · ${tajuk}`}>
       {BAHASA.map((b) => (
-        <Medan key={b} awalan={band} label={`${tajuk} · ${t(`app.bahasa.${b}` as KunciTeks)}`} nilai={nilai[b]} satu={!Array.isArray(nilai[b])} simpan={(v) => simpan(b, v)} />
+        <Medan key={b} awalan={band} label={`${tajuk} · ${t(`app.bahasa.${b}` as KunciTeks)}`} nilai={nilai[b]} satu={!Array.isArray(nilai[b])} simpan={(v) => simpan(b, v)} ubah={{ ...ubah, bahasa: b }} />
       ))}
     </div>
   );
@@ -62,6 +96,13 @@ function Dwi({ band, tajuk, nilai, simpan }: PropDwi) {
 export function BankFrasa({ kit, kelas }: { kit: Kit; kelas: Kelas }) {
   const { t, bahasa } = useI18n();
   const nama = (kod: string) => kelas.komponen.find((k) => k.kod === kod)?.nama ?? kod;
+  const [aktif, setAktif] = useState<string | null>(null);
+  // Nama murid dibaca ketika guru menekan gaya: gerbang keluar menyekat frasa yang menyebut murid kelas ini (D5).
+  const konteks = async (): Promise<KonteksUbah> => ({
+    senaraiNama: (await db.murid.where('kelasId').equals(kelas.id).toArray()).map((m) => m.nama),
+    larangan: (await db.kit.get(kit.id))?.larangan ?? kit.larangan,
+  });
+  const ubah = { aktif, setAktif, konteks };
   return (
     <section className={gaya.bank} aria-labelledby="kit-bank">
       <h2 id="kit-bank" className={gaya.subtajuk}>
@@ -78,7 +119,7 @@ export function BankFrasa({ kit, kelas }: { kit: Kit; kelas: Kelas }) {
               <span>{bahasa === 'ms' ? band.label_ms : band.label_en}</span>
               <span className={gaya.julat}>{t('kit.band_julat', { min: band.julat[0], maks: band.julat[1] })}</span>
             </summary>
-            <Dwi band={band.kod} tajuk={t('kit.pembuka')} nilai={f.pembuka} simpan={(b, v) => ubahKit(kit.id, (k) => void (k.frasa[band.kod]!.pembuka[b] = baris(v)))} />
+            <Dwi band={band.kod} tajuk={t('kit.pembuka')} nilai={f.pembuka} simpan={(b, v) => ubahKit(kit.id, (k) => void (k.frasa[band.kod]!.pembuka[b] = baris(v)))} ubah={ubah} />
             {(['kekuatan', 'langkah'] as const).map((jenis) =>
               Object.entries(f[jenis]).map(([kod, sel]) => (
                 <Dwi
@@ -87,6 +128,7 @@ export function BankFrasa({ kit, kelas }: { kit: Kit; kelas: Kelas }) {
                   tajuk={t(`kit.${jenis}` as KunciTeks, { komponen: nama(kod) })}
                   nilai={sel}
                   simpan={(b, v) => ubahKit(kit.id, (k) => void (k.frasa[band.kod]![jenis][kod]![b] = baris(v)))}
+                  ubah={ubah}
                 />
               )),
             )}
@@ -97,13 +139,14 @@ export function BankFrasa({ kit, kelas }: { kit: Kit; kelas: Kelas }) {
                 tajuk={t(`kit.kehadiran.${aras}` as KunciTeks)}
                 nilai={f.kehadiran[aras]}
                 simpan={(b, v) => ubahKit(kit.id, (k) => void (k.frasa[band.kod]!.kehadiran[aras][b] = v.trim()))}
+                ubah={ubah}
               />
             ))}
           </details>
         );
       })}
       <h2 className={gaya.subtajuk}>{t('kit.larangan')}</h2>
-      <Medan label={t('kit.larangan_nota')} nilai={kit.larangan} simpan={(v) => ubahKit(kit.id, (k) => void (k.larangan = baris(v)))} />
+      <Medan label={t('kit.larangan_nota')} fokus={() => setAktif(null)} nilai={kit.larangan} simpan={(v) => ubahKit(kit.id, (k) => void (k.larangan = baris(v)))} />
     </section>
   );
 }
