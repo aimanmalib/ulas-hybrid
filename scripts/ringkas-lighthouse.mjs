@@ -2,7 +2,7 @@
 // dan audit kebolehcapaian/amalan terbaik yang gagal (id sahaja). Ambang PRD §2.2 dibaca dari config/ukuran.json `lighthouse`.
 import { readdirSync, readFileSync } from 'node:fs';
 
-const [folder, url] = process.argv.slice(2);
+const [folder, url, mesin] = process.argv.slice(2);
 const ukuran = JSON.parse(readFileSync(new URL('../config/ukuran.json', import.meta.url), 'utf8'));
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y);
@@ -18,6 +18,8 @@ for (const f of readdirSync(folder).filter((n) => n.endsWith('.json')).sort()) {
   (profil[nama] ??= { larian: [] }).larian.push({
     masa: r.fetchTime,
     lighthouse: r.lighthouseVersion,
+    // Indeks penanda aras CPU Lighthouse untuk mesin ini (lebih rendah = CPU lebih perlahan; pendikitan 4x didarab atasnya).
+    penanda_aras_cpu: Math.round(r.environment?.benchmarkIndex ?? 0),
     pelayar: r.environment?.hostUserAgent?.match(/(?:Headless)?Chrome\/[\d.]+/)?.[0] ?? null,
     prestasi: skor('performance'),
     kebolehcapaian: skor('accessibility'),
@@ -35,4 +37,4 @@ for (const p of Object.values(profil)) {
   p.median = { prestasi: median(p.larian.map((l) => l.prestasi)), kebolehcapaian: median(p.larian.map((l) => l.kebolehcapaian)) };
 }
 const ambang = ukuran.lighthouse;
-console.log(JSON.stringify({ url, ambang, profil, lulus: Object.values(profil).every((p) => p.median.prestasi >= ambang.prestasi && p.median.kebolehcapaian >= ambang.kebolehcapaian) }, null, 2));
+console.log(JSON.stringify({ url, mesin: mesin || null, ambang, profil, lulus: Object.values(profil).every((p) => p.median.prestasi >= ambang.prestasi && p.median.kebolehcapaian >= ambang.kebolehcapaian) }, null, 2));

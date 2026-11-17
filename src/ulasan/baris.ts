@@ -144,7 +144,9 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
         jawapan = huraiJawapan(teks, kelas, kit.band);
         perantiGagal = jawapan === null;
       } catch (e) {
-        console.error(e);
+        // P5h: kegagalan model peranti untuk SATU murid ditangani (ulasan templat + bendera `peranti_gagal` di skrin), jadi amaran,
+        // bukan ralat konsol. Diukur: Chrome 157 kadang-kadang menolak satu prompt dengan `UnknownError: kErrorUnknown`.
+        console.warn('draf peranti gagal; ulasan templat dipakai', e);
         perantiGagal = true;
       }
     }

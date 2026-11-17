@@ -72,7 +72,12 @@ describe('baris gilir ulasan', () => {
   it('mod peranti: sediakan dahulu, satu panggilan setiap murid, rekod tanpa nama, satu gagal tidak menghentikan baris', async () => {
     const { p, rekod } = penulisPalsu({ gagalPada: 2 });
     setKilangPenulisUjian(async () => p);
+    const ralat = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const amaran = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const k = await mulaJana('kb', 'peranti');
+    // P5h: gagal satu draf ditangani (templat + bendera), jadi amaran konsol, bukan ralat (PRD §2.2 "tanpa ralat konsol").
+    expect(ralat).not.toHaveBeenCalled();
+    expect(amaran).toHaveBeenCalledOnce();
     expect(p.sediakan).toHaveBeenCalledOnce();
     expect(k).toMatchObject({ status: 'siap', selesai: 4, dilangkau: 1 });
     expect(rekod).toHaveLength(3);
