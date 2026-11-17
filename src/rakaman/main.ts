@@ -7,6 +7,7 @@ import { simpanKit } from '../kit/tulisKit';
 import { kiraPilihan } from '../templat/pilihan';
 import { penjejakPembuka } from '../ulasan/baris';
 import { binaUlasan } from '../ulasan/jana';
+import { huraiPemerhatian } from '../ulasan/pemerhatian';
 import { huraiJawapan } from '../ulasan/skema';
 import { SkemaRakaman, type Rakaman } from './skema';
 import { versiPrompt } from './versi';
@@ -30,7 +31,7 @@ export type HasilMain =
 /**
  * Main semula rakaman (J3): kit awan yang dirakam dihurai `huraiKit` dan dibina `binaKit` SEMASA (lencana "Cloud · recorded"), kemudian
  * setiap draf Nano yang dirakam dihurai dan melalui `binaUlasan`, iaitu pengesah SEMASA atas markah murid SEMASA. Draf yang ditolak
- * menjadi teks kit dengan bendera, sama seperti larian langsung. Ulasan lama kelas ini diganti (suntingan guru juga: ini main semula sedar).
+ * menjadi teks kit dengan bendera, sama seperti larian langsung. Jawapan pengelas nota yang dirakam (J11) memasang pemerhatian yang sama. Ulasan lama kelas ini diganti (suntingan guru juga: ini main semula sedar).
  */
 export async function mainRakaman(kelasId: string, r: Rakaman): Promise<HasilMain> {
   const kelas = await db.kelas.get(kelasId);
@@ -45,15 +46,19 @@ export async function mainRakaman(kelasId: string, r: Rakaman): Promise<HasilMai
 
   const tertib = (await db.murid.where('kelasId').equals(kelasId).toArray()).sort(ikutNama);
   const draf = new Map(r.nano.draf.map((d) => [d.muridId, d]));
+  const nota = new Map((r.pemerhatian?.hasil ?? []).map((h) => [h.muridId, huraiPemerhatian(h.teks)]));
   const pembuka = penjejakPembuka(tertib, kit, []);
   const ulasan: Ulasan[] = [];
   for (const murid of tertib) {
-    const pilihan = kiraPilihan(murid, kelas, kit.band);
-    if (!pilihan) continue;
+    const dikira = kiraPilihan(murid, kelas, kit.band);
+    if (!dikira) continue;
+    // J11: kod pemerhatian dari jawapan mentah pengelas yang dirakam, dihurai dengan kod SEMASA (kod yang dibuang dari config = null).
+    const kod = nota.get(murid.id);
+    const pilihan = kod?.length ? { ...dikira, pemerhatian: kod } : dikira;
     const d = draf.get(murid.id);
     const jawapan = d ? huraiJawapan(d.teks, kelas, kit.band) : null;
     const namaLain = tertib.filter((m) => m.id !== murid.id).map((m) => m.nama);
-    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal: !!d && !jawapan, masa_ms: d?.masa_ms ?? 0, pembukaSebelum: pembuka.sebelum(murid) });
+    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal: !!d && !jawapan, pemerhatianGagal: nota.has(murid.id) && kod === null, masa_ms: d?.masa_ms ?? 0, pembukaSebelum: pembuka.sebelum(murid) });
     pembuka.catat(murid.id, u.teks.en);
     ulasan.push(u.sumber === 'ON_DEVICE' ? { ...u, rakaman: { tarikh: r.nano.tarikh, versi_chrome: r.nano.versi_chrome, model: r.nano.model } } : u);
   }

@@ -24,6 +24,21 @@ export const SkemaRakaman = z
         draf: z.array(z.object({ muridId: z.string().min(1), teks: z.string(), masa_ms: z.number().nonnegative() }).strict()),
       })
       .strict(),
+    /**
+     * J11 (D64): jawapan MENTAH pengelas nota (Gemini Nano, `binaPengelas`) setiap murid bernota. `versi_prompt` = cincangan prompt
+     * sistem pengelas ketika merakam. Pilihan: rakaman sebelum J11 tiada medan ini (tiada pemerhatian dimain semula).
+     */
+    pemerhatian: z
+      .object({
+        tarikh: Tarikh,
+        versi_chrome: z.string().min(1),
+        model: z.string().min(1),
+        bendera_chrome: z.array(z.string()),
+        versi_prompt: z.string().min(1),
+        hasil: z.array(z.object({ muridId: z.string().min(1), teks: z.string(), masa_ms: z.number().nonnegative() }).strict()),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 export type Rakaman = z.infer<typeof SkemaRakaman>;

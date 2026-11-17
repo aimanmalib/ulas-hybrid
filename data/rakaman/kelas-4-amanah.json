@@ -170,5 +170,166 @@
         "masa_ms": 22145
       }
     ]
+  },
+  "pemerhatian": {
+    "tarikh": "2026-11-17",
+    "versi_chrome": "157.0.8103.78",
+    "model": "Gemini Nano",
+    "bendera_chrome": [
+      "gemma4-for-built-in-ai"
+    ],
+    "versi_prompt": "e76db023",
+    "hasil": [
+      {
+        "muridId": "kelas-4-amanah-m23",
+        "teks": "{\"pemerhatian\": []}",
+        "masa_ms": 5339
+      },
+      {
+        "muridId": "kelas-4-amanah-m08",
+        "teks": "{\"pemerhatian\": [\"needs_confidence\"]}",
+        "masa_ms": 6179
+      },
+      {
+        "muridId": "kelas-4-amanah-m22",
+        "teks": "{\"pemerhatian\": []}",
+        "masa_ms": 6101
+      },
+      {
+        "muridId": "kelas-4-amanah-m13",
+        "teks": "{\"pemerhatian\": [\"confident\"]}",
+        "masa_ms": 5666
+      },
+      {
+        "muridId": "kelas-4-amanah-m21",
+        "teks": "{\"pemerhatian\": [\"rushed_work\"]}",
+        "masa_ms": 6189
+      },
+      {
+        "muridId": "kelas-4-amanah-m07",
+        "teks": "{\"pemerhatian\": [\"homework_incomplete\"]}",
+        "masa_ms": 5952
+      },
+      {
+        "muridId": "kelas-4-amanah-m15",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 9671
+      },
+      {
+        "muridId": "kelas-4-amanah-m02",
+        "teks": "{\"pemerhatian\": [\"asks_questions\", \"needs_guidance\"]}",
+        "masa_ms": 7239
+      },
+      {
+        "muridId": "kelas-4-amanah-m29",
+        "teks": "{\"pemerhatian\": [\"reads_widely\"]}",
+        "masa_ms": 6104
+      },
+      {
+        "muridId": "kelas-4-amanah-m30",
+        "teks": "{\"pemerhatian\": [\"asks_questions\", \"helps_peers\"]}",
+        "masa_ms": 6744
+      },
+      {
+        "muridId": "kelas-4-amanah-m19",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 5977
+      },
+      {
+        "muridId": "kelas-4-amanah-m06",
+        "teks": "{\"pemerhatian\": [\"homework_incomplete\"]}",
+        "masa_ms": 6313
+      },
+      {
+        "muridId": "kelas-4-amanah-m09",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 6055
+      },
+      {
+        "muridId": "kelas-4-amanah-m20",
+        "teks": "{\"pemerhatian\":[\"confident\"]}",
+        "masa_ms": 5271
+      },
+      {
+        "muridId": "kelas-4-amanah-m17",
+        "teks": "{\"pemerhatian\": [\"rushed_work\"]}",
+        "masa_ms": 5716
+      },
+      {
+        "muridId": "kelas-4-amanah-m10",
+        "teks": "{\"pemerhatian\": [\"needs_confidence\"]}",
+        "masa_ms": 8458
+      },
+      {
+        "muridId": "kelas-4-amanah-m18",
+        "teks": "{\"pemerhatian\": [\"rushed_work\"]}",
+        "masa_ms": 6281
+      },
+      {
+        "muridId": "kelas-4-amanah-m25",
+        "teks": "{\"pemerhatian\": [\"reads_widely\"]}",
+        "masa_ms": 5799
+      },
+      {
+        "muridId": "kelas-4-amanah-m11",
+        "teks": "{\"pemerhatian\": [\"confident\"]}",
+        "masa_ms": 5308
+      },
+      {
+        "muridId": "kelas-4-amanah-m03",
+        "teks": "{\"pemerhatian\": [\"needs_confidence\"]}",
+        "masa_ms": 5656
+      },
+      {
+        "muridId": "kelas-4-amanah-m14",
+        "teks": "{\"pemerhatian\": [\"rushed_work\"]}",
+        "masa_ms": 6161
+      },
+      {
+        "muridId": "kelas-4-amanah-m16",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 6822
+      },
+      {
+        "muridId": "kelas-4-amanah-m01",
+        "teks": "{\"pemerhatian\": [\"needs_confidence\"]}",
+        "masa_ms": 5943
+      },
+      {
+        "muridId": "kelas-4-amanah-m05",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 6392
+      },
+      {
+        "muridId": "kelas-4-amanah-m26",
+        "teks": "{\"pemerhatian\": []}",
+        "masa_ms": 13411
+      },
+      {
+        "muridId": "kelas-4-amanah-m04",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 12139
+      },
+      {
+        "muridId": "kelas-4-amanah-m12",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 8220
+      },
+      {
+        "muridId": "kelas-4-amanah-m28",
+        "teks": "{\"pemerhatian\": []}",
+        "masa_ms": 8074
+      },
+      {
+        "muridId": "kelas-4-amanah-m27",
+        "teks": "{\"pemerhatian\": [\"reads_widely\"]}",
+        "masa_ms": 10933
+      },
+      {
+        "muridId": "kelas-4-amanah-m24",
+        "teks": "{\"pemerhatian\": [\"reads_widely\"]}",
+        "masa_ms": 10395
+      }
+    ]
   }
 }

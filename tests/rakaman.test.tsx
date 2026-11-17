@@ -223,3 +223,33 @@ describe('J3: panel butang', () => {
 function PanelRakamanUjian({ sumber, ...p }: Parameters<typeof PanelRakaman>[0] & { sumber: () => Promise<Rakaman | null> }) {
   return <PanelRakaman {...p} cari={sumber} />;
 }
+
+describe('J11: pemerhatian dalam rakaman', () => {
+  const denganPemerhatian = (hasil: { muridId: string; teks: string }[]): Rakaman =>
+    SkemaRakaman.parse({ ...fixture, pemerhatian: { tarikh: '2026-11-21', versi_chrome: '143.0.7499.40', model: 'Gemini Nano', bendera_chrome: [],
+      versi_prompt: 'abc', hasil: hasil.map((h) => ({ ...h, masa_ms: 5000 })) } });
+
+  it('jawapan mentah dihurai dengan kod SEMASA: kod sah = ayat pemerhatian BM + EN; bukan skema = bendera; rakaman lama tanpa medan = tiada', async () => {
+    const r = denganPemerhatian([
+      { muridId: 'kr-m1', teks: '{"pemerhatian":["confident"]}' },
+      { muridId: 'kr-m2', teks: '{"pemerhatian":["kod_dibuang"]}' },
+    ]);
+    const h = await mainRakaman(kelas.id, r);
+    if (h.status !== 'siap') throw new Error(h.status);
+    const u = new Map(h.ulasan.map((x) => [x.muridId, x]));
+    expect(u.get('kr-m1')!.pilihan.pemerhatian).toEqual(['confident']);
+    expect(u.get('kr-m1')!.teks.ms).toContain(h.kit.pemerhatian!.confident!.ms.replace('{nama}', 'Aisyah'));
+    expect(u.get('kr-m2')!.pilihan.pemerhatian).toBeUndefined();
+    expect(u.get('kr-m2')!.bendera.map((b) => b.kod)).toContain('pemerhatian_gagal');
+    expect(u.get('kr-m3')!.bendera.map((b) => b.kod)).not.toContain('pemerhatian_gagal');
+    const lama = await mainRakaman(kelas.id, rakaman);
+    if (lama.status !== 'siap') throw new Error(lama.status);
+    expect(lama.ulasan.every((x) => !x.pilihan.pemerhatian)).toBe(true);
+  });
+
+  it('skema ketat: keputusan (kod yang sudah dihurai) tidak boleh dirakam', () => {
+    const r = structuredClone(denganPemerhatian([{ muridId: 'kr-m1', teks: '{}' }])) as unknown as { pemerhatian: { hasil: Record<string, unknown>[] } };
+    r.pemerhatian.hasil[0]!.kod = ['confident'];
+    expect(SkemaRakaman.safeParse(r).success).toBe(false);
+  });
+});

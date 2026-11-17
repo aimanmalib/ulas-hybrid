@@ -5,11 +5,12 @@ import { muatContoh } from '../kelas/repo';
 import { huraiKit } from '../kit/skema';
 import { binaKit } from '../kit/templat';
 import { kiraPilihan } from '../templat/pilihan';
+import { promptNota, promptSistemPemerhatian, skemaPemerhatian } from '../ulasan/pemerhatian';
 import { binaPenulisPeranti, type PenulisPeranti } from '../ulasan/peranti';
 import { promptMurid, promptSistem } from '../ulasan/prompt';
 import { skemaPilihanUlasan } from '../ulasan/skema';
 import type { Rakaman } from './skema';
-import { versiPrompt } from './versi';
+import { cincang, versiPrompt } from './versi';
 
 /**
  * Perakam J3h (D59). TIDAK dimuat oleh aplikasi: halaman `e2e/nano/rakam.html` dalam kontena Chrome (`deploy/chrome/rakam.sh`)
@@ -51,5 +52,30 @@ export async function tulisDraf(sesi: SesiRakam, i: number): Promise<DrafRekod> 
   if (!m) throw new Error(`murid ke-${i} tiada`);
   const mula = performance.now();
   const teks = await sesi.penulis.tulis(m.rekod);
+  return { muridId: m.id, teks, masa_ms: Math.round(performance.now() - mula) };
+}
+
+/** J11 (D64): sesi perakam pengelas nota untuk satu kelas contoh. Laluan sama dengan baris gilir (`binaPengelas`): prompt + skema pemerhatian. */
+export interface SesiPemerhatian {
+  kelasId: string;
+  versi_prompt: string;
+  murid: { id: string; nota: string }[];
+  penulis: PenulisPeranti;
+}
+
+export async function sediakanPemerhatian(namaContoh: string, kilang: Kilang = binaPenulisPeranti): Promise<SesiPemerhatian> {
+  const kelas = await muatContoh(namaContoh);
+  const penulis = await kilang(promptSistemPemerhatian(), skemaPemerhatian());
+  if (!penulis) throw new Error('penulis peranti tiada (LanguageModel atau konfigurasi Firebase)');
+  const murid = (await db.murid.where('kelasId').equals(kelas.id).toArray()).sort(ikutNama).filter((m) => m.nota.trim());
+  return { kelasId: kelas.id, versi_prompt: cincang(promptSistemPemerhatian()), murid: murid.map((m) => ({ id: m.id, nota: m.nota })), penulis };
+}
+
+/** Satu jawapan MENTAH pengelas untuk murid ke-i (bernota). Ralat dilempar; pemanggil merekodnya. */
+export async function kelasNota(sesi: SesiPemerhatian, i: number): Promise<{ muridId: string; teks: string; masa_ms: number }> {
+  const m = sesi.murid[i];
+  if (!m) throw new Error(`murid ke-${i} tiada`);
+  const mula = performance.now();
+  const teks = await sesi.penulis.tulis(promptNota(m.nota));
   return { muridId: m.id, teks, masa_ms: Math.round(performance.now() - mula) };
 }
