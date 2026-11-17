@@ -78,6 +78,7 @@ export function PanelRakaman(p: {
         {t(`rakaman.tawar.${tempat}`, {
           tarikh: tarikhRakaman(r.nano.tarikh, bahasa),
           chrome: chromeUtama(r.nano.versi_chrome),
+          model: r.nano.model,
           n: r.nano.draf.length,
         })}
       </p>

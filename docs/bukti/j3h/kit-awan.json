@@ -1,0 +1,30 @@
+{
+  "kelas-4-amanah-english": {
+    "kelas": "kelas-4-amanah-english",
+    "masa": "2026-11-17T01:39:26.888Z",
+    "saat": 27,
+    "sumber_kit": "IN_CLOUD",
+    "status_ai_logic": [
+      200
+    ],
+    "medan_murid_dalam_badan": 0,
+    "kanari_dalam_badan": 0,
+    "ralat": "",
+    "model": "gemini-3.5-flash-lite",
+    "aksara_teks": 28582
+  },
+  "kelas-5-bestari": {
+    "kelas": "kelas-5-bestari",
+    "masa": "2026-11-17T01:39:54.050Z",
+    "saat": 32,
+    "sumber_kit": "IN_CLOUD",
+    "status_ai_logic": [
+      200
+    ],
+    "medan_murid_dalam_badan": 0,
+    "kanari_dalam_badan": 0,
+    "ralat": "",
+    "model": "gemini-3.5-flash-lite",
+    "aksara_teks": 37809
+  }
+}

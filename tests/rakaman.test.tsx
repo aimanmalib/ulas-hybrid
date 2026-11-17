@@ -100,7 +100,7 @@ describe('J3: main semula melalui pengesah SEMASA', () => {
     expect(u.size).toBe(3);
     const m1 = u.get('kr-m1')!;
     expect(m1.sumber).toBe('ON_DEVICE');
-    expect(m1.rakaman).toEqual({ tarikh: '2026-11-21', versi_chrome: '143.0.7499.40' });
+    expect(m1.rakaman).toEqual({ tarikh: '2026-11-21', versi_chrome: '143.0.7499.40', model: 'Gemini Nano' });
     expect(m1.teks.en).toContain('Aisyah');
     expect(m1.masa_ms).toBe(4210);
     const m2 = u.get('kr-m2')!;
@@ -137,7 +137,7 @@ describe('J3: main semula melalui pengesah SEMASA', () => {
 
 describe('J3: label rakaman', () => {
   const kitR = { sumber: 'IN_CLOUD' as const, rakaman: { tarikh: '2026-11-21', prompt_sama: true } };
-  const uR = { sumber: 'ON_DEVICE' as const, rakaman: { tarikh: '2026-11-21', versi_chrome: '143.0.7499.40' } };
+  const uR = { sumber: 'ON_DEVICE' as const, rakaman: { tarikh: '2026-11-21', versi_chrome: '143.0.7499.40', model: 'Gemini Nano' } };
 
   it('kit: "Cloud · recorded (tarikh)", tidak pernah "Cloud" sahaja; ulasan: "Gemini Nano · recorded (tarikh, Chrome 143)"', () => {
     const k = labelSumberKit(kitR, tEn, 'en');
@@ -148,6 +148,8 @@ describe('J3: label rakaman', () => {
     expect(u).toBe('Gemini Nano · recorded (21 Nov 2026, Chrome 143)');
     expect(u).not.toMatch(/on device/i);
     expect(labelSumberUlasan(uR, tMs, 'ms')).toMatch(/^Gemini Nano · rakaman \(.+, Chrome 143\)$/);
+    // D59: model dari fail rakaman, bukan nama tertanam (rakaman J3h = Gemma 4 dengan bendera Gemma 4 for Built-in AI).
+    expect(labelSumberUlasan({ ...uR, rakaman: { ...uR.rakaman, model: 'Gemma 4' } }, tEn, 'en')).toBe('Gemma 4 · recorded (21 Nov 2026, Chrome 143)');
     // Tanpa rakaman: label biasa tidak berubah.
     expect(labelSumberKit({ sumber: 'IN_CLOUD' }, tEn, 'en')).toBe(en['kit.sumber.IN_CLOUD']);
     expect(labelSumberUlasan({ sumber: 'ON_DEVICE' }, tEn, 'en')).toBe(en['ulasan.sumber.ON_DEVICE']);

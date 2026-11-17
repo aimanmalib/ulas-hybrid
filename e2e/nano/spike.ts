@@ -1,9 +1,9 @@
 // Spike Nano P1 (PRD §2.1). Dijalankan DALAM kontena deploy/chrome (lihat deploy/chrome/spike.sh):
 // Xvfb → Google Chrome (profil kekal /profil) → halaman localhost → CDP: availability, create (gerak isyarat), 120 permintaan.
 // Output ke $KELUAR: status.json, hasil.jsonl (boleh disambung), rangkaian.json (log permintaan halaman, bentuk HAR), ringkasan.json.
-import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { bukaChrome, log, tidur } from './chrome.ts';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cariKanari, promptMurid, promptSistem, ringkas, semak, skemaPilihan } from './ukur.ts';
@@ -20,17 +20,7 @@ const HAD = Number(process.env.HAD_PERMINTAAN ?? Infinity);
 const cfg = JSON.parse(readFileSync(join(akar, 'config/spike-nano.json'), 'utf8')) as SpikeConfig & {
   kelas: string[]; bahasa_nota: ('ms' | 'en')[]; tunggu_tersedia_minit: number; had_masa_permintaan_s: number };
 const opsyenBahasa = { expectedInputs: [{ type: 'text', languages: ['en'] }], expectedOutputs: [{ type: 'text', languages: ['en'] }] };
-const tidur = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const log = (...a: unknown[]) => console.log(new Date().toISOString().slice(11, 19), ...a);
 mkdirSync(KELUAR, { recursive: true });
-
-// 1. Bendera chrome://flags ditulis ke Local State sebelum Chrome bermula (hanya bila NANO_BENDERA=1).
-if (BENDERA) {
-  const f = join(PROFIL, 'Local State');
-  const ls = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {};
-  ls.browser = { ...(ls.browser ?? {}), enabled_labs_experiments: ['optimization-guide-on-device-model@2', 'prompt-api-for-gemini-nano@1'] };
-  writeFileSync(f, JSON.stringify(ls));
-}
 
 // 2. Pelayan halaman (localhost = konteks selamat).
 const pelayan = createServer((req, res) => {
@@ -39,57 +29,10 @@ const pelayan = createServer((req, res) => {
   res.end(readFileSync(join(sini, nama)));
 }).listen(8123, '127.0.0.1');
 
-// 3. Xvfb + Chrome tanpa bendera automasi. Kunci profil dari kontena lama (nama hos lain) dibuang dahulu.
-for (const f of ['SingletonLock', 'SingletonCookie', 'SingletonSocket']) rmSync(join(PROFIL, f), { force: true });
-const xvfb = spawn('Xvfb', [':99', '-screen', '0', '1280x800x24', '-nolisten', 'tcp'], { stdio: 'ignore' });
-await tidur(1500);
-const chrome = spawn('google-chrome', [`--user-data-dir=${PROFIL}`, '--remote-debugging-port=9222', '--no-first-run',
-  '--no-default-browser-check', '--no-sandbox', '--disable-dev-shm-usage', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-chrome.stderr.on('data', (d: Buffer) => appendFileSync(join(KELUAR, 'chrome.log'), d));
-let ws = '';
-for (let i = 0; i < 60 && !ws; i++) {
-  await tidur(500);
-  ws = await fetch('http://127.0.0.1:9222/json/version').then((r) => r.json() as Promise<{ webSocketDebuggerUrl: string }>)
-    .then((j) => j.webSocketDebuggerUrl, () => '');
-}
-if (!ws) throw new Error('Chrome tidak membuka port CDP');
-
-// 4. Klien CDP kecil.
-const sock = new WebSocket(ws);
-await new Promise((r) => sock.addEventListener('open', r, { once: true }));
-let idSeterus = 1;
-const menunggu = new Map<number, (v: { result?: unknown; error?: { message: string } }) => void>();
-const permintaan: { url: string; method: string; badan?: string; masa: string }[] = [];
-sock.addEventListener('message', (e) => {
-  const m = JSON.parse(String(e.data));
-  if (m.id && menunggu.has(m.id)) { menunggu.get(m.id)?.(m); menunggu.delete(m.id); }
-  if (m.method === 'Network.requestWillBeSent') {
-    const r = m.params.request;
-    permintaan.push({ url: r.url, method: r.method, badan: r.postData, masa: new Date().toISOString() });
-  }
-});
-async function cdp(method: string, params: object = {}, sessionId?: string): Promise<Record<string, unknown>> {
-  const id = idSeterus++;
-  const jawab = new Promise<{ result?: unknown; error?: { message: string } }>((r) => menunggu.set(id, r));
-  sock.send(JSON.stringify({ id, method, params, sessionId }));
-  const j = await jawab;
-  if (j.error) throw new Error(`${method}: ${j.error.message}`);
-  return j.result as Record<string, unknown>;
-}
-const versi = await cdp('Browser.getVersion');
-const { targetId } = await cdp('Target.createTarget', { url: 'about:blank' }) as { targetId: string };
-const { sessionId } = await cdp('Target.attachToTarget', { targetId, flatten: true }) as { sessionId: string };
-await cdp('Network.enable', {}, sessionId);
-await cdp('Page.enable', {}, sessionId);
-await cdp('Page.navigate', { url: 'http://localhost:8123/' }, sessionId);
-await tidur(1500);
-async function nilai<T>(ungkapan: string, gerak = false, hadS = 60): Promise<T> {
-  const r = cdp('Runtime.evaluate', { expression: ungkapan, awaitPromise: true, returnByValue: true, userGesture: gerak }, sessionId);
-  const masa = tidur(hadS * 1000).then(() => { throw new Error(`tamat masa ${hadS}s: ${ungkapan.slice(0, 40)}`); });
-  const x = await Promise.race([r, masa]) as { result: { value: T }; exceptionDetails?: { text: string } };
-  if (x.exceptionDetails) throw new Error(JSON.stringify(x.exceptionDetails).slice(0, 300));
-  return x.result.value;
-}
+// 3. Chrome kontena + CDP (e2e/nano/chrome.ts). NANO_BENDERA=1 = bendera spike P1.
+const { versi, permintaan, buka, nilai, tutup } = await bukaChrome({ profil: PROFIL, keluar: KELUAR,
+  bendera: BENDERA ? ['optimization-guide-on-device-model@2', 'prompt-api-for-gemini-nano@1'] : [] });
+await buka('http://localhost:8123/');
 const simpan = (f: string, o: unknown) => writeFileSync(join(KELUAR, f), `${JSON.stringify(o, null, 2)}\n`);
 
 // 5. Status + muat turun model.
@@ -161,7 +104,6 @@ simpan('ringkasan.json', { chrome: versi.product, bendera: BENDERA, varian: VARI
   ...ringkas(semua), permintaan_rangkaian: permintaan.length, kanari_jumpa: jumpa, kanari_diuji: kanari.length,
   tamat: new Date().toISOString() });
 log('siap', semua.length, 'permintaan; rangkaian halaman', permintaan.length, 'kanari', jumpa.length);
-await cdp('Browser.close').catch(() => undefined);
-await new Promise((r) => { chrome.once('exit', r); setTimeout(r, 10_000); });
-sock.close(); xvfb.kill(); pelayan.close();
+await tutup();
+pelayan.close();
 process.exit(0);

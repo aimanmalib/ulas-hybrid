@@ -16,9 +16,12 @@ export function labelSumberKit(kit: Pick<Kit, 'sumber' | 'rakaman'>, t: T, bahas
   return kit.rakaman ? t('kit.sumber.rakaman', { tarikh: tarikhRakaman(kit.rakaman.tarikh, bahasa) }) : t(`kit.sumber.${kit.sumber}` as KunciTeks);
 }
 
-/** Lencana sumber ulasan. Draf rakaman = "Gemini Nano · recorded (tarikh, Chrome n)", tidak pernah "On device" sahaja. */
+/**
+ * Lencana sumber ulasan. Draf rakaman = "<model> · recorded (tarikh, Chrome n)", tidak pernah "On device" sahaja. Nama model dari fail
+ * rakaman (D59: bendera Gemma 4 menukar model terbina Chrome daripada Gemini Nano kepada Gemma 4), bukan nama tertanam.
+ */
 export function labelSumberUlasan(u: Pick<Ulasan, 'sumber' | 'rakaman'>, t: T, bahasa: 'ms' | 'en'): string {
   return u.rakaman
-    ? t('ulasan.sumber.rakaman', { tarikh: tarikhRakaman(u.rakaman.tarikh, bahasa), chrome: chromeUtama(u.rakaman.versi_chrome) })
+    ? t('ulasan.sumber.rakaman', { model: u.rakaman.model, tarikh: tarikhRakaman(u.rakaman.tarikh, bahasa), chrome: chromeUtama(u.rakaman.versi_chrome) })
     : t(`ulasan.sumber.${u.sumber}` as KunciTeks);
 }

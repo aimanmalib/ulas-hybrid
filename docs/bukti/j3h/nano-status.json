@@ -1,0 +1,9 @@
+{
+  "chrome": "Chrome/157.0.8103.78",
+  "bendera": [
+    "gemma4-for-built-in-ai@1"
+  ],
+  "mula": "2026-11-17T02:15:08.946Z",
+  "baris_arahan": "/usr/bin/google-chrome --user-data-dir=/profil --remote-debugging-port=9222 --no-first-run --no-default-browser-check --no-sandbox --disable-dev-shm-usage --ozone-platform=x11 --flag-switches-begin --enable-features=AIApiFoundationalModel:model_version/v4,OptimizationGuideManifestBroker --flag-switches-end about:blank",
+  "awal": "available"
+}

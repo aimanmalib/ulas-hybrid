@@ -1,0 +1,24 @@
+[
+  {
+    "nama": "kelas-5-bestari",
+    "prompt_sama": true,
+    "ulasan": 30,
+    "peranti": 29,
+    "bendera": {
+      "draf_ditolak": 1
+    },
+    "median_s": 23.672,
+    "maks_s": 30.872
+  },
+  {
+    "nama": "kelas-4-amanah-english",
+    "prompt_sama": true,
+    "ulasan": 30,
+    "peranti": 29,
+    "bendera": {
+      "draf_ditolak": 1
+    },
+    "median_s": 23.5655,
+    "maks_s": 33.463
+  }
+]

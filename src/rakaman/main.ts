@@ -55,7 +55,7 @@ export async function mainRakaman(kelasId: string, r: Rakaman): Promise<HasilMai
     const namaLain = tertib.filter((m) => m.id !== murid.id).map((m) => m.nama);
     const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal: !!d && !jawapan, masa_ms: d?.masa_ms ?? 0, pembukaSebelum: pembuka.sebelum(murid) });
     pembuka.catat(murid.id, u.teks.en);
-    ulasan.push(u.sumber === 'ON_DEVICE' ? { ...u, rakaman: { tarikh: r.nano.tarikh, versi_chrome: r.nano.versi_chrome } } : u);
+    ulasan.push(u.sumber === 'ON_DEVICE' ? { ...u, rakaman: { tarikh: r.nano.tarikh, versi_chrome: r.nano.versi_chrome, model: r.nano.model } } : u);
   }
   await simpanKit(kit);
   await db.transaction('rw', db.ulasan, async () => {

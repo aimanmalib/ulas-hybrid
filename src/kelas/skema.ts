@@ -100,8 +100,8 @@ export interface Ulasan {
   bendera: Bendera[];
   disunting: boolean;
   masa_ms: number;
-  /** J3: draf Nano dari rakaman yang lulus pengesah SEMASA (tarikh rakaman + versi Chrome yang menulisnya). */
-  rakaman?: { tarikh: string; versi_chrome: string };
+  /** J3: draf Nano dari rakaman yang lulus pengesah SEMASA (tarikh rakaman, versi Chrome dan model terbina yang menulisnya; D59). */
+  rakaman?: { tarikh: string; versi_chrome: string; model: string };
 }
 
 export interface LogKeluar {

@@ -1,7 +1,7 @@
 // J3 (D57): larian rakaman kelas contoh EN. Awan gagal (HTTP 400 dipalsukan) dan pelayar tanpa `LanguageModel` = skrin Kit menawarkan
-// "Play the recorded run"; selepas main semula, lencana "Cloud · recorded (tarikh)" dan "Nano · recorded" kelihatan, tiada lencana
+// "Play the recorded run"; selepas main semula, lencana "Cloud · recorded (tarikh)" dan "Built-in AI · recorded" (D59: model dari fail) kelihatan, tiada lencana
 // "Cloud"/"On device" sahaja, tiada limpahan (1440, WebKit iPhone 13, 320 px), dan "Run live instead" kembali ke kit langsung.
-// Rakaman sebenar tiba dalam J3h (`data/rakaman/kelas-4-amanah.json`); tanpanya ujian ini dilangkau.
+// Rakaman sebenar J3h (`data/rakaman/kelas-4-amanah.json`, D59); tanpanya ujian ini dilangkau.
 import { existsSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import en from '../src/i18n/en.json' with { type: 'json' };
@@ -41,7 +41,7 @@ test('awan gagal + tiada Nano: main larian rakaman, label recorded, Run live ins
   await expect(page.getByText(en['ulasan.status.rakaman'], { exact: true }).first()).toBeVisible();
   expect(generate, 'main semula tidak memanggil awan').toBe(dimintaSebelum);
   await expect(page.getByRole('button', { name: en['rakaman.langsung'] })).toBeVisible();
-  // Lencana sumber murid pertama: "Gemini Nano · recorded (tarikh, Chrome n)" atau Template bila pengesah semasa menolak draf itu.
+  // Lencana sumber murid pertama: "<model> · recorded (tarikh, Chrome n)", cth "Gemma 4 · recorded" atau Template bila pengesah semasa menolak draf itu.
   await expect(page.getByText(en['ulasan.sumber.ON_DEVICE'], { exact: true })).toHaveCount(0);
   await limpah(page);
   const dir = process.env.AUTOPILOT_BUKTI_DIR;
