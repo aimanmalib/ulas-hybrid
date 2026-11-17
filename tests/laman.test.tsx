@@ -5,6 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 vi.mock('../src/kit/config', async (asal) => ({ ...(await asal<typeof import('../src/kit/config')>()), firebaseAsas: () => true }));
+// Rakaman J3h kini wujud dalam `data/rakaman/`; ujian "tiada fail rakaman" memaksa ketiadaannya di sini, bukan bergantung pada
+// ringkasan kelas belum dimuat ketika ia menegaskan (perlumbaan yang gagal di pelari Depot yang lebih pantas, 17 Nov).
+const rakamanPalsu = vi.hoisted(() => ({ tiada: false }));
+vi.mock('../src/kelas/infoContoh', async (asal) => {
+  const m = await asal<typeof import('../src/kelas/infoContoh')>();
+  return { infoContoh: async (nama: string) => ({ ...(await m.infoContoh(nama)), ...(rakamanPalsu.tiada ? { rakaman: false } : {}) }) };
+});
 
 import { App } from '../src/app/App';
 import { keadaanNano } from '../src/app/skrin/StatusNano';
@@ -29,6 +36,7 @@ beforeEach(() => {
   localStorage.clear();
   window.history.replaceState(null, '', '/');
   setSemulaStatusModel();
+  rakamanPalsu.tiada = false;
 });
 afterEach(cleanup);
 
@@ -73,10 +81,20 @@ describe('laman utama J8', () => {
   });
 
   it('tiada fail rakaman: status "tiada" tidak menawarkan larian rakaman', async () => {
+    rakamanPalsu.tiada = true;
     lukis();
     tetapStatusModel({ status: 'unavailable', sebab: 'perkakasan' });
     await screen.findByText(ms['laman.status.templat'], { exact: false });
+    // Tunggu ringkasan kelas contoh dimuat (CTA menyebut bilangan) supaya penegasan tidak menang perlumbaan.
+    const cta = await screen.findByRole('button', { name: new RegExp('^' + ms['laman.contoh']) });
+    await waitFor(() => expect(cta.textContent).toContain(String(bilanganFail)));
     expect(screen.queryByRole('button', { name: ms['laman.status.rakaman'] })).toBeNull();
+  });
+
+  it('ada fail rakaman kelas contoh: status "tiada" menawarkan larian rakaman', async () => {
+    lukis();
+    tetapStatusModel({ status: 'unavailable', sebab: 'perkakasan' });
+    expect(await screen.findByRole('button', { name: ms['laman.status.rakaman'] })).toBeTruthy();
   });
 });
 
