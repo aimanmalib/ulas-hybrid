@@ -1,0 +1,273 @@
+{
+  "url": "https://ulas-hybrid.web.app",
+  "chrome": "Chrome/157.0.8103.78",
+  "bendera": [],
+  "mula": "2026-11-17T07:32:50.383Z",
+  "LanguageModel": "available",
+  "baris_murid": 30,
+  "saat_kit": 24.149,
+  "sumber_kit": "IN_CLOUD",
+  "butang_jana": {
+    "peranti": true,
+    "templat": true
+  },
+  "minit_jana_peranti_dinding": 18.2,
+  "baris_eksport": 30,
+  "sumber_ulasan": {
+    "Generated on device": 23,
+    "Template": 7
+  },
+  "ulasan_db": [
+    {
+      "muridId": "kelas-4-amanah-m16",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 30417,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m19",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 51602,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m09",
+      "sumber": "TEMPLAT",
+      "masa_ms": 46567,
+      "bendera": [
+        {
+          "kod": "draf_ditolak",
+          "mesej_en": "The on-device EN draft was not used (claims progress without earlier results). The EN text comes from the kit phrase bank."
+        }
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m14",
+      "sumber": "TEMPLAT",
+      "masa_ms": 34246,
+      "bendera": [
+        {
+          "kod": "draf_ditolak",
+          "mesej_en": "The on-device EN draft was not used (praise too strong for this band). The EN text comes from the kit phrase bank."
+        }
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m22",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 34067,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m01",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 28951,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m18",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 28695,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m15",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 36608,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m27",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 31693,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m30",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 53064,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m26",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 26736,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m05",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 34655,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m08",
+      "sumber": "TEMPLAT",
+      "masa_ms": 29854,
+      "bendera": [
+        {
+          "kod": "draf_ditolak",
+          "mesej_en": "The on-device EN draft was not used (claims progress without earlier results). The EN text comes from the kit phrase bank."
+        }
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m25",
+      "sumber": "TEMPLAT",
+      "masa_ms": 32368,
+      "bendera": [
+        {
+          "kod": "draf_ditolak",
+          "mesej_en": "The on-device EN draft was not used (component choice not copied). The EN text comes from the kit phrase bank."
+        }
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m17",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 43707,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m24",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 36893,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m07",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 29909,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m21",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 33325,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m02",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 35641,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m11",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 35216,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m23",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 34478,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m20",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 46270,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m03",
+      "sumber": "TEMPLAT",
+      "masa_ms": 30755,
+      "bendera": [
+        {
+          "kod": "draf_ditolak",
+          "mesej_en": "The on-device EN draft was not used (component choice not copied, claims progress without earlier results). The EN text comes from the kit phrase bank."
+        }
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m13",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 35293,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m12",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 29832,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m04",
+      "sumber": "TEMPLAT",
+      "masa_ms": 32947,
+      "bendera": [
+        {
+          "kod": "draf_ditolak",
+          "mesej_en": "The on-device EN draft was not used (praises although the average mark is very low). The EN text comes from the kit phrase bank."
+        }
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m28",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 38101,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m06",
+      "sumber": "TEMPLAT",
+      "masa_ms": 46657,
+      "bendera": [
+        {
+          "kod": "draf_ditolak",
+          "mesej_en": "The on-device EN draft was not used (claims progress without earlier results). The EN text comes from the kit phrase bank."
+        }
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m10",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 37719,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m29",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 44767,
+      "bendera": []
+    }
+  ],
+  "csv": "siap",
+  "tamat": "2026-11-17T07:51:39.601Z",
+  "permintaan_ai_logic": 1,
+  "preflight_ai_logic": 1,
+  "bait_badan_ai_logic": [
+    5495
+  ],
+  "had_bait": 8192,
+  "nama_murid_dalam_badan": 0,
+  "kanari_dalam_badan": 0,
+  "hos": [
+    "content-firebaseappcheck.googleapis.com",
+    "firebasevertexai.googleapis.com",
+    "ulas-hybrid.web.app",
+    "www.google.com",
+    "www.gstatic.com"
+  ],
+  "ralat_konsol_aplikasi": [],
+  "ralat_konsol_lain": [],
+  "amaran_konsol_aplikasi": [],
+  "jatuhan_templat": {
+    "ulasan": 30,
+    "draf_peranti": 23,
+    "templat": 7,
+    "draf_ditolak": 7,
+    "peranti_gagal": 0,
+    "peranti_gagal_pengecualian": 0,
+    "peranti_gagal_jawapan_tidak_sah": 0,
+    "sebab_tolak": {
+      "kemajuan_tanpa_data": 4,
+      "pujian_kuat": 1,
+      "pilihan_tidak_disalin": 2,
+      "pujian_purata_rendah": 1
+    },
+    "pengecualian": {}
+  }
+}

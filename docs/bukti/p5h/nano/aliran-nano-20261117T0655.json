@@ -1,0 +1,38 @@
+{
+  "url": "https://ulas-hybrid.web.app",
+  "chrome": "Chrome/157.0.8103.78",
+  "bendera": [],
+  "mula": "2026-11-17T06:55:31.623Z",
+  "LanguageModel": "available",
+  "baris_murid": 30,
+  "saat_kit": 21.176,
+  "sumber_kit": "IN_CLOUD",
+  "butang_jana": {
+    "peranti": true,
+    "templat": true
+  },
+  "minit_jana_peranti_dinding": 14.2,
+  "baris_eksport": 30,
+  "sumber_ulasan": {
+    "Generated on device": 19,
+    "Template": 11
+  },
+  "csv": "siap",
+  "tamat": "2026-11-17T07:10:15.140Z",
+  "permintaan_ai_logic": 1,
+  "preflight_ai_logic": 1,
+  "bait_badan_ai_logic": [
+    5495
+  ],
+  "had_bait": 8192,
+  "nama_murid_dalam_badan": 0,
+  "kanari_dalam_badan": 0,
+  "hos": [
+    "firebasevertexai.googleapis.com",
+    "ulas-hybrid.web.app",
+    "www.google.com",
+    "www.gstatic.com"
+  ],
+  "ralat_konsol_aplikasi": [],
+  "ralat_konsol_lain": []
+}

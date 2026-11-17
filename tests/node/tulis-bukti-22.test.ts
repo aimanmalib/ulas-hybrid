@@ -19,6 +19,9 @@ describe('BUKTI-2.2.md (P5h)', () => {
   it('setiap aliran dan Lighthouse ada dalam bukti dikomit', () => {
     expect(Object.keys(asal.pw ?? {}).sort()).toEqual(['chromium_import_templat', 'chromium_rakaman', 'webkit_iphone13_templat']);
     expect(asal.nano).not.toBeNull();
+    // Setiap larian aliran Chrome dilapor (bukan hanya yang terbaik); larian terakhir = aliran-nano.json.
+    expect(asal.nanoSemua.length).toBeGreaterThanOrEqual(3);
+    expect(asal.nanoSemua.at(-1)!.fail).toBe('aliran-nano.json');
     expect(asal.lh).not.toBeNull();
     expect(asal.lhDepot).not.toBeNull();
   });
@@ -53,5 +56,26 @@ describe('BUKTI-2.2.md (P5h)', () => {
     const t = janaBukti(a);
     expect(t).toContain('**gagal**: TimeoutError: ujian');
     expect(t).toContain('**gagal**: tamat masa');
+  });
+
+  it('kadar draf peranti dan kegagalan model: sebab dipapar, ambang config, sebab tidak direkod = tidak lulus', () => {
+    const a = salin(asal);
+    a.ambang.draf_peranti_dipakai_peratus_min = 70;
+    a.ambang.peranti_gagal_maks = 0;
+    a.nanoSemua = [{ fail: 'aliran-nano.json', a: a.nano! }];
+    a.nano!.jatuhan_templat = {
+      ulasan: 30, draf_peranti: 19, templat: 11, draf_ditolak: 10, peranti_gagal: 1, peranti_gagal_pengecualian: 1,
+      peranti_gagal_jawapan_tidak_sah: 0, sebab_tolak: { kemajuan_tanpa_data: 6, pujian_kuat: 4 }, pengecualian: { 'UnknownError: kErrorUnknown': 1 },
+    };
+    const t = janaBukti(a);
+    expect(t).toMatch(/19 daripada 30 \(63%\); templat 11: pengesah menolak 10 \(kemajuan_tanpa_data 6, pujian_kuat 4\), model tidak menjawab 1.*\| ≥ 70% \| \*\*tidak lulus\*\* \|/);
+    expect(t).toMatch(/1: pengecualian 1 \(UnknownError: kErrorUnknown 1\), jawapan tidak sah 0.*\| ≤ 0 \| \*\*tidak lulus\*\* \|/);
+    a.nano!.jatuhan_templat = { ...a.nano!.jatuhan_templat, draf_peranti: 23, templat: 7, draf_ditolak: 7, peranti_gagal: 0, peranti_gagal_pengecualian: 0, pengecualian: {} };
+    a.ambang.draf_peranti_dipakai_peratus_min = 75;
+    const t2 = janaBukti(a);
+    expect(t2).toMatch(/23 daripada 30 \(77%\).*\| ≥ 75% \| lulus \|/);
+    expect(t2).toMatch(/0: pengecualian 0, jawapan tidak sah 0.*\| ≤ 0 \| lulus \|/);
+    delete a.nano!.jatuhan_templat;
+    expect(janaBukti(a)).toMatch(/sebab setiap templat tidak direkod.*\*\*tidak lulus\*\*/);
   });
 });

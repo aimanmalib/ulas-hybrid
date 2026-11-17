@@ -2,23 +2,258 @@
   "url": "https://ulas-hybrid.web.app",
   "chrome": "Chrome/157.0.8103.78",
   "bendera": [],
-  "mula": "2026-11-17T06:55:31.623Z",
+  "mula": "2026-11-17T08:01:40.197Z",
   "LanguageModel": "available",
   "baris_murid": 30,
-  "saat_kit": 21.176,
+  "saat_kit": 29.177,
   "sumber_kit": "IN_CLOUD",
   "butang_jana": {
     "peranti": true,
     "templat": true
   },
-  "minit_jana_peranti_dinding": 14.2,
+  "minit_jana_peranti_dinding": 15.3,
   "baris_eksport": 30,
   "sumber_ulasan": {
-    "Generated on device": 19,
-    "Template": 11
+    "Generated on device": 27,
+    "Template": 3
   },
+  "ulasan_db": [
+    {
+      "muridId": "kelas-4-amanah-m16",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 28046,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m19",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 28587,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m09",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 32586,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m14",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 26600,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m22",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 28497,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m01",
+      "sumber": "TEMPLAT",
+      "masa_ms": 30797,
+      "bendera": [
+        {
+          "kod": "draf_ditolak",
+          "mesej_en": "The on-device EN draft was not used (claims progress without earlier results). The EN text comes from the kit phrase bank."
+        }
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m18",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 29592,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m15",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 27986,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m27",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 31708,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m30",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 33855,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m26",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 26436,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m05",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 29450,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m08",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 29853,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m25",
+      "sumber": "TEMPLAT",
+      "masa_ms": 26501,
+      "bendera": [
+        {
+          "kod": "draf_ditolak",
+          "mesej_en": "The on-device EN draft was not used (component choice not copied). The EN text comes from the kit phrase bank."
+        }
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m17",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 34745,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m24",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 36662,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m07",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 32156,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m21",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 29892,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m02",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 32523,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m11",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 29746,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m23",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 30694,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m20",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 29425,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m03",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 27378,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m13",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 29585,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m12",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 25359,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m04",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 36322,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m28",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 30821,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m06",
+      "sumber": "TEMPLAT",
+      "masa_ms": 33388,
+      "bendera": [
+        {
+          "kod": "draf_ditolak",
+          "mesej_en": "The on-device EN draft was not used (claims progress without earlier results). The EN text comes from the kit phrase bank."
+        },
+        {
+          "kod": "larangan",
+          "mesej_en": "The MS text contains the banned word \"pantas\"."
+        }
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m10",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 31389,
+      "bendera": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m29",
+      "sumber": "ON_DEVICE",
+      "masa_ms": 34791,
+      "bendera": []
+    }
+  ],
+  "panggilan_prompt": {
+    "jumlah": 30,
+    "pengecualian": 0
+  },
+  "draf_tidak_dipakai": [
+    {
+      "muridId": "kelas-4-amanah-m01",
+      "bendera": [
+        "draf_ditolak"
+      ],
+      "mentah": [
+        "{\"band\": \"TP1\", \"kekuatan\": [\"SPEAK\", \"READ\"], \"langkah\": \"WRITE\", \"kehadiran\": \"sederhana\", \"draf_en\": \"[NAME] demonstrates some progress in Speaking, pronouncing a few simple words. While reading aloud presents a challenge, [NAME] recognizes a few alphabet letters. To strengthen [NAME]'s Writing skills, please encourage practice with fine motor skills such as using clay or puzzles for ten minutes daily.\"}"
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m25",
+      "bendera": [
+        "draf_ditolak"
+      ],
+      "mentah": [
+        "{\"band\": \"TP5\", \"kekuatan\": [\"READ\", \"WRITE\"], \"langkah\": \"SPEAK\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME] demonstrates a strong ability to understand nuances in reading materials. Their Written work is creative and of high quality. To build further confidence in expressing ideas orally, [NAME] might consider participating in school-level speech or debate competitions.\"}"
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m06",
+      "bendera": [
+        "draf_ditolak",
+        "larangan"
+      ],
+      "mentah": [
+        "{\"band\": \"TP1\", \"kekuatan\": [\"WRITE\", \"SPEAK\"], \"langkah\": \"READ\", \"kehadiran\": \"sederhana\", \"draf_en\": \"[NAME] demonstrates progress in Writing, holding the pencil correctly. [NAME] shows a willingness to participate in Speaking and pronounces a few simple words. To build on this, practice reading simple picture story books for ten minutes daily at home. Continued effort in Reading will support further development in the other areas.\"}"
+      ]
+    }
+  ],
   "csv": "siap",
-  "tamat": "2026-11-17T07:10:15.140Z",
+  "tamat": "2026-11-17T08:17:40.090Z",
   "permintaan_ai_logic": 1,
   "preflight_ai_logic": 1,
   "bait_badan_ai_logic": [
@@ -34,5 +269,20 @@
     "www.gstatic.com"
   ],
   "ralat_konsol_aplikasi": [],
-  "ralat_konsol_lain": []
+  "ralat_konsol_lain": [],
+  "amaran_konsol_aplikasi": [],
+  "jatuhan_templat": {
+    "ulasan": 30,
+    "draf_peranti": 27,
+    "templat": 3,
+    "draf_ditolak": 3,
+    "peranti_gagal": 0,
+    "peranti_gagal_pengecualian": 0,
+    "peranti_gagal_jawapan_tidak_sah": 0,
+    "sebab_tolak": {
+      "kemajuan_tanpa_data": 2,
+      "pilihan_tidak_disalin": 1
+    },
+    "pengecualian": {}
+  }
 }

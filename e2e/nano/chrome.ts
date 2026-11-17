@@ -38,6 +38,8 @@ export async function bukaChrome(o: { profil: string; keluar: string; bendera: s
   const permintaan: Permintaan[] = [];
   // P5h: ralat konsol halaman (Runtime + Log), dengan URL asal supaya ralat aplikasi dipisah dari bingkai pihak ketiga.
   const konsol: { teks: string; url: string; sumber: string }[] = [];
+  // P5h semakan: amaran konsol (cth `draf peranti gagal`) direkod berasingan supaya setiap jatuhan ke templat boleh dikira dengan sebabnya.
+  const amaran: { teks: string; url: string }[] = [];
   sock.addEventListener('message', (e) => {
     const m = JSON.parse(String(e.data));
     if (m.id && menunggu.has(m.id)) { menunggu.get(m.id)?.(m); menunggu.delete(m.id); }
@@ -48,6 +50,10 @@ export async function bukaChrome(o: { profil: string; keluar: string; bendera: s
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') {
       const f = m.params.stackTrace?.callFrames?.[0];
       konsol.push({ teks: m.params.args.map((a: { value?: unknown; description?: string }) => String(a.value ?? a.description ?? '')).join(' ').slice(0, 300), url: f?.url ?? '', sumber: 'console' });
+    }
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'warning') {
+      const f = m.params.stackTrace?.callFrames?.[0];
+      amaran.push({ teks: m.params.args.map((a: { value?: unknown; description?: string }) => String(a.value ?? a.description ?? '')).join(' ').slice(0, 300), url: f?.url ?? '' });
     }
     if (m.method === 'Runtime.exceptionThrown') {
       const d = m.params.exceptionDetails;
@@ -89,6 +95,10 @@ export async function bukaChrome(o: { profil: string; keluar: string; bendera: s
       clearTimeout(pemasa);
     }
   }
+  /** Skrip yang dijalankan sebelum skrip halaman pada setiap dokumen baharu (pemerhati pemandu sahaja; apl tidak diubah). */
+  async function skripAwal(sumber: string) {
+    await cdp('Page.addScriptToEvaluateOnNewDocument', { source: sumber }, sessionId);
+  }
   async function tutup() {
     await cdp('Browser.close').catch(() => undefined);
     await new Promise((r) => { chrome.once('exit', r); setTimeout(r, 10_000); });
@@ -99,5 +109,5 @@ export async function bukaChrome(o: { profil: string; keluar: string; bendera: s
     const { data } = await cdp('Page.captureScreenshot', { format: 'png' }, sessionId) as { data: string };
     writeFileSync(fail, Buffer.from(data, 'base64'));
   }
-  return { versi, permintaan, konsol, buka, nilai, tangkap, tutup };
+  return { versi, permintaan, konsol, amaran, skripAwal, buka, nilai, tangkap, tutup };
 }

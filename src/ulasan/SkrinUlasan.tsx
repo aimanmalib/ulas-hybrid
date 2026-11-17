@@ -18,7 +18,6 @@ import gaya from './Ulasan.module.css';
 
 const ikutNama = (a: Murid, b: Murid) => a.nama.localeCompare(b.nama, 'ms');
 
-/** Laluan peranti boleh dipakai: model Chrome ada (atau boleh dimuat turun) dan SDK dipasang (D40). */
 /** Skrin Ulasan (PRD §4.1 skrin 5): status model, jana berturutan boleh jeda, senarai murid, pandangan satu murid. */
 export function SkrinUlasan({ id }: { id: string }) {
   const { t } = useI18n();

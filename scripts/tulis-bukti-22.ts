@@ -3,8 +3,9 @@
 // docs/bukti/p5h/lighthouse*.json (scripts/lighthouse.sh), masa 30 murid peranti dari bukti J9 melalui bacaInput (docs/MEASUREMENTS.md,
 // tidak diukur dua kali), ambang dari config/ukuran.json + config/keluar.json, kunci bahasa dari src/i18n/*.json.
 // Guna: node scripts/tulis-bukti-22.ts > docs/BUKTI-2.2.md   (ujian tests/node/tulis-bukti-22.test.ts menegaskan fail = output)
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { Jatuhan } from './jatuhan-templat.ts';
 import { bacaInput, median } from './tulis-ukuran.ts';
 
 export type Ralat = { teks: string; hos?: string; url?: string };
@@ -18,6 +19,7 @@ export type AliranNano = {
   mula: string; chrome: string; bendera: string[]; LanguageModel: string; baris_murid?: number; sumber_kit?: string; minit_jana_peranti_dinding?: number;
   baris_eksport?: number; sumber_ulasan?: Record<string, number>; csv?: string; ralat?: string; permintaan_ai_logic: number; bait_badan_ai_logic: number[];
   had_bait: number; nama_murid_dalam_badan: number; kanari_dalam_badan: number; ralat_konsol_aplikasi: Ralat[]; ralat_konsol_lain: Ralat[];
+  jatuhan_templat?: Jatuhan;
 };
 export type Lighthouse = {
   mesin: string | null; ambang: { prestasi: number; kebolehcapaian: number };
@@ -26,11 +28,13 @@ export type Lighthouse = {
 export interface InputBukti {
   pw: Record<string, AliranPw> | null;
   nano: AliranNano | null;
+  /** Semua larian aliran Chrome (`aliran-nano*.json`, ikut masa mula; terakhir = `nano`), supaya kadar draf setiap larian dilapor, bukan yang terbaik. */
+  nanoSemua: { fail: string; a: AliranNano }[];
   lh: Lighthouse | null;
   lhDepot: Lighthouse | null;
   drafMs: number[] | null;
   templatMs: number[];
-  ambang: { templat_30_saat_maks: number; peranti_30_minit_maks: number };
+  ambang: { templat_30_saat_maks: number; peranti_30_minit_maks: number; draf_peranti_dipakai_peratus_min: number; peranti_gagal_maks: number };
   kunci: { ms: number; en: number; sama: boolean };
 }
 
@@ -48,6 +52,24 @@ function jadualLighthouse(h: Lighthouse | null, fail: string): string[] {
     const lulus = p.median.prestasi >= h.ambang.prestasi && p.median.kebolehcapaian >= h.ambang.kebolehcapaian;
     return `| Lighthouse ${nama}, ${h.mesin ?? 'mesin tidak dicatat'} (median ${p.larian.length} larian; indeks CPU Lighthouse ${cpu.length ? median(cpu) : '?'}) | ${l(`prestasi ${p.median.prestasi}, kebolehcapaian ${p.median.kebolehcapaian}`, `${P}/${fail}`)} | ≥ ${h.ambang.prestasi} / ≥ ${h.ambang.kebolehcapaian} | ${ya(lulus)} |`;
   });
+}
+
+/** Kadar draf peranti dipakai dan kegagalan model dalam aliran Chrome; tanpa `jatuhan_templat` sebabnya tidak direkod = tidak lulus. */
+function barisDraf(n: AliranNano, a: InputBukti['ambang'], fail: string): string[] {
+  const f = `${P}/nano/${fail}`;
+  const j = n.jatuhan_templat;
+  if (!j) {
+    const jumlah = Object.values(n.sumber_ulasan ?? {}).reduce((x, y) => x + y, 0);
+    return [`| Draf EN peranti dipakai, aliran Chrome ${n.mula.slice(0, 16)} (selebihnya templat) | ${l(`sumber: ${Object.entries(n.sumber_ulasan ?? {}).map(([k, v]) => `${k} ${v}`).join(', ') || 'tiada'} dari ${jumlah}; sebab setiap templat tidak direkod`, f)} | ≥ ${a.draf_peranti_dipakai_peratus_min}%, sebab direkod | ${ya(false)} |`];
+  }
+  const pc = j.ulasan ? Math.round((100 * j.draf_peranti) / j.ulasan) : 0;
+  const senarai = (o: Record<string, number>) => Object.entries(o).map(([k, v]) => `${k} ${v}`).join(', ');
+  const tolak = j.draf_ditolak ? ` (${senarai(j.sebab_tolak)})` : '';
+  const gagal = j.peranti_gagal - (j.peranti_gagal_pengecualian + j.peranti_gagal_jawapan_tidak_sah) === 0 ? '' : ' (kiraan tidak sepadan)';
+  return [
+    `| Draf EN peranti dipakai, aliran Chrome ${n.mula.slice(0, 16)} (selebihnya templat) | ${l(`${j.draf_peranti} daripada ${j.ulasan} (${pc}%); templat ${j.templat}: pengesah menolak ${j.draf_ditolak}${tolak}, model tidak menjawab ${j.peranti_gagal}`, f)} | ≥ ${a.draf_peranti_dipakai_peratus_min}% | ${ya(pc >= a.draf_peranti_dipakai_peratus_min)} |`,
+    `| Model peranti gagal untuk satu murid, aliran Chrome ${n.mula.slice(0, 16)} (pengecualian \`tulis()\` atau jawapan tidak boleh dihurai) | ${l(`${j.peranti_gagal}: pengecualian ${j.peranti_gagal_pengecualian}${Object.keys(j.pengecualian).length ? ` (${senarai(j.pengecualian)})` : ''}, jawapan tidak sah ${j.peranti_gagal_jawapan_tidak_sah}${gagal}`, f)} | ≤ ${a.peranti_gagal_maks} | ${ya(j.peranti_gagal <= a.peranti_gagal_maks)} |`,
+  ];
 }
 
 export function janaBukti(i: InputBukti): string {
@@ -102,6 +124,7 @@ export function janaBukti(i: InputBukti): string {
     const s = i.drafMs.reduce((x, y) => x + y, 0) / 1000;
     t(`| Kelas contoh 30 murid dengan model peranti, laluan CPU (dari J9, tidak diukur dua kali) | ${l(`${i.drafMs.length} draf, ${(s / 60).toFixed(1)} minit (${Math.round(s)} s jumlah draf)`, 'MEASUREMENTS.md')} | ≤ ${i.ambang.peranti_30_minit_maks} minit | ${ya(s <= i.ambang.peranti_30_minit_maks * 60)} |`);
   }
+  for (const x of i.nanoSemua) t(...barisDraf(x.a, i.ambang, x.fail));
   if (n?.minit_jana_peranti_dinding !== undefined) t(`| Masa dinding butang "Generate on device" dalam aliran Chrome di atas (rujukan, bukan ukuran J9) | ${l(`${n.minit_jana_peranti_dinding} minit`, `${P}/nano/aliran-nano.json`)} | ≤ ${i.ambang.peranti_30_minit_maks} minit | ${ya(n.minit_jana_peranti_dinding <= i.ambang.peranti_30_minit_maks)} |`);
   const tpl = Object.values(i.pw ?? {}).map((a) => a.saat_jana_templat_30).filter((x): x is number => typeof x === 'number');
   if (tpl.length) t(`| Mod templat 30 murid (klik → "Done: 30 of 30", URL hidup) | ${l(tpl.map((x) => `${x.toFixed(1)} s`).join(', '), `${P}/aliran.json`)} | ≤ ${i.ambang.templat_30_saat_maks} s | ${ya(tpl.every((x) => x <= i.ambang.templat_30_saat_maks))} |`);
@@ -130,14 +153,19 @@ export function bacaInputBukti(akar: string): InputBukti {
   return {
     pw: pw ? (Object.fromEntries(Object.entries(pw).filter(([, v]) => typeof v === 'object' && v !== null)) as Record<string, AliranPw>) : null,
     nano: baca<AliranNano>('docs/bukti/p5h/nano/aliran-nano.json'),
+    nanoSemua: (existsSync(join(akar, 'docs/bukti/p5h/nano')) ? readdirSync(join(akar, 'docs/bukti/p5h/nano')) : [])
+      .filter((f) => /^aliran-nano.*\.json$/.test(f))
+      .map((f) => ({ fail: f, a: baca<AliranNano>(`docs/bukti/p5h/nano/${f}`)! }))
+      .sort((x, y) => x.a.mula.localeCompare(y.a.mula)),
     lh: baca<Lighthouse>('docs/bukti/p5h/lighthouse.json'),
     lhDepot: baca<Lighthouse>('docs/bukti/p5h/lighthouse-depot.json'),
     drafMs: j9?.draf_ms ?? null,
     templatMs: (j9?.templat ?? []).map((x) => x.masa_ms),
     ambang: (() => {
-      const u = baca<{ templat_30_saat_maks: number; peranti_30_minit_maks: number }>('config/ukuran.json');
+      const u = baca<InputBukti['ambang']>('config/ukuran.json');
       if (!u) throw new Error('config/ukuran.json tiada');
-      return { templat_30_saat_maks: u.templat_30_saat_maks, peranti_30_minit_maks: u.peranti_30_minit_maks };
+      const { templat_30_saat_maks, peranti_30_minit_maks, draf_peranti_dipakai_peratus_min, peranti_gagal_maks } = u;
+      return { templat_30_saat_maks, peranti_30_minit_maks, draf_peranti_dipakai_peratus_min, peranti_gagal_maks };
     })(),
     kunci: { ms: ms.length, en: en.length, sama: ms.length === en.length && ms.every((k) => en.includes(k)) },
   };
