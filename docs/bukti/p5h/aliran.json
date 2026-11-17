@@ -1,0 +1,78 @@
+{
+  "url": "https://ulas-hybrid.web.app",
+  "chromium_import_templat": {
+    "mula": "2026-11-17T06:28:57.800Z",
+    "LanguageModel": "function",
+    "baris_diimport": 30,
+    "sumber_kit": "IN_CLOUD",
+    "saat_kit": 26.331,
+    "saat_jana_templat_30": 0.392,
+    "csv_bom": true,
+    "csv_baris": 31,
+    "limpahan": false,
+    "ralat": "",
+    "permintaan_ai_logic": 1,
+    "status_ai_logic": [
+      200
+    ],
+    "bait_badan_ai_logic": [
+      5511
+    ],
+    "had_bait": 8192,
+    "nama_murid_dalam_badan": 0,
+    "kanari_dalam_badan": 0,
+    "ralat_konsol_aplikasi": [],
+    "ralat_konsol_pihak_ketiga": [
+      {
+        "teks": "requestStorageAccess: Permission denied.",
+        "hos": "www.google.com",
+        "jenis": "console"
+      }
+    ]
+  },
+  "chromium_rakaman": {
+    "mula": "2026-11-17T06:29:28.363Z",
+    "label_recorded": 29,
+    "label_on_device_sahaja": 0,
+    "csv_bom": true,
+    "csv_baris": 31,
+    "limpahan": false,
+    "ralat": "",
+    "permintaan_ai_logic": 0,
+    "status_ai_logic": [],
+    "bait_badan_ai_logic": [],
+    "had_bait": 8192,
+    "nama_murid_dalam_badan": 0,
+    "kanari_dalam_badan": 0,
+    "ralat_konsol_aplikasi": [],
+    "ralat_konsol_pihak_ketiga": []
+  },
+  "webkit_iphone13_templat": {
+    "mula": "2026-11-17T06:29:31.956Z",
+    "sumber_kit": "IN_CLOUD",
+    "saat_kit": 26.497,
+    "saat_jana_templat_30": 4.786,
+    "csv_bom": true,
+    "csv_baris": 31,
+    "limpahan": false,
+    "ralat": "",
+    "permintaan_ai_logic": 1,
+    "status_ai_logic": [
+      200
+    ],
+    "bait_badan_ai_logic": [
+      5478
+    ],
+    "had_bait": 8192,
+    "nama_murid_dalam_badan": 0,
+    "kanari_dalam_badan": 0,
+    "ralat_konsol_aplikasi": [],
+    "ralat_konsol_pihak_ketiga": [
+      {
+        "teks": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "hos": "www.google.com",
+        "jenis": "console"
+      }
+    ]
+  }
+}

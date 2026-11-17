@@ -52,7 +52,8 @@ try {
   hasil.LanguageModel = await nilai<string>('typeof LanguageModel === "undefined" ? "tiada" : LanguageModel.availability({ expectedInputs: [{ type: "text", languages: ["en"] }], expectedOutputs: [{ type: "text", languages: ["en"] }] })');
   await klikTunggu(en['laman.contoh']!);
   await tunggu('!!document.querySelector("table")', 30, 'jadual murid');
-  hasil.baris_murid = await nilai<number>('document.querySelectorAll("table tbody tr").length');
+  // Setiap murid = satu <tbody> dalam jadual murid (baris data + baris semakan pilihan).
+  hasil.baris_murid = await nilai<number>('document.querySelectorAll("table tbody").length');
   await klikTunggu(en['murid.seterusnya']!);
   await klikTunggu(en['konteks.simpan']!);
   await klikTunggu(en['konteks.tulis_kit']!);

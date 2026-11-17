@@ -1,0 +1,123 @@
+{
+  "url": "https://ulas-hybrid.web.app",
+  "mesin": "hos, 16 CPU",
+  "ambang": {
+    "prestasi": 90,
+    "kebolehcapaian": 95
+  },
+  "profil": {
+    "desktop": {
+      "larian": [
+        {
+          "masa": "2026-11-17T06:27:54.284Z",
+          "lighthouse": "12.8.2",
+          "penanda_aras_cpu": 600,
+          "pelayar": "HeadlessChrome/158.0.0.0",
+          "prestasi": 92,
+          "kebolehcapaian": 100,
+          "amalan_terbaik": 100,
+          "fcp_ms": 428,
+          "lcp_ms": 451,
+          "tbt_ms": 231,
+          "cls": 0.026,
+          "bait_dipindah": 105490,
+          "gagal_kebolehcapaian": [],
+          "gagal_amalan_terbaik": []
+        },
+        {
+          "masa": "2026-11-17T06:28:18.361Z",
+          "lighthouse": "12.8.2",
+          "penanda_aras_cpu": 1069,
+          "pelayar": "HeadlessChrome/158.0.0.0",
+          "prestasi": 100,
+          "kebolehcapaian": 100,
+          "amalan_terbaik": 100,
+          "fcp_ms": 357,
+          "lcp_ms": 379,
+          "tbt_ms": 3,
+          "cls": 0.026,
+          "bait_dipindah": 115167,
+          "gagal_kebolehcapaian": [],
+          "gagal_amalan_terbaik": []
+        },
+        {
+          "masa": "2026-11-17T06:28:42.291Z",
+          "lighthouse": "12.8.2",
+          "penanda_aras_cpu": 684,
+          "pelayar": "HeadlessChrome/158.0.0.0",
+          "prestasi": 100,
+          "kebolehcapaian": 100,
+          "amalan_terbaik": 100,
+          "fcp_ms": 342,
+          "lcp_ms": 342,
+          "tbt_ms": 68,
+          "cls": 0.026,
+          "bait_dipindah": 115161,
+          "gagal_kebolehcapaian": [],
+          "gagal_amalan_terbaik": []
+        }
+      ],
+      "median": {
+        "prestasi": 100,
+        "kebolehcapaian": 100
+      }
+    },
+    "mudah_alih": {
+      "larian": [
+        {
+          "masa": "2026-11-17T06:26:39.277Z",
+          "lighthouse": "12.8.2",
+          "penanda_aras_cpu": 963,
+          "pelayar": "HeadlessChrome/158.0.0.0",
+          "prestasi": 76,
+          "kebolehcapaian": 100,
+          "amalan_terbaik": 100,
+          "fcp_ms": 1520,
+          "lcp_ms": 1520,
+          "tbt_ms": 979,
+          "cls": 0.094,
+          "bait_dipindah": 115192,
+          "gagal_kebolehcapaian": [],
+          "gagal_amalan_terbaik": []
+        },
+        {
+          "masa": "2026-11-17T06:27:04.880Z",
+          "lighthouse": "12.8.2",
+          "penanda_aras_cpu": 734,
+          "pelayar": "HeadlessChrome/158.0.0.0",
+          "prestasi": 75,
+          "kebolehcapaian": 100,
+          "amalan_terbaik": 100,
+          "fcp_ms": 1453,
+          "lcp_ms": 1534,
+          "tbt_ms": 1011,
+          "cls": 0.101,
+          "bait_dipindah": 115807,
+          "gagal_kebolehcapaian": [],
+          "gagal_amalan_terbaik": []
+        },
+        {
+          "masa": "2026-11-17T06:27:28.385Z",
+          "lighthouse": "12.8.2",
+          "penanda_aras_cpu": 1036,
+          "pelayar": "HeadlessChrome/158.0.0.0",
+          "prestasi": 76,
+          "kebolehcapaian": 100,
+          "amalan_terbaik": 100,
+          "fcp_ms": 1398,
+          "lcp_ms": 1398,
+          "tbt_ms": 1217,
+          "cls": 0.007,
+          "bait_dipindah": 115171,
+          "gagal_kebolehcapaian": [],
+          "gagal_amalan_terbaik": []
+        }
+      ],
+      "median": {
+        "prestasi": 76,
+        "kebolehcapaian": 100
+      }
+    }
+  },
+  "lulus": false
+}

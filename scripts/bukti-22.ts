@@ -163,7 +163,8 @@ const a = await aliran(cr, desktop, 'chromium-import-templat', async (page) => {
   await page.getByText(isi(en['import.dikesan'], { n: namaEn.length })).waitFor();
   await page.getByRole('button', { name: en['import.masukkan'] }).click();
   await page.getByRole('table').waitFor();
-  const baris = await page.getByRole('table').locator('tbody tr').count();
+  // Setiap murid = satu <tbody> (baris data + baris semakan pilihan), jadi kira tbody, bukan tr.
+  const baris = await page.getByRole('table').locator('tbody').count();
   const kit = await konteksKit(page, en, kelasEn.kelas);
   const saat = await janaTemplat(page, en, namaEn.length);
   await page.screenshot({ path: `${keluar}/chromium-ulasan-templat.png` });
