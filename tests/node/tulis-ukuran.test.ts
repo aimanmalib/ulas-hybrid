@@ -150,6 +150,9 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     const semua = janaUkuran(asas({ awan20: cubaan.map((c) => ({ ...c, http: 401, app_check_http: [403] })) }));
     expect(semua).toContain('No timed attempt passed App Check, so no cloud model success rate is claimed');
     expect(semua).not.toMatch(/Success rate|\(0%\)/);
+    const lain = janaUkuran(asas({ awan20: cubaan, awanLain: [{ fail: 'p3b/kit.json', status: [200, 200] }] }));
+    expect(lain).toContain('Live cloud kit calls kept as evidence: 2 of 2 returned HTTP 200 ([p3b/kit.json](bukti/p3b/kit.json)).');
+    expect(lain).not.toMatch(/has not been recorded yet/);
   });
 
   it('GPU line says not measured until the owner laptop file exists', () => {

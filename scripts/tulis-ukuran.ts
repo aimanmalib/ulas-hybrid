@@ -146,12 +146,14 @@ export function janaUkuran(i: Input): string {
       ? `Success rate over ${sampai.length} timed attempts that passed App Check: ${pautan(`${ok.length} of ${sampai.length} (${Math.round((100 * ok.length) / sampai.length)}%)`, 'j2/awan-20.json')}`
         + (ok.length ? `, median ${pautan(`${s1(median(ok.map((c) => c.saat)))} s`, 'j2/awan-20.json')} for successful attempts.` : '.')
       : 'No timed attempt passed App Check, so no cloud model success rate is claimed from this run.', '');
-  } else {
+  }
+  if (i.awanLain.length) {
     const semua = i.awanLain.flatMap((x) => x.status);
     const ok = semua.filter((s) => s === 200).length;
-    out.push(`Live cloud kit calls kept as evidence: ${ok} of ${semua.length} returned HTTP 200 (${i.awanLain.map((x) => pautan(x.fail, x.fail)).join(', ')}).`,
-      'The timed 20-attempt run (`docs/bukti/j2/awan-20.json`) has not been recorded yet, so no success rate is claimed here.', '');
+    out.push(`Live cloud kit calls kept as evidence: ${ok} of ${semua.length} returned HTTP 200 (${i.awanLain.map((x) => pautan(x.fail, x.fail)).join(', ')}).`);
   }
+  if (!i.awan20?.length) out.push('The timed 20-attempt run (`docs/bukti/j2/awan-20.json`) has not been recorded yet, so no success rate is claimed here.');
+  if (i.awanLain.length || !i.awan20?.length) out.push('');
 
   out.push('## GPU', '');
   out.push(i.gpu

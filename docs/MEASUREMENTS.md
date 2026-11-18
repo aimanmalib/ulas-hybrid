@@ -68,6 +68,8 @@ App Check rejected [20 of 20](bukti/j2/awan-20.json) timed attempts at the token
 
 No timed attempt passed App Check, so no cloud model success rate is claimed from this run.
 
+Live cloud kit calls kept as evidence: 5 of 5 returned HTTP 200 ([p3b/kit-hidup.json](bukti/p3b/kit-hidup.json), [j1/kit-hidup.json](bukti/j1/kit-hidup.json), [j9/awan/kit-hidup.json](bukti/j9/awan/kit-hidup.json), [j3h/kit-awan.json](bukti/j3h/kit-awan.json)).
+
 ## GPU
 
 Not measured on GPU. All device numbers above are CPU-only.
