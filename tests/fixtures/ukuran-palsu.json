@@ -1,0 +1,7 @@
+{
+  "_nota": "Fixture beku untuk tests/node/profil-chrome.test.ts: bentuk config/ukuran.json, dua set bendera palsu.",
+  "bendera": [
+    { "label": "palsu-a", "chrome": [], "nama": "Palsu A" },
+    { "label": "palsu-b", "chrome": ["bendera-palsu@1"], "nama": "Palsu B" }
+  ]
+}

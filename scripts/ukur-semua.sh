@@ -18,11 +18,13 @@ case "$langkah" in
     ;;
   peranti)
     df -h / | tail -1
-    node -e 'for (const b of require("./config/ukuran.json").bendera) console.log(`${b.label} ${b.chrome.join(",")}`)' |
+    # #2805 (D66): satu volum profil untuk semua set bendera (SIMPAN_PROFIL=1), dibuang sekali di hujung walaupun gelung gagal.
+    trap 'rc=$?; bash deploy/chrome/profil.sh buang || echo "profil.sh buang gagal" >&2; exit "$rc"' EXIT
+    UKURAN_CONFIG="${UKURAN_CONFIG:-config/ukuran.json}" node -e 'for (const b of require(require("node:path").resolve(process.env.UKURAN_CONFIG)).bendera) console.log(`${b.label} ${b.chrome.join(",")}`)' |
     while read -r label bendera; do
       keluar="$PWD/state/ukur/j9/$label"
       rm -rf "$keluar"; mkdir -p "$keluar"
-      KELUAR_HOS="$keluar" SKRIP_NANO=e2e/nano/ukurSemua.ts bash deploy/chrome/rakam.sh "BENDERA=$bendera" </dev/null
+      SIMPAN_PROFIL=1 KELUAR_HOS="$keluar" SKRIP_NANO=e2e/nano/ukurSemua.ts bash deploy/chrome/rakam.sh "BENDERA=$bendera" </dev/null
       mkdir -p "$bukti/peranti-$label"
       # chrome.log stays in state/ (browser internals, not evidence).
       find "$keluar" -maxdepth 1 -type f ! -name chrome.log -exec cp {} "$bukti/peranti-$label/" \;
