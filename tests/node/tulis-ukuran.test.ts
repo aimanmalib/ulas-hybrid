@@ -138,6 +138,18 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     const dengan = janaUkuran(asas({ awan20: cubaan }));
     expect(dengan).toContain('[17 of 20 (85%)](bukti/j2/awan-20.json)');
     expect(dengan).toContain('median [9.0 s](bukti/j2/awan-20.json)');
+    expect(dengan).not.toMatch(/App Check rejected/);
+  });
+
+  it('attempts rejected by App Check are counted apart, never as cloud model failures (D67)', () => {
+    const cubaan = Array.from({ length: 20 }, (_, k) => ({ masa: 't', model: 'm', http: k < 15 ? 401 : 200, saat: k + 1, bait: 1,
+      app_check_http: k < 15 ? [403] : [200] }));
+    const separa = janaUkuran(asas({ awan20: cubaan }));
+    expect(separa).toContain('App Check rejected [15 of 20](bukti/j2/awan-20.json) timed attempts at the token exchange (HTTP 403)');
+    expect(separa).toContain('that passed App Check: [5 of 5 (100%)](bukti/j2/awan-20.json)');
+    const semua = janaUkuran(asas({ awan20: cubaan.map((c) => ({ ...c, http: 401, app_check_http: [403] })) }));
+    expect(semua).toContain('No timed attempt passed App Check, so no cloud model success rate is claimed');
+    expect(semua).not.toMatch(/Success rate|\(0%\)/);
   });
 
   it('GPU line says not measured until the owner laptop file exists', () => {

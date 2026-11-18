@@ -64,8 +64,9 @@ All 30 reviews built and saved from the class kit in [0.1 s](bukti/j9/peranti-la
 | Canary values found in the request body | [0](bukti/j9/awan/kit-hidup.json) |
 | Seconds from opening the URL to the kit on screen | [36](bukti/j9/awan/kit-hidup.json) |
 
-Live cloud kit calls kept as evidence: 5 of 5 returned HTTP 200 ([p3b/kit-hidup.json](bukti/p3b/kit-hidup.json), [j1/kit-hidup.json](bukti/j1/kit-hidup.json), [j9/awan/kit-hidup.json](bukti/j9/awan/kit-hidup.json), [j3h/kit-awan.json](bukti/j3h/kit-awan.json)).
-The timed 20-attempt run (`docs/bukti/j2/awan-20.json`) has not been recorded yet, so no success rate is claimed here.
+App Check rejected [20 of 20](bukti/j2/awan-20.json) timed attempts at the token exchange (HTTP 403): reCAPTCHA Enterprise scored the headless host browser as automated, the app received HTTP 401 and fell back to the template kit. These attempts never reached the cloud model and are not counted as model failures.
+
+No timed attempt passed App Check, so no cloud model success rate is claimed from this run.
 
 ## GPU
 

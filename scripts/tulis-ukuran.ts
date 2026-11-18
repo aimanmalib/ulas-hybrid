@@ -32,7 +32,9 @@ export type Peranti = {
 };
 export type KitHidup = { url: string; masa: string; sumber_kit: string | null; saat_ke_kit?: number | null; status_ai_logic: number[];
   bait_badan_ai_logic: number[]; had_bait: number; medan_murid_dalam_badan: number; kanari_dalam_badan: number };
-export type CubaanAwan = { masa: string; model: string; http: number; saat: number; bait: number };
+/** app_check_http (D65): status of the App Check token exchange in the attempt; any non-200 = the attempt was stopped by App Check
+ *  (reCAPTCHA Enterprise scoring the host browser), so it says nothing about the cloud model and is counted apart (D67). */
+export type CubaanAwan = { masa: string; model: string; http: number; saat: number; bait: number; app_check_http?: number[] };
 export type Gpu = { peranti: string; chrome: string; murid: number; median_s: number; maks_s: number };
 export interface Input {
   bendera: Bendera[];
@@ -131,9 +133,19 @@ export function janaUkuran(i: Input): string {
   } else out.push('Not measured: run `bash scripts/ukur-semua.sh awan`.', '');
 
   if (i.awan20?.length) {
-    const ok = i.awan20.filter((c) => c.http === 200);
-    out.push(`Success rate over ${i.awan20.length} timed attempts: ${pautan(`${ok.length} of ${i.awan20.length} (${Math.round((100 * ok.length) / i.awan20.length)}%)`, 'j2/awan-20.json')}`
-      + (ok.length ? `, median ${pautan(`${s1(median(ok.map((c) => c.saat)))} s`, 'j2/awan-20.json')} for successful attempts.` : '.'), '');
+    const ditolak = i.awan20.filter((c) => (c.app_check_http ?? []).some((s) => s !== 200));
+    const sampai = i.awan20.filter((c) => !ditolak.includes(c));
+    const ok = sampai.filter((c) => c.http === 200);
+    if (ditolak.length) {
+      const kod = [...new Set(ditolak.flatMap((c) => c.app_check_http ?? []).filter((s) => s !== 200))].join(', ');
+      out.push(`App Check rejected ${pautan(`${ditolak.length} of ${i.awan20.length}`, 'j2/awan-20.json')} timed attempts at the token exchange `
+        + `(HTTP ${kod}): reCAPTCHA Enterprise scored the headless host browser as automated, the app received HTTP 401 and fell back to the template kit. `
+        + 'These attempts never reached the cloud model and are not counted as model failures.', '');
+    }
+    out.push(sampai.length
+      ? `Success rate over ${sampai.length} timed attempts that passed App Check: ${pautan(`${ok.length} of ${sampai.length} (${Math.round((100 * ok.length) / sampai.length)}%)`, 'j2/awan-20.json')}`
+        + (ok.length ? `, median ${pautan(`${s1(median(ok.map((c) => c.saat)))} s`, 'j2/awan-20.json')} for successful attempts.` : '.')
+      : 'No timed attempt passed App Check, so no cloud model success rate is claimed from this run.', '');
   } else {
     const semua = i.awanLain.flatMap((x) => x.status);
     const ok = semua.filter((s) => s === 200).length;

@@ -1,0 +1,414 @@
+{
+ "keterangan": "J2h (D65): fresh Chromium context per attempt on the live URL, sample class, one cloud kit each. http = status of the last AI Logic request in the attempt; cubaan_ke = number of AI Logic requests (1 = first try succeeded).",
+ "url": "https://ulas-hybrid.web.app",
+ "model_awan": [
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash"
+ ],
+ "kadar_kejayaan": {
+  "berjaya": 0,
+  "jumlah": 20
+ },
+ "cubaan": [
+  {
+   "masa": "2026-11-18T17:15:11.385Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 4.6,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T17:21:26.477Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 5.2,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T17:26:19.375Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 5.8,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T17:28:24.470Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 107.8,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T17:36:34.860Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 10.8,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T17:43:05.352Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 3.5,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T17:44:25.665Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 4.6,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T17:49:12.981Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 11.3,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T17:50:58.498Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 4.8,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T17:56:30.785Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 5.3,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T18:00:53.066Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 5,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T18:02:29.395Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 3.5,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T18:08:54.769Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 16.6,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T18:16:52.057Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 10.6,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T18:25:08.397Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 9.5,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T18:28:59.659Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 10.1,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T18:31:57.796Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 4.3,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T18:35:43.107Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 3.6,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T18:36:05.505Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 5.2,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  },
+  {
+   "masa": "2026-11-18T18:40:03.068Z",
+   "model": "gemini-3.5-flash-lite",
+   "cubaan_ke": 1,
+   "http": 401,
+   "http_semua": [
+    401
+   ],
+   "saat": 12.6,
+   "bait": 7048,
+   "bait_jawapan": 125,
+   "sumber_kit": "TEMPLAT",
+   "app_check": "recaptcha_enterprise",
+   "app_check_http": [
+    403
+   ],
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0,
+   "ralat": ""
+  }
+ ]
+}
