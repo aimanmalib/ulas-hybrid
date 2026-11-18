@@ -1,0 +1,339 @@
+{
+  "url": "https://ulas-hybrid.web.app",
+  "chrome": "Chrome/158.0.8127.36",
+  "bendera": [],
+  "mula": "2026-11-18T21:07:00.218Z",
+  "tangkapan": [
+    {
+      "nama": "n-kit",
+      "masa": "2026-11-18T21:07:08.790Z",
+      "permintaan": 43
+    },
+    {
+      "nama": "n-ulasan-sedia",
+      "masa": "2026-11-18T21:07:13.159Z",
+      "permintaan": 46
+    },
+    {
+      "nama": "n-jana-0",
+      "masa": "2026-11-18T21:07:17.491Z",
+      "permintaan": 46
+    },
+    {
+      "nama": "n-jana-dalam-talian",
+      "masa": "2026-11-18T21:09:52.247Z",
+      "permintaan": 46
+    },
+    {
+      "nama": "n-jana-luar-talian-0",
+      "masa": "2026-11-18T21:09:54.676Z",
+      "permintaan": 46
+    },
+    {
+      "nama": "n-jana-luar-talian",
+      "masa": "2026-11-18T21:11:42.270Z",
+      "permintaan": 46
+    }
+  ],
+  "availability": {
+    "ms": "unavailable",
+    "en": "downloadable"
+  },
+  "sumber_kit": "TEMPLAT",
+  "mula_jana": {
+    "masa": "2026-11-18T21:07:13.184Z",
+    "permintaan": 46
+  },
+  "luar_talian": {
+    "masa": "2026-11-18T21:09:52.283Z",
+    "permintaan": 46,
+    "draf": 2
+  },
+  "akhir_luar_talian": {
+    "masa": "2026-11-18T21:11:41.588Z",
+    "permintaan": 46,
+    "draf": 5,
+    "navigator_onLine": false
+  },
+  "permintaan_sebelum_jana": [
+    {
+      "masa": "2026-11-18T21:07:00.234Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/"
+    },
+    {
+      "masa": "2026-11-18T21:07:00.360Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/index-Lvgb6L1J.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:00.367Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/rolldown-runtime-WkwZ5CU-.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:00.373Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/schemas-CRgHCbdl.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:00.380Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/index-CL7-UELL.css"
+    },
+    {
+      "masa": "2026-11-18T21:07:00.390Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/manifest.webmanifest"
+    },
+    {
+      "masa": "2026-11-18T21:07:00.526Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/infoContoh-CR3JsSOn.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:00.527Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/favicon.svg"
+    },
+    {
+      "masa": "2026-11-18T21:07:00.528Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/favicon.svg"
+    },
+    {
+      "masa": "2026-11-18T21:07:00.543Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/kelas-4-amanah-english-DaKOp5pD.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:00.586Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/kelas-4-amanah-dT0TP4t4.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:00.603Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/kelas-5-bestari-u8dHwR7e.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:04.385Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/repo-BTrUHYyP.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:04.386Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/db-gf1sSzMK.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:04.440Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/SkrinMurid-CVtve1_q.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:04.440Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/kehadiran-LOgIZxnv.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:04.440Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/Kelas.module-BBufYgdT.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:04.441Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/Kelas-CbU1fiNx.css"
+    },
+    {
+      "masa": "2026-11-18T21:07:04.441Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/importJadual-D1naaVP_.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.423Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/SkrinKonteks-D496P86P.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.424Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/kerja-UxuOp7kN.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.427Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/pilihan-BPvZqadI.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.428Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/teks-DdcJa5QY.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.428Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/Keluar.module-BmGBCHfE.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.428Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/Keluar-C1rUxyr1.css"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.522Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/SkrinKit-CzQD8y81.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.522Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/pengesah-DbRWNvct.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.522Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/PanelRakaman-CEij9y-z.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.523Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/PanelRakaman-pnsPxhPh.css"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.523Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/SkrinKit-Cr9MiAdI.css"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.526Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/index.esm-BmZDfrVA.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.527Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/index.esm-CDuD4Cxt.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.528Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/index.esm-BJ_2XqpZ.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.528Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/index.esm-BgLl-4_N.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.538Z",
+      "method": "GET",
+      "hos": "www.google.com",
+      "laluan": "/recaptcha/enterprise.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.548Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/log-DV7clKlQ.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.596Z",
+      "method": "GET",
+      "hos": "www.gstatic.com",
+      "laluan": "/recaptcha/releases/4i3aN5wAweL7i3ADI7BSX4B-/recaptcha__en.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:05.833Z",
+      "method": "GET",
+      "hos": "www.google.com",
+      "laluan": "/recaptcha/enterprise/anchor"
+    },
+    {
+      "masa": "2026-11-18T21:07:07.099Z",
+      "method": "POST",
+      "hos": "content-firebaseappcheck.googleapis.com",
+      "laluan": "/v1/projects/ulas-hybrid/apps/1:647915410527:web:6ecaaa009785033eccf7ea:exchange"
+    },
+    {
+      "masa": "2026-11-18T21:07:07.100Z",
+      "method": "OPTIONS",
+      "hos": "content-firebaseappcheck.googleapis.com",
+      "laluan": "/v1/projects/ulas-hybrid/apps/1:647915410527:web:6ecaaa009785033eccf7ea:exchange"
+    },
+    {
+      "masa": "2026-11-18T21:07:07.110Z",
+      "method": "POST",
+      "hos": "www.google.com",
+      "laluan": "/recaptcha/enterprise/clr"
+    },
+    {
+      "masa": "2026-11-18T21:07:07.235Z",
+      "method": "POST",
+      "hos": "firebasevertexai.googleapis.com",
+      "laluan": "/v1beta/projects/ulas-hybrid/models/gemini-3.5-flash-lite:generateContent"
+    },
+    {
+      "masa": "2026-11-18T21:07:07.236Z",
+      "method": "OPTIONS",
+      "hos": "firebasevertexai.googleapis.com",
+      "laluan": "/v1beta/projects/ulas-hybrid/models/gemini-3.5-flash-lite:generateContent"
+    },
+    {
+      "masa": "2026-11-18T21:07:08.809Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/SkrinUlasan-Bn20Uklf.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:08.809Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/salin-fEoqUMEp.js"
+    },
+    {
+      "masa": "2026-11-18T21:07:08.809Z",
+      "method": "GET",
+      "hos": "ulas-hybrid.web.app",
+      "laluan": "/assets/SkrinUlasan-BYaxpG_m.css"
+    }
+  ],
+  "permintaan_semasa_jana": [],
+  "generateContent_semasa_jana": 0,
+  "tamat": "2026-11-18T21:11:42.277Z"
+}

@@ -1,0 +1,106 @@
+"""P8: capture the REAL Ulas UI for the demo video -> work/aset/*.png + kotak.json (CSS px boxes for cursor/click overlays).
+
+Runs against the local production build in e2e mode (`pnpm -s build --mode e2e && pnpm -s preview --port 4317`), host Chromium,
+EN, light theme, 1440 x 900 at 2x. Every request that is not 127.0.0.1 is blocked; the cloud call (generateContent) gets HTTP 400,
+so the app offers its recorded run (J3, real Firebase AI Logic output, labelled "recorded" with its date). Synthetic data only.
+  python3 docs/media/video/tangkap.py
+"""
+import json
+import os
+import re
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+AKAR = Path(__file__).resolve().parents[3]
+ASET = Path(__file__).parent / "work" / "aset"
+ASET.mkdir(parents=True, exist_ok=True)
+ASAS = os.environ.get("ASAS", "http://127.0.0.1:4317")
+EN = json.loads((AKAR / "src/i18n/en.json").read_text())
+kotak: dict = {}
+
+
+def kotak_el(pg, loc):
+    b = loc.first.bounding_box()
+    sx, sy = pg.evaluate("[scrollX, scrollY]")
+    return {"x": round(b["x"] + sx), "y": round(b["y"] + sy), "w": round(b["width"]), "h": round(b["height"])}
+
+
+def laluan(r):
+    if "127.0.0.1" in r.request.url:
+        return r.continue_()
+    if "generatecontent" in r.request.url.lower():
+        return r.fulfill(status=400, content_type="application/json", body='{"error":{"code":400,"message":"video"}}')
+    return r.abort()
+
+
+def tangkap(pg, nama, penuh=True, **k):
+    pg.wait_for_timeout(600)
+    pg.screenshot(path=ASET / f"{nama}.png", full_page=penuh)
+    kotak[nama] = {"saiz": pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]"),
+                   **{n: kotak_el(pg, l) for n, l in k.items()}}
+    print(nama, kotak[nama]["saiz"])
+
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    ctx = b.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=2, color_scheme="light", locale="en-GB")
+    ctx.route("**/*", laluan)
+    pg = ctx.new_page()
+    pg.set_default_timeout(120_000)
+    pg.goto(ASAS + "/", wait_until="networkidle")
+    pg.get_by_role("button", name=EN["app.bahasa.en"]).click()
+    pg.get_by_role("button", name=EN["app.tema.terang"]).click()
+    cth = pg.get_by_role("button", name=EN["laman.contoh"])
+    tangkap(pg, "d-laman", penuh=False, contoh=cth)
+    cth.click()
+    pg.get_by_role("table").wait_for(timeout=30_000)
+    tangkap(pg, "d-murid", seterusnya=pg.get_by_role("link", name=EN["murid.seterusnya"]), jadual=pg.get_by_role("table"))
+    pg.get_by_role("link", name=EN["murid.seterusnya"]).click()
+    pg.get_by_role("button", name=EN["konteks.simpan"]).click()
+    panel = pg.get_by_role("button", name=EN["keluar.panel_buka"])
+    tangkap(pg, "d-konteks", semak=panel, tulis=pg.get_by_role("button", name=EN["konteks.tulis_kit"]))
+    panel.click()
+    pg.wait_for_timeout(800)
+    tangkap(pg, "d-konteks-semak", tutup=pg.get_by_role("button", name=EN["keluar.panel_tutup"]),
+            tajuk=pg.get_by_text(EN["keluar.panel_tajuk"]), payload=pg.get_by_label(EN["keluar.payload"]),
+            tulis=pg.get_by_role("button", name=EN["konteks.tulis_kit"]))
+    pg.get_by_role("button", name=EN["konteks.tulis_kit"]).click()
+    pg.get_by_text(EN["kit.sumber.TEMPLAT"], exact=True).first.wait_for(timeout=60_000)
+    tangkap(pg, "d-kit-templat", main=pg.get_by_role("button", name=EN["rakaman.main"]))
+    pg.get_by_role("button", name=EN["rakaman.main"]).click()
+    pg.wait_for_url("**/ulasan")
+    pg.wait_for_timeout(1500)
+    tangkap(pg, "d-ulasan-rakaman", eksport=pg.get_by_role("link", name=EN["ulasan.ke_eksport"]))
+    # A student whose recorded draft failed today's validator: list badge "Template" or "Flagged", reasons under "Validator checks".
+    lis = pg.locator("ol li").filter(has_text=re.compile(f'{EN["ulasan.status.TEMPLAT"]}|{EN["ulasan.status.bendera"]}'))
+    print("flagged/template in list:", lis.count())
+    lis.first.locator("button, a").first.click()
+    pg.wait_for_timeout(800)
+    semak = pg.get_by_role("list", name=EN["ulasan.bendera"]).first
+    semak.scroll_into_view_if_needed()
+    tangkap(pg, "d-ulasan-bendera", semak=semak, en=pg.get_by_label(re.compile(re.escape(EN["ulasan.teks.en"]))))
+    teks = pg.get_by_label(re.compile(re.escape(EN["ulasan.teks.en"]))).first
+    teks.click()
+    pg.keyboard.press("Control+End")
+    pg.keyboard.type(" Well done this term.")
+    pg.get_by_role("heading", name=EN["ulasan.tajuk"]).click()
+    pg.wait_for_timeout(800)
+    tangkap(pg, "d-ulasan-sunting", en=teks)
+    pg.get_by_role("navigation", name=EN["kelas.langkah"]).get_by_role("link", name=EN["kit.tajuk"]).click()
+    pg.get_by_text(EN["kit.bank"]).first.wait_for(timeout=30_000)
+    tangkap(pg, "d-kit-rakaman", bank=pg.get_by_text(EN["kit.bank"]))
+    pg.get_by_role("navigation", name=EN["kelas.langkah"]).get_by_role("link", name=EN["eksport.tajuk"]).click()
+    pg.get_by_text(re.compile("^" + re.escape(EN["eksport.pratonton"].split("{")[0]))).first.wait_for(timeout=30_000)
+    salin = pg.get_by_role("button", name=EN["eksport.salin_semua"])
+    tangkap(pg, "d-eksport", salin=salin, jadual=pg.get_by_role("table"))
+    ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=ASAS)
+    salin.click()
+    pg.wait_for_timeout(800)
+    (ASET / "salin.tsv").write_text(pg.evaluate("navigator.clipboard.readText()"))
+    tangkap(pg, "d-eksport-salin", penuh=False, salin=salin)
+    pg.goto(ASAS + "/keluar", wait_until="networkidle")
+    tangkap(pg, "d-keluar")
+    ctx.close()
+    b.close()
+
+(ASET / "kotak.json").write_text(json.dumps(kotak, indent=1))

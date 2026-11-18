@@ -1,0 +1,139 @@
+{
+ "video": {
+  "nama": "ulas-demo",
+  "awalan_filedrop": "ulas-video-",
+  "fps": 30,
+  "panjang": 145,
+  "poster": 3.0,
+  "format": {
+   "l": {
+    "saiz": [
+     1920,
+     1080
+    ],
+    "nama": "16x9"
+   }
+  },
+  "suara": {
+   "id": "Ote1SdIQw1HEueVQdGnX",
+   "model": "eleven_v3",
+   "bahasa": "en"
+  }
+ },
+ "babak": {
+  "hook": [
+   0,
+   9
+  ],
+  "masalah": [
+   9,
+   23
+  ],
+  "rajah": [
+   23,
+   38
+  ],
+  "keluar": [
+   38,
+   52.5
+  ],
+  "kit": [
+   52.5,
+   63.5
+  ],
+  "peranti": [
+   63.5,
+   85.5
+  ],
+  "pengesah": [
+   85.5,
+   98
+  ],
+  "rakaman": [
+   98,
+   108
+  ],
+  "eksport": [
+   108,
+   118
+  ],
+  "angka": [
+   118,
+   136
+  ],
+  "tutup": [
+   136,
+   145
+  ]
+ },
+ "suara": {
+  "hook": 0.6,
+  "masalah": 9.5,
+  "rajah": 23.5,
+  "keluar": 38.5,
+  "kit": 53.0,
+  "peranti": 64.0,
+  "pengesah": 86.0,
+  "rakaman": 98.5,
+  "eksport": 108.5,
+  "angka": 118.5,
+  "tutup": 136.5
+ },
+ "sari_kata": [
+  "hook",
+  "masalah",
+  "rajah",
+  "keluar",
+  "kit",
+  "peranti",
+  "pengesah",
+  "rakaman",
+  "eksport",
+  "angka",
+  "tutup"
+ ],
+ "peristiwa": {
+  "klik_semak": {
+   "kata": [
+    "keluar",
+    "shows"
+   ],
+   "anjak": -0.1
+  },
+  "klik_jana": {
+   "ruj": "babak.peranti",
+   "anjak": 2.5
+  },
+  "klik_salin": {
+   "kata": [
+    "eksport",
+    "copy"
+   ],
+   "anjak": -0.05
+  },
+  "luar_talian": {
+   "kata": [
+    "peranti",
+    "off"
+   ],
+   "anjak": -0.2
+  }
+ },
+ "bunyi": [
+  {
+   "t": [
+    "klik_semak",
+    "klik_jana",
+    "klik_salin"
+   ],
+   "fail": "interface/click_002.ogg",
+   "db": -8
+  },
+  {
+   "t": "luar_talian",
+   "fail": "interface/switch_002.ogg",
+   "db": -10
+  }
+ ],
+ "teks": {}
+}

@@ -1,0 +1,4 @@
+work/*
+!work/stage.html
+keluar/
+__pycache__/

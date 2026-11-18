@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ulas demo video stage (P8)</title>
+<!-- Every frame is a pure function of t (vp kit). Screens inside the browser frame are REAL captures of Ulas:
+     aset/d-*.png = local production build, host Chromium, cloud blocked, recorded run (tangkap.py);
+     aset/n-*.png = live URL in real Google Chrome with Gemini Nano in the deploy/chrome container (e2e/nano/video.ts).
+     Numbers on cards come from docs/MEASUREMENTS.md and docs/bukti/p8/video-nano.json. No third-party logos. -->
+<link rel="stylesheet" href="pentas.css">
+<style>
+:root{--latar:#0D1716;--aksen:#5FB3A7;--aksen-t:#9AD8CE;--awan:#9DB4FF;--teks:#F2F1EC;--kabur:#A9B3B1;--garis:rgba(154,216,206,.24);--merah:#F08A7E}
+#p{font-family:'DejaVu Sans',system-ui,sans-serif}
+.kicker{font-weight:700;letter-spacing:.16em;color:var(--aksen-t);text-transform:uppercase;font-size:20px}
+.papar{font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.kad{position:absolute;background:#142321;border:1px solid var(--garis);border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.sorot{position:absolute;border:4px solid #E0A526;border-radius:12px;pointer-events:none;box-shadow:0 0 0 6px rgba(224,165,38,.18)}
+.kod{font-family:'DejaVu Sans Mono',ui-monospace,monospace;font-size:27px;line-height:1.55;white-space:pre}
+.cip{position:absolute;padding:10px 20px;border-radius:999px;font-weight:700;font-size:22px;border:2px solid currentColor;background:#0D1716}
+.grid{border-collapse:collapse;font-size:17px;color:#1d2422;background:#fff;table-layout:fixed}
+.grid td,.grid th{border:1px solid #c9cfcd;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.grid th{background:#eef1f0;font-weight:700;color:#4a5452}
+.grid td.n{background:#eef1f0;color:#6a7471;text-align:center;width:44px}
+.angka{font-size:120px;font-weight:700;color:var(--aksen-t);line-height:1}
+.nota{font-size:21px;color:var(--kabur);line-height:1.45}
+</style></head>
+<body><div id="p"></div>
+<script src="data.js"></script>
+<script src="aset/salin.js"></script>
+<script src="pentas.js"></script>
+<script>
+const debu = debuCahaya({rgb: '154,216,206', n: 70});
+const L = {x: 200, y: 92, w: 1520, h: 846};          // browser frame (stage px); captures are 1440 CSS px wide
+const S = L.w / 1440;
+const kicker = (ibu, teks) => el('div', 'kicker', {position: 'absolute', left: px(L.x + 4), top: '38px'}, teks, ibu);
+
+/** Browser frame with stacked real captures; each layer = {img, src}; pan(t) sets scroll y in CSS px. */
+function adegan(id, url, imej, kick) {
+  const b = el('div', 'b'); if (kick) kicker(b, kick);
+  const dev = pelayar(b, L, url);
+  const sk = el('div', 'skrin', {width: '1440px', height: '20000px', transform: `scale(${S})`}, null, dev.view);
+  const lap = {};
+  imej.forEach(n => { const i = el('img', '', {width: '1440px', opacity: 0}, null, sk); i.src = `aset/${n}.png`; lap[n] = i; });
+  const kur = el('div', 'kursor', {width: px(34 / S), height: px(43 / S), opacity: 0}, PENUNJUK, sk);
+  const rk = el('div', 'riak', {opacity: 0}, null, sk);
+  const sr = el('div', 'sorot', {opacity: 0}, null, sk);
+  return {b, dev, sk, lap, kur, rk, sr,
+    kini: imej[0],
+    tunjuk(n) { this.kini = n; Object.entries(lap).forEach(([k, i]) => { i.style.opacity = k === n ? 1 : 0; }); },
+    gulung(y) { const tinggi = (K(this.kini).saiz || [1440, 900])[1], maks = Math.max(0, tinggi - (L.h - 52) / S);
+      sk.style.transform = `scale(${S}) translateY(${-cl(y, 0, maks)}px)`; },
+    sorot(k, o) { if (!k) { sr.style.opacity = 0; return; } Object.assign(sr.style, {left: px(k.x - 10), top: px(k.y - 8), width: px(k.w + 20), height: px(k.h + 16), opacity: o}); }};
+}
+/** Scroll keyframes [[t, y], ...] with ease in/out between them. */
+function laluanY(t, kf) { let y = kf[0][1]; for (let i = 1; i < kf.length; i++) { const [ta, ya] = kf[i - 1], [tb, yb] = kf[i];
+  if (t >= tb) y = yb; else if (t > ta) { y = lerp(ya, yb, eio(pr(t, ta, tb))); break; } else break; } return y; }
+const masuk = (sc, t, bab) => { const k = babakK(t, bab, .45, .35); sc.b.style.opacity = k.o; sc.dev && (sc.dev.w.style.transform = `translateY(${(1 - k.k) * 40}px)`); return k; };
+const K = n => KO[n] || {};
+const kata = (bid, aw, n = 0) => { const c = D.kata[bid].filter(w => w.w.toLowerCase().replace(/[.,:?!]/g, '') === aw); return c[n] ? c[n].a : 0; };
+
+// 1 HOOK: the real student list, 30 synthetic pupils
+const s1 = adegan('hook', 'ulas-hybrid.web.app/kelas/…/murid', ['d-murid'], 'A class of 30 · synthetic sample data');
+
+// 2 PROBLEM: unbranded chat box, then the measured availability call
+const s2 = {b: el('div', 'b')};
+const chat = el('div', 'kad', {left: '300px', top: '170px', width: '1320px', height: '560px', padding: '44px 52px'}, null, s2.b);
+el('div', 'kicker', {color: 'var(--kabur)', marginBottom: '26px'}, 'A general chatbot · text box', chat);
+const chatTeks = el('div', '', {fontSize: '30px', lineHeight: 1.6, color: 'var(--teks)', minHeight: '330px'}, '', chat);
+const chatPenuh = 'Write report card comments for my class:\n' + (window.SALIN || []).slice(1, 6).map(r => r[0]).join(', ') + ' …\nReading 79, Writing 79, Speaking 74 · Reading 62, Writing 58 …';
+const garisMerah = el('div', '', {position: 'absolute', left: '40px', right: '40px', top: '250px', height: '8px', background: 'var(--merah)', transformOrigin: '0 50%', borderRadius: '4px'}, null, chat);
+const capMerah = el('div', 'cip', {color: 'var(--merah)', right: '52px', bottom: '44px'}, 'Names and marks leave the school', chat);
+const kon = el('div', 'kad', {left: '300px', top: '170px', width: '1320px', height: '600px', padding: '44px 52px', background: '#0A1110'}, null, s2.b);
+el('div', 'kicker', {color: 'var(--kabur)', marginBottom: '22px'}, 'Chrome console · Prompt API', kon);
+const av = (window.VIDEO_NANO || {}).availability || {};
+el('div', 'kod', {color: '#D9E2E0'}, `<span style="color:#7d8a87">&gt;</span> await LanguageModel.availability({
+    expectedInputs:  [{ type: 'text', languages: ['<b style="color:#E0A526">ms</b>'] }],
+    expectedOutputs: [{ type: 'text', languages: ['<b style="color:#E0A526">ms</b>'] }] })
+<span style="color:#7d8a87">&lt;</span> <b style="color:var(--merah)">'${av.ms}'</b>
+
+<span style="color:#7d8a87">&gt;</span> // the same call with 'en'
+<span style="color:#7d8a87">&lt;</span> <b style="color:var(--aksen-t)">'${av.en}'</b>`, kon);
+el('div', 'nota', {position: 'absolute', left: '52px', bottom: '36px'}, `Measured in ${(window.VIDEO_NANO || {}).chrome || 'Chrome'} stable, 18 Nov 2026 · docs/bukti/p8/video-nano.json`, kon);
+
+// 3 DIAGRAM: the split, as the app's own home screen draws it
+const s3 = adegan('rajah', 'ulas-hybrid.web.app', ['d-laman'], 'Firebase AI Logic · hybrid inference');
+const s3b = el('div', 'sorot', {opacity: 0, borderColor: '#9DB4FF', boxShadow: '0 0 0 6px rgba(157,180,255,.2)'}, null, s3.sk);
+
+// 4 WHAT LEAVES
+const s4 = adegan('keluar', 'ulas-hybrid.web.app/kelas/…/konteks', ['d-konteks', 'd-konteks-semak'], 'Check what leaves · before the only cloud request');
+
+// 5 KIT
+const s5 = adegan('kit', 'ulas-hybrid.web.app/kelas/…/kit', ['d-kit-rakaman'], 'Phrase bank · Malay and English · written once per class');
+const c5 = el('div', 'cip', {color: 'var(--awan)', right: px(1920 - L.x - L.w + 30), top: '30px'}, 'Cloud · recorded run, 17 Nov 2026', s5.b);
+
+// 6 ON DEVICE, NETWORK OFF (live URL, real Gemini Nano)
+const s6 = adegan('peranti', 'ulas-hybrid.web.app/kelas/…/ulasan', ['n-ulasan-sedia', 'n-jana-0', 'n-jana-dalam-talian', 'n-jana-luar-talian-0', 'n-jana-luar-talian'], 'Gemini Nano in Chrome · live run, 18 Nov 2026');
+const c6 = el('div', 'cip', {right: px(1920 - L.x - L.w + 30), top: '30px'}, '', s6.b);
+const VN = window.VIDEO_NANO || {};
+const p6 = el('div', 'kad', {right: '90px', top: '470px', width: '640px', padding: '34px 40px', opacity: 0}, null, s6.b);
+el('div', 'kicker', {marginBottom: '14px'}, 'Page requests while generating', p6);
+el('div', '', {fontSize: '40px', fontWeight: 700, lineHeight: 1.35}, `${(VN.permintaan_semasa_jana || []).length} requests<br>${VN.generateContent_semasa_jana ?? '?'} to generateContent`, p6);
+el('div', 'nota', {marginTop: '14px'}, `${(VN.luar_talian || {}).draf} drafts before the network went off, ${(VN.akhir_luar_talian || {}).draf} after it. 4-core CPU, no GPU. Shown faster than real time.`, p6);
+
+// 7 VALIDATOR + TEACHER EDIT
+const s7 = adegan('pengesah', 'ulas-hybrid.web.app/kelas/…/ulasan', ['d-ulasan-bendera', 'd-ulasan-sunting'], 'Code checks every draft · the teacher edits');
+
+// 8 RECORDED RUN
+const s8 = adegan('rakaman', 'ulas-hybrid.web.app/kelas/…/ulasan', ['d-ulasan-rakaman'], 'No Gemini Nano in this browser · recorded run, labelled');
+
+// 9 EXPORT -> plain spreadsheet
+const s9 = adegan('eksport', 'ulas-hybrid.web.app/kelas/…/eksport', ['d-eksport'], 'Copy all · paste into the school spreadsheet');
+const lembar = el('div', 'kad', {left: '360px', top: '260px', width: '1200px', padding: '18px', background: '#f7f8f7', opacity: 0}, null, s9.b);
+const jd = el('table', 'grid', {width: '100%'}, null, lembar);
+const SL = (window.SALIN || []).slice(0, 13);
+jd.innerHTML = '<tr><th class="n"></th><th style="width:220px">A</th><th style="width:130px">B</th><th>C</th><th>D</th></tr>' +
+  SL.map((r, i) => `<tr><td class="n">${i + 1}</td>${[0, 1, 2, 3].map(j => `<td>${(r[j] || '').replace(/</g, '&lt;')}</td>`).join('')}</tr>`).join('');
+const baris = [...jd.querySelectorAll('tr')].slice(1);
+
+// 10 NUMBERS (docs/MEASUREMENTS.md)
+const s10 = {b: el('div', 'b')};
+el('div', 'kicker', {position: 'absolute', left: '200px', top: '150px'}, 'Measured · docs/MEASUREMENTS.md', s10.b);
+const kadA = [
+  ['30', 'pupils in the sample class', 'synthetic data'],
+  ['1', 'cloud request for the class kit', 'Firebase AI Logic, PREFER_IN_CLOUD'],
+  ['0', 'student names in that request', '0 of 6 canary values either'],
+  ['17.0', 'minutes on device for 30 pupils', '4-core CPU, no GPU, Chrome default. 14.5 with the Gemma 4 flag'],
+].map(([n, a, b], i) => { const k = el('div', 'kad', {left: px(200 + i * 390), top: '250px', width: '360px', height: '470px', padding: '40px 32px'}, null, s10.b);
+  el('div', 'angka', null, n, k); el('div', '', {fontSize: '30px', fontWeight: 700, marginTop: '26px', lineHeight: 1.3}, a, k);
+  el('div', 'nota', {marginTop: '18px'}, b, k); return k; });
+
+// 11 END CARD
+const s11 = {b: el('div', 'b')};
+const tt = el('div', '', {position: 'absolute', left: 0, right: 0, top: '250px', textAlign: 'center'}, null, s11.b);
+el('div', 'papar', {fontSize: '150px', color: 'var(--teks)'}, 'Ulas', tt);
+el('div', 'papar', {fontSize: '54px', color: 'var(--aksen-t)', marginTop: '26px'}, 'ulas-hybrid.web.app', tt);
+el('div', '', {fontSize: '30px', color: 'var(--kabur)', marginTop: '30px', fontWeight: 600}, '#BuildHybridAI 2026 · Firebase AI Logic · Gemini Nano in Chrome', tt);
+el('div', 'nota', {position: 'absolute', left: '200px', right: '200px', bottom: '170px', textAlign: 'center', fontSize: '22px'},
+  'Narration: an AI clone of the author\'s own voice (ElevenLabs). All pupil data is synthetic. Code written with an AI coding agent directed and reviewed by the author.', s11.b);
+
+[s1, s4, s6, s9].forEach(s => { s.kur.style.opacity = 1; });
+const sari = sariKata({atas: 968, saiz: 34, had: 9, lebar: 1560, semasa: '#9AD8CE', lepas: '#F2F1EC'});
+
+function seek(t) {
+  debu(t, .35);
+  // 1
+  masuk(s1, t, B.hook); s1.tunjuk('d-murid');
+  s1.gulung(laluanY(t, [[0, 0], [1.6, 0], [8.4, 1500]]));
+  kursorDi(s1.kur, t, [[0, 1000, 600], [1.6, 1000, 600], [8.4, 860, 2050]]);
+  // 2
+  let k = babakK(t, B.masalah, .45, .35); s2.b.style.opacity = k.o;
+  const tKon = kata('masalah', 'and', 1) - .25, tTak = kata('masalah', 'i') - .1;
+  chat.style.opacity = 1 - pr(t, tKon, tKon + .4); kon.style.opacity = pr(t, tKon, tKon + .4);
+  const n = Math.round(chatPenuh.length * pr(t, B.masalah[0] + .6, tTak - .3));
+  chatTeks.innerHTML = chatPenuh.slice(0, n).replace(/\n/g, '<br>');
+  garisMerah.style.transform = `scaleX(${eo(pr(t, tTak, tTak + .5))})`; capMerah.style.opacity = eo(pr(t, tTak + .3, tTak + .8));
+  // 3
+  masuk(s3, t, B.rajah); s3.tunjuk('d-laman');
+  s3.gulung(laluanY(t, [[B.rajah[0], 0], [B.rajah[0] + 2.5, 0], [B.rajah[0] + 4.5, 153]]));
+  const tAwan = kata('rajah', 'gemini', 0), tNano = kata('rajah', 'gemini', 1);
+  s3b.style.opacity = t >= tAwan && t < tNano ? 1 : 0; Object.assign(s3b.style, {left: '880px', top: '568px', width: '314px', height: '308px'});
+  s3.sorot({x: 256, y: 578, w: 352, h: 288}, t >= tNano ? 1 : 0);
+  // 4
+  masuk(s4, t, B.keluar);
+  const tKlik = kata('keluar', 'shows') - .1;
+  s4.tunjuk(t < tKlik ? 'd-konteks' : 'd-konteks-semak');
+  s4.gulung(laluanY(t, [[B.keluar[0], 380], [tKlik + .4, 380], [tKlik + 2.2, 1000]]));
+  const bs = K('d-konteks').semak || {x: 256, y: 1020, w: 202, h: 44};
+  kursorDi(s4.kur, t, [[B.keluar[0], 700, 900], [tKlik - 1, 700, 900], [tKlik, bs.x + 60, bs.y + 22], [tKlik + 3, bs.x + 60, bs.y + 22], [tKlik + 4, 1000, 1500]]);
+  riak(s4.rk, t, tKlik, bs.x + 60, bs.y + 22, 1.4);
+  const tNama = kata('keluar', 'no');
+  s4.sorot({x: 372, y: 1186, w: 120, h: 62}, t >= tNama && t < B.keluar[1] ? 1 : 0);
+  // 5
+  masuk(s5, t, B.kit); s5.tunjuk('d-kit-rakaman');
+  s5.gulung(laluanY(t, [[B.kit[0], 700], [B.kit[0] + 1.5, 700], [B.kit[1] - .5, 1700]]));
+  c5.style.opacity = eo(pr(t, B.kit[0] + .5, B.kit[0] + 1));
+  // 6
+  masuk(s6, t, B.peranti);
+  const tOff = kata('peranti', 'off') - .2, t60 = B.peranti[0];
+  s6.tunjuk(t < t60 + 3 ? 'n-ulasan-sedia' : t < t60 + 6 ? 'n-jana-0' : t < tOff ? 'n-jana-dalam-talian' : t < tOff + 6 ? 'n-jana-luar-talian-0' : 'n-jana-luar-talian');
+  s6.gulung(0);
+  kursorDi(s6.kur, t, [[t60, 900, 700], [t60 + 2.4, 200, 482], [t60 + 4, 200, 482], [t60 + 6, 1100, 760]]);
+  riak(s6.rk, t, t60 + 2.5, 200, 482, 1.4);
+  const off = t >= tOff;
+  c6.textContent = off ? 'Network: offline' : 'Network: online'; c6.style.color = off ? 'var(--merah)' : 'var(--aksen-t)';
+  c6.style.opacity = eo(pr(t, t60 + .5, t60 + 1)); c6.style.transform = `scale(${1 + .12 * (1 - eo(pr(t, tOff, tOff + .4))) * (off ? 1 : 0)})`;
+  p6.style.opacity = eo(pr(t, tOff + 3, tOff + 3.6));
+  // 7
+  masuk(s7, t, B.pengesah);
+  const tEdit = kata('pengesah', 'the', 1) - .2;
+  s7.tunjuk(t < tEdit ? 'd-ulasan-bendera' : 'd-ulasan-sunting');
+  const kb = K('d-ulasan-bendera').semak || {x: 450, y: 700, w: 300, h: 30}, ke = K('d-ulasan-sunting').en || K('d-ulasan-bendera').en || kb;
+  s7.gulung((t < tEdit ? kb.y : ke.y) - 420);
+  s7.sorot(t < tEdit ? kb : ke, t >= kata('pengesah', 'flag') - .2 ? 1 : 0);
+  // 8
+  masuk(s8, t, B.rakaman); s8.tunjuk('d-ulasan-rakaman');
+  s8.gulung(laluanY(t, [[B.rakaman[0], 250], [kata('rakaman', 'every') - .3, 250], [kata('rakaman', 'every') + 1.2, 560]]));
+  s8.sorot(t < kata('rakaman', 'every') ? {x: 96, y: 330, w: 1248, h: 250} : {x: 200, y: 820, w: 220, h: 600}, t >= B.rakaman[0] + 1 ? 1 : 0);
+  // 9
+  masuk(s9, t, B.eksport); s9.tunjuk('d-eksport'); s9.gulung(0);
+  const bc = K('d-eksport').salin || {x: 290, y: 338, w: 106, h: 44}, tCopy = kata('eksport', 'copy') - .05;
+  kursorDi(s9.kur, t, [[B.eksport[0], 800, 700], [tCopy - .1, bc.x + 50, bc.y + 22]]);
+  riak(s9.rk, t, tCopy, bc.x + 50, bc.y + 22, 1.4);
+  const tLem = kata('eksport', 'spreadsheet') - .4;
+  lembar.style.opacity = eo(pr(t, tLem, tLem + .4)); lembar.style.transform = `translateY(${(1 - eo(pr(t, tLem, tLem + .5))) * 40}px)`;
+  baris.forEach((r, i) => { r.style.opacity = i === 0 ? 1 : pr(t, tLem + .4 + i * .09, tLem + .5 + i * .09); });
+  // 10
+  k = babakK(t, B.angka, .45, .35); s10.b.style.opacity = k.o;
+  const tA = ['thirty', 'one', 'no', 'whole'].map(w => kata('angka', w) - .15);
+  kadA.forEach((c, i) => { const q = eo(pr(t, tA[i], tA[i] + .45)); c.style.opacity = q; c.style.transform = `translateY(${(1 - q) * 30}px)`; });
+  // 11
+  s11.b.style.opacity = t >= B.tutup[0] ? Math.min(eo(pr(t, B.tutup[0], B.tutup[0] + .5)), 1 - pr(t, G.video.panjang - .6, G.video.panjang)) : 0;
+  sari(t);
+  // Speed only (no visual change): scenes and capture layers that are fully transparent are taken out of layout and compositing.
+  document.querySelectorAll('#p > .b').forEach(b => { b.style.display = +b.style.opacity > 0 ? 'block' : 'none'; });
+  document.querySelectorAll('.skrin img').forEach(i => { i.style.display = +i.style.opacity > 0 ? 'block' : 'none'; });
+}
+mula(seek);
+</script></body></html>

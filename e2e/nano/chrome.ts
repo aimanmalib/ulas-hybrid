@@ -109,5 +109,30 @@ export async function bukaChrome(o: { profil: string; keluar: string; bendera: s
     const { data } = await cdp('Page.captureScreenshot', { format: 'png' }, sessionId) as { data: string };
     writeFileSync(fail, Buffer.from(data, 'base64'));
   }
-  return { versi, permintaan, konsol, amaran, skripAwal, buka, nilai, tangkap, tutup };
+  /** Raw CDP command on the page session (P8 video: device metrics, offline emulation). */
+  const cdpHalaman = (method: string, params: object = {}) => cdp(method, params, sessionId);
+  return { versi, permintaan, konsol, amaran, skripAwal, buka, nilai, tangkap, tutup, cdp: cdpHalaman };
+}
+
+type Nilai = <T>(ungkapan: string, gerak?: boolean, hadS?: number) => Promise<T>;
+/** UI helpers shared by the drivers that click through the app (aliran.ts P5h, video.ts P8): click the first visible enabled
+ *  button/link whose accessible name starts with `nama` (with a user gesture), and poll an expression until it is true. */
+export function pembantuUi(nilai: Nilai, o: { gulung?: boolean } = {}) {
+  const gulung = o.gulung ? "el.scrollIntoView({ block: 'center' }); " : '';
+  const klik = (nama: string) =>
+    nilai<boolean>(`(() => { const n = ${JSON.stringify(nama)}; const el = [...document.querySelectorAll('button, a')].find((e) => e.offsetParent !== null && !e.disabled && ((e.getAttribute('aria-label') || e.textContent || '').trim().startsWith(n))); if (!el) return false; ${gulung}el.click(); return true; })()`, true);
+  async function tunggu(ungkapan: string, hadS: number, nama: string) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < hadS * 1000) {
+      if (await nilai<boolean>(ungkapan).catch(() => false)) return (Date.now() - t0) / 1000;
+      await tidur(1000);
+    }
+    throw new Error(`tamat masa ${hadS}s: ${nama}`);
+  }
+  async function klikTunggu(nama: string, hadS = 30) {
+    await tunggu(`(() => [...document.querySelectorAll('button, a')].some((e) => e.offsetParent !== null && !e.disabled && ((e.getAttribute('aria-label') || e.textContent || '').trim().startsWith(${JSON.stringify(nama)}))))()`, hadS, nama);
+    if (!(await klik(nama))) throw new Error(`tiada butang: ${nama}`);
+  }
+  const ada = (teks: string) => `document.body.innerText.includes(${JSON.stringify(teks)})`;
+  return { klik, tunggu, klikTunggu, ada };
 }

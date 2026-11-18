@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { kelaskanJatuhan, type UlasanDb } from '../../scripts/jatuhan-templat.ts';
-import { bukaChrome, log, tidur } from './chrome.ts';
+import { bukaChrome, log, pembantuUi, tidur } from './chrome.ts';
 
 const akar = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const baca = <T>(f: string): T => JSON.parse(readFileSync(join(akar, f), 'utf8')) as T;
@@ -31,22 +31,7 @@ const { versi, permintaan, konsol, amaran, skripAwal, buka, nilai, tangkap, tutu
 const hasil: Record<string, unknown> = { url: URL_HIDUP, chrome: versi.product, bendera: BENDERA, mula: new Date().toISOString() };
 const simpan = () => writeFileSync(join(KELUAR, 'aliran-nano.json'), `${JSON.stringify(hasil, null, 2)}\n`);
 
-/** Klik butang/pautan pertama yang kelihatan dengan nama boleh capai (aria-label atau teks) bermula dengan `nama`, dengan gerak isyarat. */
-const klik = (nama: string) =>
-  nilai<boolean>(`(() => { const n = ${JSON.stringify(nama)}; const el = [...document.querySelectorAll('button, a')].find((e) => e.offsetParent !== null && !e.disabled && ((e.getAttribute('aria-label') || e.textContent || '').trim().startsWith(n))); if (!el) return false; el.click(); return true; })()`, true);
-async function tunggu(ungkapan: string, hadS: number, nama: string) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < hadS * 1000) {
-    if (await nilai<boolean>(ungkapan).catch(() => false)) return (Date.now() - t0) / 1000;
-    await tidur(1000);
-  }
-  throw new Error(`tamat masa ${hadS}s: ${nama}`);
-}
-async function klikTunggu(nama: string, hadS = 30) {
-  await tunggu(`(() => [...document.querySelectorAll('button, a')].some((e) => e.offsetParent !== null && !e.disabled && ((e.getAttribute('aria-label') || e.textContent || '').trim().startsWith(${JSON.stringify(nama)}))))()`, hadS, nama);
-  if (!(await klik(nama))) throw new Error(`tiada butang: ${nama}`);
-}
-const ada = (teks: string) => `document.body.innerText.includes(${JSON.stringify(teks)})`;
+const { tunggu, klikTunggu, ada } = pembantuUi(nilai);
 
 // Pemerhati: setiap jawapan (atau pengecualian) `LanguageModel.prototype.prompt` disalin ke `window.__drafPeranti` tanpa mengubahnya,
 // supaya draf mentah murid yang ditolak pengesah boleh direkod bersama sebabnya (data sintetik sahaja).
