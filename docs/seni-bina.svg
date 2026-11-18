@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d" font-family="'DejaVu Sans', 'Segoe UI', system-ui, sans-serif">
+  <title id="t">Ulas architecture</title>
+  <desc id="d">Two columns. Left: the teacher's computer, where student records, Gemini Nano drafts, the validator and template mode stay in Chrome. Right: Firebase, where App Check and Firebase AI Logic call Gemini once per class to write the phrase kit. The only arrow from left to right carries class totals with zero student fields.</desc>
+  <defs>
+    <marker id="kanan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2d4a8c"/></marker>
+    <marker id="kiri" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5f5b"/></marker>
+    <marker id="bawah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5f5b"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#f6f5f1"/>
+  <text x="60" y="70" font-size="34" font-weight="700" fill="#1d2422">Ulas: where each piece of data goes</text>
+  <text x="60" y="106" font-size="19" fill="#4a5452">Firebase AI Logic hybrid inference. Student records stay in the browser; the cloud sees class totals once per class.</text>
+
+  <!-- left column: this computer -->
+  <rect x="60" y="140" width="760" height="700" rx="22" fill="#eef4f2" stroke="#1f5f5b" stroke-width="3"/>
+  <text x="92" y="190" font-size="28" font-weight="700" fill="#1f5f5b">The teacher's computer</text>
+  <text x="92" y="220" font-size="18" fill="#4a5452">Chrome, Ulas PWA (installable, works offline)</text>
+
+  <rect x="92" y="250" width="696" height="96" rx="14" fill="#fff" stroke="#9fbfba" stroke-width="2"/>
+  <text x="116" y="286" font-size="21" font-weight="700" fill="#1d2422">IndexedDB in this browser</text>
+  <text x="116" y="318" font-size="18" fill="#4a5452">names, marks, attendance, teacher notes, every comment</text>
+
+  <rect x="92" y="372" width="696" height="118" rx="14" fill="#fff" stroke="#1f5f5b" stroke-width="2"/>
+  <text x="116" y="408" font-size="21" font-weight="700" fill="#1d2422">Gemini Nano, built into Chrome</text>
+  <text x="116" y="440" font-size="18" fill="#4a5452">Firebase AI Logic ONLY_ON_DEVICE: one pupil's record per call,</text>
+  <text x="116" y="466" font-size="18" fill="#4a5452">a guard checks LanguageModel exists before any call</text>
+  <text x="560" y="408" font-size="16" fill="#4a5452">src/ulasan/peranti.ts</text>
+
+  <rect x="92" y="516" width="696" height="96" rx="14" fill="#fff" stroke="#9fbfba" stroke-width="2"/>
+  <text x="116" y="552" font-size="21" font-weight="700" fill="#1d2422">Validator (code, no model)</text>
+  <text x="116" y="584" font-size="18" fill="#4a5452">rejects a draft that breaks a kit rule; the reason is shown</text>
+  <text x="590" y="552" font-size="16" fill="#4a5452">src/pengesah/</text>
+
+  <rect x="92" y="638" width="696" height="96" rx="14" fill="#fff" stroke="#9fbfba" stroke-width="2"/>
+  <text x="116" y="674" font-size="21" font-weight="700" fill="#1d2422">Template mode and recorded run</text>
+  <text x="116" y="706" font-size="18" fill="#4a5452">no model on this machine: kit phrases, or a labelled replay</text>
+
+  <text x="116" y="790" font-size="18" fill="#1f5f5b" font-weight="700">Out: CSV, Copy all to a spreadsheet, print</text>
+
+  <line x1="440" y1="346" x2="440" y2="368" stroke="#1f5f5b" stroke-width="3" marker-end="url(#bawah)"/>
+  <line x1="440" y1="490" x2="440" y2="512" stroke="#1f5f5b" stroke-width="3" marker-end="url(#bawah)"/>
+  <line x1="440" y1="612" x2="440" y2="634" stroke="#1f5f5b" stroke-width="3" marker-end="url(#bawah)"/>
+
+  <!-- right column: firebase -->
+  <rect x="1060" y="140" width="480" height="700" rx="22" fill="#fff" stroke="#2d4a8c" stroke-width="3" stroke-dasharray="12 8"/>
+  <text x="1092" y="190" font-size="28" font-weight="700" fill="#2d4a8c">Firebase in the cloud</text>
+  <text x="1092" y="220" font-size="18" fill="#4a5452">Firebase AI Logic with Gemini</text>
+
+  <rect x="1092" y="250" width="416" height="96" rx="14" fill="#f2f5fc" stroke="#9fb0d8" stroke-width="2"/>
+  <text x="1116" y="286" font-size="21" font-weight="700" fill="#1d2422">App Check</text>
+  <text x="1116" y="318" font-size="18" fill="#4a5452">reCAPTCHA Enterprise token</text>
+
+  <rect x="1092" y="372" width="416" height="118" rx="14" fill="#f2f5fc" stroke="#2d4a8c" stroke-width="2"/>
+  <text x="1116" y="408" font-size="21" font-weight="700" fill="#1d2422">Gemini, PREFER_IN_CLOUD</text>
+  <text x="1116" y="440" font-size="18" fill="#4a5452">gemini-3.5-flash-lite, then</text>
+  <text x="1116" y="466" font-size="18" fill="#4a5452">gemini-3.8-flash on retry</text>
+
+  <rect x="1092" y="516" width="416" height="118" rx="14" fill="#f2f5fc" stroke="#9fb0d8" stroke-width="2"/>
+  <text x="1116" y="552" font-size="21" font-weight="700" fill="#1d2422">Class kit</text>
+  <text x="1116" y="584" font-size="18" fill="#4a5452">phrase bank in Malay and</text>
+  <text x="1116" y="610" font-size="18" fill="#4a5452">English, banned words, bands</text>
+
+  <line x1="1300" y1="346" x2="1300" y2="368" stroke="#2d4a8c" stroke-width="3" marker-end="url(#kanan)"/>
+  <line x1="1300" y1="490" x2="1300" y2="512" stroke="#2d4a8c" stroke-width="3" marker-end="url(#kanan)"/>
+
+  <!-- the only crossing -->
+  <line x1="820" y1="300" x2="1052" y2="300" stroke="#2d4a8c" stroke-width="3.5" stroke-dasharray="10 7" marker-end="url(#kanan)"/>
+  <rect x="832" y="246" width="208" height="38" rx="19" fill="#fff" stroke="#1d2422" stroke-width="2"/>
+  <text x="936" y="271" font-size="17" font-weight="700" fill="#1d2422" text-anchor="middle">class totals only</text>
+  <text x="936" y="330" font-size="15" fill="#4a5452" text-anchor="middle">0 student fields, shown</text>
+  <text x="936" y="350" font-size="15" fill="#4a5452" text-anchor="middle">before sending</text>
+  <text x="936" y="372" font-size="15" fill="#4a5452" text-anchor="middle">src/keluar/hantarAwan.ts</text>
+
+  <line x1="1052" y1="575" x2="828" y2="575" stroke="#1f5f5b" stroke-width="3.5" marker-end="url(#kiri)"/>
+  <text x="940" y="560" font-size="17" font-weight="700" fill="#1f5f5b" text-anchor="middle">kit, once per class</text>
+</svg>
