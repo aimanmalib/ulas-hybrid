@@ -388,6 +388,7 @@
   "rakaman.aktif": "Anda sedang melihat larian rakaman dari {tarikh} (Chrome {chrome}). Tiada apa-apa dijana sekarang. Setiap draf rakaman melalui semakan hari ini; draf yang gagal memakai frasa kit dan ditanda.",
   "rakaman.aktif_kit": "Kit ini ialah kit awan rakaman dari {tarikh}. Tiada apa-apa dijana sekarang.",
   "rakaman.prompt_lama": "Rakaman ini dibuat dengan prompt yang lebih awal daripada versi Ulas ini.",
+  "rakaman.pemerhatian_templat": "Kit rakaman ini dibuat sebelum Ulas membaca nota guru, jadi ayat untuk nota guru datang dari frasa terbina Ulas, bukan dari awan.",
   "rakaman.langsung": "Jalankan secara langsung",
   "rakaman.gagal": "Rakaman tidak sepadan dengan kelas ini, jadi ia tidak dimainkan.",
   "laman.contoh_bilangan": "({n} murid)",

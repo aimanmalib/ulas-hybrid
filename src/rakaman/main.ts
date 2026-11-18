@@ -42,7 +42,9 @@ export async function mainRakaman(kelasId: string, r: Rakaman): Promise<HasilMai
   const asas = binaKit(kelas, { sumber: 'IN_CLOUD', model: r.kit.model }, awan);
   const v = versiPrompt(kelas, asas);
   const prompt_sama = v.kit === r.versi_prompt.kit && v.ulasan === r.versi_prompt.ulasan;
-  const kit: Kit = { ...asas, rakaman: { tarikh: r.kit.tarikh, prompt_sama } };
+  // D68: kit yang dirakam sebelum J11 tiada ayat pemerhatian; `binaKit` memakai ayat templat dan panel mesti menyebutnya.
+  const pemerhatian_templat = !awan.pemerhatian?.length;
+  const kit: Kit = { ...asas, rakaman: { tarikh: r.kit.tarikh, prompt_sama, ...(pemerhatian_templat ? { pemerhatian_templat } : {}) } };
 
   const tertib = (await db.murid.where('kelasId').equals(kelasId).toArray()).sort(ikutNama);
   const draf = new Map(r.nano.draf.map((d) => [d.muridId, d]));

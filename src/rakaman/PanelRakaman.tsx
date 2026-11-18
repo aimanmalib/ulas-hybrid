@@ -46,6 +46,7 @@ export function PanelRakaman(p: {
           })}
         </p>
         {kit.rakaman.prompt_sama ? null : <p className={gaya.lembut}>{t('rakaman.prompt_lama')}</p>}
+        {kit.rakaman.pemerhatian_templat ? <p className={gaya.lembut}>{t('rakaman.pemerhatian_templat')}</p> : null}
         <div className={gayaKelas.barisButang}>
           <button type="button" className={gayaKelas.butangKedua} onClick={langsung}>
             {t('rakaman.langsung')}

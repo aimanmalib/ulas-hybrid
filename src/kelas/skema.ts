@@ -69,8 +69,11 @@ export interface Kit {
   pemerhatian?: Record<string, Dwi<string>>;
   larangan: string[];
   gaya: { orang: 'ketiga'; nama: 'pertama' | 'penuh' };
-  /** J3: kit dimain semula dari rakaman (`data/rakaman/`), bukan ditulis sekarang. `prompt_sama` = prompt semasa sama dengan prompt rakaman. */
-  rakaman?: { tarikh: string; prompt_sama: boolean };
+  /**
+   * J3: kit dimain semula dari rakaman (`data/rakaman/`), bukan ditulis sekarang. `prompt_sama` = prompt semasa sama dengan prompt rakaman.
+   * D68: `pemerhatian_templat` = kit awan yang dirakam tiada ayat pemerhatian (dirakam sebelum J11), jadi ayat itu dari `kitLalai`.
+   */
+  rakaman?: { tarikh: string; prompt_sama: boolean; pemerhatian_templat?: true };
 }
 
 export type KategoriKehadiran = 'baik' | 'sederhana' | 'rendah';

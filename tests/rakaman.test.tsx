@@ -17,6 +17,7 @@ import { cariRakaman, mainRakaman } from '../src/rakaman/main';
 import { PanelRakaman } from '../src/rakaman/PanelRakaman';
 import { SkemaRakaman, type Rakaman } from '../src/rakaman/skema';
 import { cincang, versiPrompt } from '../src/rakaman/versi';
+import { kitLalai } from '../src/kit/config';
 
 const kelas: Kelas = {
   id: 'kelas-rakaman-ujian', nama: '3 Ujian', subjek: 'English', tahap: 'Year 3', penggal: 'Term 2', topik: 'Stories', nada: 'mesra',
@@ -94,7 +95,7 @@ describe('J3: main semula melalui pengesah SEMASA', () => {
     if (h.status !== 'siap') throw new Error(h.status);
     expect(h.kit.sumber).toBe('IN_CLOUD');
     expect(h.kit.model).toBe('gemini-3.5-flash-lite');
-    expect(h.kit.rakaman).toEqual({ tarikh: '2026-11-21', prompt_sama: false });
+    expect(h.kit.rakaman).toEqual({ tarikh: '2026-11-21', prompt_sama: false, pemerhatian_templat: true });
     expect((await db.kelas.get(kelas.id))?.kitId).toBe(h.kit.id);
     const u = new Map((await db.ulasan.where('kelasId').equals(kelas.id).toArray()).map((x) => [x.muridId, x]));
     expect(u.size).toBe(3);
@@ -245,6 +246,34 @@ describe('J11: pemerhatian dalam rakaman', () => {
     const lama = await mainRakaman(kelas.id, rakaman);
     if (lama.status !== 'siap') throw new Error(lama.status);
     expect(lama.ulasan.every((x) => !x.pilihan.pemerhatian)).toBe(true);
+  });
+
+  it('D68: kit rakaman sebelum J11 (tiada ayat pemerhatian) = ayat templat dan panel menyebutnya; kit dengan ayat awan = tiada nota', async () => {
+    localStorage.setItem('ulas.bahasa', 'en');
+    const lama = await mainRakaman(kelas.id, rakaman);
+    if (lama.status !== 'siap') throw new Error(lama.status);
+    expect(lama.kit.rakaman?.pemerhatian_templat).toBe(true);
+    expect(lama.kit.pemerhatian).toEqual(kitLalai.pemerhatian);
+    render(
+      <PembekalI18n>
+        <PanelRakaman kelasId={kelas.id} kit={lama.kit} tawar tempat="kit" cari={async () => rakaman} />
+      </PembekalI18n>,
+    );
+    expect(await screen.findByText(en['rakaman.pemerhatian_templat'])).toBeTruthy();
+    cleanup();
+    const ayat = { kod: 'confident', ms: '{nama} yakin ketika menjawab di dalam kelas.', en: '{nama} answers with confidence in class.' };
+    const teks = JSON.stringify({ ...JSON.parse(rakaman.kit.teks), pemerhatian: [ayat] });
+    const baru = await mainRakaman(kelas.id, { ...rakaman, kit: { ...rakaman.kit, teks } });
+    if (baru.status !== 'siap') throw new Error(baru.status);
+    expect(baru.kit.rakaman).toEqual({ tarikh: '2026-11-21', prompt_sama: false });
+    expect(baru.kit.pemerhatian?.confident).toEqual({ ms: ayat.ms, en: ayat.en });
+    render(
+      <PembekalI18n>
+        <PanelRakaman kelasId={kelas.id} kit={baru.kit} tawar tempat="kit" cari={async () => rakaman} />
+      </PembekalI18n>,
+    );
+    await screen.findByText(en['rakaman.prompt_lama']);
+    expect(screen.queryByText(en['rakaman.pemerhatian_templat'])).toBeNull();
   });
 
   it('skema ketat: keputusan (kod yang sudah dihurai) tidak boleh dirakam', () => {
