@@ -1,0 +1,120 @@
+{
+  "saat": 190,
+  "akhir": "available",
+  "sejarah": [
+    {
+      "t_s": 10,
+      "status": "downloading",
+      "muat": 0.4422760009765625,
+      "siap": null
+    },
+    {
+      "t_s": 20,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 30,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 40,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 50,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 60,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 70,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 80,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 90,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 100,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 110,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 120,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 130,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 140,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 150,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 160,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 170,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 180,
+      "status": "downloading",
+      "muat": 0.898101806640625,
+      "siap": null
+    },
+    {
+      "t_s": 190,
+      "status": "available",
+      "muat": 0.899993896484375,
+      "siap": null
+    }
+  ]
+}

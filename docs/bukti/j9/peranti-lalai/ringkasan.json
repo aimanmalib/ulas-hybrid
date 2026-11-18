@@ -1,55 +1,62 @@
 {
-  "chrome": "Chrome/157.0.8103.78",
+  "chrome": "Chrome/158.0.8127.36",
   "bendera": [],
   "kelas": "kelas-4-amanah-english",
   "kit_dari": "data/rakaman/kelas-4-amanah.json",
-  "mula": "2026-11-17T03:09:17.904Z",
+  "mula": "2026-11-18T19:44:55.771Z",
   "baris_arahan": "/usr/bin/google-chrome --user-data-dir=/profil --remote-debugging-port=9222 --no-first-run --no-default-browser-check --no-sandbox --disable-dev-shm-usage --ozone-platform=x11 --flag-switches-begin --flag-switches-end about:blank",
-  "status_awal": "available",
+  "status_awal": "downloadable",
   "status_akhir": "available",
-  "muat_turun_s": null,
+  "muat_turun_s": 60,
   "murid": 30,
-  "draf": 30,
-  "ralat": [],
-  "masa_draf_s": [
-    29.6,
-    33.3,
-    26.5,
-    27.2,
-    26,
-    26.8,
-    25.9,
-    26,
-    25.7,
-    23.4,
-    26.3,
-    23.7,
-    30.8,
-    25.6,
-    25.9,
-    25,
-    25.4,
-    28.9,
-    26.9,
-    27.3,
-    25.2,
-    25.6,
-    23.9,
-    23.7,
-    28.9,
-    23.4,
-    25.5,
-    27.6,
-    27.5,
-    23.5
+  "draf": 28,
+  "ralat": [
+    {
+      "i": 13,
+      "ralat": "Error: {\"exceptionId\":1,\"text\":\"Uncaught (in promise)\",\"lineNumber\":0,\"columnNumber\":0,\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"DOMException\",\"description\":\"UnknownError: An unknown error occurred: kErrorUnknown\",\"objectId\":\"-166791262605365131.1.1\",\"preview\":{\"type\":\"object\",\"sub"
+    },
+    {
+      "i": 28,
+      "ralat": "Error: {\"exceptionId\":2,\"text\":\"Uncaught (in promise)\",\"lineNumber\":0,\"columnNumber\":0,\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"DOMException\",\"description\":\"UnknownError: An unknown error occurred: kErrorUnknown\",\"objectId\":\"-166791262605365131.1.2\",\"preview\":{\"type\":\"object\",\"sub"
+    }
+  ],
+  "masa_draf_ms": [
+    32959,
+    25413,
+    28097,
+    24809,
+    27903,
+    23972,
+    27366,
+    24601,
+    25617,
+    28987,
+    41264,
+    26852,
+    24800,
+    32307,
+    25670,
+    29689,
+    29435,
+    25279,
+    27426,
+    25874,
+    25153,
+    32027,
+    23921,
+    27535,
+    25139,
+    29405,
+    26685,
+    28389
   ],
   "pengesah": {
     "murid": 30,
-    "lulus": 25,
-    "ditolak": 5
+    "lulus": 23,
+    "ditolak": 7
   },
   "kit_peranti": {
-    "siap": 2,
+    "siap": 1,
     "jumlah": 6,
     "henti": "tamat",
     "masa_s": 90,
@@ -58,17 +65,21 @@
   "templat": [
     {
       "murid": 30,
-      "masa_ms": 125
+      "masa_ms": 68
     },
     {
       "murid": 30,
-      "masa_ms": 65
+      "masa_ms": 50
     },
     {
       "murid": 30,
-      "masa_ms": 124
+      "masa_ms": 45
     }
   ],
+  "pemerhatian": {
+    "murid_bernota": 30,
+    "ralat": []
+  },
   "model": "not exposed",
   "model_dipasang": [
     {
@@ -77,11 +88,11 @@
       "versi_asas": "2025.08.14.1358"
     }
   ],
-  "permintaan_http": 67,
+  "permintaan_http": 69,
   "hos": [
     "localhost:8124"
   ],
   "kanari_diuji": 6,
   "kanari_jumpa": [],
-  "tamat": "2026-11-17T03:24:10.441Z"
+  "tamat": "2026-11-18T20:05:03.348Z"
 }

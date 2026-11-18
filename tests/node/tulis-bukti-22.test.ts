@@ -49,6 +49,20 @@ describe('BUKTI-2.2.md (P5h)', () => {
     expect(janaBukti(a)).toContain('≤ 1000 minit');
   });
 
+  it('J11: masa pengelas nota ditambah pada masa draf peranti; tanpa fail pengelas, ayat berkata tidak diukur', () => {
+    const a = salin(asal);
+    a.drafMs = [300_000, 240_000];
+    a.pemerhatianMs = [30_000, 30_000];
+    a.ambang.peranti_30_minit_maks = 10;
+    const t = janaBukti(a);
+    expect(t).toContain('2 draf + 2 panggilan pengelas nota (J11), 10.0 minit (540 s draf + 60 s pengelas)');
+    expect(t).toContain('pengelas)](MEASUREMENTS.md) | ≤ 10 minit | lulus |');
+    a.pemerhatianMs = [30_000, 31_000]; // 601 s: the classifier alone pushes the class over the limit
+    expect(janaBukti(a)).toContain('61 s pengelas)](MEASUREMENTS.md) | ≤ 10 minit | **tidak lulus** |');
+    a.pemerhatianMs = null;
+    expect(janaBukti(a)).toContain('pengelas nota J11 tidak diukur dalam larian ini');
+  });
+
   it('aliran gagal dipapar sebagai gagal, bukan disenyapkan', () => {
     const a = salin(asal);
     a.pw!.chromium_rakaman!.ralat = 'TimeoutError: ujian';

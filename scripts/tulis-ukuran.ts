@@ -11,9 +11,12 @@ export type Dipasang = { komponen?: string; asas: string | null; versi_asas: str
  *  supplies the cells that link to it (Chrome, command line, availability, students, errors, limit, canaries). */
 export type Peranti = {
   ringkasan: { chrome: string; baris_arahan: string; status_awal: string; status_akhir: string;
-    murid?: number; ralat?: unknown[]; kit_peranti?: { had_s: number }; kanari_diuji: number; kanari_jumpa: string[] };
+    murid?: number; ralat?: unknown[]; kit_peranti?: { had_s: number }; kanari_diuji: number; kanari_jumpa: string[];
+    pemerhatian?: { murid_bernota: number; ralat: unknown[] } };
   /** Per-draft milliseconds from draf.jsonl (not the rounded copy in ringkasan.json). */
   draf_ms?: number[];
+  /** J11 note classifier from pemerhatian.jsonl: milliseconds per call and whether the answer parsed to a code list. */
+  pemerhatian?: { masa_ms: number; sah: boolean }[];
   /** Validator result from pengesah.json. */
   pengesah?: { murid: number; lulus: number; ditolak: number };
   /** Device kit fallback from kit-peranti.json. */
@@ -84,6 +87,20 @@ function seksyenPeranti(b: Bendera, p: Peranti | null): string[] {
       `| Drafts that pass the current validator | ${pautan(`${p.pengesah.lulus} of ${p.pengesah.murid}`, `${d}/pengesah.json`)} |`,
       `| Seconds per draft, median / max | ${pautan(`${s1(median(ms) / 1000)} / ${s1(Math.max(...ms) / 1000)}`, `${d}/draf.jsonl`)} |`,
       `| Seconds for all ${ms.length} drafts (sum) | ${pautan(Math.round(ms.reduce((a, x) => a + x, 0) / 1000), `${d}/draf.jsonl`)} |`);
+    const pm = p.pemerhatian;
+    if (pm?.length) {
+      const pms = pm.map((x) => x.masa_ms);
+      const [sd, sp] = [ms.reduce((a, x) => a + x, 0) / 1000, pms.reduce((a, x) => a + x, 0) / 1000];
+      out.push(
+        `| Note classifier calls (J11): students with a note / answers / errors | ${pautan(r.pemerhatian?.murid_bernota ?? pm.length, `${d}/ringkasan.json`)} / ${pautan(pm.length, `${d}/pemerhatian.jsonl`)} / ${pautan(r.pemerhatian?.ralat.length ?? 0, `${d}/ringkasan.json`)} |`,
+        `| Note classifier answers that parse to observation codes | ${pautan(`${pm.filter((x) => x.sah).length} of ${pm.length}`, `${d}/pemerhatian.jsonl`)} |`,
+        `| Seconds per note classifier call, median / max | ${pautan(`${s1(median(pms) / 1000)} / ${s1(Math.max(...pms) / 1000)}`, `${d}/pemerhatian.jsonl`)} |`,
+        // Each part links to its own file; the total is plain arithmetic of the two linked numbers.
+        `| On-device time for the class: drafts + note classifier (sum) | ${pautan(`${Math.round(sd)} s`, `${d}/draf.jsonl`)} + ${pautan(`${Math.round(sp)} s`, `${d}/pemerhatian.jsonl`)}`
+        + ` = ${Math.round(sd + sp)} s (${s1((sd + sp) / 60)} minutes) |`);
+    } else {
+      out.push('| Note classifier calls (J11) | not measured in this run |');
+    }
     if (kp) out.push(`| Device kit fallback (J7): bands done / bands, seconds, limit | ${pautan(`${kp.siap} / ${kp.jumlah}, ${s1(kp.masa_ms / 1000)} s${kp.henti ? ` (stopped: ${HENTI[kp.henti] ?? kp.henti})` : ''}`, `${d}/kit-peranti.json`)}`
       + `${r.kit_peranti ? `, ${pautan(`${r.kit_peranti.had_s} s`, `${d}/ringkasan.json`)}` : ''} |`);
   } else {
@@ -183,6 +200,9 @@ export function bacaInput(akar: string): Input {
       muat_turun_s: baca<{ saat: number }>(`${d}/muat-turun.json`)?.saat ?? null };
     const draf = teks('draf.jsonl');
     if (draf !== null) p.draf_ms = draf.split('\n').filter((x) => x.trim()).map((x) => Number((JSON.parse(x) as { masa_ms: number }).masa_ms));
+    const pem = teks('pemerhatian.jsonl');
+    if (pem !== null) p.pemerhatian = pem.split('\n').filter((x) => x.trim()).map((x) => JSON.parse(x) as { masa_ms: number; kod: string[] | null })
+      .map((x) => ({ masa_ms: Number(x.masa_ms), sah: Array.isArray(x.kod) }));
     const pg = baca<{ murid: number; lulus: number; ditolak: unknown[] }>(`${d}/pengesah.json`);
     if (pg) p.pengesah = { murid: pg.murid, lulus: pg.lulus, ditolak: pg.ditolak.length };
     const kp = baca<{ siap: number; jumlah: number; henti: string | null; masa_ms: number }>(`${d}/kit-peranti.json`);

@@ -33,6 +33,8 @@ export interface InputBukti {
   lh: Lighthouse | null;
   lhDepot: Lighthouse | null;
   drafMs: number[] | null;
+  /** J11 note classifier milliseconds from the same J9 run (pemerhatian.jsonl); null = not measured in that run. */
+  pemerhatianMs?: number[] | null;
   templatMs: number[];
   ambang: { templat_30_saat_maks: number; peranti_30_minit_maks: number; draf_peranti_dipakai_peratus_min: number; peranti_gagal_maks: number };
   kunci: { ms: number; en: number; sama: boolean };
@@ -121,8 +123,13 @@ export function janaBukti(i: InputBukti): string {
     t(`| Permintaan awan setiap kelas, aliran \`${k}\` | ${l(`${a.permintaan_ai_logic} permintaan${status}, ${a.bait_badan_ai_logic.join('/') || 0} bait, nama murid ${a.nama_murid_dalam_badan}, kanari ${a.kanari_dalam_badan}`, f)} | ≤ 1 permintaan, ≤ ${a.had_bait} bait, 0 medan murid | ${ya(ok)} |`);
   }
   if (i.drafMs) {
-    const s = i.drafMs.reduce((x, y) => x + y, 0) / 1000;
-    t(`| Kelas contoh 30 murid dengan model peranti, laluan CPU (dari J9, tidak diukur dua kali) | ${l(`${i.drafMs.length} draf, ${(s / 60).toFixed(1)} minit (${Math.round(s)} s jumlah draf)`, 'MEASUREMENTS.md')} | ≤ ${i.ambang.peranti_30_minit_maks} minit | ${ya(s <= i.ambang.peranti_30_minit_maks * 60)} |`);
+    const sd = i.drafMs.reduce((x, y) => x + y, 0) / 1000;
+    const sp = (i.pemerhatianMs ?? []).reduce((x, y) => x + y, 0) / 1000;
+    const s = sd + sp;
+    const nilai = i.pemerhatianMs?.length
+      ? `${i.drafMs.length} draf + ${i.pemerhatianMs.length} panggilan pengelas nota (J11), ${(s / 60).toFixed(1)} minit (${Math.round(sd)} s draf + ${Math.round(sp)} s pengelas)`
+      : `${i.drafMs.length} draf, ${(s / 60).toFixed(1)} minit (${Math.round(s)} s jumlah draf; pengelas nota J11 tidak diukur dalam larian ini)`;
+    t(`| Kelas contoh 30 murid dengan model peranti, laluan CPU (dari J9, tidak diukur dua kali) | ${l(nilai, 'MEASUREMENTS.md')} | ≤ ${i.ambang.peranti_30_minit_maks} minit | ${ya(s <= i.ambang.peranti_30_minit_maks * 60)} |`);
   }
   for (const x of i.nanoSemua) t(...barisDraf(x.a, i.ambang, x.fail));
   if (n?.minit_jana_peranti_dinding !== undefined) t(`| Masa dinding butang "Generate on device" dalam aliran Chrome di atas (rujukan, bukan ukuran J9) | ${l(`${n.minit_jana_peranti_dinding} minit`, `${P}/nano/aliran-nano.json`)} | ≤ ${i.ambang.peranti_30_minit_maks} minit | ${ya(n.minit_jana_peranti_dinding <= i.ambang.peranti_30_minit_maks)} |`);
@@ -160,6 +167,7 @@ export function bacaInputBukti(akar: string): InputBukti {
     lh: baca<Lighthouse>('docs/bukti/p5h/lighthouse.json'),
     lhDepot: baca<Lighthouse>('docs/bukti/p5h/lighthouse-depot.json'),
     drafMs: j9?.draf_ms ?? null,
+    pemerhatianMs: j9?.pemerhatian?.map((x) => x.masa_ms) ?? null,
     templatMs: (j9?.templat ?? []).map((x) => x.masa_ms),
     ambang: (() => {
       const u = baca<InputBukti['ambang']>('config/ukuran.json');

@@ -1,0 +1,42 @@
+{
+  "saat": 60,
+  "akhir": "available",
+  "sejarah": [
+    {
+      "t_s": 10,
+      "status": "downloading",
+      "muat": 0.389373779296875,
+      "siap": null
+    },
+    {
+      "t_s": 20,
+      "status": "downloading",
+      "muat": 0.818939208984375,
+      "siap": null
+    },
+    {
+      "t_s": 30,
+      "status": "downloading",
+      "muat": 0.8976898193359375,
+      "siap": null
+    },
+    {
+      "t_s": 40,
+      "status": "downloading",
+      "muat": 0.8976898193359375,
+      "siap": null
+    },
+    {
+      "t_s": 50,
+      "status": "downloading",
+      "muat": 0.899993896484375,
+      "siap": null
+    },
+    {
+      "t_s": 60,
+      "status": "available",
+      "muat": 0.899993896484375,
+      "siap": null
+    }
+  ]
+}

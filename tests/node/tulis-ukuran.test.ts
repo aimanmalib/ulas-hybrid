@@ -75,8 +75,8 @@ describe('MEASUREMENTS.md generator (J9)', () => {
       .map((b) => b.label).filter((l) => existsSync(join(akar, `docs/bukti/j9/peranti-${l}/draf.jsonl`)));
     expect(label.length).toBeGreaterThan(0);
     // Distorts every value of one file: numbers x3+7, strings prefixed (an http URL stops being http, the command line gains another
-    // model feature), an empty list gains one item, a jsonl file loses its first line, plain text = another model name.
-    const ubah = (v: unknown): unknown => (typeof v === 'number' ? v * 3 + 7 : typeof v === 'string' ? `AIApiFoundationalModelZ X${v}` : Array.isArray(v) ? (v.length ? v.map(ubah) : ['Z'])
+    // model feature), every list gains one item (a count of errors changes even when it is not zero), a jsonl file loses its first line, plain text = another model name.
+    const ubah = (v: unknown): unknown => (typeof v === 'number' ? v * 3 + 7 : typeof v === 'string' ? `AIApiFoundationalModelZ X${v}` : Array.isArray(v) ? [...v.map(ubah), 'Z']
       : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ubah(x)])) : v);
     const rosak = (f: string, t: string) => (f.endsWith('.jsonl') ? t.split('\n').filter((x) => x.trim()).slice(1).map((x) => JSON.stringify(ubah(JSON.parse(x)))).join('\n')
       : f.endsWith('.json') ? JSON.stringify(ubah(JSON.parse(t))) : 'Gemini Nano Z9');
@@ -90,7 +90,7 @@ describe('MEASUREMENTS.md generator (J9)', () => {
       const asal = janaUkuran(bacaInput(tmp));
       const fail = [...new Set([...asal.matchAll(new RegExp(`\\]\\(bukti/${d}/([^)]+)\\)`, 'g'))].map((m) => m[1]))];
       // The template sentence is written once, from the first measured flag set.
-      for (const f of ['templat.json', 'kit-peranti.json', 'rangkaian.json', 'draf.jsonl', 'on-device-internals.txt', 'model-manifest.json', 'pengesah.json']
+      for (const f of ['templat.json', 'kit-peranti.json', 'rangkaian.json', 'draf.jsonl', 'on-device-internals.txt', 'model-manifest.json', 'pengesah.json', 'pemerhatian.jsonl']
         .filter((x) => d === `j9/peranti-${label[0]}` || x !== 'templat.json')) {
         expect(fail, f).toContain(f);
       }
@@ -110,6 +110,20 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
+  });
+
+  it('J11 note classifier time is added to the drafts; a run without it says not measured (no number)', () => {
+    const tanpa = janaUkuran(asas());
+    expect(tanpa).toContain('| Note classifier calls (J11) | not measured in this run |');
+    expect(tanpa).not.toContain('drafts + note classifier');
+    const pemerhatian = [{ masa_ms: 4000, sah: true }, { masa_ms: 2000, sah: false }, { masa_ms: 6000, sah: true }];
+    const r = ringkasan();
+    const dengan = janaUkuran(asas({ peranti: { lalai: { ...ringkasan({ pemerhatian }),
+      ringkasan: { ...r.ringkasan, pemerhatian: { murid_bernota: 3, ralat: [] } } }, gemma4: null } }));
+    expect(dengan).toContain('[2 of 3](bukti/j9/peranti-lalai/pemerhatian.jsonl)');
+    expect(dengan).toContain('[4.0 / 6.0](bukti/j9/peranti-lalai/pemerhatian.jsonl)');
+    // drafts 60 s + classifier 12 s
+    expect(dengan).toContain('[60 s](bukti/j9/peranti-lalai/draf.jsonl) + [12 s](bukti/j9/peranti-lalai/pemerhatian.jsonl) = 72 s (1.2 minutes)');
   });
 
   it('model name parser matches the raw page text and says "not exposed" otherwise', () => {

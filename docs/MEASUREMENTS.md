@@ -11,38 +11,46 @@ Device runs: real Google Chrome in a container on a 4-core CPU host with no GPU,
 
 | Measure | Value |
 | --- | --- |
-| Chrome | [Chrome/157.0.8103.78](bukti/j9/peranti-lalai/ringkasan.json) |
+| Chrome | [Chrome/158.0.8127.36](bukti/j9/peranti-lalai/ringkasan.json) |
 | Flags (chrome://flags) | none |
 | Model feature on the Chrome command line | [`none`](bukti/j9/peranti-lalai/ringkasan.json) |
 | Model name from Chrome | [not exposed (`chrome://on-device-internals` is disabled in Chrome stable)](bukti/j9/peranti-lalai/on-device-internals.txt) |
 | Base model installed in the Chrome profile (component manifest) | [`v3Nano` 2025.08.14.1358 (component 2025.8.21.1028)](bukti/j9/peranti-lalai/model-manifest.json) |
-| Model availability at start | [`available`](bukti/j9/peranti-lalai/ringkasan.json) |
+| Model availability at start | [`downloadable`](bukti/j9/peranti-lalai/ringkasan.json), downloaded in [60 s](bukti/j9/peranti-lalai/muat-turun.json) |
 | Students in the class | [30](bukti/j9/peranti-lalai/ringkasan.json) |
-| Drafts written on device / errors | [30](bukti/j9/peranti-lalai/draf.jsonl) / [0](bukti/j9/peranti-lalai/ringkasan.json) |
-| Drafts that pass the current validator | [25 of 30](bukti/j9/peranti-lalai/pengesah.json) |
-| Seconds per draft, median / max | [26.0 / 33.3](bukti/j9/peranti-lalai/draf.jsonl) |
-| Seconds for all 30 drafts (sum) | [791](bukti/j9/peranti-lalai/draf.jsonl) |
-| Device kit fallback (J7): bands done / bands, seconds, limit | [2 / 6, 90.0 s (stopped: time limit reached)](bukti/j9/peranti-lalai/kit-peranti.json), [90 s](bukti/j9/peranti-lalai/ringkasan.json) |
-| Page requests (http) / hosts | [67 / localhost:8124](bukti/j9/peranti-lalai/rangkaian.json) |
+| Drafts written on device / errors | [28](bukti/j9/peranti-lalai/draf.jsonl) / [2](bukti/j9/peranti-lalai/ringkasan.json) |
+| Drafts that pass the current validator | [23 of 30](bukti/j9/peranti-lalai/pengesah.json) |
+| Seconds per draft, median / max | [27.1 / 41.3](bukti/j9/peranti-lalai/draf.jsonl) |
+| Seconds for all 28 drafts (sum) | [777](bukti/j9/peranti-lalai/draf.jsonl) |
+| Note classifier calls (J11): students with a note / answers / errors | [30](bukti/j9/peranti-lalai/ringkasan.json) / [30](bukti/j9/peranti-lalai/pemerhatian.jsonl) / [0](bukti/j9/peranti-lalai/ringkasan.json) |
+| Note classifier answers that parse to observation codes | [30 of 30](bukti/j9/peranti-lalai/pemerhatian.jsonl) |
+| Seconds per note classifier call, median / max | [8.0 / 10.4](bukti/j9/peranti-lalai/pemerhatian.jsonl) |
+| On-device time for the class: drafts + note classifier (sum) | [777 s](bukti/j9/peranti-lalai/draf.jsonl) + [244 s](bukti/j9/peranti-lalai/pemerhatian.jsonl) = 1021 s (17.0 minutes) |
+| Device kit fallback (J7): bands done / bands, seconds, limit | [1 / 6, 90.0 s (stopped: time limit reached)](bukti/j9/peranti-lalai/kit-peranti.json), [90 s](bukti/j9/peranti-lalai/ringkasan.json) |
+| Page requests (http) / hosts | [69 / localhost:8124](bukti/j9/peranti-lalai/rangkaian.json) |
 | Canary values found in any request | [0 of 6](bukti/j9/peranti-lalai/ringkasan.json) |
 
 ### Flag gemma4-for-built-in-ai enabled
 
 | Measure | Value |
 | --- | --- |
-| Chrome | [Chrome/157.0.8103.78](bukti/j9/peranti-gemma4/ringkasan.json) |
+| Chrome | [Chrome/158.0.8127.36](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Flags (chrome://flags) | `gemma4-for-built-in-ai@1` |
 | Model feature on the Chrome command line | [`AIApiFoundationalModel:model_version/v4`](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Model name from Chrome | [not exposed (`chrome://on-device-internals` is disabled in Chrome stable)](bukti/j9/peranti-gemma4/on-device-internals.txt) |
 | Base model installed in the Chrome profile (component manifest) | [`v3Nano` 2025.08.14.1358 (component 2025.8.21.1028)](bukti/j9/peranti-gemma4/model-manifest.json) |
-| Model availability at start | [`available`](bukti/j9/peranti-gemma4/ringkasan.json) |
+| Model availability at start | [`downloadable`](bukti/j9/peranti-gemma4/ringkasan.json), downloaded in [190 s](bukti/j9/peranti-gemma4/muat-turun.json) |
 | Students in the class | [30](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Drafts written on device / errors | [30](bukti/j9/peranti-gemma4/draf.jsonl) / [0](bukti/j9/peranti-gemma4/ringkasan.json) |
-| Drafts that pass the current validator | [29 of 30](bukti/j9/peranti-gemma4/pengesah.json) |
-| Seconds per draft, median / max | [23.8 / 30.5](bukti/j9/peranti-gemma4/draf.jsonl) |
-| Seconds for all 30 drafts (sum) | [728](bukti/j9/peranti-gemma4/draf.jsonl) |
-| Device kit fallback (J7): bands done / bands, seconds, limit | [0 / 6, 90.0 s (stopped: time limit reached)](bukti/j9/peranti-gemma4/kit-peranti.json), [90 s](bukti/j9/peranti-gemma4/ringkasan.json) |
-| Page requests (http) / hosts | [67 / localhost:8124](bukti/j9/peranti-gemma4/rangkaian.json) |
+| Drafts that pass the current validator | [26 of 30](bukti/j9/peranti-gemma4/pengesah.json) |
+| Seconds per draft, median / max | [23.2 / 30.7](bukti/j9/peranti-gemma4/draf.jsonl) |
+| Seconds for all 30 drafts (sum) | [710](bukti/j9/peranti-gemma4/draf.jsonl) |
+| Note classifier calls (J11): students with a note / answers / errors | [30](bukti/j9/peranti-gemma4/ringkasan.json) / [30](bukti/j9/peranti-gemma4/pemerhatian.jsonl) / [0](bukti/j9/peranti-gemma4/ringkasan.json) |
+| Note classifier answers that parse to observation codes | [30 of 30](bukti/j9/peranti-gemma4/pemerhatian.jsonl) |
+| Seconds per note classifier call, median / max | [5.3 / 7.2](bukti/j9/peranti-gemma4/pemerhatian.jsonl) |
+| On-device time for the class: drafts + note classifier (sum) | [710 s](bukti/j9/peranti-gemma4/draf.jsonl) + [161 s](bukti/j9/peranti-gemma4/pemerhatian.jsonl) = 871 s (14.5 minutes) |
+| Device kit fallback (J7): bands done / bands, seconds, limit | [1 / 6, 90.0 s (stopped: time limit reached)](bukti/j9/peranti-gemma4/kit-peranti.json), [90 s](bukti/j9/peranti-gemma4/ringkasan.json) |
+| Page requests (http) / hosts | [69 / localhost:8124](bukti/j9/peranti-gemma4/rangkaian.json) |
 | Canary values found in any request | [0 of 6](bukti/j9/peranti-gemma4/ringkasan.json) |
 
 All flag sets above ran on the same installed base model (same component manifest), so the flags did not install

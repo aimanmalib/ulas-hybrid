@@ -1,7 +1,23 @@
 {
   "murid": 30,
-  "lulus": 25,
+  "lulus": 23,
   "ditolak": [
+    {
+      "muridId": "kelas-4-amanah-m22",
+      "kod": [
+        "draf_ditolak"
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m06",
+      "kod": [
+        "draf_ditolak"
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m20",
+      "kod": []
+    },
     {
       "muridId": "kelas-4-amanah-m17",
       "kod": [
@@ -15,22 +31,14 @@
       ]
     },
     {
-      "muridId": "kelas-4-amanah-m03",
-      "kod": [
-        "draf_ditolak"
-      ]
-    },
-    {
-      "muridId": "kelas-4-amanah-m14",
-      "kod": [
-        "draf_ditolak"
-      ]
-    },
-    {
       "muridId": "kelas-4-amanah-m04",
       "kod": [
         "draf_ditolak"
       ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m27",
+      "kod": []
     }
   ]
 }
