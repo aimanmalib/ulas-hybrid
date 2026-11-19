@@ -30,4 +30,20 @@ describe('terjemah', () => {
     expect(terjemah('en', 'tidak_jumpa.ringkasan', { laluan: '/x' })).toBe('The address /x is not part of this app.');
     expect(terjemah('ms', 'tidak_jumpa.ringkasan')).toContain('{laluan}');
   });
+
+  it('bentuk tunggal: n = 1 memakai <kunci>.satu bila wujud; n lain dan kunci tanpa .satu memakai teks asal', () => {
+    expect(terjemah('en', 'ulasan.semula.kekal', { n: 1 })).toBe('1 comment you edited is kept and not regenerated.');
+    expect(terjemah('en', 'ulasan.semula.kekal', { n: 2 })).toBe('2 comments you edited are kept and not regenerated.');
+    expect(terjemah('en', 'murid.kiraan', { n: 1, had: 40 })).toBe('1 of 40 students');
+  });
+
+  it('setiap <kunci>.satu ada kunci asal dan pemegang tempat yang sama', () => {
+    for (const kamus of [ms, en] as Record<string, string>[]) {
+      for (const k of Object.keys(kamus).filter((x) => x.endsWith('.satu'))) {
+        const asal = k.slice(0, -'.satu'.length);
+        expect(kamus[asal], k).toBeDefined();
+        expect(pemegang(kamus[k]!), k).toEqual(pemegang(kamus[asal]!));
+      }
+    }
+  });
 });

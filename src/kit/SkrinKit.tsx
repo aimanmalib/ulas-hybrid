@@ -7,7 +7,7 @@ import { useKueri } from '../kelas/guna';
 import { db } from '../kelas/db';
 import type { Kelas, Kit } from '../kelas/skema';
 import { kunciJenis, kunciMedan } from '../keluar/teks';
-import { labelSumberKit } from '../rakaman/label';
+import { labelSumberKit, tarikhRakaman } from '../rakaman/label';
 import { PanelRakaman } from '../rakaman/PanelRakaman';
 import { BankFrasa } from './BankFrasa';
 import { aiConfig } from './config';
@@ -118,7 +118,10 @@ function KemajuanKerja({ kerja }: { kerja: Extract<KeadaanKerja, { status: 'menu
 
 function KepalaKit({ kit, kelas, bilangan, menulis, tempoh }: { kit: Kit; kelas: Kelas; bilangan: number; menulis: boolean; tempoh: number | null }) {
   const { t, bahasa } = useI18n();
-  const masa = new Intl.DateTimeFormat(bahasa === 'ms' ? 'ms-MY' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }).format(kit.dicipta);
+  // Kit rakaman: `dicipta` = saat main semula, bukan saat awan menulisnya (D71). Papar tarikh rakaman, tanpa tempoh main semula.
+  const masa = kit.rakaman
+    ? tarikhRakaman(kit.rakaman.tarikh, bahasa)
+    : new Intl.DateTimeFormat(bahasa === 'ms' ? 'ms-MY' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }).format(kit.dicipta);
   return (
     <section className={gaya.kepala} aria-label={t('kit.butiran')}>
       <dl className={gaya.butiran}>
@@ -140,7 +143,7 @@ function KepalaKit({ kit, kelas, bilangan, menulis, tempoh }: { kit: Kit; kelas:
           <dt>{t('kit.dicipta')}</dt>
           <dd>
             {masa}
-            {tempoh ? ` · ${t('kit.tempoh', { s: (tempoh / 1000).toFixed(1) })}` : ''}
+            {tempoh && !kit.rakaman ? ` · ${t('kit.tempoh', { s: (tempoh / 1000).toFixed(1) })}` : ''}
           </dd>
         </div>
       </dl>

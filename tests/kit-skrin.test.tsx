@@ -8,6 +8,7 @@ import type { JawapanAwan } from '../src/keluar/hantarAwan';
 import { setKilangUjian } from '../src/kit/kerja';
 import { kitConfig } from '../src/kit/config';
 import ms from '../src/i18n/ms.json';
+import { tarikhRakaman } from '../src/rakaman/label';
 
 const isi = (teks: string, n: Record<string, string | number>) => teks.replace(/\{(\w+)\}/g, (_, k: string) => String(n[k]));
 
@@ -75,6 +76,18 @@ describe('skrin Kit', () => {
     expect(await screen.findByText(ms['kit.sumber.TEMPLAT'], {}, { timeout: 5000 })).toBeTruthy();
     expect(screen.getByText(ms['kit.sebab.tiada_awan'])).toBeTruthy();
     expect(screen.getAllByRole('group').length).toBeGreaterThan(kitConfig.band.length);
+  });
+
+  it('D71: kit rakaman memapar tarikh rakaman di baris Ditulis, bukan masa main semula', async () => {
+    setKilangUjian(async () => null);
+    await tulisDariKonteks();
+    await screen.findByText(ms['kit.sumber.TEMPLAT'], {}, { timeout: 5000 });
+    const kit = (await db.kit.toArray())[0]!;
+    await act(async () => {
+      await db.kit.update(kit.id, { sumber: 'IN_CLOUD', rakaman: { tarikh: '2026-11-17', prompt_sama: true } });
+    });
+    const dd = () => screen.getByText(ms['kit.dicipta'], { selector: 'dt' }).nextElementSibling?.textContent;
+    await waitFor(() => expect(dd()).toBe(tarikhRakaman('2026-11-17', 'ms')));
   });
 
   it('J2: semasa menulis, skrin memapar cubaan n daripada m dan model yang sedang dicuba', async () => {

@@ -6,9 +6,13 @@ import { appConfig, type Bahasa } from '../config';
 export type KunciTeks = keyof typeof ms;
 export const kamus: Record<Bahasa, Record<KunciTeks, string>> = { ms, en };
 
-/** Gantikan {nama} dalam teks dengan nilai; kunci tiada = kunci itu sendiri (nampak dalam ujian). */
+/**
+ * Gantikan {nama} dalam teks dengan nilai; kunci tiada = kunci itu sendiri (nampak dalam ujian). Bila `n` = 1 dan kunci
+ * `<kunci>.satu` wujud, bentuk tunggal itu dipakai ("1 comment", bukan "1 comments"; BM menyalin teks asal).
+ */
 export function terjemah(bahasa: Bahasa, kunci: KunciTeks, nilai?: Record<string, string | number>): string {
-  const teks = kamus[bahasa][kunci] ?? kunci;
+  const satu = nilai?.n === 1 ? (kamus[bahasa] as Record<string, string | undefined>)[`${kunci}.satu`] : undefined;
+  const teks = satu ?? kamus[bahasa][kunci] ?? kunci;
   if (!nilai) return teks;
   return teks.replace(/\{(\w+)\}/g, (asal, nama: string) => (nama in nilai ? String(nilai[nama]) : asal));
 }
