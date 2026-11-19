@@ -1,3 +1,10 @@
+/**
+ * Pupil comments on the device: Firebase AI Logic `getGenerativeModel` with `InferenceMode.ONLY_ON_DEVICE`, `initialPrompts`,
+ * a `responseConstraint` JSON schema, and `initializeDeviceModel()` behind a button. In `@firebase/ai` 3.1.0 this mode still
+ * calls the cloud when the browser has no `LanguageModel` (firebase-js-sdk issue 10635), so this file adds its own guard: the
+ * writer is not built without `LanguageModel`, and any answer whose `inferenceSource` is not `ON_DEVICE` is rejected.
+ * Comments below are in Malay ("ulasan" = comment, "peranti" = device).
+ */
 import { apFirebase } from '../kit/awan';
 import { firebaseAsas, firebaseWeb, type FirebaseWeb } from '../kit/config';
 import { ulasanConfig } from './config';
@@ -20,7 +27,7 @@ export const adaModelPeranti = (): boolean =>
  * Gemini Nano melalui Firebase AI Logic `ONLY_ON_DEVICE` (PRD §4.5, D3, D4). SDK sendiri BUKAN jaminan: dalam `@firebase/ai` 3.1.0,
  * tanpa `LanguageModel` SDK tidak membina penyesuai Chrome dan `callCloudOrDevice` menghantar permintaan ke AWAN
  * (`firebase-js-sdk#10635`). Pengawal J6 (D55): penulis tidak dibina tanpa `LanguageModel`, setiap `tulis` menyemaknya semula, dan
- * jawapan yang `inferenceSource`-nya bukan `ON_DEVICE` ditolak. Pengawal `fetch` (`src/keluar/pengawalFetch.ts`) lapisan kedua.
+ * jawapan yang `inferenceSource`-nya bukan `ON_DEVICE` ditolak. Pengawal `fetch` (`pasangPengawalFetch` dalam `src/keluar/hantarAwan.ts`) lapisan kedua.
  * SDK membina sesi baharu (dengan `initialPrompts`) setiap panggilan, jadi konteks satu murid tidak dibawa ke murid lain.
  * Konfigurasi web belum dipasang = null (SDK mewajibkan apiKey/projectId/appId walaupun tiada rangkaian; mod templat dipakai, D40).
  */

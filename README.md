@@ -1,23 +1,204 @@
-# Ulas
+<p align="center"><img src="docs/media/logo.svg" width="112" height="112" alt="Ulas logo"></p>
 
-Report card comments for teachers, written on the teacher's own computer.
-The cloud writes a class playbook once. Gemini Nano in Chrome writes each student's comment on the device.
-No student record leaves the device.
+<h1 align="center">Ulas</h1>
 
-Status: in development. This README is a placeholder and will be replaced before submission.
+<p align="center"><img src="https://img.shields.io/badge/%23BuildHybridAI-2026-1f5f5b" alt="#BuildHybridAI 2026"> <img src="https://img.shields.io/badge/Firebase%20AI%20Logic-hybrid-1f5f5b" alt="Firebase AI Logic hybrid"> <img src="https://img.shields.io/badge/licence-MIT-1f5f5b" alt="Licence: MIT"></p>
 
-## Built during #BuildHybridAI 2026
+<p align="center"><b>Report card comments for a whole class, drafted on the teacher's own computer.</b> · <i>Ulasan rapor untuk seluruh kelas, didraf di komputer guru sendiri.</i><br>
+<a href="https://ulas-hybrid.web.app">live app</a> · <a href="#judge-path-in-3-steps">judge path</a> · <a href="#where-we-use-firebase-ai-logic">Firebase AI Logic in the code</a> · <a href="docs/MEASUREMENTS.md">measurements</a> · <a href="docs/ARCHITECTURE.md">architecture</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
-This repository was created for #BuildHybridAI 2026 (Google Firebase, Devpost).
+![Ulas with the network switched off: Gemini Nano keeps writing comments for the sample class on the device](docs/media/ulas-demo.gif)
 
-- First commit: `93f7ff058e31115612e1245bfd8d14a900dc0a57` (2026-11-09T16:06:19Z, which is 2026-11-09 08:06 PST)
-- All code in this repository was written after that commit.
+In Malaysian primary schools the class teacher writes a comment on every pupil's report, twice a year, often in Malay and in
+English. The quick way to write 30 of them today is to paste the children's names, marks and behaviour notes into a public
+chatbot. A second problem showed up when I tested the model built into Chrome: it does not take Malay. Asked for `ms`,
+`LanguageModel.availability()` returns `unavailable` ([recorded run](docs/bukti/p8/video-nano.json)), and an early test with
+Malay input came back mixed with Indonesian words ([spike report](docs/SPIKE-NANO.md)).
 
-## Planned stack
+Ulas splits the work by what the data is. Pupil records stay in the browser. The cloud receives an anonymous class summary,
+once, and writes a class kit: a phrase bank for each mastery band in Malay and English, and a list of words no comment may use.
+Gemini Nano in Chrome then writes each pupil's English draft on the device through Firebase AI Logic, the Malay comment is
+assembled on the device from the kit's phrases, and code checks every draft before the teacher sees it.
 
-Vite, React, TypeScript, Firebase AI Logic hybrid inference (`PREFER_IN_CLOUD` for the class playbook,
-`ONLY_ON_DEVICE` for student comments), IndexedDB, Firebase Hosting.
+Built for #BuildHybridAI 2026 (Google Firebase on Devpost), November 2026. The narrated demo video runs 2 min 25 s; its YouTube
+link will be added here when it is published.
+
+<p align="center"><img src="docs/media/j8-laman-d1440-terang.png" width="720" alt="Ulas home page on a desktop: one sentence on what Ulas does, the live Gemini Nano status, and a two-column diagram of where each piece of data goes"> <img src="docs/media/j8-laman-iphone13-terang.png" width="180" alt="The same home page on an iPhone 13, where Ulas runs in template mode"></p>
+
+## Judge path in 3 steps
+
+1. Open <https://ulas-hybrid.web.app> in Chrome on a desktop. There is no login. Optional, before you start: open
+   `chrome://flags`, set "Gemma 4 for Built-in AI" to Enabled and relaunch Chrome. The home page shows whether Gemini Nano is
+   ready, needs a one-time download, or is not in this browser.
+2. Click "Try the sample class" (30 invented pupils), then on the class context screen click "Check what leaves" to see the
+   exact JSON that goes to the cloud, and "Write kit". This is the only cloud call for the class.
+3. Click "Generate comments for 30 students". With Gemini Nano, click "Set up the model" the first time; Chrome downloads the
+   model once and each pupil then takes about half a minute on a CPU. Without Gemini Nano (another browser, a phone, or an older
+   laptop), click "Play the recorded run": it replays real Firebase AI Logic output saved on a dated run, labelled "recorded"
+   with the date and the Chrome version, and checks every draft again with today's rules. Open "What leaves the device" at any
+   time to see every cloud request, and press "Test the guard" there to watch a planted pupil record being blocked.
+
+## What it does
+
+- **Paste the class.** Names, marks, attendance and teacher notes from Excel or Google Sheets, or a CSV file. They are stored in
+  IndexedDB in this browser. There is no account and no upload. The row checker warns about full names and MyKad-style numbers.
+- **Check what leaves.** Before the cloud call the teacher sees the exact JSON: subject, year, topic, tone, component names and
+  how many pupils fall in each mark range. A pupil name, a MyKad-style number, a phone number or an email address anywhere in it
+  blocks the request.
+- **The cloud writes the class kit once.** Phrases per mastery band (TP1 to TP6) in Malay and English, banned words, and one
+  sentence for each observation code. If the cloud fails, Ulas retries, tries a second model, then falls back to a shorter kit
+  from Gemini Nano or to a built-in template kit, and says which on screen.
+- **The device writes each comment.** The app computes the band, two strengths, one next step and the attendance category from
+  the marks. Gemini Nano gets that one record with the name replaced by a placeholder and writes the English draft. It also reads
+  the teacher's note and picks at most two observation codes.
+- **Code checks every draft.** Band against marks, banned words, another pupil's name, numbers that are not in the record,
+  gendered pronouns, Malay words in English text, praise for very low marks, length. A draft that fails is replaced by kit text
+  and the teacher sees the reason.
+- **The teacher edits and exports.** CSV with a UTF-8 BOM, copy as a table, or print. Regenerating never overwrites a comment the
+  teacher edited. Phrases in the kit can be rewritten warmer, shorter or simpler (`PREFER_ON_DEVICE`).
+- **Works offline after the first visit.** A service worker caches the app. Interface in Malay and English, light and dark.
+
+## Where we use Firebase AI Logic
+
+All model calls in the app go through the Firebase AI Logic Web SDK (`firebase/ai`, Gemini Developer API backend). App Check
+with reCAPTCHA Enterprise protects the cloud model.
+
+| What | Mode | Code |
+| --- | --- | --- |
+| Class kit in the cloud | `InferenceMode.PREFER_IN_CLOUD` with `inCloudParams` (JSON schema) and `onDeviceParams` | [`src/kit/awan.ts` line 60](src/kit/awan.ts#L60) |
+| App Check | reCAPTCHA Enterprise | [`src/kit/awan.ts` line 43](src/kit/awan.ts#L43) |
+| The single path to the cloud | schema, scan, size limit, log, then send | [`src/keluar/hantarAwan.ts` line 80](src/keluar/hantarAwan.ts#L80) |
+| `fetch` guard for model requests | refuses any `generateContent` body the gate did not approve | [`src/keluar/hantarAwan.ts` line 178](src/keluar/hantarAwan.ts#L178) |
+| Pupil comment drafts | `InferenceMode.ONLY_ON_DEVICE` with `responseConstraint`, `initialPrompts` | [`src/ulasan/peranti.ts` line 39](src/ulasan/peranti.ts#L39) |
+| Model download behind a button | `initializeDeviceModel()` | [`src/ulasan/peranti.ts` line 51](src/ulasan/peranti.ts#L51) |
+| Reject answers not made on the device | `inferenceSource !== ON_DEVICE` | [`src/ulasan/peranti.ts` line 55](src/ulasan/peranti.ts#L55) |
+| Kit fallback on the device | `InferenceMode.ONLY_ON_DEVICE`, English, time limit from config | [`src/kit/peranti.ts` line 40](src/kit/peranti.ts#L40) |
+| Rewrite one kit phrase | `InferenceMode.PREFER_ON_DEVICE` | [`src/kit/ubahFrasa.ts` line 72](src/kit/ubahFrasa.ts#L72) |
+
+Module names are in Malay: `keluar` means outbound, `awan` cloud, `peranti` device, `ulasan` comments. The full glossary is in
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#glossary-malay-module-names).
+
+![Architecture: the teacher's computer holds the pupil records, Gemini Nano, the validator and the template; one arrow to Firebase carries class totals with 0 student fields](docs/seni-bina.svg)
+
+## What we measured
+
+Every number below comes from [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md), which is generated from raw files in
+`docs/bukti/`. Device runs used real Google Chrome in a container on a 4-core CPU host with no GPU, the English sample class
+(30 invented pupils) and Firebase AI Logic `ONLY_ON_DEVICE`.
+
+| Measure | Chrome default | Flag "Gemma 4 for Built-in AI" on |
+| --- | --- | --- |
+| Chrome | 158.0.8127.36 | 158.0.8127.36 |
+| Base model in the Chrome profile (component manifest) | `v3Nano` | `v3Nano` |
+| Drafts written on device / errors | 28 / 2 | 30 / 0 |
+| Drafts that pass the current validator | 23 of 30 | 26 of 30 |
+| Seconds per draft, median / max | 27.1 / 41.3 | 23.2 / 30.7 |
+| On-device time for the class, drafts and note classifier | 17.0 minutes | 14.5 minutes |
+| Planted pupil values found in any request | 0 of 6 | 0 of 6 |
+
+Both runs used the same installed base model, so the flag did not install another model on this host. Template mode built all
+30 comments in 0.1 s. A live cloud kit call from <https://ulas-hybrid.web.app> sent 5478 bytes (limit 8192) with 0 student
+names and 0 planted values, and the kit was on screen 36 s after opening the URL. All 5 live cloud kit calls kept as evidence
+returned HTTP 200. App Check rejected all 20 timed attempts from the headless test host, so no cloud success rate is claimed.
+
+## Run it from a clone
+
+Node.js 24 (`.nvmrc`) and pnpm 12.9.1.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev                        # template mode: no Firebase keys, no cloud call
+bash scripts/gerbang-ujian.sh   # lint, type check, unit tests, i18n parity, static rules, production build
+pnpm e2e --project=chromium     # Playwright, cloud mocked
+```
+
+With your own Firebase project (Spark plan, Gemini Developer API enabled in Firebase AI Logic, App Check with a reCAPTCHA
+Enterprise key registered for your web app): put your `authDomain`, `projectId`, `appId` and `messagingSenderId` in
+`config/firebase.web.json`, then build with the two public browser values in the environment:
+
+```sh
+ULAS_FIREBASE_API_KEY=... ULAS_APPCHECK_SITE_KEY=... pnpm build
+npx firebase-tools deploy --only hosting --project <your-project-id>
+```
+
+A production build with an API key but no App Check site key stops with an error, because the cloud would refuse every call.
+Gemini Nano needs desktop Chrome that supports the Prompt API; Chrome decides and downloads the model itself.
+
+## Tests
+
+- Unit and screen tests in `tests/` (Vitest): the outbound gate and its patterns, the `fetch` guard, the Firebase AI Logic SDK
+  run without `LanguageModel` with a planted pupil record that must not reach `fetch`, retries and fallbacks, every validator
+  rule, the template assembler, export, the recorded run, i18n parity, and a contrast contract for state colours.
+- End-to-end tests in `e2e/` (Playwright, Chromium and WebKit iPhone 13): the canary test records every request body and asserts
+  0 planted values, plus language choice, kit fallback, the guard, the recorded run, the home page and the phrase rewrite.
+- Real Gemini Nano in Google Chrome in a container (`deploy/chrome/`, drivers in `e2e/nano/`); raw results in `docs/bukti/`.
+- PRD acceptance evidence with Lighthouse and browser runs: [`docs/BUKTI-2.2.md`](docs/BUKTI-2.2.md).
+
+## Built during the submission period
+
+The first commit is `93f7ff058e31115612e1245bfd8d14a900dc0a57` (9 Nov 2026, 16:06 UTC). The submission period opened on 11 Nov
+2026 at 1:30 PM PT (21:30 UTC). Before that moment the repository held 11 commits: the project scaffold with the two language
+files and config, the invented sample classes with planted canary values, a Gemini Nano test in a Chrome container with its
+report, the IndexedDB data layer with class list import, and the class list and class context screens. Everything else was built
+after it: the outbound gate, the cloud kit with App Check and hosting, on-device comments, the validator, template mode, export,
+offline support, retries and a second model, the on-device guard and `fetch` guard, the recorded run, the home page with live
+model status, the measurement scripts, the phrase rewrite and the note classifier. For that reason the entry is marked as an
+existing project.
+
+## Limitations
+
+- Every comment is a draft. The teacher must read and edit it.
+- The SDK alone does not keep pupil records on the device: in `@firebase/ai` 3.1.0, `ONLY_ON_DEVICE` calls the cloud when the
+  browser has no `LanguageModel` ([firebase-js-sdk issue 10635](https://github.com/firebase/firebase-js-sdk/issues/10635)).
+  Ulas relies on its own guard and `fetch` guard for that, and the tests above prove what they block. They do not cover
+  browser extensions or a modified copy of the app.
+- On a 4-core CPU with no GPU a class of 30 took 14.5 to 17.0 minutes on the device. Not every draft passes the validator; the
+  rest use kit phrases and are flagged.
+- Gemini Nano needs recent desktop Chrome with enough disk space and memory. Phones and other browsers get template mode.
+- Malay comments are assembled from the kit's phrases, so they vary less than the English drafts.
+- App Check rejected the automated test host, so there is no measured cloud success rate. The reCAPTCHA iframe logs a
+  `requestStorageAccess` error in the console; it does not stop the app.
+- The sample pupils are invented. I have not tested Ulas with teachers yet.
+
+## Deliberately out of scope
+
+Ulas does one job: the report card comment. These are left out on purpose.
+
+- Chat with a model.
+- Deciding marks or official mastery levels. Ulas reads the marks the teacher already has and only writes comments.
+- Letters to parents, lesson plans and discipline records.
+- Sending any pupil record to the cloud, even masked or summarised per pupil.
+- User accounts, sync or a server of our own. The data stays in one browser, and export is the way out.
+- Native Android or iOS apps and a Chrome extension. Ulas is one web app.
+- Integration with school information systems. The teacher pastes the export into the school's template.
+- Analytics, remote config, external fonts and CDNs.
+
+## How AI was used
+
+AI disclosure: I built Ulas with AI coding agents (Claude Code) that I directed. The agents wrote the code, tests and
+documents from a written spec and a step-by-step plan, and each step had to pass the tests and a separate review before the next
+one started. I decided to enter, approved the spec, set up the Firebase project and answered the decisions the plan left open.
+The MyKad, phone and email patterns follow my own public MyPII patterns. The sample pupils and their marks are generated by a
+script with a fixed seed. The demo video narration is an ElevenLabs clone of my voice, declared in the video. Inside the app,
+every model call goes through Firebase AI Logic.
+
+## Documentation
+
+| Document | What it covers |
+| --- | --- |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | The split, privacy layers, fallbacks, storage, configuration, glossary |
+| [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md) | Generated measurements with links to raw files |
+| [`docs/BUKTI-2.2.md`](docs/BUKTI-2.2.md) | Acceptance evidence: browsers, Lighthouse, timings (in Malay) |
+| [`docs/SPIKE-NANO.md`](docs/SPIKE-NANO.md) | First Gemini Nano test that shaped the design (in Malay) |
+| [`docs/RUPA.md`](docs/RUPA.md) | Design notes (in Malay) |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`CREDITS.md`](CREDITS.md) | Contributing, reporting a vulnerability, credits |
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [`LICENSE`](LICENSE).
+
+## Work with Sasa Teguh
+
+I built this project. I run [Sasa Teguh](https://sasateguh.com), a studio in Malaysia that builds websites found on Google and in AI answers, and sets up systems like this one for businesses.
+
+[Book a call](https://sasateguh.com/book) · hello@sasateguh.com · [More from Sasa Teguh](https://github.com/sasateguh)

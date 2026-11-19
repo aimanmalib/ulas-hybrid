@@ -1,0 +1,44 @@
+# Public CI for Ulas: lint, type check, unit tests, i18n parity, production build (template mode, no keys),
+# and the Chromium end-to-end suite with the cloud mocked by Playwright.
+# Jobs run only when the repository is public: the private working repository has no Actions budget.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    name: lint, types, unit tests, build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "1"
+      NO_COLOR: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm i -g pnpm@12.9.1 && pnpm install --frozen-lockfile
+      - run: bash scripts/gerbang-ujian.sh
+  e2e:
+    name: end-to-end (Chromium, cloud mocked)
+    if: ${{ !github.event.repository.private }}
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: "1"
+      NO_COLOR: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm i -g pnpm@12.9.1 && pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e --project=chromium

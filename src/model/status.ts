@@ -1,3 +1,9 @@
+/**
+ * On-device model status for the badge and the setup panel: `available`, `downloadable`, `downloading` (with progress) or
+ * `unavailable` with a reason (phone, not Chrome, hardware). `LanguageModel.availability()` is read directly for status only;
+ * generation and the model download always go through Firebase AI Logic (`src/ulasan/peranti.ts`).
+ * Comments below are in Malay ("model" = model, "status" = status).
+ */
 import { useSyncExternalStore } from 'react';
 import { firebaseAsas } from '../kit/config';
 import { ulasanConfig } from '../ulasan/config';

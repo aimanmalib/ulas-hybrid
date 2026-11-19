@@ -1,3 +1,12 @@
+/**
+ * Validator: code checks every on-device draft before the teacher sees it. The app computes the band from the marks; a draft
+ * whose band is more than one band away is rejected and the computed band always wins. Each draft is also checked for Malay or
+ * non-Latin words in English text, gendered pronouns, strong praise in the two lowest bands or for a very low class average,
+ * component codes, banned words from the kit, another pupil's name, numbers that are not in the record, attendance wording that
+ * contradicts the record, words copied from a non-English teacher note, progress claims with no data, and the same opener for
+ * too many pupils in a row. Thresholds and word lists are in `config/pengesah.json`; every reason has Malay and English text.
+ * A rejected draft is replaced by the kit text and the reason is shown. Comments below are in Malay ("pengesah" = validator).
+ */
 import { appConfig, corakConfig } from '../config';
 import { terjemah, type KunciTeks } from '../i18n';
 import { adaPerkataan, bentukNama } from '../kelas/sahkan';

@@ -1,3 +1,10 @@
+/**
+ * Class kit in the cloud: Firebase AI Logic `getGenerativeModel` with `InferenceMode.PREFER_IN_CLOUD`, `inCloudParams`
+ * (model list from `config/ai.json`, JSON response schema) and `onDeviceParams`. Also creates the single Firebase app with
+ * App Check (reCAPTCHA Enterprise) and `automaticDataCollectionEnabled: false`. The input is an anonymous class summary that has
+ * already passed `src/keluar/hantarAwan.ts`; `inferenceSource` from the response sets the badge on the kit.
+ * Comments below are in Malay ("awan" = cloud, "kit" = class kit).
+ */
 import type { PenghantarAwan } from '../keluar/hantarAwan';
 import { aiConfig, awanDipasang, firebaseWeb, type FirebaseWeb } from './config';
 import { binaPrompt } from './prompt';

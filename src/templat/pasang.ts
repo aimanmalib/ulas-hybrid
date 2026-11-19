@@ -1,3 +1,9 @@
+/**
+ * Comment assembler: builds a pupil's comment from the class kit phrases and the choices the app computed from the marks
+ * (band, two strengths, one next step, attendance category, observation codes). It is the template mode used on phones and
+ * browsers without Gemini Nano, the source of every Malay comment, and the fallback when a device draft fails the validator.
+ * Deterministic: the same class and kit give the same text. Comments below are in Malay ("templat" = template, "pasang" = assemble).
+ */
 import { corakConfig } from '../config';
 import type { Kelas, Kit, Pilihan } from '../kelas/skema';
 import { kitConfig, kitLalai } from '../kit/config';

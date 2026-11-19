@@ -1,3 +1,10 @@
+/**
+ * Outbound gate: the ONLY code path from Ulas to the cloud (Firebase AI Logic, `PREFER_IN_CLOUD` and `PREFER_ON_DEVICE` calls).
+ * Every request is (1) parsed against a strict zod schema that has no pupil fields, (2) scanned for any pupil name in the class,
+ * MyKad-style numbers, Malaysian phone numbers and email addresses, (3) size-limited and written to the "What leaves the device" log,
+ * and only then (4) sent. `pasangPengawalFetch` adds a second layer: a `fetch` guard that refuses any model `generateContent`
+ * request whose body is not exactly a request this gate approved. Comments below are in Malay ("keluar" = outbound).
+ */
 import { keluarConfig } from '../config';
 import type * as Log from './log';
 import type { z } from 'zod';
