@@ -63,7 +63,7 @@ test('senarai murid telefon dilipat: tidak 12,000 px; "with warnings" membuka ka
   await expect(page.getByRole('textbox', { name: isi(en['murid.label_medan'], { medan: en['murid.lajur.nota'], no: 1 }) })).toBeVisible();
   await limpah(page);
   // Lompat ke murid beramaran: kad dibuka, fokus pada medan berisu yang kelihatan.
-  await page.getByRole('button', { name: new RegExp(isi(en['murid.kiraan_amaran'], { n: '\\d+' })) }).click();
+  await page.getByRole('button', { name: new RegExp(`${isi(en['murid.kiraan_amaran'], { n: '\\d+' })}|${isi(en['murid.kiraan_amaran.satu'], { n: '1' })}`) }).click();
   const fokus = page.locator(':focus');
   await expect(fokus).toBeVisible();
   await expect(fokus).toHaveAttribute('data-isu', /amaran|ralat/);

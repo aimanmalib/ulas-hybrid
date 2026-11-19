@@ -35,6 +35,11 @@ describe('terjemah', () => {
     expect(terjemah('en', 'ulasan.semula.kekal', { n: 1 })).toBe('1 comment you edited is kept and not regenerated.');
     expect(terjemah('en', 'ulasan.semula.kekal', { n: 2 })).toBe('2 comments you edited are kept and not regenerated.');
     expect(terjemah('en', 'murid.kiraan', { n: 1, had: 40 })).toBe('1 of 40 students');
+    expect(terjemah('en', 'murid.kiraan_ralat', { n: 1 })).toBe('1 needs fixing');
+    expect(terjemah('en', 'murid.kiraan_ralat', { n: 2 })).toBe('2 need fixing');
+    expect(terjemah('en', 'ulasan.dilangkau', { n: 1 })).toBe('1 needs fixing');
+    expect(terjemah('en', 'murid.kiraan_amaran', { n: 1 })).toBe('1 with a warning');
+    expect(terjemah('en', 'murid.kiraan_amaran', { n: 3 })).toBe('3 with warnings');
   });
 
   it('setiap <kunci>.satu ada kunci asal dan pemegang tempat yang sama', () => {
