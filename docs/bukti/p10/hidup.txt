@@ -1,0 +1,17 @@
+# P10 deploy 2026-11-19T00:45:56Z, komit 0c48b0f
+HTTP/2 200 
+cache-control: no-store
+content-type: text/html; charset=utf-8
+etag: "a263b04c9ce8d00d36a3af87e77cc401224aae576044e801ce000b58b599b8b3"
+last-modified: Thu, 19 Nov 2026 00:45:42 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: no-referrer
+strict-transport-security: max-age=31556926; includeSubDomains; preload
+x-content-type-options: nosniff
+accept-ranges: bytes
+vary: x-fh-requested-host, accept-encoding
+alt-svc: h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";ma=86400
+content-length: 798
+
+bundle: index-Lvgb6L1J.js
+meta robots dalam index.html: 0
