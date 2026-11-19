@@ -78,7 +78,7 @@ for (const bahasa of ['ms', 'en'] as const) {
     await expect(panel.getByRole('status')).toHaveText(t['keluar.status.sedia']);
 
     await topik.fill(`Projek ${kanariKelas[0]!.nilai}`);
-    await expect(panel.getByRole('status')).toHaveText(isi(t['keluar.status.disekat'], { n: 1 }));
+    await expect(panel.getByRole('status')).toHaveText(isi(t['keluar.status.disekat.satu'], { n: 1 }));
     await topik.fill('Puisi');
     await expect(panel.getByRole('status')).toHaveText(t['keluar.status.sedia']);
     await page.getByRole('button', { name: t['konteks.simpan'] }).click();
