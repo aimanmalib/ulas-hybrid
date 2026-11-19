@@ -96,7 +96,9 @@ const VN = window.VIDEO_NANO || {};
 const p6 = el('div', 'kad', {right: '90px', top: '470px', width: '640px', padding: '34px 40px', opacity: 0}, null, s6.b);
 el('div', 'kicker', {marginBottom: '14px'}, 'Page requests while generating', p6);
 el('div', '', {fontSize: '40px', fontWeight: 700, lineHeight: 1.35}, `${(VN.permintaan_semasa_jana || []).length} requests<br>${VN.generateContent_semasa_jana ?? '?'} to generateContent`, p6);
-el('div', 'nota', {marginTop: '14px'}, `${(VN.luar_talian || {}).draf} drafts before the network went off, ${(VN.akhir_luar_talian || {}).draf} after it. 4-core CPU, no GPU. Shown faster than real time.`, p6);
+el('div', 'nota', {marginTop: '14px'}, `${(VN.luar_talian || {}).draf} drafts before the network went off, ${(VN.akhir_luar_talian || {}).draf - (VN.luar_talian || {}).draf} after it (${(VN.akhir_luar_talian || {}).draf} in total). 4-core CPU, no GPU. Shown faster than real time.`, p6);
+// The BM comment is assembled from the kit phrase bank (D34); Nano writes the EN draft. Caption so the BM box is not read as Nano output.
+const k6 = el('div', 'cip', {color: 'var(--kabur)', right: '60px', top: '962px', borderRadius: '18px', fontSize: '19px', lineHeight: 1.3, opacity: 0}, 'Comment (BM): kit phrases<br>Comment (EN): Gemini Nano', s6.b);
 
 // 7 VALIDATOR + TEACHER EDIT
 const s7 = adegan('pengesah', 'ulas-hybrid.web.app/kelas/…/ulasan', ['d-ulasan-bendera', 'd-ulasan-sunting'], 'Code checks every draft · the teacher edits');
@@ -181,6 +183,7 @@ function seek(t) {
   c6.textContent = off ? 'Network: offline' : 'Network: online'; c6.style.color = off ? 'var(--merah)' : 'var(--aksen-t)';
   c6.style.opacity = eo(pr(t, t60 + .5, t60 + 1)); c6.style.transform = `scale(${1 + .12 * (1 - eo(pr(t, tOff, tOff + .4))) * (off ? 1 : 0)})`;
   p6.style.opacity = eo(pr(t, tOff + 3, tOff + 3.6));
+  k6.style.opacity = eo(pr(t, t60 + 6, t60 + 6.5));
   // 7
   masuk(s7, t, B.pengesah);
   const tEdit = kata('pengesah', 'the', 1) - .2;
