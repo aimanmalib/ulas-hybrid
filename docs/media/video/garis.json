@@ -3,7 +3,7 @@
   "nama": "ulas-demo",
   "awalan_filedrop": "ulas-video-",
   "fps": 30,
-  "panjang": 145,
+  "panjang": 137.5,
   "poster": 3.0,
   "format": {
    "l": {
@@ -23,61 +23,71 @@
  "babak": {
   "hook": [
    0,
-   9
+   8.13
   ],
   "masalah": [
-   9,
-   23
+   8.13,
+   17.69
   ],
   "rajah": [
-   23,
-   38
+   17.69,
+   37.08
   ],
   "keluar": [
-   38,
-   52.5
+   37.08,
+   49.37
   ],
   "kit": [
-   52.5,
-   63.5
+   49.37,
+   57.31
   ],
   "peranti": [
-   63.5,
-   85.5
+   57.31,
+   74.48
   ],
   "pengesah": [
-   85.5,
-   98
+   74.48,
+   83.4
+  ],
+  "nota": [
+   83.4,
+   96.0
+  ],
+  "pengawal": [
+   96.0,
+   104.83
   ],
   "rakaman": [
-   98,
-   108
+   104.83,
+   112.7
   ],
   "eksport": [
-   108,
-   118
+   112.7,
+   118.58
   ],
   "angka": [
-   118,
-   136
+   118.58,
+   132.62
   ],
   "tutup": [
-   136,
-   145
+   132.62,
+   137.5
   ]
  },
  "suara": {
   "hook": 0.6,
-  "masalah": 9.5,
-  "rajah": 23.5,
-  "keluar": 38.5,
-  "kit": 53.0,
-  "peranti": 64.0,
-  "pengesah": 86.0,
-  "rakaman": 98.5,
-  "eksport": 108.5,
-  "angka": 118.5,
-  "tutup": 136.5
+  "masalah": 8.63,
+  "rajah": 18.19,
+  "keluar": 37.58,
+  "kit": 49.87,
+  "peranti": 57.81,
+  "pengesah": 74.98,
+  "nota": 83.9,
+  "pengawal": 96.5,
+  "rakaman": 105.33,
+  "eksport": 113.2,
+  "angka": 119.08,
+  "tutup": 133.12
  },
  "sari_kata": [
   "hook",
@@ -87,6 +97,8 @@
   "kit",
   "peranti",
   "pengesah",
+  "nota",
+  "pengawal",
   "rakaman",
   "eksport",
   "angka",
@@ -96,7 +108,7 @@
   "klik_semak": {
    "kata": [
     "keluar",
-    "shows"
+    "sees"
    ],
    "anjak": -0.1
   },
@@ -117,6 +129,13 @@
     "off"
    ],
    "anjak": -0.2
+  },
+  "klik_uji": {
+   "kata": [
+    "pengawal",
+    "send"
+   ],
+   "anjak": 0.2
   }
  },
  "bunyi": [
@@ -124,7 +143,8 @@
    "t": [
     "klik_semak",
     "klik_jana",
-    "klik_salin"
+    "klik_salin",
+    "klik_uji"
    ],
    "fail": "interface/click_002.ogg",
    "db": -8
@@ -135,5 +155,13 @@
    "db": -10
   }
  ],
- "teks": {}
+ "teks": {},
+ "jadual": {
+  "_nota": "J21: seconds. awal = before the first line; sela = gap between lines (no gap > 4 s, silence <= 20 %); masuk = scene starts this long before its line; akhir = hold after the last line.",
+  "awal_s": 0.6,
+  "sela_s": 1.6,
+  "masuk_s": 0.5,
+  "akhir_s": 2.0,
+  "sela_khas_s": {}
+ }
 }

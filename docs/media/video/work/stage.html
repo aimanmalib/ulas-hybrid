@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Ulas demo video stage (P8)</title>
+<html lang="en"><head><meta charset="utf-8"><title>Ulas demo video stage (P8, J21 v2)</title>
 <!-- Every frame is a pure function of t (vp kit). Screens inside the browser frame are REAL captures of Ulas:
      aset/d-*.png = local production build, host Chromium, cloud blocked, recorded run (tangkap.py);
      aset/n-*.png = live URL in real Google Chrome with Gemini Nano in the deploy/chrome container (e2e/nano/video.ts).
-     Numbers on cards come from docs/MEASUREMENTS.md and docs/bukti/p8/video-nano.json. No third-party logos. -->
+     Numbers on cards come from docs/MEASUREMENTS.md and docs/bukti/p8/video-nano.json. No third-party logos.
+     J21: scene times come from garis.json (jadual.py, real narration lengths); new scenes = teacher note (8) and network guard (9). -->
 <link rel="stylesheet" href="pentas.css">
 <style>
 :root{--latar:#0D1716;--aksen:#5FB3A7;--aksen-t:#9AD8CE;--awan:#9DB4FF;--teks:#F2F1EC;--kabur:#A9B3B1;--garis:rgba(154,216,206,.24);--merah:#F08A7E}
@@ -81,6 +82,14 @@ el('div', 'nota', {position: 'absolute', left: '52px', bottom: '36px'}, `Measure
 // 3 DIAGRAM: the split, as the app's own home screen draws it
 const s3 = adegan('rajah', 'ulas-hybrid.web.app', ['d-laman'], 'Firebase AI Logic · hybrid inference');
 const s3b = el('div', 'sorot', {opacity: 0, borderColor: '#9DB4FF', boxShadow: '0 0 0 6px rgba(157,180,255,.2)'}, null, s3.sk);
+// J21: the two inference modes, quoted from the source files that call getGenerativeModel.
+const kodMod = el('div', 'kad', {left: '330px', top: '300px', width: '1260px', padding: '40px 48px', background: '#0A1110', opacity: 0}, null, s3.b);
+el('div', 'kicker', {color: 'var(--kabur)', marginBottom: '22px'}, 'One SDK · two inference modes', kodMod);
+el('div', 'kod', {color: '#D9E2E0'}, `<span style="color:#7d8a87">// src/kit/awan.ts · the class kit</span>
+mode: InferenceMode.<b style="color:var(--awan)">PREFER_IN_CLOUD</b>
+
+<span style="color:#7d8a87">// src/ulasan/peranti.ts · each pupil's comment</span>
+mode: InferenceMode.<b style="color:var(--aksen-t)">ONLY_ON_DEVICE</b>`, kodMod);
 
 // 4 WHAT LEAVES
 const s4 = adegan('keluar', 'ulas-hybrid.web.app/kelas/…/konteks', ['d-konteks', 'd-konteks-semak'], 'Check what leaves · before the only cloud request');
@@ -103,7 +112,18 @@ const k6 = el('div', 'cip', {color: 'var(--kabur)', right: '60px', top: '962px',
 // 7 VALIDATOR + TEACHER EDIT
 const s7 = adegan('pengesah', 'ulas-hybrid.web.app/kelas/…/ulasan', ['d-ulasan-bendera', 'd-ulasan-sunting'], 'Code checks every draft · the teacher edits');
 
-// 8 RECORDED RUN
+// 8 TEACHER NOTE (J21): note -> observation code -> sentence, from the recorded run (Gemini Nano, 17 Nov 2026)
+const NK = K('d-nota');
+const s7n = adegan('nota', 'ulas-hybrid.web.app/kelas/…/ulasan', ['d-nota'], `Teacher note · read by Gemini Nano · recorded run, ${(window.RAKAMAN_NOTA || {}).tarikh || '17 Nov 2026'}`);
+const rantai = el('div', 'kad', {right: '90px', top: '560px', width: '700px', padding: '30px 36px', opacity: 0}, null, s7n.b);
+const rantaiL = [['Teacher note', NK.nota_teks || 'Reads extra storybooks every week.'], ['Observation code', NK.kod_teks || ''], ['Sentence in the comment', (NK.ayat || [])[0] || '']]
+  .map(([a, b], i) => { const d = el('div', '', {marginTop: i ? '18px' : 0, opacity: 0}, null, rantai);
+    el('div', 'kicker', {fontSize: '17px', marginBottom: '6px'}, (i ? '↓ ' : '') + a, d); el('div', '', {fontSize: '28px', fontWeight: 700, lineHeight: 1.3}, b, d); return d; });
+
+// 9 NETWORK GUARD (J21): "Test the guard" on /keluar -> Blocked + a new log entry
+const s7g = adegan('pengawal', 'ulas-hybrid.web.app/keluar', ['d-pengawal-0', 'd-pengawal'], 'What leaves the device · test the network guard');
+
+// 10 RECORDED RUN
 const s8 = adegan('rakaman', 'ulas-hybrid.web.app/kelas/…/ulasan', ['d-ulasan-rakaman'], 'No Gemini Nano in this browser · recorded run, labelled');
 
 // 9 EXPORT -> plain spreadsheet
@@ -122,7 +142,7 @@ const kadA = [
   ['30', 'pupils in the sample class', 'synthetic data'],
   ['1', 'cloud request for the class kit', 'Firebase AI Logic, PREFER_IN_CLOUD'],
   ['0', 'student names in that request', '0 of 6 canary values either'],
-  ['17.0', 'minutes on device for 30 pupils', '4-core CPU, no GPU, Chrome default. 14.5 with the Gemma 4 flag'],
+  [(window.UKURAN || {}).minit || '17.2', 'minutes on device for 30 pupils', `4-core CPU, no GPU, Chrome default. ${(window.UKURAN || {}).minit_gemma4 || '13.5'} with the Gemma 4 flag`],
 ].map(([n, a, b], i) => { const k = el('div', 'kad', {left: px(200 + i * 390), top: '250px', width: '360px', height: '470px', padding: '40px 32px'}, null, s10.b);
   el('div', 'angka', null, n, k); el('div', '', {fontSize: '30px', fontWeight: 700, marginTop: '26px', lineHeight: 1.3}, a, k);
   el('div', 'nota', {marginTop: '18px'}, b, k); return k; });
@@ -134,9 +154,9 @@ el('div', 'papar', {fontSize: '150px', color: 'var(--teks)'}, 'Ulas', tt);
 el('div', 'papar', {fontSize: '54px', color: 'var(--aksen-t)', marginTop: '26px'}, 'ulas-hybrid.web.app', tt);
 el('div', '', {fontSize: '30px', color: 'var(--kabur)', marginTop: '30px', fontWeight: 600}, '#BuildHybridAI 2026 · Firebase AI Logic · Gemini Nano in Chrome', tt);
 el('div', 'nota', {position: 'absolute', left: '200px', right: '200px', bottom: '170px', textAlign: 'center', fontSize: '22px'},
-  'Narration: an AI clone of the author\'s own voice (ElevenLabs). All pupil data is synthetic. Code written with an AI coding agent directed and reviewed by the author.', s11.b);
+  'Narration: an AI clone of the author\'s own voice. All pupil data is synthetic. Code written by AI coding agents from a spec the author approved.', s11.b);
 
-[s1, s4, s6, s9].forEach(s => { s.kur.style.opacity = 1; });
+[s1, s4, s6, s9, s7g].forEach(s => { s.kur.style.opacity = 1; });
 const sari = sariKata({atas: 968, saiz: 34, had: 9, lebar: 1560, semasa: '#9AD8CE', lepas: '#F2F1EC'});
 
 function seek(t) {
@@ -157,10 +177,12 @@ function seek(t) {
   s3.gulung(laluanY(t, [[B.rajah[0], 0], [B.rajah[0] + 2.5, 0], [B.rajah[0] + 4.5, 153]]));
   const tAwan = kata('rajah', 'gemini', 0), tNano = kata('rajah', 'gemini', 1);
   s3b.style.opacity = t >= tAwan && t < tNano ? 1 : 0; Object.assign(s3b.style, {left: '880px', top: '568px', width: '314px', height: '308px'});
-  s3.sorot({x: 256, y: 578, w: 352, h: 288}, t >= tNano ? 1 : 0);
+  const tMod = kata('rajah', 'two') - .2;
+  s3.sorot({x: 256, y: 578, w: 352, h: 288}, t >= tNano && t < tMod ? 1 : 0);
+  const qMod = eo(pr(t, tMod, tMod + .4)); kodMod.style.opacity = qMod; kodMod.style.transform = `translateY(${(1 - qMod) * 30}px)`;
   // 4
   masuk(s4, t, B.keluar);
-  const tKlik = kata('keluar', 'shows') - .1;
+  const tKlik = kata('keluar', 'sees') - .1;
   s4.tunjuk(t < tKlik ? 'd-konteks' : 'd-konteks-semak');
   s4.gulung(laluanY(t, [[B.keluar[0], 380], [tKlik + .4, 380], [tKlik + 2.2, 1000]]));
   const bs = K('d-konteks').semak || {x: 256, y: 1020, w: 202, h: 44};
@@ -170,7 +192,7 @@ function seek(t) {
   s4.sorot({x: 372, y: 1186, w: 120, h: 62}, t >= tNama && t < B.keluar[1] ? 1 : 0);
   // 5
   masuk(s5, t, B.kit); s5.tunjuk('d-kit-rakaman');
-  s5.gulung(laluanY(t, [[B.kit[0], 700], [B.kit[0] + 1.5, 700], [B.kit[1] - .5, 1700]]));
+  s5.gulung(laluanY(t, [[B.kit[0], 700], [B.kit[0] + 1.5, 700], [B.kit[1] - .5, 1050]]));
   c5.style.opacity = eo(pr(t, B.kit[0] + .5, B.kit[0] + 1));
   // 6
   masuk(s6, t, B.peranti);
@@ -191,7 +213,24 @@ function seek(t) {
   const kb = K('d-ulasan-bendera').semak || {x: 450, y: 700, w: 300, h: 30}, ke = K('d-ulasan-sunting').en || K('d-ulasan-bendera').en || kb;
   s7.gulung((t < tEdit ? kb.y : ke.y) - 420);
   s7.sorot(t < tEdit ? kb : ke, t >= kata('pengesah', 'flag') - .2 ? 1 : 0);
-  // 8
+  // 8 note
+  masuk(s7n, t, B.nota); s7n.tunjuk('d-nota');
+  const nb = NK.nota || {x: 457, y: 1277, w: 224, h: 50}, kb2 = NK.kod || {x: 457, y: 1386, w: 224, h: 25};
+  s7n.gulung(nb.y - 380);
+  const tNota = kata('nota', 'note') - .2, tKod = kata('nota', 'observation') - .2, tAyat = kata('nota', 'sentence') - .2;
+  s7n.sorot(t < tKod ? nb : kb2, t >= tNota ? 1 : 0);
+  rantai.style.opacity = eo(pr(t, tNota, tNota + .4));
+  [tNota, tKod, tAyat].forEach((a, i) => { rantaiL[i].style.opacity = eo(pr(t, a, a + .4)); });
+  // 9 guard
+  masuk(s7g, t, B.pengawal);
+  const GK0 = K('d-pengawal-0'), GK = K('d-pengawal'), ub = GK.uji || GK0.uji || {x: 256, y: 611, w: 165, h: 44};
+  const tUji = kata('pengawal', 'send') + .2, tBlok = kata('pengawal', 'blocks') - .2, tLog = kata('pengawal', 'record', 1) - .2;
+  s7g.tunjuk(t < tUji ? 'd-pengawal-0' : 'd-pengawal');
+  s7g.gulung(ub.y - 330);
+  kursorDi(s7g.kur, t, [[B.pengawal[0], 900, ub.y + 200], [tUji - .6, ub.x + 70, ub.y + 22], [tUji + 2, ub.x + 70, ub.y + 22], [tUji + 3, 1100, ub.y + 300]]);
+  riak(s7g.rk, t, tUji, ub.x + 70, ub.y + 22, 1.4);
+  s7g.sorot(t < tLog ? GK.status : GK.log, t >= tBlok ? 1 : 0);
+  // 10
   masuk(s8, t, B.rakaman); s8.tunjuk('d-ulasan-rakaman');
   s8.gulung(laluanY(t, [[B.rakaman[0], 250], [kata('rakaman', 'every') - .3, 250], [kata('rakaman', 'every') + 1.2, 560]]));
   s8.sorot(t < kata('rakaman', 'every') ? {x: 96, y: 330, w: 1248, h: 250} : {x: 200, y: 820, w: 220, h: 600}, t >= B.rakaman[0] + 1 ? 1 : 0);

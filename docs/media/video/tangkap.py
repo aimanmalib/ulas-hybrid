@@ -17,6 +17,8 @@ ASET.mkdir(parents=True, exist_ok=True)
 ASAS = os.environ.get("ASAS", "http://127.0.0.1:4317")
 EN = json.loads((AKAR / "src/i18n/en.json").read_text())
 kotak: dict = {}
+NOTA_TEKS = "Reads extra storybooks every week."
+NOTA_MURID = ["Wong Zhi Jia", "Kavya a/p Subramaniam"]
 
 
 def kotak_el(pg, loc):
@@ -86,6 +88,19 @@ with sync_playwright() as p:
     pg.get_by_role("heading", name=EN["ulasan.tajuk"]).click()
     pg.wait_for_timeout(800)
     tangkap(pg, "d-ulasan-sunting", en=teks)
+    # J21: a pupil whose teacher note became an observation code (recorded run): note -> code -> sentence in the comment.
+    for nama in NOTA_MURID:
+        pg.locator("ol li").filter(has_text=nama).first.locator("button, a").first.click()
+        pg.wait_for_timeout(800)
+        if pg.locator("[data-ujian='pemerhatian']").count():
+            break
+    kod = pg.locator("[data-ujian='pemerhatian']").first
+    kod.scroll_into_view_if_needed()
+    print("note pupil:", nama, "codes:", kod.inner_text())
+    tangkap(pg, "d-nota", nota=pg.get_by_text(NOTA_TEKS, exact=True), kod=kod,
+            en=pg.get_by_label(re.compile(re.escape(EN["ulasan.teks.en"]))))
+    en = pg.get_by_label(re.compile(re.escape(EN["ulasan.teks.en"]))).first.input_value()
+    kotak["d-nota"].update(murid=nama, nota_teks=NOTA_TEKS, kod_teks=kod.inner_text(), ayat=[x for x in re.split(r"(?<=\.) ", en) if "read" in x.lower()])
     pg.get_by_role("navigation", name=EN["kelas.langkah"]).get_by_role("link", name=EN["kit.tajuk"]).click()
     pg.get_by_text(EN["kit.bank"]).first.wait_for(timeout=30_000)
     tangkap(pg, "d-kit-rakaman", bank=pg.get_by_text(EN["kit.bank"]))
@@ -100,6 +115,14 @@ with sync_playwright() as p:
     tangkap(pg, "d-eksport-salin", penuh=False, salin=salin)
     pg.goto(ASAS + "/keluar", wait_until="networkidle")
     tangkap(pg, "d-keluar")
+    # J21: "Test the guard" sends the planted canary record through fetch; the guard blocks it and the log gains an entry.
+    uji = pg.get_by_role("button", name=EN["keluar.pengawal_uji"])
+    uji.scroll_into_view_if_needed()
+    tangkap(pg, "d-pengawal-0", uji=uji, rekod=pg.get_by_label(EN["keluar.pengawal_rekod"]))
+    uji.click()
+    status = pg.locator("[data-status='pengawal_disekat']")
+    status.wait_for(timeout=30_000)
+    tangkap(pg, "d-pengawal", uji=uji, status=status, log=pg.locator("details[data-status='pengawal']"))
     ctx.close()
     b.close()
 
