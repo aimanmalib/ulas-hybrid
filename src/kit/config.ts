@@ -80,6 +80,11 @@ const Band = z
 export const SkemaKitConfig = z
   .object({
     band: z.array(Band).min(2),
+    /**
+     * J20: lower-case patterns a kit phrase may never contain (behaviour, habits, motor skills, events, school roles, peer comparison: things
+     * a mark cannot show). Matched as substrings after lower-casing and collapsing spaces, so "native speaker" also catches "native speakers".
+     */
+    frasa_dilarang: z.array(Teks),
     pemegang_nama: Teks,
     pemegang_komponen: Teks,
     /** Subrentetan mesej ralat SDK yang menandakan sebab kegagalan awan (dipadan tanpa kira huruf besar; urutan = keutamaan). */
@@ -116,6 +121,14 @@ export const firebaseWeb = SkemaFirebaseWeb.parse({
 });
 export const kitConfig = SkemaKitConfig.parse(mentahKit);
 export const kitLalai = SkemaKitLalai.parse(mentahLalai);
+
+const ratakan = (s: string) => s.toLocaleLowerCase().replace(/\s+/g, ' ');
+
+/** J20: the first `frasa_dilarang` pattern found in `teks`, or null. */
+export function padanDilarang(teks: string, senarai: readonly string[] = kitConfig.frasa_dilarang): string | null {
+  const t = ratakan(teks);
+  return senarai.find((p) => p.trim() && t.includes(ratakan(p.trim()))) ?? null;
+}
 
 export type FirebaseWeb = z.infer<typeof SkemaFirebaseWeb>;
 

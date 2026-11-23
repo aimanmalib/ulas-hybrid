@@ -2,7 +2,7 @@
  * Validator: code checks every on-device draft before the teacher sees it. The app computes the band from the marks; a draft
  * whose band is more than one band away is rejected and the computed band always wins. Each draft is also checked for Malay or
  * non-Latin words in English text, gendered pronouns, strong praise in the two lowest bands or for a very low class average,
- * absolute claims such as "native speaker" or "perfect" in any band, component codes, banned words from the kit, another pupil's name, numbers that are not in the record, attendance wording that
+ * absolute claims such as "native speaker" or "perfect" in any band, kit patterns a mark cannot show (`frasa_dilarang` in `config/kit.json`), component codes, banned words from the kit, another pupil's name, numbers that are not in the record, attendance wording that
  * contradicts the record, words copied from a non-English teacher note, progress claims with no data, and the same opener for
  * too many pupils in a row. Thresholds and word lists are in `config/pengesah.json`; every reason has Malay and English text.
  * A rejected draft is replaced by the kit text and the reason is shown. Comments below are in Malay ("pengesah" = validator).
@@ -10,6 +10,7 @@
 import { appConfig, corakConfig } from '../config';
 import { terjemah, type KunciTeks } from '../i18n';
 import { adaPerkataan, bentukNama } from '../kelas/sahkan';
+import { padanDilarang } from '../kit/config';
 import type { Bendera, KategoriKehadiran, Kelas, Kit, Murid, Pilihan } from '../kelas/skema';
 import { kategoriKehadiran } from '../templat/pilihan';
 import { ulasanConfig } from '../ulasan/config';
@@ -33,6 +34,7 @@ export type SebabDraf =
   | 'kata_ganti'
   | 'pujian_kuat'
   | 'dakwaan_mutlak'
+  | 'frasa_dilarang'
   | 'kod_komponen'
   | 'larangan'
   | 'nama_lain'
@@ -141,6 +143,8 @@ export function semakDraf(draf: string, bandKod: string, k: KonteksSemak, cfg: P
   const iBand = k.kit.band.findIndex((b) => b.kod === bandKod);
   if (iBand >= 0 && iBand < cfg.band_rendah_bilangan && cariPerkataan(t, cfg.pujian_kuat)) sebab.push('pujian_kuat');
   if (cariPerkataan(t, cfg.dakwaan_mutlak)) sebab.push('dakwaan_mutlak');
+  // J20: the same kit patterns (behaviour, motor skills, events, school roles, peers) that no mark can show.
+  if (padanDilarang(t)) sebab.push('frasa_dilarang');
   if (k.kelas.komponen.some((c) => new RegExp(`(?<![\\p{L}\\p{N}])${c.kod.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(t)))
     sebab.push('kod_komponen');
   if (cariPerkataan(t, k.kit.larangan)) sebab.push('larangan');

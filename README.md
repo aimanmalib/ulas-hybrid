@@ -73,7 +73,7 @@ with reCAPTCHA Enterprise protects the cloud model.
 | Model download behind a button | `initializeDeviceModel()` | [`src/ulasan/peranti.ts` line 51](src/ulasan/peranti.ts#L51) |
 | Reject answers not made on the device | `inferenceSource !== ON_DEVICE` | [`src/ulasan/peranti.ts` line 55](src/ulasan/peranti.ts#L55) |
 | Kit fallback on the device | `InferenceMode.ONLY_ON_DEVICE`, English, time limit from config | [`src/kit/peranti.ts` line 40](src/kit/peranti.ts#L40) |
-| Rewrite one kit phrase | `InferenceMode.PREFER_ON_DEVICE` | [`src/kit/ubahFrasa.ts` line 72](src/kit/ubahFrasa.ts#L72) |
+| Rewrite one kit phrase | `InferenceMode.PREFER_ON_DEVICE` | [`src/kit/ubahFrasa.ts` line 74](src/kit/ubahFrasa.ts#L74) |
 
 Module names are in Malay: `keluar` means outbound, `awan` cloud, `peranti` device, `ulasan` comments. The full glossary is in
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#glossary-malay-module-names).

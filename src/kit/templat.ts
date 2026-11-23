@@ -2,7 +2,7 @@ import { adaPerkataan } from '../kelas/sahkan';
 import type { Kelas, Kit, Sumber } from '../kelas/skema';
 import { pengesahConfig } from '../pengesah/config';
 import { pemerhatianConfig } from '../ulasan/configPemerhatian';
-import { aiConfig, kitConfig, kitLalai } from './config';
+import { aiConfig, kitConfig, kitLalai, padanDilarang } from './config';
 import type { KitAwan } from './skema';
 
 type Dwi<T> = { ms: T; en: T };
@@ -33,14 +33,32 @@ function selTemplat(jenis: 'kekuatan' | 'langkah', band: string, komponen: strin
   return { ms: ganti(sel.ms, komponen), en: ganti(sel.en, komponen) };
 }
 
+/** J20: counts model phrases replaced because they matched `frasa_dilarang` (shown on the kit screen). */
+interface Kiraan {
+  n: number;
+}
+
+/**
+ * J20: a model phrase that says something a mark cannot show (`frasa_dilarang`) is replaced by the template phrase at the same position
+ * of the same band and cell, and counted. Duplicates created by the swap are dropped.
+ */
+function gantiDilarang(s: string[], templat: string[], kira: Kiraan): string[] {
+  const hasil = s.map((x, i) => {
+    if (!padanDilarang(x)) return x;
+    kira.n++;
+    return templat.length > 0 ? templat[i % templat.length]! : '';
+  });
+  return [...new Set(hasil)];
+}
+
 /**
  * Sel awan dipakai bila ada sekurang-kurangnya satu frasa dalam KEDUA-DUA bahasa; jika tidak, sel templat (kit sentiasa lengkap).
  * `bmTemplat` (sandaran peranti J7, Nano tiada BM): frasa EN model + BM templat.
  */
-function pilih(awan: Dwi<string[]> | undefined, templat: Dwi<string[]>, larang: string[], bmTemplat = false): Dwi<string[]> {
+function pilih(awan: Dwi<string[]> | undefined, templat: Dwi<string[]>, larang: string[], kira: Kiraan, bmTemplat = false): Dwi<string[]> {
   if (awan) {
-    const ms = potong(awan.ms, larang);
-    const en = potong(awan.en, larang);
+    const ms = bmTemplat ? [] : potong(gantiDilarang(awan.ms, templat.ms, kira), larang);
+    const en = potong(gantiDilarang(awan.en, templat.en, kira), larang);
     if (bmTemplat && en.length > 0) return { ms: templat.ms, en };
     if (ms.length > 0 && en.length > 0) return { ms, en };
   }
@@ -53,14 +71,32 @@ const kunci = (s: string) => s.trim().toLocaleLowerCase();
  * J11 (D64): ayat setiap kod pemerhatian. Ayat awan dipakai bila kedua-dua bahasa ada dan tiada dakwaan kemajuan atau perkataan larangan
  * (ayat ini boleh jatuh ke murid band mana-mana); jika tidak, ayat templat. `bmTemplat` (sandaran peranti J7) = templat sahaja.
  */
-function pemerhatianKit(awan: KitAwan['pemerhatian'], larang: string[], bmTemplat: boolean): NonNullable<Kit['pemerhatian']> {
+function pemerhatianKit(awan: KitAwan['pemerhatian'], larang: string[], bmTemplat: boolean, kira: Kiraan): NonNullable<Kit['pemerhatian']> {
   return Object.fromEntries(
     pemerhatianConfig.kod.map(({ kod }) => {
       const a = bmTemplat ? undefined : awan?.find((p) => p.kod === kod);
-      const sah = a && a.ms.trim() && a.en.trim() && !kenaLarang(a.ms, larang) && !kenaLarang(a.en, larang);
+      const dilarang = a ? [a.ms, a.en].filter((x) => padanDilarang(x)).length : 0;
+      kira.n += dilarang;
+      const sah = a && !dilarang && a.ms.trim() && a.en.trim() && !kenaLarang(a.ms, larang) && !kenaLarang(a.en, larang);
       return [kod, sah ? { ms: a.ms.trim(), en: a.en.trim() } : kitLalai.pemerhatian[kod]!];
     }),
   );
+}
+
+/**
+ * Ayat kehadiran awan dipakai bila tiada perkataan larangan dalam mana-mana kategori; jika tidak, semua dari templat. J20: kategori yang
+ * memakai `frasa_dilarang` diganti ayat templat kategori itu sahaja, dan dikira.
+ */
+function kehadiranKit(hadir: KitAwan['frasa'][number]['kehadiran'] | undefined, larang: string[], kira: Kiraan): BandKit['kehadiran'] {
+  if (!hadir || Object.values(hadir).some((d) => kenaLarang(d.ms, larang) || kenaLarang(d.en, larang))) return kitLalai.kehadiran;
+  const kat = ['baik', 'sederhana', 'rendah'] as const;
+  return Object.fromEntries(
+    kat.map((k) => {
+      const n = [hadir[k].ms, hadir[k].en].filter((x) => padanDilarang(x)).length;
+      kira.n += n;
+      return [k, n ? kitLalai.kehadiran[k] : hadir[k]];
+    }),
+  ) as BandKit['kehadiran'];
 }
 
 /** Sel awan untuk satu komponen: padanan kod tepat didahulukan, kemudian kod atau nama tanpa kira huruf/ruang (model menulis nama, D47). */
@@ -87,18 +123,18 @@ export function binaKit(
   bmTemplat = false,
 ): Kit {
   const frasa: Record<string, BandKit> = {};
+  const kira: Kiraan = { n: 0 };
   for (const b of kitConfig.band) {
     const a = awan?.frasa.find((f) => f.band === b.kod);
     const pembuka = kitLalai.pembuka[b.kod] ?? kitLalai.pembuka[kitConfig.band[0]!.kod]!;
     const larang = laranganFrasa(b);
     const sel = (jenis: 'kekuatan' | 'langkah') =>
-      Object.fromEntries(kelas.komponen.map((k) => [k.kod, pilih(cariSel(a?.[jenis], k), selTemplat(jenis, b.kod, k.nama), larang, bmTemplat)]));
-    const hadir = a?.kehadiran;
+      Object.fromEntries(kelas.komponen.map((k) => [k.kod, pilih(cariSel(a?.[jenis], k), selTemplat(jenis, b.kod, k.nama), larang, kira, bmTemplat)]));
     frasa[b.kod] = {
-      pembuka: pilih(a?.pembuka, pembuka, larang, bmTemplat),
+      pembuka: pilih(a?.pembuka, pembuka, larang, kira, bmTemplat),
       kekuatan: sel('kekuatan'),
       langkah: sel('langkah'),
-      kehadiran: hadir && !Object.values(hadir).some((d) => kenaLarang(d.ms, larang) || kenaLarang(d.en, larang)) ? hadir : kitLalai.kehadiran,
+      kehadiran: kehadiranKit(a?.kehadiran, larang, kira),
     };
   }
   const larangan = [...new Set([...kitLalai.larangan, ...(awan?.larangan ?? []).map((x) => x.trim()).filter(Boolean)])];
@@ -110,8 +146,9 @@ export function binaKit(
     dicipta: Date.now(),
     band: kitConfig.band.map(({ kod, label_ms, label_en, julat }) => ({ kod, label_ms, label_en, julat })),
     frasa,
-    pemerhatian: pemerhatianKit(awan?.pemerhatian, [...pengesahConfig.frasa_kemajuan, ...larangan], bmTemplat),
+    pemerhatian: pemerhatianKit(awan?.pemerhatian, [...pengesahConfig.frasa_kemajuan, ...larangan], bmTemplat, kira),
     larangan,
     gaya: kitLalai.gaya,
+    ...(kira.n > 0 ? { diganti: kira.n } : {}),
   };
 }

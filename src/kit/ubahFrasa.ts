@@ -4,7 +4,7 @@ import type { PenghantarAwan } from '../keluar/hantarAwan';
 import type { Padanan } from '../keluar/semak';
 import type { UbahFrasaRequest } from '../keluar/permintaan';
 import { sediaAI } from './awan';
-import { aiConfig, awanDipasang, firebaseWeb, kitConfig, type FirebaseWeb } from './config';
+import { aiConfig, awanDipasang, firebaseWeb, kitConfig, padanDilarang, type FirebaseWeb } from './config';
 import { hantarDenganCubaSemula, type PilihanCuba } from './cubaSemula';
 
 /*
@@ -55,6 +55,8 @@ export function sahkanUbah(asal: string, mentah: string, larangan: string[]): { 
   if (teks.length > aiConfig.teks_maks_aksara) return { sebab: 'panjang' };
   if (senaraiPemegang(teks) !== senaraiPemegang(asal)) return { sebab: 'pemegang' };
   if (larangan.some((l) => l.trim() && adaPerkataan(teks, l.trim()) && !adaPerkataan(asal, l.trim()))) return { sebab: 'larangan' };
+  // J20: a rewrite may not add a claim no mark can show (`frasa_dilarang`).
+  if (padanDilarang(teks) && !padanDilarang(asal)) return { sebab: 'larangan' };
   if (teks.replace(/\s+/g, ' ').toLowerCase() === asal.trim().replace(/\s+/g, ' ').toLowerCase()) return { sebab: 'sama' };
   return { teks };
 }

@@ -35,7 +35,8 @@ describe('J19 validator', () => {
   it('Chong Mei Hui (Speaking 64): the recorded draft "comparable to native speakers" is rejected for an absolute claim', () => {
     const d =
       "[NAME] appreciates complex reading materials with deep understanding. [NAME] speaks with fluency comparable to native speakers. To further develop, [NAME] should focus on writing discussion essays on current children's world issues.";
-    expect(semak('Chong Mei Hui', d).sebab).toEqual(['dakwaan_mutlak']);
+    // J20 (D81): "native speaker" is also a kit pattern no mark can show, so the draft carries both reasons.
+    expect(semak('Chong Mei Hui', d).sebab).toEqual(['dakwaan_mutlak', 'frasa_dilarang']);
   });
 
   it('"top-tier" and "perfect fluency" are rejected in the top band too', () => {

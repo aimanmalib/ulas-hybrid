@@ -7,6 +7,11 @@
     { "kod": "TP5", "label_ms": "Tahap Penguasaan 5", "label_en": "Mastery level 5", "julat": [70, 84] },
     { "kod": "TP6", "label_ms": "Tahap Penguasaan 6", "label_en": "Mastery level 6", "julat": [85, 100] }
   ],
+  "frasa_dilarang": [
+    "writing tool", "pencil grip", "alphabet letters", "native speaker", "native-like", "penutur asli", "penutur jati",
+    "authoritative", "perfect fluency", "role model", "teladan", "rakan sebaya", "master of ceremonies", "pengacara majlis",
+    "official school program", "program rasmi sekolah"
+  ],
   "pemegang_nama": "{nama}",
   "pemegang_komponen": "{komponen}",
   "corak_ralat_awan": {

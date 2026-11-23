@@ -74,6 +74,8 @@ export interface Kit {
    * D68: `pemerhatian_templat` = kit awan yang dirakam tiada ayat pemerhatian (dirakam sebelum J11), jadi ayat itu dari `kitLalai`.
    */
   rakaman?: { tarikh: string; prompt_sama: boolean; pemerhatian_templat?: true };
+  /** J20: model phrases replaced by template phrases because they matched `frasa_dilarang` (absent = none). */
+  diganti?: number;
 }
 
 export type KategoriKehadiran = 'baik' | 'sederhana' | 'rendah';

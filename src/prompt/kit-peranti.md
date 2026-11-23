@@ -15,6 +15,8 @@ Return JSON only, matching the response schema:
 Rules:
 - Third person. Warm, specific and honest. Never shaming.
 - No claims of progress or improvement over time: there are no results from earlier terms.
+- Opening and strength sentences state only the level of performance the marks show. Never describe behaviour, habits, motor or
+  specialised skills, events, school roles or comparisons with classmates or native speakers: marks cannot show any of these.
 - {{PUJIAN}}
 - Inside sentences, write the component name ("nama"), never its code. No invented facts, numbers, names or pronouns he/she.
 - Each sentence at most 25 words. English only.

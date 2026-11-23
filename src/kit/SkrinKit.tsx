@@ -147,6 +147,11 @@ function KepalaKit({ kit, kelas, bilangan, menulis, tempoh }: { kit: Kit; kelas:
           </dd>
         </div>
       </dl>
+      {kit.diganti ? (
+        <p className={gayaKelas.lembut} data-kit-diganti={kit.diganti}>
+          {t('kit.diganti', { n: kit.diganti })}
+        </p>
+      ) : null}
       <div className={gayaKelas.barisButang}>
         <Pautan className={gayaKelas.butang} href={binaLaluan('ulasan', { id: kelas.id })}>
           {t('kit.jana_ulasan', { n: bilangan })}
