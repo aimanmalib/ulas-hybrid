@@ -1,0 +1,38 @@
+[
+ {
+  "semakan": "demo:M11",
+  "sasaran": "https://ulas-hybrid.web.app",
+  "tahap": "LULUS",
+  "mesej": "M11: hos ulas-hybrid.web.app di luar sasateguh.com — dikecualikan: Firebase Hosting (*.web.app) is part of the Firebase stack the event judges, and the judged URL stays unchanged until 17 Dec (D19)."
+ },
+ {
+  "semakan": "demo:M6",
+  "sasaran": "https://ulas-hybrid.web.app",
+  "tahap": "LULUS",
+  "mesej": "M6: lulus pemeriksa kongsi #3465"
+ },
+ {
+  "semakan": "demo:M7",
+  "sasaran": "https://ulas-hybrid.web.app",
+  "tahap": "LULUS",
+  "mesej": "M7: lulus pemeriksa kongsi #3465"
+ },
+ {
+  "semakan": "demo:M8",
+  "sasaran": "https://ulas-hybrid.web.app",
+  "tahap": "LULUS",
+  "mesej": "M8: lulus pemeriksa kongsi #3465"
+ },
+ {
+  "semakan": "demo:M9",
+  "sasaran": "https://ulas-hybrid.web.app",
+  "tahap": "LULUS",
+  "mesej": "M9: description 152 aksara"
+ },
+ {
+  "semakan": "repo:ai_usage",
+  "sasaran": "AI_USAGE.md",
+  "tahap": "LULUS",
+  "mesej": "R5: ada: AI_USAGE.md"
+ }
+]

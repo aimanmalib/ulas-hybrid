@@ -1,0 +1,32 @@
+== facebookexternalhit/1.1
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ulas: report card comments drafted on the teacher&#39;s computer" />
+<meta name="twitter:description" content="Gemini Nano in Chrome drafts each pupil&#39;s report comment on the device. The cloud, through Firebase AI Logic, gets class totals and writes a phrase kit." />
+<meta name="twitter:image" content="https://ulas-hybrid.web.app/og.jpg" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ulas" />
+<meta property="og:title" content="Ulas: report card comments drafted on the teacher&#39;s computer" />
+<meta property="og:description" content="Gemini Nano in Chrome drafts each pupil&#39;s report comment on the device. The cloud, through Firebase AI Logic, gets class totals and writes a phrase kit." />
+<meta property="og:url" content="https://ulas-hybrid.web.app/" />
+<meta property="og:image" content="https://ulas-hybrid.web.app/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Ulas home page: what Ulas does, and a diagram of which data stays on this computer and which goes to Firebase in the cloud" />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:locale:alternate" content="ms_MY" />
+== WhatsApp/2.23
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ulas: report card comments drafted on the teacher&#39;s computer" />
+<meta name="twitter:description" content="Gemini Nano in Chrome drafts each pupil&#39;s report comment on the device. The cloud, through Firebase AI Logic, gets class totals and writes a phrase kit." />
+<meta name="twitter:image" content="https://ulas-hybrid.web.app/og.jpg" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ulas" />
+<meta property="og:title" content="Ulas: report card comments drafted on the teacher&#39;s computer" />
+<meta property="og:description" content="Gemini Nano in Chrome drafts each pupil&#39;s report comment on the device. The cloud, through Firebase AI Logic, gets class totals and writes a phrase kit." />
+<meta property="og:url" content="https://ulas-hybrid.web.app/" />
+<meta property="og:image" content="https://ulas-hybrid.web.app/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Ulas home page: what Ulas does, and a diagram of which data stays on this computer and which goes to Firebase in the cloud" />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:locale:alternate" content="ms_MY" />

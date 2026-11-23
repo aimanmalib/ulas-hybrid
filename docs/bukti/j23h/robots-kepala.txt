@@ -1,0 +1,19 @@
+HTTP/2 200 
+cache-control: max-age=3600
+content-type: text/plain; charset=utf-8
+etag: "ddf15dc3a3584f0a5e9a72e924d277250b709f8b2e66bec2e7cc7d2c5e19abb3"
+last-modified: Mon, 23 Nov 2026 04:38:42 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: no-referrer
+strict-transport-security: max-age=31556926; includeSubDomains; preload
+x-content-type-options: nosniff
+accept-ranges: bytes
+date: Mon, 23 Nov 2026 04:39:47 GMT
+x-served-by: cache-sin-wsat1880075-SIN
+x-cache: HIT
+x-cache-hits: 1
+x-timer: S1795408788.680057,VS0,VE1
+vary: x-fh-requested-host, accept-encoding
+alt-svc: h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";ma=86400
+content-length: 405
+
