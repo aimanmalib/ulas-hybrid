@@ -7,6 +7,9 @@
 <p align="center"><b>Report card comments for a whole class, drafted on the teacher's own computer.</b> · <i>Ulasan rapor untuk seluruh kelas, didraf di komputer guru sendiri.</i><br>
 <a href="https://ulas-hybrid.web.app">live app</a> · <a href="#judge-path-in-3-steps">judge path</a> · <a href="#where-we-use-firebase-ai-logic">Firebase AI Logic in the code</a> · <a href="docs/MEASUREMENTS.md">measurements</a> · <a href="docs/ARCHITECTURE.md">architecture</a> · <a href="#bahasa-melayu">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
+Ulas drafts a report card comment for every pupil in a class, in Malay and English. Each pupil's name, marks and note stay
+on the teacher's laptop, where Gemini Nano writes the comment; the cloud gets one request per class with class totals only.
+
 ![Ulas with the network switched off: Gemini Nano keeps writing comments for the sample class on the device](docs/media/ulas-demo.gif)
 
 In Malaysian primary schools the class teacher writes a comment on every pupil's report, twice a year, often in Malay and in
@@ -20,7 +23,7 @@ once, and writes a class kit: a phrase bank for each mastery band in Malay and E
 Gemini Nano in Chrome then writes each pupil's English draft on the device through Firebase AI Logic, the Malay comment is
 assembled on the device from the kit's phrases, and code checks every draft before the teacher sees it.
 
-Built for #BuildHybridAI 2026 (Google Firebase on Devpost), November 2026. The narrated demo video runs 2 min 25 s; its YouTube
+Built for #BuildHybridAI 2026 (Google Firebase on Devpost), November 2026. The narrated demo video runs 2 min 17 s; its YouTube
 link will be added here when it is published.
 
 <p align="center"><img src="docs/media/j8-laman-d1440-terang.png" width="720" alt="Ulas home page on a desktop: one sentence on what Ulas does, the live Gemini Nano status, and a two-column diagram of where each piece of data goes"> <img src="docs/media/j8-laman-iphone13-terang.png" width="180" alt="The same home page on an iPhone 13, where Ulas runs in template mode"></p>
@@ -31,7 +34,9 @@ link will be added here when it is published.
    `chrome://flags`, set "Gemma 4 for Built-in AI" to Enabled and relaunch Chrome. The home page shows whether Gemini Nano is
    ready, needs a one-time download, or is not in this browser.
 2. Click "Try the sample class" (30 invented pupils), then on the class context screen click "Check what leaves" to see the
-   exact JSON that goes to the cloud, and "Write kit". This is the only cloud call for the class.
+   exact JSON that goes to the cloud, and "Write kit". This is the only cloud call for the class. The kit screen names who
+   wrote the kit; if it says Template, the cloud call was refused or busy, and the screen gives the reason and a "Play the
+   recorded run" button.
 3. Click "Generate comments for 30 students". With Gemini Nano, click "Set up the model" the first time; Chrome downloads the
    model once and each pupil then takes about half a minute on a CPU. Without Gemini Nano (another browser, a phone, or an older
    laptop), click "Play the recorded run": it replays real Firebase AI Logic output saved on a dated run, labelled "recorded"
@@ -100,7 +105,9 @@ Every number below comes from [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md), wh
 With the flag on, Chrome stored its model outside the folder the measurement reads, so I do not name that model. Template mode built all
 30 comments in 0.1 s. A live cloud kit call from <https://ulas-hybrid.web.app> sent 5478 bytes (limit 8192) with 0 student
 names and 0 planted values, and the kit was on screen 36 s after opening the URL. All 5 live cloud kit calls kept as evidence
-returned HTTP 200. App Check rejected all 20 timed attempts from the headless test host, so no cloud success rate is claimed.
+returned HTTP 200 (16 and 17 Nov). From 18 Nov App Check refused every call from the test server, including all 20 timed
+attempts, so there is no cloud success rate to report. If App Check refuses your browser too, Ulas says so on the kit screen
+and offers the recorded run.
 
 ## Run it from a clone
 
@@ -157,7 +164,10 @@ existing project.
   rest use kit phrases and are flagged.
 - Gemini Nano needs recent desktop Chrome with enough disk space and memory. Phones and other browsers get template mode.
 - Malay comments are assembled from the kit's phrases, so they vary less than the English drafts.
-- App Check rejected the automated test host, so there is no measured cloud success rate. The reCAPTCHA iframe logs a
+- The Malay and English comments are written separately. They can differ in detail, so the teacher should read both.
+- Note reading is not always right: on 60 labelled notes it found exactly the right codes for 55 and 58, in two runs. When it
+  misses, the comment leaves the note out.
+- App Check refused the test server from 18 Nov, so there is no measured cloud success rate. The reCAPTCHA iframe logs a
   `requestStorageAccess` error in the console; it does not stop the app.
 - The sample pupils are invented. I have not tested Ulas with teachers yet.
 
@@ -196,6 +206,10 @@ every model call goes through Firebase AI Logic. Details: [AI_USAGE.md](AI_USAGE
 
 ## Bahasa Melayu
 
+Ulas mendraf ulasan rapor untuk setiap murid dalam kelas, dalam bahasa Melayu dan Inggeris. Nama, markah dan nota setiap
+murid kekal di komputer guru, tempat Gemini Nano menulis ulasan; awan menerima satu permintaan bagi setiap kelas, berisi
+jumlah kelas sahaja.
+
 Di sekolah rendah Malaysia, guru kelas menulis ulasan untuk setiap murid dalam rapor, dua kali setahun, selalunya dalam bahasa
 Melayu dan bahasa Inggeris. Cara cepat menulis 30 ulasan hari ini ialah menampal nama, markah dan nota tingkah laku murid ke
 dalam chatbot awam. Masalah kedua muncul semasa saya menguji model terbina dalam Chrome: ia tidak menerima bahasa Melayu.
@@ -207,7 +221,7 @@ dan menulis kit kelas: bank frasa bagi setiap tahap penguasaan dalam bahasa Mela
 tidak boleh dipakai. Gemini Nano dalam Chrome kemudian menulis draf Inggeris setiap murid di peranti melalui Firebase AI Logic,
 ulasan Melayu dipasang di peranti dari frasa kit, dan kod menyemak setiap draf sebelum guru melihatnya.
 
-Dibina untuk #BuildHybridAI 2026 (Google Firebase di Devpost), November 2026. Video demo bernarasi sepanjang 2 minit 25 saat;
+Dibina untuk #BuildHybridAI 2026 (Google Firebase di Devpost), November 2026. Video demo bernarasi sepanjang 2 minit 17 saat;
 pautan YouTube akan ditambah di sini selepas ia diterbitkan. Bahan hantar rasmi ialah bahagian Inggeris di atas.
 
 ### Laluan juri dalam 3 langkah
@@ -242,6 +256,9 @@ Panggilan kit awan hidup menghantar 5478 bait (had 8192) dengan 0 nama murid. Mo
 - SDK sahaja tidak menyimpan rekod murid di peranti: dalam `@firebase/ai` 3.1.0, `ONLY_ON_DEVICE` memanggil awan bila pelayar
   tiada `LanguageModel` (isu firebase-js-sdk 10635). Ulas memakai pengawalnya sendiri, dan ujian membuktikan apa yang disekat.
 - Ulasan Melayu dipasang dari frasa kit, jadi ia kurang pelbagai berbanding draf Inggeris.
+- Ulasan Melayu dan Inggeris ditulis berasingan dan boleh berbeza butirannya; guru patut membaca kedua-duanya.
+- Bacaan nota tidak selalu betul: daripada 60 nota berlabel, kodnya tepat bagi 55 dan 58 dalam dua larian.
+- App Check menolak pelayan ujian sejak 18 Nov, jadi tiada kadar kejayaan awan yang diukur.
 - Murid contoh ialah rekaan. Saya belum menguji Ulas bersama guru.
 
 ### Cara AI dipakai
