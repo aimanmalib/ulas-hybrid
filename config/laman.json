@@ -5,7 +5,10 @@
   "og_imej_tinggi": 630,
   "og_locale": "en_GB",
   "og_locale_lain": "ms_MY",
-  "bukan_precache": ["/og.jpg", "/robots.txt"],
+  "bukan_precache": [
+    "/og.jpg",
+    "/robots.txt"
+  ],
   "bot_pratonton": [
     "facebookexternalhit",
     "Facebot",
@@ -16,16 +19,14 @@
     "Slackbot",
     "Discordbot"
   ],
-  "teks": {
-    "en": {
-      "tajuk": "Ulas: report card comments drafted on the teacher's computer",
-      "huraian": "Gemini Nano in Chrome drafts each pupil's report comment on the device. The cloud, through Firebase AI Logic, gets class totals and writes a phrase kit.",
-      "alt_imej": "Ulas home page: what Ulas does, and a diagram of which data stays on this computer and which goes to Firebase in the cloud"
-    },
-    "ms": {
-      "tajuk": "Ulas: ulasan rapor didraf di komputer guru",
-      "huraian": "Gemini Nano di Chrome mendraf ulasan rapor setiap murid di peranti. Awan, melalui Firebase AI Logic, menerima jumlah kelas dan menulis kit frasa.",
-      "alt_imej": "Laman utama Ulas: apa yang Ulas buat, dan rajah data yang kekal di komputer ini dan yang pergi ke Firebase di awan"
-    }
+  "en": {
+    "tajuk": "Ulas: report card comments drafted on the teacher's computer",
+    "huraian": "Gemini Nano in Chrome drafts each pupil's report comment on the device. The cloud, through Firebase AI Logic, gets class totals and writes a phrase kit.",
+    "alt_imej": "Ulas home page: what Ulas does, and a diagram of which data stays on this computer and which goes to Firebase in the cloud"
+  },
+  "ms": {
+    "tajuk": "Ulas: ulasan rapor didraf di komputer guru",
+    "huraian": "Gemini Nano di Chrome mendraf ulasan rapor setiap murid di peranti. Awan, melalui Firebase AI Logic, menerima jumlah kelas dan menulis kit frasa.",
+    "alt_imej": "Laman utama Ulas: apa yang Ulas buat, dan rajah data yang kekal di komputer ini dan yang pergi ke Firebase di awan"
   }
 }

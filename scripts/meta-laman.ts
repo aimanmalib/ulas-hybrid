@@ -13,7 +13,8 @@ export type ConfigLaman = {
   og_locale_lain: string;
   bukan_precache: string[];
   bot_pratonton: string[];
-  teks: Record<'en' | 'ms', TeksLaman>;
+  en: TeksLaman;
+  ms: TeksLaman;
 };
 
 const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -28,7 +29,7 @@ export function urlLaman(c: ConfigLaman, env: Record<string, string | undefined>
 
 /** The meta tags as HTML lines. Pure, so the test checks exactly what the build injects. */
 export function tagMeta(c: ConfigLaman, env: Record<string, string | undefined> = process.env): string {
-  const t = c.teks.en;
+  const t = c.en;
   const url = urlLaman(c, env);
   const imej = url + c.og_imej;
   const nama: [string, string][] = [

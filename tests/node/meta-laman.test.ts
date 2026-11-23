@@ -49,8 +49,8 @@ describe('meta tags in the raw index.html', () => {
   });
 
   it('text comes from the English config and is HTML-escaped', () => {
-    expect(kandungan(html, 'property="og:title"')).toBe(laman.teks.en.tajuk.replace(/'/g, '&#39;'));
-    const jahat = { ...laman, teks: { ...laman.teks, en: { ...laman.teks.en, tajuk: '"><script>x</script>' } } };
+    expect(kandungan(html, 'property="og:title"')).toBe(laman.en.tajuk.replace(/'/g, '&#39;'));
+    const jahat = { ...laman, en: { ...laman.en, tajuk: '"><script>x</script>' } };
     const h = tagMeta(jahat, env);
     expect(h).not.toContain('<script>');
     expect(h).toContain('&quot;&gt;&lt;script&gt;');
@@ -71,10 +71,10 @@ describe('meta tags in the raw index.html', () => {
 
 describe('config/laman.json', () => {
   it('en and ms have the same keys, descriptions fit 160 characters', () => {
-    expect(Object.keys(laman.teks.ms).sort()).toEqual(Object.keys(laman.teks.en).sort());
+    expect(Object.keys(laman.ms).sort()).toEqual(Object.keys(laman.en).sort());
     for (const b of ['en', 'ms'] as const) {
-      expect(laman.teks[b].huraian.length).toBeLessThanOrEqual(160);
-      for (const v of Object.values(laman.teks[b])) expect(v.trim()).not.toBe('');
+      expect(laman[b].huraian.length).toBeLessThanOrEqual(160);
+      for (const v of Object.values(laman[b])) expect(v.trim()).not.toBe('');
     }
   });
 
