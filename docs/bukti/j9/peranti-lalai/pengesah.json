@@ -1,44 +1,120 @@
 {
   "murid": 30,
-  "lulus": 23,
+  "lulus": 16,
   "ditolak": [
     {
-      "muridId": "kelas-4-amanah-m22",
+      "muridId": "kelas-4-amanah-m08",
+      "kod": [],
+      "sebab_en": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m02",
+      "kod": [],
+      "sebab_en": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m29",
       "kod": [
         "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (an absolute claim the marks cannot show, writes component codes). The EN text comes from the kit phrase bank."
       ]
     },
     {
-      "muridId": "kelas-4-amanah-m06",
+      "muridId": "kelas-4-amanah-m30",
       "kod": [
         "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (an absolute claim the marks cannot show). The EN text comes from the kit phrase bank."
       ]
     },
     {
-      "muridId": "kelas-4-amanah-m20",
-      "kod": []
+      "muridId": "kelas-4-amanah-m09",
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (praise too strong for this band). The EN text comes from the kit phrase bank."
+      ]
     },
     {
       "muridId": "kelas-4-amanah-m17",
       "kod": [
         "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (component choice not copied). The EN text comes from the kit phrase bank."
       ]
     },
     {
       "muridId": "kelas-4-amanah-m25",
       "kod": [
         "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (component choice not copied). The EN text comes from the kit phrase bank."
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m03",
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (component choice not copied, praise too strong for this band, claims progress without earlier results, praises although the average mark is very low). The EN text comes from the kit phrase bank."
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m14",
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (praise too strong for this band). The EN text comes from the kit phrase bank."
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m16",
+      "kod": [],
+      "sebab_en": []
+    },
+    {
+      "muridId": "kelas-4-amanah-m26",
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (an absolute claim the marks cannot show). The EN text comes from the kit phrase bank."
       ]
     },
     {
       "muridId": "kelas-4-amanah-m04",
       "kod": [
         "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (praises although the average mark is very low). The EN text comes from the kit phrase bank."
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m28",
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (an absolute claim the marks cannot show). The EN text comes from the kit phrase bank."
       ]
     },
     {
       "muridId": "kelas-4-amanah-m27",
-      "kod": []
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (an absolute claim the marks cannot show). The EN text comes from the kit phrase bank."
+      ]
     }
   ]
 }

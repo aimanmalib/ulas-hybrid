@@ -14,7 +14,8 @@ import type { Rakaman } from './skema';
 export interface HasilPengesah {
   murid: number;
   lulus: number;
-  ditolak: { muridId: string; kod: string[] }[];
+  /** `sebab_en` (J19h): the English message of the validator flags, so docs/MEASUREMENTS.md can say why each draft was rejected. */
+  ditolak: { muridId: string; kod: string[]; sebab_en: string[] }[];
 }
 
 const rakamanDari = (sesi: SesiRakam, kit: KitRekod, draf: DrafRekod[]): Rakaman => ({
@@ -27,7 +28,7 @@ export async function semakDraf(sesi: SesiRakam, kit: KitRekod, draf: DrafRekod[
   const h = await mainRakaman(sesi.kelas.id, rakamanDari(sesi, kit, draf));
   if (h.status !== 'siap') throw new Error(`main semula: ${h.status}`);
   const ditolak = h.ulasan.filter((u) => u.sumber !== 'ON_DEVICE')
-    .map((u) => ({ muridId: u.muridId, kod: u.bendera.map((b) => b.kod) }));
+    .map((u) => ({ muridId: u.muridId, kod: u.bendera.map((b) => b.kod), sebab_en: u.bendera.filter((b) => b.tahap !== 'maklumat').map((b) => b.mesej_en) }));
   return { murid: h.ulasan.length, lulus: h.ulasan.length - ditolak.length, ditolak };
 }
 

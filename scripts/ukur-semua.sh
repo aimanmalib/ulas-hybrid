@@ -5,6 +5,8 @@
 #                                        30 students of the English sample class each (about 15 to 30 minutes per flag set on 4 CPU cores)
 #   bash scripts/ukur-semua.sh awan20   J2h (D65): 20 timed cloud kits, 3 minutes apart, only 17:00 to 19:00 UTC; each attempt queues
 #                                        for the shared browser slot itself -> docs/bukti/j2/awan-20.json (raw lines in state/ukur/j2/)
+#   bash scripts/ukur-semua.sh nota      J19h: Chrome container, each flag set: the 60 labelled notes (e2e/nano/ukurPemerhatian.ts) ->
+#                                        docs/bukti/j19/<label>/ and docs/bukti/j19/ringkasan.json (false codes must be 0)
 #   bash scripts/ukur-semua.sh tulis     regenerate docs/MEASUREMENTS.md from docs/bukti/ (also after J2h writes docs/bukti/j2/awan-20.json)
 # Flag sets come from config/ukuran.json. GPU numbers are not measured here (owner laptop, S10).
 set -euo pipefail
@@ -30,6 +32,19 @@ case "$langkah" in
       find "$keluar" -maxdepth 1 -type f ! -name chrome.log -exec cp {} "$bukti/peranti-$label/" \;
     done
     ;;
+  nota)
+    df -h / | tail -1
+    trap 'rc=$?; bash deploy/chrome/profil.sh buang || echo "profil.sh buang gagal" >&2; exit "$rc"' EXIT
+    UKURAN_CONFIG="${UKURAN_CONFIG:-config/ukuran.json}" node -e 'for (const b of require(require("node:path").resolve(process.env.UKURAN_CONFIG)).bendera) console.log(`${b.label} ${b.chrome.join(",")}`)' |
+    while read -r label bendera; do
+      keluar="$PWD/state/ukur/j19/$label"
+      rm -rf "$keluar"; mkdir -p "$keluar"
+      SIMPAN_PROFIL=1 KELUAR_HOS="$keluar" SKRIP_NANO=e2e/nano/ukurPemerhatian.ts bash deploy/chrome/rakam.sh "BENDERA=$bendera" </dev/null
+      rm -rf "docs/bukti/j19/$label"; mkdir -p "docs/bukti/j19/$label"
+      cp "$keluar/hasil.jsonl" "$keluar/ringkasan.json" "$keluar/status.json" "docs/bukti/j19/$label/"
+    done
+    node scripts/tulis-ukuran.ts --ringkas-j19 > docs/bukti/j19/ringkasan.json
+    ;;
   awan20)
     jam=$(date -u +%H)
     if [ "$jam" -lt 17 ] || [ "$jam" -ge 19 ]; then echo "di luar tetingkap 17:00 hingga 19:00 UTC" >&2; exit 3; fi
@@ -47,5 +62,5 @@ case "$langkah" in
     node scripts/tulis-ukuran.ts > docs/MEASUREMENTS.md
     echo "docs/MEASUREMENTS.md: $(wc -l < docs/MEASUREMENTS.md) baris"
     ;;
-  *) echo "guna: $0 awan|peranti|tulis" >&2; exit 2 ;;
+  *) echo "guna: $0 awan|peranti|nota|awan20|tulis" >&2; exit 2 ;;
 esac

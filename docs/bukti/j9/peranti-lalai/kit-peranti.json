@@ -1,23 +1,30 @@
 {
   "ada_penulis": true,
-  "siap": 1,
+  "siap": 2,
   "jumlah": 6,
   "henti": "tamat",
-  "masa_ms": 90005,
+  "masa_ms": 90038,
   "peringkat": [
     {
       "peringkat": 1,
       "jumlah": 6,
       "band": "TP1",
       "had_s": 90,
-      "mula_ms": 4
+      "mula_ms": 3
     },
     {
       "peringkat": 2,
       "jumlah": 6,
       "band": "TP2",
       "had_s": 90,
-      "mula_ms": 59097
+      "mula_ms": 36972
+    },
+    {
+      "peringkat": 3,
+      "jumlah": 6,
+      "band": "TP3",
+      "had_s": 90,
+      "mula_ms": 85255
     }
   ]
 }

@@ -1,548 +1,548 @@
 [
   {
-    "masa": "2026-11-18T19:44:55.780Z",
+    "masa": "2026-11-23T05:54:01.997Z",
     "method": "GET",
     "url": "chrome://version/",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.811Z",
+    "masa": "2026-11-23T05:54:02.114Z",
     "method": "GET",
     "url": "chrome://resources/css/text_defaults.css",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.811Z",
+    "masa": "2026-11-23T05:54:02.121Z",
     "method": "GET",
     "url": "chrome://version/about_version.css",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.811Z",
+    "masa": "2026-11-23T05:54:02.121Z",
     "method": "GET",
     "url": "chrome://version/about_version.js",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.812Z",
+    "masa": "2026-11-23T05:54:02.122Z",
     "method": "GET",
     "url": "chrome://theme/IDR_PRODUCT_LOGO",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.818Z",
+    "masa": "2026-11-23T05:54:02.126Z",
     "method": "GET",
     "url": "chrome://version/strings.m.js",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.820Z",
+    "masa": "2026-11-23T05:54:02.126Z",
     "method": "GET",
     "url": "chrome://resources/js/cr.js",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.820Z",
+    "masa": "2026-11-23T05:54:02.126Z",
     "method": "GET",
     "url": "chrome://resources/js/load_time_data.js",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.821Z",
+    "masa": "2026-11-23T05:54:02.127Z",
     "method": "GET",
     "url": "chrome://resources/js/util.js",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.823Z",
+    "masa": "2026-11-23T05:54:02.129Z",
     "method": "GET",
     "url": "chrome://resources/js/assert.js",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.824Z",
+    "masa": "2026-11-23T05:54:02.129Z",
     "method": "GET",
     "url": "chrome://resources/js/promise_resolver.js",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.835Z",
+    "masa": "2026-11-23T05:54:02.152Z",
     "method": "GET",
     "url": "chrome://resources/images/icon_copy_content.svg",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:55.861Z",
+    "masa": "2026-11-23T05:54:02.235Z",
     "method": "GET",
     "url": "chrome://theme/current-channel-logo",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:57.807Z",
+    "masa": "2026-11-23T05:54:04.020Z",
     "method": "GET",
     "url": "http://localhost:8124/e2e/nano/rakam.html",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:57.928Z",
+    "masa": "2026-11-23T05:54:04.132Z",
     "method": "GET",
     "url": "http://localhost:8124/@vite/client",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:57.991Z",
+    "masa": "2026-11-23T05:54:04.156Z",
     "method": "GET",
     "url": "http://localhost:8124/e2e/nano/rakam.html?html-proxy&index=0.js",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.444Z",
+    "masa": "2026-11-23T05:54:04.840Z",
     "method": "GET",
     "url": "http://localhost:8124/src/rakaman/perakam.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.454Z",
+    "masa": "2026-11-23T05:54:04.851Z",
     "method": "GET",
     "url": "http://localhost:8124/src/rakaman/pengukur.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.464Z",
+    "masa": "2026-11-23T05:54:04.857Z",
     "method": "GET",
     "url": "http://localhost:8124/src/ulasan/pemerhatian.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.481Z",
+    "masa": "2026-11-23T05:54:04.934Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kelas/guna.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.482Z",
+    "masa": "2026-11-23T05:54:04.934Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kelas/db.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.482Z",
+    "masa": "2026-11-23T05:54:04.934Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kelas/repo.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.482Z",
+    "masa": "2026-11-23T05:54:04.935Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kit/skema.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.483Z",
+    "masa": "2026-11-23T05:54:04.935Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kit/templat.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.483Z",
+    "masa": "2026-11-23T05:54:04.935Z",
     "method": "GET",
     "url": "http://localhost:8124/src/templat/pilihan.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.484Z",
+    "masa": "2026-11-23T05:54:04.935Z",
     "method": "GET",
     "url": "http://localhost:8124/src/ulasan/peranti.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.484Z",
+    "masa": "2026-11-23T05:54:04.935Z",
     "method": "GET",
     "url": "http://localhost:8124/src/ulasan/prompt.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.484Z",
+    "masa": "2026-11-23T05:54:04.936Z",
     "method": "GET",
     "url": "http://localhost:8124/src/ulasan/skema.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.484Z",
+    "masa": "2026-11-23T05:54:04.937Z",
     "method": "GET",
     "url": "http://localhost:8124/src/rakaman/versi.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.486Z",
+    "masa": "2026-11-23T05:54:04.944Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kit/peranti.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.486Z",
+    "masa": "2026-11-23T05:54:04.945Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kit/sandaranPeranti.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.486Z",
+    "masa": "2026-11-23T05:54:04.945Z",
     "method": "GET",
     "url": "http://localhost:8124/src/rakaman/main.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.491Z",
+    "masa": "2026-11-23T05:54:04.947Z",
     "method": "GET",
     "url": "http://localhost:8124/src/ulasan/configPemerhatian.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.492Z",
+    "masa": "2026-11-23T05:54:04.949Z",
     "method": "GET",
-    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/dexie.js?v=eb438f99",
+    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/dexie.js?v=17c410e1",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.495Z",
+    "masa": "2026-11-23T05:54:04.950Z",
     "method": "GET",
-    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/react.js?v=410217ad",
+    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/react.js?v=f973b2fb",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.497Z",
+    "masa": "2026-11-23T05:54:04.952Z",
     "method": "GET",
-    "url": "http://localhost:8124/src/kelas/sahkan.ts",
+    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/zod.js?v=4aa9d6b9",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.497Z",
-    "method": "GET",
-    "url": "http://localhost:8124/src/pengesah/config.ts",
-    "bait_badan": 0
-  },
-  {
-    "masa": "2026-11-18T19:44:58.497Z",
+    "masa": "2026-11-23T05:54:04.958Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kit/config.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.505Z",
+    "masa": "2026-11-23T05:54:04.995Z",
+    "method": "GET",
+    "url": "http://localhost:8124/src/kelas/sahkan.ts",
+    "bait_badan": 0
+  },
+  {
+    "masa": "2026-11-23T05:54:04.996Z",
+    "method": "GET",
+    "url": "http://localhost:8124/src/pengesah/config.ts",
+    "bait_badan": 0
+  },
+  {
+    "masa": "2026-11-23T05:54:05.008Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kelas/kehadiran.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.506Z",
+    "masa": "2026-11-23T05:54:05.008Z",
     "method": "GET",
     "url": "http://localhost:8124/src/ulasan/config.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.507Z",
+    "masa": "2026-11-23T05:54:05.009Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kit/awan.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.508Z",
-    "method": "GET",
-    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/zod.js?v=c1907e2a",
-    "bait_badan": 0
-  },
-  {
-    "masa": "2026-11-18T19:44:58.508Z",
+    "masa": "2026-11-23T05:54:05.010Z",
     "method": "GET",
     "url": "http://localhost:8124/src/config.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.508Z",
+    "masa": "2026-11-23T05:54:05.011Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kelas/skema.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.517Z",
+    "masa": "2026-11-23T05:54:05.021Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kit/prompt.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.523Z",
+    "masa": "2026-11-23T05:54:05.025Z",
     "method": "GET",
     "url": "http://localhost:8124/src/prompt/kit-peranti.md?import&raw",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.523Z",
+    "masa": "2026-11-23T05:54:05.025Z",
     "method": "GET",
     "url": "http://localhost:8124/src/keluar/permintaan.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.524Z",
+    "masa": "2026-11-23T05:54:05.027Z",
     "method": "GET",
     "url": "http://localhost:8124/src/kit/tulisKit.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.524Z",
+    "masa": "2026-11-23T05:54:05.027Z",
     "method": "GET",
     "url": "http://localhost:8124/src/ulasan/baris.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.525Z",
+    "masa": "2026-11-23T05:54:05.028Z",
     "method": "GET",
     "url": "http://localhost:8124/src/ulasan/jana.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.525Z",
+    "masa": "2026-11-23T05:54:05.028Z",
     "method": "GET",
     "url": "http://localhost:8124/src/rakaman/skema.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.526Z",
+    "masa": "2026-11-23T05:54:05.030Z",
     "method": "GET",
     "url": "http://localhost:8124/config/pemerhatian.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.528Z",
+    "masa": "2026-11-23T05:54:05.034Z",
     "method": "GET",
-    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/react-BDtR-2Uk.js?v=538ef88d",
+    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/react-BDtR-2Uk.js?v=2301bee5",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.530Z",
+    "masa": "2026-11-23T05:54:05.043Z",
     "method": "GET",
-    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/rolldown-runtime-SbdDWaPq.js?v=538ef88d",
+    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/rolldown-runtime-SbdDWaPq.js?v=2301bee5",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.533Z",
+    "masa": "2026-11-23T05:54:05.047Z",
     "method": "GET",
     "url": "http://localhost:8124/node_modules/.pnpm/vite@8.3.7_@types+node@24.19.2/node_modules/vite/dist/client/env.mjs",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.540Z",
-    "method": "GET",
-    "url": "http://localhost:8124/config/pengesah.json?import",
-    "bait_badan": 0
-  },
-  {
-    "masa": "2026-11-18T19:44:58.545Z",
+    "masa": "2026-11-23T05:54:05.051Z",
     "method": "GET",
     "url": "http://localhost:8124/config/ulasan.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.547Z",
+    "masa": "2026-11-23T05:54:05.051Z",
+    "method": "GET",
+    "url": "http://localhost:8124/config/pengesah.json?import",
+    "bait_badan": 0
+  },
+  {
+    "masa": "2026-11-23T05:54:05.053Z",
     "method": "GET",
     "url": "http://localhost:8124/config/ai.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.547Z",
+    "masa": "2026-11-23T05:54:05.055Z",
     "method": "GET",
     "url": "http://localhost:8124/e2e/firebase.web.e2e.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.547Z",
+    "masa": "2026-11-23T05:54:05.056Z",
     "method": "GET",
     "url": "http://localhost:8124/config/kit.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.548Z",
+    "masa": "2026-11-23T05:54:05.056Z",
     "method": "GET",
     "url": "http://localhost:8124/config/kit-lalai.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.552Z",
+    "masa": "2026-11-23T05:54:05.071Z",
     "method": "GET",
     "url": "http://localhost:8124/config/app.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.552Z",
+    "masa": "2026-11-23T05:54:05.079Z",
     "method": "GET",
     "url": "http://localhost:8124/config/kelas.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.553Z",
+    "masa": "2026-11-23T05:54:05.080Z",
     "method": "GET",
     "url": "http://localhost:8124/config/corak.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.553Z",
+    "masa": "2026-11-23T05:54:05.081Z",
     "method": "GET",
     "url": "http://localhost:8124/config/keluar.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.553Z",
+    "masa": "2026-11-23T05:54:05.082Z",
     "method": "GET",
     "url": "http://localhost:8124/src/prompt/kit.md?import&raw",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.561Z",
-    "method": "GET",
-    "url": "http://localhost:8124/src/kit/cubaSemula.ts",
-    "bait_badan": 0
-  },
-  {
-    "masa": "2026-11-18T19:44:58.561Z",
-    "method": "GET",
-    "url": "http://localhost:8124/src/kit/ralat.ts",
-    "bait_badan": 0
-  },
-  {
-    "masa": "2026-11-18T19:44:58.564Z",
+    "masa": "2026-11-23T05:54:05.089Z",
     "method": "GET",
     "url": "http://localhost:8124/src/i18n/index.tsx",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.564Z",
+    "masa": "2026-11-23T05:54:05.089Z",
     "method": "GET",
     "url": "http://localhost:8124/src/pengesah/index.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.564Z",
+    "masa": "2026-11-23T05:54:05.090Z",
     "method": "GET",
     "url": "http://localhost:8124/src/templat/pasang.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.565Z",
+    "masa": "2026-11-23T05:54:05.098Z",
+    "method": "GET",
+    "url": "http://localhost:8124/src/kit/cubaSemula.ts",
+    "bait_badan": 0
+  },
+  {
+    "masa": "2026-11-23T05:54:05.099Z",
+    "method": "GET",
+    "url": "http://localhost:8124/src/kit/ralat.ts",
+    "bait_badan": 0
+  },
+  {
+    "masa": "2026-11-23T05:54:05.100Z",
     "method": "GET",
     "url": "http://localhost:8124/src/model/status.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.597Z",
-    "method": "GET",
-    "url": "http://localhost:8124/src/keluar/hantarAwan.ts",
-    "bait_badan": 0
-  },
-  {
-    "masa": "2026-11-18T19:44:58.598Z",
+    "masa": "2026-11-23T05:54:05.131Z",
     "method": "GET",
     "url": "http://localhost:8124/src/i18n/ms.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.598Z",
+    "masa": "2026-11-23T05:54:05.131Z",
     "method": "GET",
     "url": "http://localhost:8124/src/i18n/en.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.598Z",
+    "masa": "2026-11-23T05:54:05.131Z",
     "method": "GET",
-    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/react_jsx-dev-runtime.js?v=410217ad",
+    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/react_jsx-dev-runtime.js?v=f973b2fb",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.606Z",
+    "masa": "2026-11-23T05:54:05.136Z",
+    "method": "GET",
+    "url": "http://localhost:8124/src/keluar/hantarAwan.ts",
+    "bait_badan": 0
+  },
+  {
+    "masa": "2026-11-23T05:54:05.142Z",
     "method": "GET",
     "url": "http://localhost:8124/src/keluar/semak.ts",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:44:58.607Z",
+    "masa": "2026-11-23T05:54:05.144Z",
     "method": "GET",
     "url": "http://localhost:8124/favicon.ico",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:45:01.772Z",
+    "masa": "2026-11-23T05:54:08.152Z",
     "method": "GET",
     "url": "http://localhost:8124/data/contoh/kelas-4-amanah-english.json?import",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:45:02.004Z",
+    "masa": "2026-11-23T05:54:08.277Z",
     "method": "GET",
-    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/firebase_app.js?v=859b3f0e",
+    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/firebase_app.js?v=0f66eca8",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:45:02.006Z",
+    "masa": "2026-11-23T05:54:08.281Z",
     "method": "GET",
-    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/firebase_ai.js?v=3b4512c3",
+    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/firebase_ai.js?v=e6630a29",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T19:45:02.131Z",
+    "masa": "2026-11-23T05:54:08.327Z",
     "method": "GET",
-    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/index.esm-D7DXSHdu.js?v=538ef88d",
+    "url": "http://localhost:8124/@fs/tmp/vite-rakam/deps/index.esm-D7DXSHdu.js?v=2301bee5",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T20:04:59.327Z",
+    "masa": "2026-11-23T06:13:30.254Z",
     "method": "GET",
     "url": "chrome://debug-webuis-disabled/?host=chrome://on-device-internals/",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T20:04:59.376Z",
+    "masa": "2026-11-23T06:13:30.298Z",
     "method": "GET",
     "url": "chrome://resources/css/text_defaults_md.css",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T20:04:59.379Z",
+    "masa": "2026-11-23T06:13:30.298Z",
     "method": "GET",
     "url": "chrome://debug-webuis-disabled/app.js",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T20:04:59.383Z",
+    "masa": "2026-11-23T06:13:30.300Z",
     "method": "GET",
     "url": "chrome://resources/css/roboto.css",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T20:04:59.396Z",
-    "method": "GET",
-    "url": "chrome://resources/roboto/roboto-medium.woff2",
-    "bait_badan": 0
-  },
-  {
-    "masa": "2026-11-18T20:04:59.397Z",
-    "method": "GET",
-    "url": "chrome://resources/roboto/roboto-regular.woff2",
-    "bait_badan": 0
-  },
-  {
-    "masa": "2026-11-18T20:04:59.408Z",
+    "masa": "2026-11-23T06:13:30.301Z",
     "method": "GET",
     "url": "chrome://debug-webuis-disabled/strings.m.js",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T20:04:59.408Z",
+    "masa": "2026-11-23T06:13:30.301Z",
     "method": "GET",
     "url": "chrome://resources/js/load_time_data.js",
     "bait_badan": 0
   },
   {
-    "masa": "2026-11-18T20:04:59.412Z",
+    "masa": "2026-11-23T06:13:30.303Z",
     "method": "GET",
     "url": "chrome://resources/js/assert.js",
+    "bait_badan": 0
+  },
+  {
+    "masa": "2026-11-23T06:13:30.314Z",
+    "method": "GET",
+    "url": "chrome://resources/roboto/roboto-medium.woff2",
+    "bait_badan": 0
+  },
+  {
+    "masa": "2026-11-23T06:13:30.314Z",
+    "method": "GET",
+    "url": "chrome://resources/roboto/roboto-regular.woff2",
     "bait_badan": 0
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "lalai": {
+    "jumlah": 60,
+    "tepat": 55,
+    "palsu": 0,
+    "ralat": 4,
+    "draf_lulus": 16,
+    "murid": 30
+  },
+  "gemma4": {
+    "jumlah": 60,
+    "tepat": 58,
+    "palsu": 0,
+    "ralat": 0,
+    "draf_lulus": 20,
+    "murid": 30
+  }
+}

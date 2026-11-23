@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { bacaInput, janaUkuran, median, namaModelDari, type Input, type Peranti } from '../../scripts/tulis-ukuran.ts';
+import { bacaInput, janaUkuran, kiraNota, median, namaModelDari, ringkasJ19, type Input, type Peranti } from '../../scripts/tulis-ukuran.ts';
 
 const ringkasan = (o: Partial<Peranti> = {}, draf_ms = [30000, 10000, 20000]): Peranti => ({ draf_ms, pengesah: { murid: 3, lulus: 2, ditolak: 1 },
   ringkasan: { chrome: 'Chrome/1.2.3', baris_arahan: '--enable-features=AIApiFoundationalModel:model_version/v4,X', status_awal: 'available',
@@ -167,6 +167,47 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     const lain = janaUkuran(asas({ awan20: cubaan, awanLain: [{ fail: 'p3b/kit.json', status: [200, 200] }] }));
     expect(lain).toContain('Live cloud kit calls kept as evidence: 2 of 2 returned HTTP 200 ([p3b/kit.json](bukti/p3b/kit.json)).');
     expect(lain).not.toMatch(/has not been recorded yet/);
+  });
+
+  it('J19h note readings: false code = a kept code the label does not support; errors and exact readings counted apart', () => {
+    const hasil = [
+      { id: 'a', label: ['confident'], ramalan: ['confident'] },
+      { id: 'b', label: [], ramalan: ['confident'] }, // false code
+      { id: 'c', label: ['shy', 'helps'], ramalan: ['shy'] }, // missed a code: not exact, not false
+      { id: 'd', label: [], ramalan: null }, // error
+      { id: 'e', label: ['shy'], ramalan: ['shy', 'confident'] }, // one right code plus a false one = false
+    ];
+    expect(kiraNota(hasil)).toEqual({ jumlah: 5, tepat: 1, palsu: 2, ralat: 1 });
+    const i = asas({ nota: { lalai: { chrome: 'Chrome/9', hasil }, gemma4: null }, dilumpuh: ['rushed_work'] });
+    const t = janaUkuran(i);
+    expect(t).toContain('| Default | [Chrome/9](bukti/j19/lalai/ringkasan.json) | [5](bukti/j19/lalai/hasil.jsonl) | [1](bukti/j19/lalai/hasil.jsonl) | [2](bukti/j19/lalai/hasil.jsonl) | [1](bukti/j19/lalai/hasil.jsonl) |');
+    expect(t).toContain('| Gemma | not measured |');
+    expect(t).toContain('switched off because the model kept them without support: `rushed_work`');
+    expect(janaUkuran(asas({ nota: { lalai: null, gemma4: null } }))).toContain('No observation code is switched off');
+    expect(janaUkuran(asas())).not.toContain('Reading teacher notes');
+    expect(ringkasJ19(i)).toEqual({ lalai: { jumlah: 5, tepat: 1, palsu: 2, ralat: 1, draf_lulus: 2, murid: 3 } });
+  });
+
+  it('rejected drafts are listed with the validator reasons; runs without reasons list nothing', () => {
+    const p = ringkasan({ pengesah: { murid: 3, lulus: 2, ditolak: 1, sebab: [{ murid: 'm22', sebab: 'strong praise for a low band' }] } });
+    expect(janaUkuran(asas({ peranti: { lalai: p, gemma4: null } }))).toContain('- [m22: strong praise for a low band](bukti/j9/peranti-lalai/pengesah.json)');
+    expect(janaUkuran(asas())).not.toContain('kit phrase bank, and why');
+    const akar = join(import.meta.dirname, '..', '..');
+    const tmp = mkdtempSync(join(tmpdir(), 'ukur-'));
+    try {
+      cpSync(join(akar, 'config/ukuran.json'), join(tmp, 'config/ukuran.json'));
+      const d = join(tmp, 'docs/bukti/j9/peranti-lalai');
+      cpSync(join(akar, 'docs/bukti/j9/peranti-lalai'), d, { recursive: true });
+      writeFileSync(join(d, 'pengesah.json'), JSON.stringify({ murid: 2, lulus: 0, ditolak: [
+        { muridId: 'm1', kod: ['draf_ditolak'], sebab_en: ['The on-device EN draft was not used (absolute claim, strong praise). The EN text comes from the kit phrase bank.'] },
+        { muridId: 'm2', kod: ['draf_ditolak'] }, { muridId: 'm3', kod: [], sebab_en: [] }] }));
+      const t = janaUkuran(bacaInput(tmp));
+      expect(t).toContain('- [m1: absolute claim, strong praise](bukti/j9/peranti-lalai/pengesah.json)');
+      expect(t).not.toContain('- [m2');
+      expect(t).toContain('- [m3: no draft from the model (error)](bukti/j9/peranti-lalai/pengesah.json)');
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
   });
 
   it('GPU line says not measured until the owner laptop file exists', () => {

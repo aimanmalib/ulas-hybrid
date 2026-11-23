@@ -89,14 +89,15 @@ Every number below comes from [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md), wh
 | Measure | Chrome default | Flag "Gemma 4 for Built-in AI" on |
 | --- | --- | --- |
 | Chrome | 158.0.8127.36 | 158.0.8127.36 |
-| Base model in the Chrome profile (component manifest) | `v3Nano` | `v3Nano` |
-| Drafts written on device / errors | 28 / 2 | 30 / 0 |
-| Drafts that pass the current validator | 23 of 30 | 26 of 30 |
-| Seconds per draft, median / max | 27.1 / 41.3 | 23.2 / 30.7 |
-| On-device time for the class, drafts and note classifier | 17.0 minutes | 14.5 minutes |
+| Base model in the Chrome profile (component manifest) | `v3Nano` | not identified |
+| Drafts written on device / errors | 27 / 3 | 30 / 0 |
+| Drafts that pass the current validator | 16 of 30 | 20 of 30 |
+| Seconds per draft, median / max | 29.4 / 38.3 | 21.8 / 28.6 |
+| On-device time for the class, drafts and note classifier | 17.2 minutes | 13.5 minutes |
+| Labelled teacher notes read: exact / false codes kept | 55 / 0 of 60 | 58 / 0 of 60 |
 | Planted pupil values found in any request | 0 of 6 | 0 of 6 |
 
-Both runs used the same installed base model, so the flag did not install another model on this host. Template mode built all
+With the flag on, Chrome stored its model outside the folder the measurement reads, so I do not name that model. Template mode built all
 30 comments in 0.1 s. A live cloud kit call from <https://ulas-hybrid.web.app> sent 5478 bytes (limit 8192) with 0 student
 names and 0 planted values, and the kit was on screen 36 s after opening the URL. All 5 live cloud kit calls kept as evidence
 returned HTTP 200. App Check rejected all 20 timed attempts from the headless test host, so no cloud success rate is claimed.
@@ -152,7 +153,7 @@ existing project.
   browser has no `LanguageModel` ([firebase-js-sdk issue 10635](https://github.com/firebase/firebase-js-sdk/issues/10635)).
   Ulas relies on its own guard and `fetch` guard for that, and the tests above prove what they block. They do not cover
   browser extensions or a modified copy of the app.
-- On a 4-core CPU with no GPU a class of 30 took 14.5 to 17.0 minutes on the device. Not every draft passes the validator; the
+- On a 4-core CPU with no GPU a class of 30 took 13.5 to 17.2 minutes on the device. Not every draft passes the validator; the
   rest use kit phrases and are flagged.
 - Gemini Nano needs recent desktop Chrome with enough disk space and memory. Phones and other browsers get template mode.
 - Malay comments are assembled from the kit's phrases, so they vary less than the English drafts.
@@ -227,9 +228,10 @@ Inggeris 30 murid rekaan.
 
 | Ukuran | Chrome lalai | Bendera "Gemma 4 for Built-in AI" hidup |
 | --- | --- | --- |
-| Draf lulus pengesah semasa | 23 daripada 30 | 26 daripada 30 |
-| Saat setiap draf, median / maks | 27.1 / 41.3 | 23.2 / 30.7 |
-| Masa peranti untuk kelas, draf dan pengelas nota | 17.0 minit | 14.5 minit |
+| Draf lulus pengesah semasa | 16 daripada 30 | 20 daripada 30 |
+| Saat setiap draf, median / maks | 29.4 / 38.3 | 21.8 / 28.6 |
+| Masa peranti untuk kelas, draf dan pengelas nota | 17.2 minit | 13.5 minit |
+| Nota guru berlabel dibaca: tepat / kod palsu disimpan | 55 / 0 daripada 60 | 58 / 0 daripada 60 |
 | Nilai kanari murid dalam mana-mana permintaan | 0 daripada 6 | 0 daripada 6 |
 
 Panggilan kit awan hidup menghantar 5478 bait (had 8192) dengan 0 nama murid. Mod templat membina 30 ulasan dalam 0.1 s.

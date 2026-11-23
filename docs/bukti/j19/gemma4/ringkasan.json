@@ -1,0 +1,56 @@
+{
+  "tarikh": "2026-11-23T06:23:03.996Z",
+  "chrome": "Chrome/158.0.8127.36",
+  "bendera": [
+    "gemma4-for-built-in-ai@1"
+  ],
+  "n": 60,
+  "tepat": 58,
+  "tiada_palsu": 60,
+  "pecahan": 0.9666666666666667,
+  "ambang": 0.8,
+  "lulus": true,
+  "ikut_bahasa": {
+    "ms": {
+      "n": 30,
+      "tepat": 30,
+      "tiada_palsu": 30,
+      "pecahan": 1
+    },
+    "en": {
+      "n": 30,
+      "tepat": 28,
+      "tiada_palsu": 30,
+      "pecahan": 0.9333333333333333
+    }
+  },
+  "model_sebelum_tapis": {
+    "n": 60,
+    "tepat": 56,
+    "tiada_palsu": 57,
+    "pecahan": 0.9333333333333333
+  },
+  "ralat": 0,
+  "median_s": 4.855,
+  "maks_s": 14.609,
+  "salah": [
+    {
+      "id": "n18",
+      "label": [
+        "confident"
+      ],
+      "ramalan": []
+    },
+    {
+      "id": "n25",
+      "label": [
+        "confident",
+        "helps_peers"
+      ],
+      "ramalan": [
+        "confident"
+      ]
+    }
+  ],
+  "hos_bukan_localhost": []
+}

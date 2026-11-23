@@ -1,0 +1,164 @@
+{
+  "chrome": "Chrome/158.0.8127.36",
+  "bendera": [
+    "gemma4-for-built-in-ai@1"
+  ],
+  "mula": "2026-11-23T06:13:41.161Z",
+  "akhir": "available",
+  "muat_turun": {
+    "saat": 250,
+    "akhir": "available",
+    "sejarah": [
+      {
+        "t_s": 10,
+        "status": "downloading",
+        "muat": 0.1171875,
+        "siap": null
+      },
+      {
+        "t_s": 20,
+        "status": "downloading",
+        "muat": 0.2214508056640625,
+        "siap": null
+      },
+      {
+        "t_s": 30,
+        "status": "downloading",
+        "muat": 0.3205413818359375,
+        "siap": null
+      },
+      {
+        "t_s": 40,
+        "status": "downloading",
+        "muat": 0.406707763671875,
+        "siap": null
+      },
+      {
+        "t_s": 50,
+        "status": "downloading",
+        "muat": 0.5241241455078125,
+        "siap": null
+      },
+      {
+        "t_s": 60,
+        "status": "downloading",
+        "muat": 0.6014556884765625,
+        "siap": null
+      },
+      {
+        "t_s": 70,
+        "status": "downloading",
+        "muat": 0.69537353515625,
+        "siap": null
+      },
+      {
+        "t_s": 80,
+        "status": "downloading",
+        "muat": 0.8194580078125,
+        "siap": null
+      },
+      {
+        "t_s": 90,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 100,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 110,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 120,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 130,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 140,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 150,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 160,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 170,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 180,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 190,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 200,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 210,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 220,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 230,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 240,
+        "status": "downloading",
+        "muat": 0.89959716796875,
+        "siap": null
+      },
+      {
+        "t_s": 250,
+        "status": "available",
+        "muat": 0.899993896484375,
+        "siap": null
+      }
+    ]
+  }
+}

@@ -1,29 +1,95 @@
 {
   "murid": 30,
-  "lulus": 26,
+  "lulus": 20,
   "ditolak": [
     {
-      "muridId": "kelas-4-amanah-m22",
+      "muridId": "kelas-4-amanah-m08",
       "kod": [
         "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (writes component codes, claims progress without earlier results). The EN text comes from the kit phrase bank."
       ]
     },
     {
-      "muridId": "kelas-4-amanah-m07",
+      "muridId": "kelas-4-amanah-m02",
       "kod": [
         "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (writes component codes). The EN text comes from the kit phrase bank."
       ]
     },
     {
-      "muridId": "kelas-4-amanah-m17",
+      "muridId": "kelas-4-amanah-m29",
       "kod": [
         "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (an absolute claim the marks cannot show). The EN text comes from the kit phrase bank."
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m30",
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (an absolute claim the marks cannot show). The EN text comes from the kit phrase bank."
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m14",
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (component choice not copied). The EN text comes from the kit phrase bank."
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m05",
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (component choice not copied). The EN text comes from the kit phrase bank."
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m26",
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (an absolute claim the marks cannot show). The EN text comes from the kit phrase bank."
       ]
     },
     {
       "muridId": "kelas-4-amanah-m04",
       "kod": [
         "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (component choice not copied). The EN text comes from the kit phrase bank."
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m28",
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (an absolute claim the marks cannot show). The EN text comes from the kit phrase bank."
+      ]
+    },
+    {
+      "muridId": "kelas-4-amanah-m27",
+      "kod": [
+        "draf_ditolak"
+      ],
+      "sebab_en": [
+        "The on-device EN draft was not used (an absolute claim the marks cannot show). The EN text comes from the kit phrase bank."
       ]
     }
   ]

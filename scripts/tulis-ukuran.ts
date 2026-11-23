@@ -1,7 +1,9 @@
 // J9 (D60): docs/MEASUREMENTS.md is GENERATED from raw evidence files (never typed by hand). Every number links to its raw file.
 // Usage: node scripts/tulis-ukuran.ts > docs/MEASUREMENTS.md   (or: bash scripts/ukur-semua.sh tulis)
 // Inputs: config/ukuran.json (flag sets), docs/bukti/j9/peranti-<label>/ (scripts/ukur-semua.sh peranti), docs/bukti/j9/awan/kit-hidup.json
-// (… awan), docs/bukti/j2/awan-20.json (J2h, optional), earlier live kit evidence (p3b, j1, j3h), docs/bukti/j9/gpu.json (S10, optional).
+// (… awan), docs/bukti/j2/awan-20.json (J2h, optional), earlier live kit evidence (p3b, j1, j3h), docs/bukti/j9/gpu.json (S10, optional),
+// docs/bukti/j19/<label>/ (J19h: 60 labelled notes per flag set, `bash scripts/ukur-semua.sh nota`) and config/pemerhatian.json (`dilumpuh`).
+// `node scripts/tulis-ukuran.ts --ringkas-j19` prints docs/bukti/j19/ringkasan.json (false codes, exact readings, drafts passed, per flag set).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -17,8 +19,8 @@ export type Peranti = {
   draf_ms?: number[];
   /** J11 note classifier from pemerhatian.jsonl: milliseconds per call and whether the answer parsed to a code list. */
   pemerhatian?: { masa_ms: number; sah: boolean }[];
-  /** Validator result from pengesah.json. */
-  pengesah?: { murid: number; lulus: number; ditolak: number };
+  /** Validator result from pengesah.json; `sebab` = per rejected draft: student id and the validator's reasons (J19h, English). */
+  pengesah?: { murid: number; lulus: number; ditolak: number; sebab?: { murid: string; sebab: string }[] };
   /** Device kit fallback from kit-peranti.json. */
   kit?: { siap: number; jumlah: number; henti: string | null; masa_ms: number };
   /** Template runs from templat.json. */
@@ -39,8 +41,15 @@ export type KitHidup = { url: string; masa: string; sumber_kit: string | null; s
  *  (reCAPTCHA Enterprise scoring the host browser), so it says nothing about the cloud model and is counted apart (D67). */
 export type CubaanAwan = { masa: string; model: string; http: number; saat: number; bait: number; app_check_http?: number[] };
 export type Gpu = { peranti: string; chrome: string; murid: number; median_s: number; maks_s: number };
+/** J19h: one labelled note read on device. `ramalan` = codes the app keeps after the note-evidence filter; null = error. */
+export type BacaanNota = { id: string; label: string[]; ramalan: string[] | null };
+export type Nota = { chrome: string; hasil: BacaanNota[] };
 export interface Input {
   bendera: Bendera[];
+  /** J19h note readings per flag label (docs/bukti/j19/<label>/); null = not measured. */
+  nota?: Record<string, Nota | null>;
+  /** Observation codes switched off in config/pemerhatian.json (`dilumpuh`). */
+  dilumpuh?: string[];
   peranti: Record<string, Peranti | null>;
   awan: KitHidup | null;
   awan20: CubaanAwan[] | null;
@@ -76,8 +85,10 @@ function seksyenPeranti(b: Bendera, p: Peranti | null): string[] {
     `| Model feature on the Chrome command line | ${pautan(`\`${ciriBendera(r.baris_arahan)}\``, `${d}/ringkasan.json`)} |`,
     `| Model name from Chrome | ${pautan(model, `${d}/on-device-internals.txt`)} |`,
     `| Base model installed in the Chrome profile (component manifest) | ${p.dipasang?.length
-      ? pautan(p.dipasang.map((x) => `\`${x.asas}\` ${x.versi_asas} (component ${x.komponen})`).join('; '), `${d}/model-manifest.json`) : 'not recorded'} |`,
-    `| Model availability at start | ${pautan(`\`${r.status_awal}\``, `${d}/ringkasan.json`)}${p.muat_turun_s === null ? '' : `, downloaded in ${pautan(`${p.muat_turun_s} s`, `${d}/muat-turun.json`)}`} |`];
+      ? pautan(p.dipasang.map((x) => `\`${x.asas}\` ${x.versi_asas} (component ${x.komponen})`).join('; '), `${d}/model-manifest.json`)
+      // J19h: an empty manifest list = the flag stored its model outside the folder this run reads, so the model is not identified.
+      : p.dipasang ? pautan('none in the component folder this run reads; model not identified', `${d}/model-manifest.json`) : 'not recorded'} |`,
+    `| Model availability at start | ${pautan(`\`${r.status_awal}\``, `${d}/ringkasan.json`)}${p.muat_turun_s === null ? '' : `, model download took ${pautan(`${p.muat_turun_s} s`, `${d}/muat-turun.json`)}`} |`];
   if (p.draf_ms?.length && p.pengesah) {
     const kp = p.kit;
     const ms = p.draf_ms;
@@ -109,7 +120,46 @@ function seksyenPeranti(b: Bendera, p: Peranti | null): string[] {
   out.push(
     `| Page requests (http) / hosts | ${pautan(`${p.http} / ${p.hos.join(', ') || 'none'}`, `${d}/rangkaian.json`)} |`,
     `| Canary values found in any request | ${pautan(`${r.kanari_jumpa.length} of ${r.kanari_diuji}`, `${d}/ringkasan.json`)} |`, '');
+  if (p.pengesah?.sebab?.length) {
+    out.push('Students whose English text comes from the kit phrase bank, and why (validator reasons, or no draft):', '',
+      ...p.pengesah.sebab.map((x) => `- ${pautan(`${x.murid}: ${x.sebab}`, `${d}/pengesah.json`)}`), '');
+  }
   return out;
+}
+
+/** J19h counts over one note run: exact readings and readings that kept a code the label does not support (false code). */
+export function kiraNota(h: BacaanNota[]): { jumlah: number; tepat: number; palsu: number; ralat: number } {
+  const sama = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+  return { jumlah: h.length, tepat: h.filter((x) => x.ramalan && sama(x.ramalan, x.label)).length,
+    palsu: h.filter((x) => x.ramalan?.some((k) => !x.label.includes(k))).length, ralat: h.filter((x) => !x.ramalan).length };
+}
+
+function seksyenNota(i: Input): string[] {
+  if (!i.nota) return [];
+  const out = ['## Reading teacher notes on device (observation codes)', '',
+    'Each of the 60 labelled synthetic notes in `tests/fixtures/nota-berlabel.json` (30 English, 30 Malay) is read once by the built-in',
+    'model; the app keeps a code only when the note\'s own words support it. A false code = a kept code the label does not support.', '',
+    '| Flag set | Chrome | Notes | Exact | False codes | Errors |', '| --- | --- | --- | --- | --- | --- |'];
+  for (const b of i.bendera) {
+    const n = i.nota[b.label];
+    if (!n) { out.push(`| ${b.nama} | not measured | | | | |`); continue; }
+    const d = `j19/${b.label}`;
+    const k = kiraNota(n.hasil);
+    out.push(`| ${b.nama} | ${pautan(n.chrome, `${d}/ringkasan.json`)} | ${pautan(k.jumlah, `${d}/hasil.jsonl`)} | ${pautan(k.tepat, `${d}/hasil.jsonl`)}`
+      + ` | ${pautan(k.palsu, `${d}/hasil.jsonl`)} | ${pautan(k.ralat, `${d}/hasil.jsonl`)} |`);
+  }
+  out.push('', i.dilumpuh?.length
+    ? `Codes switched off because the model kept them without support: ${i.dilumpuh.map((x) => `\`${x}\``).join(', ')} (\`config/pemerhatian.json\`, \`dilumpuh\`).`
+    : 'No observation code is switched off (`config/pemerhatian.json`).', '');
+  return out;
+}
+
+/** docs/bukti/j19/ringkasan.json: per flag set, note counts plus the drafts that passed the validator in the 30-student run. */
+export function ringkasJ19(i: Input): Record<string, { palsu: number; jumlah: number; tepat: number; ralat: number; draf_lulus: number | null; murid: number | null }> {
+  return Object.fromEntries(i.bendera.filter((b) => i.nota?.[b.label]).map((b) => {
+    const p = i.peranti[b.label];
+    return [b.label, { ...kiraNota(i.nota![b.label]!.hasil), draf_lulus: p?.pengesah?.lulus ?? null, murid: p?.pengesah?.murid ?? null }];
+  }));
 }
 
 export function janaUkuran(i: Input): string {
@@ -126,6 +176,8 @@ export function janaUkuran(i: Input): string {
     out.push('All flag sets above ran on the same installed base model (same component manifest), so the flags did not install',
       'another model on this host. Differences between the runs are run-to-run variation of the same model, not a model change.', '');
   }
+
+  out.push(...seksyenNota(i));
 
   out.push('## Template mode (no model)', '');
   const bt = i.bendera.find((b) => i.peranti[b.label]?.templat.length);
@@ -204,7 +256,13 @@ export function bacaInput(akar: string): Input {
     if (pem !== null) p.pemerhatian = pem.split('\n').filter((x) => x.trim()).map((x) => JSON.parse(x) as { masa_ms: number; kod: string[] | null })
       .map((x) => ({ masa_ms: Number(x.masa_ms), sah: Array.isArray(x.kod) }));
     const pg = baca<{ murid: number; lulus: number; ditolak: unknown[] }>(`${d}/pengesah.json`);
-    if (pg) p.pengesah = { murid: pg.murid, lulus: pg.lulus, ditolak: pg.ditolak.length };
+    if (pg) {
+      p.pengesah = { murid: pg.murid, lulus: pg.lulus, ditolak: pg.ditolak.length };
+      // Older runs have no `sebab_en` (validator messages); they list nothing here rather than guess a reason.
+      const sebab = pg.ditolak.filter((x): x is { muridId: string; sebab_en: string[] } => !!x && typeof x === 'object' && Array.isArray((x as { sebab_en?: unknown }).sebab_en))
+        .map((x) => ({ murid: x.muridId, sebab: x.sebab_en.map((m) => /\(([^)]*)\)/.exec(m)?.[1] ?? m).join('; ') || 'no draft from the model (error)' }));
+      if (sebab.length) p.pengesah.sebab = sebab;
+    }
     const kp = baca<{ siap: number; jumlah: number; henti: string | null; masa_ms: number }>(`${d}/kit-peranti.json`);
     if (kp) p.kit = { siap: kp.siap, jumlah: kp.jumlah, henti: kp.henti, masa_ms: Number(kp.masa_ms) };
     return [b.label, p];
@@ -217,8 +275,18 @@ export function bacaInput(akar: string): Input {
   }
   const j3h = baca<Record<string, { status_ai_logic: number[] }>>('docs/bukti/j3h/kit-awan.json');
   if (j3h) awanLain.push({ fail: 'j3h/kit-awan.json', status: Object.values(j3h).flatMap((k) => k.status_ai_logic) });
-  return { bendera, peranti, awan: baca<KitHidup>('docs/bukti/j9/awan/kit-hidup.json'), awan20: a20 ? (Array.isArray(a20) ? a20 : a20.cubaan) : null,
+  const nota = Object.fromEntries(bendera.map((b): [string, Nota | null] => {
+    const d = `docs/bukti/j19/${b.label}`;
+    const r = baca<{ chrome: string }>(`${d}/ringkasan.json`);
+    if (!r || !existsSync(join(akar, d, 'hasil.jsonl'))) return [b.label, null];
+    return [b.label, { chrome: r.chrome, hasil: readFileSync(join(akar, d, 'hasil.jsonl'), 'utf8').split('\n').filter((x) => x.trim()).map((x) => JSON.parse(x) as BacaanNota) }];
+  }));
+  const dilumpuh = (baca<{ kod: { kod: string; dilumpuh?: boolean }[] }>('config/pemerhatian.json')?.kod ?? []).filter((k) => k.dilumpuh).map((k) => k.kod);
+  return { bendera, peranti, nota, dilumpuh, awan: baca<KitHidup>('docs/bukti/j9/awan/kit-hidup.json'), awan20: a20 ? (Array.isArray(a20) ? a20 : a20.cubaan) : null,
     awanLain, gpu: baca<Gpu>('docs/bukti/j9/gpu.json') };
 }
 
-if (import.meta.main) process.stdout.write(`${janaUkuran(bacaInput(new URL('..', import.meta.url).pathname))}\n`);
+if (import.meta.main) {
+  const i = bacaInput(new URL('..', import.meta.url).pathname);
+  process.stdout.write(process.argv.includes('--ringkas-j19') ? `${JSON.stringify(ringkasJ19(i), null, 2)}\n` : `${janaUkuran(i)}\n`);
+}
