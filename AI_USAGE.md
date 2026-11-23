@@ -14,10 +14,12 @@ The short version is also in the README under "How AI was used".
 ## What I did
 
 - The idea, and the decision to enter #BuildHybridAI 2026.
-- The written product spec and its decisions: what runs on the device, what goes to the cloud, what is out of scope.
+- Approving the written product spec and deciding the points it left open. An AI session wrote the spec: what runs on the
+  device, what goes to the cloud, what is out of scope.
 - Setting up the Firebase project.
-- Answering the decisions the plan left open.
-- The submission text and the submission itself. I am responsible for everything in this repository.
+- Answering the decisions the step-by-step plan left open.
+- Reviewing the submission text, submitting it, and being responsible for everything here. The agents drafted the
+  submission text.
 
 ## What the agents did
 
@@ -26,11 +28,11 @@ The short version is also in the README under "How AI was used".
   the drivers that run Gemini Nano in real Google Chrome in a container.
 - Ran the measurements and wrote the documents, including [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md), which is generated
   from the raw files in `docs/bukti/`.
-- Recorded each decision with its reason and a way back in `docs/02-DECISIONS.md` (in Malay).
+- Recorded each technical decision with its reason and a way back in an internal log that is not part of this public copy.
 
 ## How the work was checked
 
-- Each step of the plan had to pass the same mechanical gate before it was committed: lint, type check, Vitest unit and
+- Each step of the plan had to pass the same mechanical gate before the step was accepted: lint, type check, Vitest unit and
   screen tests, an i18n parity test, a static check for banned code patterns, the build, and a check that the built page
   loads nothing from outside.
 - End-to-end tests in Playwright run in Chromium and in WebKit on an iPhone 13 profile. The canary test records every
