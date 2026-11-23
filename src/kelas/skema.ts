@@ -91,7 +91,8 @@ export interface Pilihan {
 /** Bendera pengesah: `tahap` ditambah pada bentuk PRD §4.2 supaya amaran (kuning) dan ralat dibezakan (D40). */
 export interface Bendera {
   kod: string;
-  tahap: 'amaran' | 'ralat';
+  /** J19: `maklumat` = information only (e.g. a note reading was not used); not a warning. */
+  tahap: 'maklumat' | 'amaran' | 'ralat';
   mesej_ms: string;
   mesej_en: string;
 }

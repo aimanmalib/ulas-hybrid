@@ -7,7 +7,7 @@ import { simpanKit } from '../kit/tulisKit';
 import { kiraPilihan } from '../templat/pilihan';
 import { penjejakPembuka } from '../ulasan/baris';
 import { binaUlasan } from '../ulasan/jana';
-import { huraiPemerhatian } from '../ulasan/pemerhatian';
+import { huraiPemerhatian, tapisBukti } from '../ulasan/pemerhatian';
 import { huraiJawapan } from '../ulasan/skema';
 import { SkemaRakaman, type Rakaman } from './skema';
 import { versiPrompt } from './versi';
@@ -55,12 +55,14 @@ export async function mainRakaman(kelasId: string, r: Rakaman): Promise<HasilMai
     const dikira = kiraPilihan(murid, kelas, kit.band);
     if (!dikira) continue;
     // J11: kod pemerhatian dari jawapan mentah pengelas yang dirakam, dihurai dengan kod SEMASA (kod yang dibuang dari config = null).
+    // J19: kod yang perkataan nota tidak sokong dibuang, sama seperti larian langsung.
     const kod = nota.get(murid.id);
-    const pilihan = kod?.length ? { ...dikira, pemerhatian: kod } : dikira;
+    const bukti = kod ? tapisBukti(murid.nota, kod) : null;
+    const pilihan = bukti?.diterima.length ? { ...dikira, pemerhatian: bukti.diterima } : dikira;
     const d = draf.get(murid.id);
     const jawapan = d ? huraiJawapan(d.teks, kelas, kit.band) : null;
     const namaLain = tertib.filter((m) => m.id !== murid.id).map((m) => m.nama);
-    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal: !!d && !jawapan, pemerhatianGagal: nota.has(murid.id) && kod === null, masa_ms: d?.masa_ms ?? 0, pembukaSebelum: pembuka.sebelum(murid) });
+    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal: !!d && !jawapan, pemerhatianGagal: nota.has(murid.id) && kod === null, notaTidakDipakai: !!bukti?.ditolak.length, masa_ms: d?.masa_ms ?? 0, pembukaSebelum: pembuka.sebelum(murid) });
     pembuka.catat(murid.id, u.teks.en);
     ulasan.push(u.sumber === 'ON_DEVICE' ? { ...u, rakaman: { tarikh: r.nano.tarikh, versi_chrome: r.nano.versi_chrome, model: r.nano.model } } : u);
   }

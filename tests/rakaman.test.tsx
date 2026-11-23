@@ -28,7 +28,7 @@ const kelas: Kelas = {
   ],
 };
 const murid: Murid[] = [
-  { id: 'kr-m1', kelasId: kelas.id, nama: 'Aisyah binti Rahman', markah: { READ: 82, WRITE: 74 }, kehadiran: { peratus: 96 }, nota: 'Reads aloud with expression.' },
+  { id: 'kr-m1', kelasId: kelas.id, nama: 'Aisyah binti Rahman', markah: { READ: 82, WRITE: 74 }, kehadiran: { peratus: 96 }, nota: 'Reads aloud confidently and with expression.' },
   { id: 'kr-m2', kelasId: kelas.id, nama: 'Tan Wei Ming', markah: { READ: 64, WRITE: 55 }, kehadiran: { peratus: 88 }, nota: 'Faham isi utama tetapi lambat menulis.' },
   { id: 'kr-m3', kelasId: kelas.id, nama: 'Kavitha a/p Raju', markah: { READ: 45, WRITE: 52 }, kehadiran: null, nota: '' },
 ];
@@ -246,6 +246,12 @@ describe('J11: pemerhatian dalam rakaman', () => {
     const lama = await mainRakaman(kelas.id, rakaman);
     if (lama.status !== 'siap') throw new Error(lama.status);
     expect(lama.ulasan.every((x) => !x.pilihan.pemerhatian)).toBe(true);
+    // J19: a recorded code the note's words do not support is dropped in replay too, with the information flag.
+    const tanpaBukti = await mainRakaman(kelas.id, denganPemerhatian([{ muridId: 'kr-m1', teks: '{"pemerhatian":["reads_widely"]}' }]));
+    if (tanpaBukti.status !== 'siap') throw new Error(tanpaBukti.status);
+    const m1 = tanpaBukti.ulasan.find((x) => x.muridId === 'kr-m1')!;
+    expect(m1.pilihan.pemerhatian).toBeUndefined();
+    expect(m1.bendera.find((b) => b.kod === 'nota_tidak_dipakai')?.tahap).toBe('maklumat');
   });
 
   it('D68: kit rakaman sebelum J11 (tiada ayat pemerhatian) = ayat templat dan panel menyebutnya; kit dengan ayat awan = tiada nota', async () => {

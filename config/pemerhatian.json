@@ -1,14 +1,57 @@
 {
   "kod": [
-    { "kod": "confident", "huraian_en": "speaks, reads aloud or presents with confidence, or is growing in confidence" },
-    { "kod": "needs_confidence", "huraian_en": "is shy, hesitant or lacks confidence when speaking or reading aloud" },
-    { "kod": "asks_questions", "huraian_en": "asks questions or is curious during lessons" },
-    { "kod": "helps_peers", "huraian_en": "helps classmates, explains to friends or works well in a group" },
-    { "kod": "homework_incomplete", "huraian_en": "often does not finish or hand in homework or practice at home" },
-    { "kod": "rushed_work", "huraian_en": "rushes work, finishes too fast or makes careless mistakes" },
-    { "kod": "reads_widely", "huraian_en": "reads extra books, borrows library books or has a reading habit" },
-    { "kod": "needs_guidance", "huraian_en": "needs guidance, reminders or support to start or carry out a task" }
+    {
+      "kod": "confident",
+      "huraian_en": "speaks, reads aloud or presents with confidence, or is growing in confidence",
+      "bukti_en": ["confident", "confidently", "with confidence", "self-assured"],
+      "bukti_ms": ["yakin", "berani", "keyakinan"]
+    },
+    {
+      "kod": "needs_confidence",
+      "huraian_en": "is shy, hesitant or lacks confidence when speaking or reading aloud",
+      "bukti_en": ["lacks confidence", "lack of confidence", "not confident", "less confident", "shy", "hesitant", "timid", "quiet", "nervous", "rarely volunteers", "needs encouragement"],
+      "bukti_ms": ["kurang yakin", "tidak yakin", "malu", "pemalu", "pendiam", "segan", "takut", "perlu digalakkan"]
+    },
+    {
+      "kod": "asks_questions",
+      "huraian_en": "asks questions or is curious during lessons",
+      "bukti_en": ["asks", "ask", "asking", "curious", "curiosity", "inquisitive"],
+      "bukti_ms": ["bertanya", "menyoal", "ingin tahu"]
+    },
+    {
+      "kod": "helps_peers",
+      "huraian_en": "helps classmates, explains to friends or works well in a group",
+      "bukti_en": ["helps", "helping", "helpful", "explains", "explaining", "shares", "sharing", "everyone takes part", "works well in a group", "cooperates"],
+      "bukti_ms": ["membantu", "menolong", "menerangkan", "berkongsi", "bekerjasama"]
+    },
+    {
+      "kod": "homework_incomplete",
+      "huraian_en": "often does not finish or hand in homework or practice at home",
+      "bukti_en": ["not finish", "doesn't finish", "not complete", "incomplete", "rarely completes", "seldom completes", "not hand in", "not handed in", "forgets homework", "skips homework", "missing homework", "homework is missing", "homework is often missing"],
+      "bukti_ms": ["tidak menyiapkan", "tidak siap", "belum siap", "jarang menyiapkan", "tidak menghantar", "tidak dihantar", "jarang dihantar", "lupa kerja rumah"],
+      "penafian": ["complete", "completed", "done", "finished", "siap", "lengkap"]
+    },
+    {
+      "kod": "rushed_work",
+      "huraian_en": "rushes work, finishes too fast or makes careless mistakes",
+      "bukti_en": ["rushed", "rushes", "rush", "hurry", "hurried", "careless", "too fast", "too quickly", "without checking"],
+      "bukti_ms": ["tergesa-gesa", "cuai", "terlalu cepat", "tanpa menyemak"]
+    },
+    {
+      "kod": "reads_widely",
+      "huraian_en": "reads extra books, borrows library books or has a reading habit",
+      "bukti_en": ["library", "novels", "storybooks", "storybook", "comics", "reads extra", "reads books", "reads novels", "reads every", "reads at home", "loves reading", "enjoys reading", "reading habit", "book reviews"],
+      "bukti_ms": ["perpustakaan", "buku cerita", "novel", "komik", "membaca buku", "membaca setiap", "gemar membaca", "suka membaca", "tabiat membaca"]
+    },
+    {
+      "kod": "needs_guidance",
+      "huraian_en": "needs guidance, reminders or support to start or carry out a task",
+      "bukti_en": ["guidance", "guided", "reminder", "reminders", "reminded", "support", "supported", "needs help", "step-by-step", "waits for the teacher", "prompting"],
+      "bukti_ms": ["bimbingan", "dibimbing", "peringatan", "diingatkan", "sokongan", "bantuan", "menunggu arahan", "langkah demi langkah"]
+    }
   ],
+  "kata_nafi": ["not", "no", "never", "rarely", "seldom", "hardly", "lacks", "lack", "less", "without", "isn't", "doesn't", "don't", "tidak", "tak", "belum", "bukan", "kurang", "jarang", "tanpa"],
+  "jarak_nafi": 2,
   "maks": 2,
   "had_masa_s": 30,
   "ambang_tepat": 0.8

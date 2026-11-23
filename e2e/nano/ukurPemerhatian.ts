@@ -40,7 +40,8 @@ Object.assign(status, { akhir: m.akhir, muat_turun: m.muat_turun });
 simpan('status.json', status);
 if (m.akhir !== 'available') throw new Error(`model peranti tidak tersedia: ${m.akhir}`);
 
-type Baris = { id: string; bahasa: string; label: string[]; ramalan: string[] | null; masa_ms: number; ralat?: string };
+// J19: `mentah` = the model's codes; `ramalan` = what the app keeps after the note-evidence filter (`tapisBukti`), so accuracy = app behaviour.
+type Baris = { id: string; bahasa: string; label: string[]; mentah?: string[] | null; ramalan: string[] | null; masa_ms: number; ralat?: string };
 const failHasil = join(KELUAR, 'hasil.jsonl');
 const siap = new Map<string, Baris>();
 if (existsSync(failHasil)) for (const l of readFileSync(failHasil, 'utf8').split('\n').filter(Boolean)) { const b = JSON.parse(l) as Baris; siap.set(b.id, b); }
@@ -49,8 +50,10 @@ for (const [i, n] of set.entries()) {
   const t0 = Date.now();
   let b: Baris;
   try {
-    const ramalan = await nilai<string[]>(`window.pengelas.kelas(${JSON.stringify(n.nota)})`, false, cfg.had_masa_s + 30);
-    b = { id: n.id, bahasa: n.bahasa, label: n.label, ramalan, masa_ms: Date.now() - t0 };
+    const mentah = await nilai<string[]>(`window.pengelas.kelas(${JSON.stringify(n.nota)})`, false, cfg.had_masa_s + 30);
+    const masa_ms = Date.now() - t0;
+    const ramalan = await nilai<string[]>(`pemerhatian.tapisBukti(${JSON.stringify(n.nota)}, ${JSON.stringify(mentah)}).diterima`);
+    b = { id: n.id, bahasa: n.bahasa, label: n.label, mentah, ramalan, masa_ms };
   } catch (e) {
     b = { id: n.id, bahasa: n.bahasa, label: n.label, ramalan: null, masa_ms: Date.now() - t0, ralat: String(e).slice(0, 200) };
     if (String(e).includes('tamat masa')) await bukaHalaman();
@@ -69,6 +72,7 @@ const k = await ketepatan(semua);
 const ringkasan = {
   tarikh: new Date().toISOString(), chrome: versi.product, bendera: BENDERA, ...k, ambang: cfg.ambang_tepat, lulus: k.pecahan >= cfg.ambang_tepat,
   ikut_bahasa: { ms: await ketepatan(semua.filter((x) => x.bahasa === 'ms')), en: await ketepatan(semua.filter((x) => x.bahasa === 'en')) },
+  model_sebelum_tapis: await ketepatan(semua.map((b) => ({ ...b, ramalan: b.mentah === undefined ? b.ramalan : b.mentah }))),
   ralat: semua.filter((b) => b.ralat).length, median_s: masa.length ? masa[Math.floor(masa.length / 2)]! / 1000 : null, maks_s: masa.at(-1)! / 1000,
   salah: semua.filter((b) => !b.ramalan || b.ramalan.length !== b.label.length || !b.ramalan.every((x) => b.label.includes(x))).map((b) => ({ id: b.id, label: b.label, ramalan: b.ramalan })),
   hos_bukan_localhost: hos,

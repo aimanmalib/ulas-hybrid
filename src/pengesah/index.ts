@@ -2,7 +2,7 @@
  * Validator: code checks every on-device draft before the teacher sees it. The app computes the band from the marks; a draft
  * whose band is more than one band away is rejected and the computed band always wins. Each draft is also checked for Malay or
  * non-Latin words in English text, gendered pronouns, strong praise in the two lowest bands or for a very low class average,
- * component codes, banned words from the kit, another pupil's name, numbers that are not in the record, attendance wording that
+ * absolute claims such as "native speaker" or "perfect" in any band, component codes, banned words from the kit, another pupil's name, numbers that are not in the record, attendance wording that
  * contradicts the record, words copied from a non-English teacher note, progress claims with no data, and the same opener for
  * too many pupils in a row. Thresholds and word lists are in `config/pengesah.json`; every reason has Malay and English text.
  * A rejected draft is replaced by the kit text and the reason is shown. Comments below are in Malay ("pengesah" = validator).
@@ -32,6 +32,7 @@ export type SebabDraf =
   | 'aksara_bukan_latin'
   | 'kata_ganti'
   | 'pujian_kuat'
+  | 'dakwaan_mutlak'
   | 'kod_komponen'
   | 'larangan'
   | 'nama_lain'
@@ -95,6 +96,10 @@ export function frasaKehadiranBercanggah(teks: string, kategori: KategoriKehadir
   return null;
 }
 
+/** J19: true when an English text mentions attendance at all (a word from `kata_kehadiran` or any attendance phrase). */
+export const sebutKehadiran = (teks: string, cfg: PengesahConfig = pengesahConfig): boolean =>
+  cariPerkataan(teks, [...cfg.kata_kehadiran, ...Object.values(cfg.frasa_kehadiran).flat()]) !== null;
+
 /**
  * J5a: perkataan nota guru yang bukan English. Senarai datang dari nota murid itu sendiri (bukan kamus): nota yang mengandungi penanda
  * BM (`nota_penanda_bm` atau `perkataan_bm`) menyumbang setiap perkataannya yang cukup panjang. Nota English = senarai kosong.
@@ -135,6 +140,7 @@ export function semakDraf(draf: string, bandKod: string, k: KonteksSemak, cfg: P
   if (cariPerkataan(t, cfg.kata_ganti)) sebab.push('kata_ganti');
   const iBand = k.kit.band.findIndex((b) => b.kod === bandKod);
   if (iBand >= 0 && iBand < cfg.band_rendah_bilangan && cariPerkataan(t, cfg.pujian_kuat)) sebab.push('pujian_kuat');
+  if (cariPerkataan(t, cfg.dakwaan_mutlak)) sebab.push('dakwaan_mutlak');
   if (k.kelas.komponen.some((c) => new RegExp(`(?<![\\p{L}\\p{N}])${c.kod.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(t)))
     sebab.push('kod_komponen');
   if (cariPerkataan(t, k.kit.larangan)) sebab.push('larangan');

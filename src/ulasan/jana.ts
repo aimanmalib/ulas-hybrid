@@ -1,6 +1,6 @@
 import { terjemah, type KunciTeks } from '../i18n';
 import type { Bendera, Kelas, Kit, Murid, Pilihan, Ulasan } from '../kelas/skema';
-import { bahasaKelas, bendera, semakDraf, semakSalinan, semakTeks, type KonteksSemak, type SebabDraf } from '../pengesah';
+import { bahasaKelas, bendera, sebutKehadiran, semakDraf, semakSalinan, semakTeks, type KonteksSemak, type SebabDraf } from '../pengesah';
 import { appConfig } from '../config';
 import { ayatPemerhatian, gantiNama, namaPaparan, pasangDariKit } from '../templat/pasang';
 import { purataPeratus } from '../templat/pilihan';
@@ -21,6 +21,8 @@ export interface InputUlasan {
   perantiGagal?: boolean;
   /** J11: Nano dicuba untuk membaca nota guru tetapi gagal (ulasan tanpa ayat pemerhatian, bendera amaran). */
   pemerhatianGagal?: boolean;
+  /** J19: Nano memilih kod yang perkataan nota tidak sokong; kod itu dibuang (bendera maklumat). */
+  notaTidakDipakai?: boolean;
   masa_ms: number;
   /** Putaran variasi frasa bila guru menjana semula satu murid. */
   putaran?: number;
@@ -33,16 +35,23 @@ const sebabTeks = (s: SebabDraf[], b: 'ms' | 'en') => s.map((x) => terjemah(b, `
 
 const kiraPerkataan = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
-/**
- * J11 (D64): ayat pemerhatian disambung ke draf EN Nano supaya BM dan EN membawa pemerhatian yang sama, tetapi HANYA bila jumlahnya masih
- * dalam had panjang kelas (draf sudah memakai nota sebagai konteks; ulasan tidak dipanjangkan melebihi had untuk itu).
- */
-function denganPemerhatian(draf: string, kit: Kit, pilihan: Pilihan, panjang: Kelas['panjang'], nama: string): string {
-  const ayat = ayatPemerhatian(kit, pilihan, 'en', panjang).map((a) => gantiNama(a, nama));
+/** Sambung ayat ke draf bila jumlahnya masih dalam had panjang kelas; jika tidak draf dikekalkan (ulasan tidak dipanjangkan melebihi had). */
+function sambungMuat(draf: string, ayat: string[], panjang: Kelas['panjang']): string {
   if (ayat.length === 0) return draf;
   const d = draf.trim();
   const teks = [/[.!?]$/.test(d) ? d : `${d}.`, ...ayat].join(' ');
   return kiraPerkataan(teks) <= appConfig.panjang_ulasan[panjang].maks_perkataan ? teks : draf;
+}
+
+/**
+ * J11 (D64): ayat pemerhatian disambung ke draf EN Nano supaya BM dan EN membawa pemerhatian yang sama, selagi dalam had panjang.
+ * J19: bila ulasan BM menyebut kehadiran (susunan kelas) dan draf EN tidak, ayat kehadiran EN dari kit disambung dengan syarat yang sama.
+ */
+function denganPemerhatian(draf: string, kit: Kit, pilihan: Pilihan, panjang: Kelas['panjang'], nama: string): string {
+  const en = sambungMuat(draf, ayatPemerhatian(kit, pilihan, 'en', panjang).map((a) => gantiNama(a, nama)), panjang);
+  if (!ulasanConfig.susunan[panjang].kehadiran || !pilihan.kehadiran || sebutKehadiran(en)) return en;
+  const f = kit.frasa[pilihan.band] ?? kit.frasa[kit.band[0]!.kod]!;
+  return sambungMuat(en, [gantiNama(f.kehadiran[pilihan.kehadiran].en, nama)], panjang);
 }
 
 /**
@@ -70,6 +79,7 @@ export function binaUlasan(i: InputUlasan): Ulasan {
     }
   } else if (i.perantiGagal) flag.push(bendera('peranti_gagal', 'amaran'));
   if (i.pemerhatianGagal) flag.push(bendera('pemerhatian_gagal', 'amaran'));
+  if (i.notaTidakDipakai) flag.push(bendera('nota_tidak_dipakai', 'maklumat'));
   const teks = { ms: pasangDariKit(kit, pilihan, 'ms', o), en };
   for (const b of bahasaKelas(kelas.bahasa)) flag.push(...semakTeks(teks[b], b, k));
   return {

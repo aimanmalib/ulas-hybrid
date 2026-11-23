@@ -28,7 +28,7 @@
   "kekuatan": {
     "rendah": {
       "ms": ["{komponen} antara bahagian yang lebih kukuh setakat ini.", "Kerjanya dalam {komponen} menjadi asas untuk dibina seterusnya."],
-      "en": ["{komponen} is one of the more secure areas so far.", "The work in {komponen} gives a base to build on next."]
+      "en": ["{komponen} is one of the stronger areas so far.", "The work in {komponen} gives a base to build on next."]
     },
     "tinggi": {
       "ms": ["Prestasinya dalam {komponen} amat memberangsangkan.", "{komponen} ialah kekuatan yang menonjol."],

@@ -14,6 +14,8 @@ export const SkemaPengesahConfig = z
     band_rendah_bilangan: z.number().int().min(0),
     kata_ganti: Senarai,
     pujian_kuat: Senarai,
+    /** J19: absolute claims no mark can show ("native speaker", "perfect"); a draft with one is rejected in every band. */
+    dakwaan_mutlak: Senarai.min(1),
     /** Perkataan Melayu/Indonesia dalam draf EN = bahasa bercampur (D34 varian B cubaan pertama). */
     perkataan_bm: Senarai,
     /** Skrip Unicode yang dibenarkan untuk huruf dalam draf EN. */
@@ -23,6 +25,8 @@ export const SkemaPengesahConfig = z
      * kategori LAIN daripada kategori murid (atau apa-apa frasa bila kehadiran tiada direkod) ditolak.
      */
     frasa_kehadiran: z.object({ baik: Senarai, sederhana: Senarai, rendah: Senarai }).strict(),
+    /** J19: English words that mean a text already talks about attendance (then no attendance sentence is added to a draft). */
+    kata_kehadiran: Senarai.min(1),
     /** J5b: purata markah di bawah nilai ini = tiada pujian langsung (pujian_kuat + pujian_umum) dalam draf; band yang bermula di bawahnya tidak menerima frasa awan berpujian. */
     pujian_purata_maks: z.number().min(0).max(100),
     pujian_umum: Senarai,

@@ -3,7 +3,8 @@
   "panjang_toleransi": 0.25,
   "band_rendah_bilangan": 2,
   "kata_ganti": ["he", "she", "him", "his", "her", "hers", "himself", "herself"],
-  "pujian_kuat": ["excellent", "outstanding", "exceptional", "brilliant", "superb", "remarkable", "impressive", "strong", "strongly", "excels", "mastery"],
+  "pujian_kuat": ["excellent", "outstanding", "exceptional", "brilliant", "superb", "remarkable", "impressive", "strong", "strongly", "excels", "mastery", "secure", "solid"],
+  "dakwaan_mutlak": ["native speaker", "native speakers", "native-like", "perfect", "perfectly", "authoritative", "top-tier", "flawless", "flawlessly", "penutur asli", "sempurna"],
   "perkataan_bm": ["dan", "yang", "dengan", "untuk", "murid", "boleh", "sangat", "lagi", "berbicara", "pikiran", "anda", "membaca", "menulis", "lisan", "baca", "tulis", "kehadiran", "usaha", "baik"],
   "skrip_huruf": "Latin",
   "frasa_kehadiran": {
@@ -11,7 +12,8 @@
     "sederhana": ["fair attendance", "moderate attendance", "occasional absences", "occasionally absent", "mostly present"],
     "rendah": ["poor attendance", "low attendance", "frequent absences", "frequently absent", "often absent", "many absences", "irregular attendance"]
   },
-  "pujian_purata_maks": 20,
+  "kata_kehadiran": ["attendance", "attends", "attend", "attended", "attending", "absent", "absence", "absences"],
+  "pujian_purata_maks": 30,
   "pujian_umum": ["dipuji", "memberangsangkan", "cemerlang", "bagus", "tahniah", "praise", "praised", "praiseworthy", "deserves", "commendable", "encouraging", "good", "great", "wonderful", "well done", "fantastic", "amazing", "proud"],
   "frasa_kemajuan": ["progress", "progressed", "progressing", "improved", "improvement", "improvements", "improving", "has grown", "better than before", "since last term", "since the start of term", "kemajuan", "maju", "bertambah baik", "meningkat", "peningkatan", "semakin", "sejak awal penggal"],
   "nota_penanda_bm": ["di", "ke", "pada", "setiap", "akan", "telah", "dapat", "tetapi", "perlu", "lebih", "kurang", "sudah", "belum", "masih", "boleh", "sangat", "dan", "yang", "dengan", "untuk", "dalam", "tidak", "sering", "suka", "semakin", "bertambah", "sejak", "ini", "itu", "agak", "kerap", "faham"],

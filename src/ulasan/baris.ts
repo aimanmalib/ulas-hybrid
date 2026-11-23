@@ -9,7 +9,7 @@ import { namaPaparan } from '../templat/pasang';
 import { kiraPilihan } from '../templat/pilihan';
 import { ulasanConfig } from './config';
 import { binaUlasan } from './jana';
-import { binaPengelas, pemerhatianConfig, type Pengelas } from './pemerhatian';
+import { binaPengelas, pemerhatianConfig, tapisBukti, type Pengelas } from './pemerhatian';
 import { binaPenulisPeranti, type PenulisPeranti } from './peranti';
 import { promptMurid, promptSistem } from './prompt';
 import { huraiJawapan, skemaPilihanUlasan } from './skema';
@@ -142,7 +142,7 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
       continue;
     }
     const mula = performance.now();
-    const { pilihan, pemerhatianGagal } = await denganPemerhatian(dikira, murid.nota, pengelas);
+    const { pilihan, pemerhatianGagal, notaTidakDipakai } = await denganPemerhatian(dikira, murid.nota, pengelas);
     let jawapan = null;
     let perantiGagal = false;
     if (penulis) {
@@ -161,7 +161,7 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
     const lama = d.ada.find((u) => u.muridId === murid.id);
     const namaLain = d.murid.filter((m) => m.id !== murid.id).map((m) => m.nama);
     const putaran = o.hanya ? Date.now() : 0;
-    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal, pemerhatianGagal, masa_ms, putaran, pembukaSebelum: pembuka.sebelum(murid), id: lama?.id });
+    const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal, pemerhatianGagal, notaTidakDipakai, masa_ms, putaran, pembukaSebelum: pembuka.sebelum(murid), id: lama?.id });
     pembuka.catat(murid.id, u.teks.en);
     await simpan(u);
     masaJumlah += masa_ms;
@@ -176,15 +176,20 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
 /**
  * J11 (D64): Nano membaca nota guru SATU murid di peranti dan memilih kod pemerhatian (panggilan berasingan dari draf, prompt sama
  * dengan gerbang 60 nota berlabel). Nota kosong = tiada panggilan. Gagal = tiada pemerhatian + bendera, baris tidak berhenti.
+ * J19: kod yang tidak disokong perkataan nota sendiri (`tapisBukti`) dibuang; ada yang dibuang = bendera maklumat "nota tidak dipakai".
  */
-async function denganPemerhatian(pilihan: Pilihan, nota: string, pengelas: Pengelas | null): Promise<{ pilihan: Pilihan; pemerhatianGagal: boolean }> {
-  if (!pengelas || !nota.trim()) return { pilihan, pemerhatianGagal: false };
+async function denganPemerhatian(
+  pilihan: Pilihan,
+  nota: string,
+  pengelas: Pengelas | null,
+): Promise<{ pilihan: Pilihan; pemerhatianGagal: boolean; notaTidakDipakai: boolean }> {
+  if (!pengelas || !nota.trim()) return { pilihan, pemerhatianGagal: false, notaTidakDipakai: false };
   try {
-    const kod = await tamatMasa(pengelas.kelas(nota), pemerhatianConfig.had_masa_s);
-    return { pilihan: kod.length ? { ...pilihan, pemerhatian: kod } : pilihan, pemerhatianGagal: false };
+    const { diterima, ditolak } = tapisBukti(nota, await tamatMasa(pengelas.kelas(nota), pemerhatianConfig.had_masa_s));
+    return { pilihan: diterima.length ? { ...pilihan, pemerhatian: diterima } : pilihan, pemerhatianGagal: false, notaTidakDipakai: ditolak.length > 0 };
   } catch (e) {
     console.warn('pemerhatian peranti gagal; ulasan tanpa ayat pemerhatian', e);
-    return { pilihan, pemerhatianGagal: true };
+    return { pilihan, pemerhatianGagal: true, notaTidakDipakai: false };
   }
 }
 

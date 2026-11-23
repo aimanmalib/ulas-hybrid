@@ -300,3 +300,10 @@
   border-left-color: var(--warna-ralat);
   background: var(--warna-ralat-latar);
 }
+
+/* J19: information only (a note reading was not used): neutral, not the warning colour. */
+.bendera li[data-tahap='maklumat'] {
+  border-left-color: var(--warna-garis);
+  background: var(--warna-permukaan);
+  color: var(--warna-teks-lembut);
+}

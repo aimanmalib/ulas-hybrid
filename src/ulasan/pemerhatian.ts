@@ -48,6 +48,38 @@ export function huraiPemerhatian(teks: string, cfg: PemerhatianConfig = pemerhat
   return [...new Set(p as string[])].slice(0, cfg.maks);
 }
 
+/** J19: lower-case word tokens (hyphenated words and apostrophes kept: "tergesa-gesa", "doesn't"). */
+const token = (s: string): string[] => s.toLocaleLowerCase().replace(/\u2019/g, "'").match(/[\p{L}\p{N}'-]+/gu) ?? [];
+
+/** J19: true when the note contains `frasa` at least once with no negation word in the `jarak_nafi` words before it. */
+function adaTanpaNafi(nota: string[], frasa: string, cfg: PemerhatianConfig): boolean {
+  const f = token(frasa);
+  const nafi = new Set(cfg.kata_nafi);
+  for (let i = 0; f.length > 0 && i + f.length <= nota.length; i++) {
+    if (!f.every((w, j) => nota[i + j] === w)) continue;
+    if (!nota.slice(Math.max(0, i - cfg.jarak_nafi), i).some((w) => nafi.has(w))) return true;
+  }
+  return false;
+}
+
+/**
+ * J19: the model's reading of a note is used only when the note itself supports it. A code is accepted when the note contains one of its
+ * evidence phrases (`bukti_en` or `bukti_ms`) that is not negated, and none of its `penafian` phrases un-negated. A code with no evidence
+ * list is never accepted. Accuracy may fall; a sentence the note does not support must not reach the comment.
+ */
+export function tapisBukti(nota: string, kod: string[], cfg: PemerhatianConfig = pemerhatianConfig): { diterima: string[]; ditolak: string[] } {
+  const t = token(nota);
+  const diterima: string[] = [];
+  const ditolak: string[] = [];
+  for (const k of kod) {
+    const c = cfg.kod.find((x) => x.kod === k);
+    const bukti = c ? [...c.bukti_en, ...c.bukti_ms] : [];
+    const sah = bukti.some((b) => adaTanpaNafi(t, b, cfg)) && !(c?.penafian ?? []).some((p) => adaTanpaNafi(t, p, cfg));
+    (sah ? diterima : ditolak).push(k);
+  }
+  return { diterima, ditolak };
+}
+
 export interface Pengelas {
   sediakan: PenulisPeranti['sediakan'];
   /** Nota kosong = [] tanpa memanggil model. Ralat/bentuk salah dilempar (pemanggil: tiada pemerhatian + bendera). */
