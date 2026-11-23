@@ -7,4 +7,4 @@ Description:
 Ulas writes report card comments for a whole class. Gemini Nano in Chrome writes each pupil's comment on the teacher's laptop. Gemini in the cloud sees class totals only, and writes the Malay phrases that Nano cannot.
 Built for #BuildHybridAI 2026 with Firebase AI Logic.
 Demo: https://ulas-hybrid.web.app
-The narration is an AI clone of my own voice (ElevenLabs). All pupil data in the video is synthetic.
+The narration is an AI clone of my own voice.

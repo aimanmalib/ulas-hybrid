@@ -27,6 +27,13 @@ const TUJUH = [
   'menjadi teladan kepada rakan sebaya',
   'Act as master of ceremonies for official school programs',
 ];
+// J22: the Malay twins of the same recorded phrases (the English one was replaced, the Malay one still reached the screen).
+const KEMBAR_MS = [
+  '{nama} memegang alat tulis dengan cara yang betul.',
+  'Latih menulis huruf abjad pada buku petak selama sepuluh minit setiap hari.',
+  '{nama} menyampaikan pidato berwibawa dengan kefasihan yang sempurna.',
+  'Bertindak sebagai pengerusi majlis untuk program rasmi sekolah.',
+];
 const DIWAJIBKAN = ['writing tool', 'alphabet letters', 'native speaker', 'authoritative', 'perfect fluency', 'role model', 'teladan', 'rakan sebaya', 'master of ceremonies', 'official school program'];
 
 const kelas: Pick<Kelas, 'id' | 'komponen'> = {
@@ -80,6 +87,10 @@ describe('J20: frasa_dilarang in config/kit.json', () => {
   it('lists at least the required patterns, lower case', () => {
     expect(kitConfig.frasa_dilarang).toEqual(expect.arrayContaining(DIWAJIBKAN));
     for (const p of kitConfig.frasa_dilarang) expect(p).toBe(p.toLocaleLowerCase());
+  });
+
+  it('the Malay twins of the recorded phrases match a pattern', () => {
+    expect(KEMBAR_MS.filter((p) => !padanDilarang(p))).toEqual([]);
   });
 
   it('each of the seven recorded phrases matches a pattern', () => {
