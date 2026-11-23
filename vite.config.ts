@@ -3,11 +3,13 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { pwaUlas } from './scripts/pwa-vite.ts';
+import { metaLaman, type ConfigLaman } from './scripts/meta-laman.ts';
 
 // Mod `e2e` (Playwright sahaja): konfigurasi web Firebase SINTETIK supaya laluan "Tulis kit" memanggil awan yang dipalsukan
 // oleh `page.route`. Binaan biasa sentiasa membaca config/firebase.web.json.
 const firebaseE2e = fileURLToPath(new URL('./e2e/firebase.web.e2e.json', import.meta.url));
 const akar = fileURLToPath(new URL('.', import.meta.url));
+const laman = JSON.parse(readFileSync(`${akar}config/laman.json`, 'utf8')) as ConfigLaman;
 
 // apiKey web Firebase dan site key App Check tidak dikomit (D48, D49; pagar menolak bentuk kunci dalam pohon). Binaan
 // `production` sahaja membacanya dari env (ULAS_FIREBASE_API_KEY, ULAS_APPCHECK_SITE_KEY) atau fail pemilik
@@ -41,7 +43,7 @@ export function kunciBinaanFirebase(
 export default defineConfig(({ mode }) => {
   const kunci = kunciBinaanFirebase(mode);
   return {
-    plugins: [react(), pwaUlas(akar)],
+    plugins: [react(), metaLaman(laman), pwaUlas(akar, laman.bukan_precache)],
     define: {
       'import.meta.env.VITE_ULAS_FIREBASE_API_KEY': JSON.stringify(kunci.apiKey),
       'import.meta.env.VITE_ULAS_APPCHECK_SITE_KEY': JSON.stringify(kunci.siteKey),
