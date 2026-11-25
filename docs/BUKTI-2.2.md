@@ -32,7 +32,7 @@ dengan hos asalnya dan tidak disorok.
 | Masa dinding butang "Generate on device" dalam aliran Chrome di atas (rujukan, bukan ukuran J9) | [15.3 minit](bukti/p5h/nano/aliran-nano.json) | ≤ 10 minit | **tidak lulus** |
 | Mod templat 30 murid (klik → "Done: 30 of 30", URL hidup) | [0.4 s, 4.8 s](bukti/p5h/aliran.json) | ≤ 10 s | lulus |
 | Mod templat 30 murid, bina + simpan sahaja (J9, median) | [0.1 s](MEASUREMENTS.md) | ≤ 10 s | lulus |
-| Pariti kunci BM dan EN | 478 kunci BM, 478 kunci EN, set sama (ujian `tests/i18n-pariti.test.ts`) | 100% | lulus |
+| Pariti kunci BM dan EN | 481 kunci BM, 481 kunci EN, set sama (ujian `tests/i18n-pariti.test.ts`) | 100% | lulus |
 | Lighthouse desktop, hos, 16 CPU (median 3 larian; indeks CPU Lighthouse 684) | [prestasi 100, kebolehcapaian 100](bukti/p5h/lighthouse.json) | ≥ 90 / ≥ 95 | lulus |
 | Lighthouse mudah_alih, hos, 16 CPU (median 3 larian; indeks CPU Lighthouse 963) | [prestasi 76, kebolehcapaian 100](bukti/p5h/lighthouse.json) | ≥ 90 / ≥ 95 | **tidak lulus** |
 | Lighthouse desktop, pelari Depot depot-ubuntu-24.04-4, 4 CPU (median 3 larian; indeks CPU Lighthouse 4025) | [prestasi 100, kebolehcapaian 100](bukti/p5h/lighthouse-depot.json) | ≥ 90 / ≥ 95 | lulus |

@@ -100,7 +100,7 @@ describe('skrin Kit', () => {
       .mockImplementation(() => new Promise<JawapanAwan>((r) => (lepas = r)));
     setKilangUjian(async () => ({ model: 'model-sibuk', hantar }));
     await tulisDariKonteks();
-    expect(await screen.findByText(isi(ms['kit.sibuk'], { http: 500 }), {}, { timeout: 5000 })).toBeTruthy();
+    expect(await screen.findByText(ms['kit.sibuk.500'], {}, { timeout: 5000 })).toBeTruthy();
     const butang = screen.getByRole('button', { name: ms['rakaman.main'] });
     expect(screen.queryByText(ms['kit.sebab.app_check'])).toBeNull();
     await act(async () => {
@@ -125,12 +125,12 @@ describe('skrin Kit', () => {
       .mockImplementation(() => new Promise<JawapanAwan>((_, t) => (tolak403 = t)));
     setKilangUjian(async () => ({ model: 'model-sibuk', hantar }));
     await tulisDariKonteks();
-    expect(await screen.findByText(isi(ms['kit.sibuk'], { http: 500 }), {}, { timeout: 5000 })).toBeTruthy();
+    expect(await screen.findByText(ms['kit.sibuk.500'], {}, { timeout: 5000 })).toBeTruthy();
     await waitFor(() => expect(hantar).toHaveBeenCalledTimes(2));
     await act(async () => tolak403(ralat(403, 'App Check token is invalid')));
     expect(await screen.findByText(ms['kit.sebab.app_check'], {}, { timeout: 5000 })).toBeTruthy();
-    expect(screen.queryByText(isi(ms['kit.sibuk'], { http: 500 }))).toBeNull();
-    expect(screen.queryByText(isi(ms['kit.sibuk'], { http: 403 }))).toBeNull();
+    expect(screen.queryByText(ms['kit.sibuk.500'])).toBeNull();
+    expect(screen.queryByText(/HTTP 403/)).toBeNull();
   });
 
   it('J2: semasa menulis, skrin memapar cubaan n daripada m dan model yang sedang dicuba', async () => {

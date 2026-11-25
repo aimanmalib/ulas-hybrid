@@ -60,7 +60,10 @@ function StatusKerja({ kerja, id }: { kerja: KeadaanKerja; id: string }) {
   let mesej: string | null = null;
   let jenis: 'info' | 'amaran' | 'ralat' = 'info';
   const httpSibuk = kerja.status === 'menulis' && !kerja.peranti ? kerja.kemajuan?.http_lalu : undefined;
-  if (httpSibuk !== undefined && aiConfig.http_sibuk.includes(httpSibuk)) [mesej, jenis] = [t('kit.sibuk', { http: httpSibuk }), 'amaran'];
+  // Kod yang ada teks sendiri (`kit.sibuk.<kod>`) dipakai; kod lain dalam config = teks umum dengan kodnya.
+  const kunciSibuk = `kit.sibuk.${httpSibuk}` as KunciTeks;
+  if (httpSibuk !== undefined && aiConfig.http_sibuk.includes(httpSibuk))
+    [mesej, jenis] = [t(kunciSibuk) !== kunciSibuk ? t(kunciSibuk) : t('kit.sibuk', { http: httpSibuk }), 'amaran'];
   else if (kerja.status === 'menulis') mesej = t(kerja.peranti ? 'kit.peranti.menulis' : 'kit.menulis');
   else if (h?.status === 'siap' && h.sandaran)
     [mesej, jenis] = [

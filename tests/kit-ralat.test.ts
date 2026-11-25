@@ -33,6 +33,15 @@ describe('kelasRalatAwan', () => {
     expect(kelasRalatAwan(`[${http} ] model high demand (ref 403)`, true, CORAK, http, [401, 403])).toBe(sebab);
   });
 
+  it('J31: setiap kod http_sibuk config ada teks sibuk BM dan EN yang menyebut kodnya', async () => {
+    const { aiConfig } = await import('../src/kit/config');
+    for (const kod of aiConfig.http_sibuk) {
+      const k = `kit.sibuk.${kod}` as KunciTeks;
+      const umum = (b: 'ms' | 'en') => terjemah(b, 'kit.sibuk' as KunciTeks, { http: kod });
+      for (const b of ['ms', 'en'] as const) expect(terjemah(b, k) === k ? umum(b) : terjemah(b, k)).toContain(`HTTP ${kod}`);
+    }
+  });
+
   it('corak config lalai: kuota didahulukan; setiap sebab ada teks BM dan EN', () => {
     expect(kelasRalatAwan('429 quota', true)).toBe('kuota');
     for (const s of ['luar_talian', 'kuota', 'app_check', 'awan_gagal']) {
