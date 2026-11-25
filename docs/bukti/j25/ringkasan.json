@@ -1,0 +1,17 @@
+{
+ "keterangan": "J25: recorded runs (data/rakaman/) replayed through mainRakaman; padan_* = comments with a frasa_dilarang pattern; diganti = kit phrases replaced by template phrases of the same band.",
+ "kelas": {
+  "kelas-4-amanah": {
+   "ulasan": 30,
+   "padan_en": 0,
+   "padan_ms": 0,
+   "diganti": 64
+  },
+  "kelas-5-bestari": {
+   "ulasan": 30,
+   "padan_en": 0,
+   "padan_ms": 0,
+   "diganti": 36
+  }
+ }
+}

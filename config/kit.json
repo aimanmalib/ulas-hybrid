@@ -11,7 +11,16 @@
     "writing tool", "pencil grip", "alphabet letters", "native speaker", "native-like", "penutur asli", "penutur jati",
     "authoritative", "perfect fluency", "role model", "teladan", "rakan sebaya", "master of ceremonies", "pengacara majlis",
     "official school program", "program rasmi sekolah", "alat tulis", "huruf abjad", "berwibawa", "kefasihan yang sempurna",
-    "pengerusi majlis"
+    "pengerusi majlis",
+    "pays attention", "listens", "look at the pictures", "smile", "copies", "body language", "completes the lines",
+    "frequently repeated", "leadership", "without any", "every aspect", "entire", "extremely", "extraordinary", "high-class",
+    "beyond curriculum", "very basic effort", "slow yet", "close guidance in all", "lectures", "discussion groups", "publications",
+    "guide peers", "dot-to-dot",
+    "memberikan tumpuan", "memberi perhatian", "melihat gambar", "mendengar arahan", "mendengar apabila", "mendengar pandangan",
+    "senyuman", "menyalin", "bahasa badan", "melengkapkan garisan", "sering diulang", "kepimpinan", "tanpa sebarang", "kelas tinggi",
+    "seluruh", "melangkaui jangkaan", "luar biasa", "setiap aspek", "sangat meyakinkan", "sangat menyakinkan", "sangat memukau",
+    "usaha yang sangat asas", "perlahan tetapi", "bimbingan rapi dalam semua", "syarahan", "kumpulan diskusi", "penerbitan",
+    "titik-titik"
   ],
   "pemegang_nama": "{nama}",
   "pemegang_komponen": "{komponen}",
