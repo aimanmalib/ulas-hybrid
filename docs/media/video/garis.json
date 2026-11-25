@@ -3,7 +3,7 @@
   "nama": "ulas-demo",
   "awalan_filedrop": "ulas-video-",
   "fps": 30,
-  "panjang": 137.5,
+  "panjang": 136.8,
   "poster": 3.0,
   "format": {
    "l": {
@@ -67,11 +67,11 @@
   ],
   "angka": [
    118.58,
-   132.62
+   131.99
   ],
   "tutup": [
-   132.62,
-   137.5
+   131.99,
+   136.8
   ]
  },
  "suara": {
@@ -87,7 +87,7 @@
   "rakaman": 105.33,
   "eksport": 113.2,
   "angka": 119.08,
-  "tutup": 133.12
+  "tutup": 132.49
  },
  "sari_kata": [
   "hook",

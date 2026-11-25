@@ -1,11 +1,11 @@
 {
- "_nota": "J21 video v2 narration (EN). Voice = the owner's own voice clone through `pakej video suara` (vp), declared on the end card and in the YouTube description. Every number spoken comes from docs/MEASUREMENTS.md. `sebut` = spelling read by the voice; `peta` = number read aloud. Lines whose text did not change since P8 keep the P8 audio (same cache hash).",
+ "_nota": "J21 video v2 narration (EN). Voice = the owner's own voice clone through `pakej video suara` (vp), declared on the end card and in the YouTube description. Every number spoken comes from docs/MEASUREMENTS.md. `sebut` = spelling read by the voice; `peta` = number read aloud. Lines whose text did not change since P8 keep the P8 audio (same cache hash). J30: the 'angka' line says 20.1 minutes (docs/MEASUREMENTS.md after J26); every other line keeps its J21 audio.",
  "sebut": {
   "Ulas": "Oo-lass",
   "Firebase": "Fire-base"
  },
  "peta": {
-  "17.2": "seventeen point two"
+  "20.1": "twenty point one"
  },
  "baris": [
   {
@@ -54,7 +54,7 @@
   },
   {
    "id": "angka",
-   "sari": "Thirty pupils. One cloud request, with no names, marks or notes in it. On a four core CPU with no GPU, the whole class took 17.2 minutes on the device. Every number is in the repository."
+   "sari": "Thirty pupils. One cloud request, with no names, marks or notes in it. On a four core CPU with no GPU, the whole class took 20.1 minutes on the device. Every number is in the repository."
   },
   {
    "id": "tutup",

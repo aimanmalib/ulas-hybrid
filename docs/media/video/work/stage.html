@@ -96,7 +96,7 @@ const s4 = adegan('keluar', 'ulas-hybrid.web.app/kelas/…/konteks', ['d-konteks
 
 // 5 KIT
 const s5 = adegan('kit', 'ulas-hybrid.web.app/kelas/…/kit', ['d-kit-rakaman'], 'Phrase bank · Malay and English · written once per class');
-const c5 = el('div', 'cip', {color: 'var(--awan)', right: px(1920 - L.x - L.w + 30), top: '30px'}, 'Cloud · recorded run, 17 Nov 2026', s5.b);
+const c5 = el('div', 'cip', {color: 'var(--awan)', right: px(1920 - L.x - L.w + 30), top: '30px'}, `Cloud · recorded run, ${(window.RAKAMAN_KIT || {}).tarikh || '17 Nov 2026'}`, s5.b);
 
 // 6 ON DEVICE, NETWORK OFF (live URL, real Gemini Nano)
 const s6 = adegan('peranti', 'ulas-hybrid.web.app/kelas/…/ulasan', ['n-ulasan-sedia', 'n-jana-0', 'n-jana-dalam-talian', 'n-jana-luar-talian-0', 'n-jana-luar-talian'], 'Gemini Nano in Chrome · live run, 18 Nov 2026');
@@ -112,7 +112,7 @@ const k6 = el('div', 'cip', {color: 'var(--kabur)', right: '60px', top: '962px',
 // 7 VALIDATOR + TEACHER EDIT
 const s7 = adegan('pengesah', 'ulas-hybrid.web.app/kelas/…/ulasan', ['d-ulasan-bendera', 'd-ulasan-sunting'], 'Code checks every draft · the teacher edits');
 
-// 8 TEACHER NOTE (J21): note -> observation code -> sentence, from the recorded run (Gemini Nano, 17 Nov 2026)
+// 8 TEACHER NOTE (J21): note -> observation code -> sentence, from the recorded run (Gemini Nano; date from window.RAKAMAN_NOTA)
 const NK = K('d-nota');
 const s7n = adegan('nota', 'ulas-hybrid.web.app/kelas/…/ulasan', ['d-nota'], `Teacher note · read by Gemini Nano · recorded run, ${(window.RAKAMAN_NOTA || {}).tarikh || '17 Nov 2026'}`);
 const rantai = el('div', 'kad', {right: '90px', top: '560px', width: '700px', padding: '30px 36px', opacity: 0}, null, s7n.b);
@@ -154,7 +154,7 @@ el('div', 'papar', {fontSize: '150px', color: 'var(--teks)'}, 'Ulas', tt);
 el('div', 'papar', {fontSize: '54px', color: 'var(--aksen-t)', marginTop: '26px'}, 'ulas-hybrid.web.app', tt);
 el('div', '', {fontSize: '30px', color: 'var(--kabur)', marginTop: '30px', fontWeight: 600}, '#BuildHybridAI 2026 · Firebase AI Logic · Gemini Nano in Chrome', tt);
 el('div', 'nota', {position: 'absolute', left: '200px', right: '200px', bottom: '170px', textAlign: 'center', fontSize: '22px'},
-  'Narration: an AI clone of the author\'s own voice. All pupil data is synthetic. Code written by AI coding agents from a spec the author approved.', s11.b);
+  'Narration: an AI clone of the author\'s own voice. All pupil data is synthetic. Code and spec written by AI agents. The author is responsible for the result.', s11.b);
 
 [s1, s4, s6, s9, s7g].forEach(s => { s.kur.style.opacity = 1; });
 const sari = sariKata({atas: 968, saiz: 34, had: 9, lebar: 1560, semasa: '#9AD8CE', lepas: '#F2F1EC'});

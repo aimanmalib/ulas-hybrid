@@ -1,7 +1,8 @@
 """P8: prepare stage data next to the captures. Copies the container screens (docs/bukti/p8/n-*.png) into work/aset/ and writes
 work/aset/salin.js: window.SALIN (rows of the real "Copy all" clipboard text), window.VIDEO_NANO (docs/bukti/p8/video-nano.json),
 J21: window.UKURAN (on-device minutes for the class = drafts + note classifier, summed from docs/bukti/j9/peranti-*/ like
-docs/MEASUREMENTS.md) and window.RAKAMAN_NOTA (date of the recorded teacher-note reading, data/rakaman/).
+docs/MEASUREMENTS.md), window.RAKAMAN_NOTA (date of the recorded teacher-note reading, data/rakaman/) and J30: window.RAKAMAN_KIT
+(date of the recorded cloud kit, data/rakaman/ tarikh_kit).
   python3 docs/media/video/sedia.py"""
 import datetime
 import json
@@ -24,8 +25,16 @@ def minit(label):
 
 
 ukuran = {"minit": minit("lalai"), "minit_gemma4": minit("gemma4")}
-rk = json.loads((AKAR / "data/rakaman/kelas-4-amanah.json").read_text())["pemerhatian"]["tarikh"]
-nota = {"tarikh": datetime.date.fromisoformat(rk).strftime("%-d %b %Y")}
+rakaman = json.loads((AKAR / "data/rakaman/kelas-4-amanah.json").read_text())
+
+
+def tarikh(iso):
+    return datetime.date.fromisoformat(iso).strftime("%-d %b %Y")
+
+
+nota = {"tarikh": tarikh(rakaman["pemerhatian"]["tarikh"])}
+kit = {"tarikh": tarikh(rakaman["tarikh_kit"])}
 (ASET / "salin.js").write_text(f"window.SALIN={json.dumps(baris, ensure_ascii=False)};\nwindow.VIDEO_NANO={json.dumps(nano, ensure_ascii=False)};\n"
-                               f"window.UKURAN={json.dumps(ukuran)};\nwindow.RAKAMAN_NOTA={json.dumps(nota)};\n")
-print(len(baris), "rows;", nano.get("availability"), ukuran, nota)
+                               f"window.UKURAN={json.dumps(ukuran)};\nwindow.RAKAMAN_NOTA={json.dumps(nota)};\n"
+                               f"window.RAKAMAN_KIT={json.dumps(kit)};\n")
+print(len(baris), "rows;", nano.get("availability"), ukuran, nota, kit)

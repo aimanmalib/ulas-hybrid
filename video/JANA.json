@@ -1,14 +1,14 @@
 {
  "enjin": "pakej-juri",
  "versi": "e30d642d4b43",
- "masa": "2026-11-23T08:31:04Z",
+ "masa": "2026-11-25T12:47:26Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "b1226cd3aa3481bb79ee4c5acdf33094229ae3fcb704b96f5dab88083c3b9ba4",
- "bait_mp4": 25791590,
+ "sha256_mp4": "2c582176b1daebb057469e942821564c12b495b9c8be99701650284780b71c73",
+ "bait_mp4": 27049515,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 137.5,
-  "tempoh_audio": 137.493,
+  "tempoh_video": 136.8,
+  "tempoh_audio": 136.789,
   "lufs": -16.5,
   "puncak_dbtp": -3.6,
   "lebar": 1920,
@@ -76,7 +76,7 @@
    },
    {
     "id": "angka",
-    "sha256": "97df58be34c642ac34a27d1b9e28e530a8baf8d2ea5d9ca32b0f228f23537fc2"
+    "sha256": "7e70f6dd795b1fb2dade622e5705a7ee44c1daaaec11134b2888d96d59e88022"
    },
    {
     "id": "tutup",
