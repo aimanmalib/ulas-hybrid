@@ -5,24 +5,24 @@ The short version is also in the README under "How AI was used".
 
 ## Tools used to build the project
 
-- **Claude Code**, an AI coding agent running Anthropic Claude models. I directed it. It wrote the code, the tests, the
-  documents, the measurement scripts and the script for the demo video.
+- **Claude Code**, an AI coding agent running Anthropic Claude models. It worked under rules I set. It wrote the code, the
+  tests, the documents, the measurement scripts and the script for the demo video.
 - **ElevenLabs** voice cloning for the demo video narration. The voice is a clone of my own voice, and the video says so.
 - No other generative tool produced code, text, images or audio in this repository. The screenshots and the preview image
   are captures of the real app.
 
 ## What I did
 
-- The idea, and the decision to enter #BuildHybridAI 2026.
-- Approving the written product spec and deciding the points it left open. An AI session wrote the spec: what runs on the
-  device, what goes to the cloud, what is out of scope.
-- Setting up the Firebase project.
-- Answering the decisions the step-by-step plan left open.
-- Reviewing the submission text, submitting it, and being responsible for everything here. The agents drafted the
-  submission text.
+- Decided to enter #BuildHybridAI 2026 and told my agents to go ahead.
+- Confirmed I was eligible, and answered the questions the agents could not decide.
+- Set up the Firebase project from a click list the agents wrote.
+- Read the submission text before submitting it, and am responsible for everything here. The agents drafted the submission
+  text.
 
 ## What the agents did
 
+- An AI planning session proposed the idea and wrote the product spec: what runs on the device, what goes to the cloud, what
+  is out of scope.
 - Wrote the app (Vite, React and TypeScript), the outbound gate, the validator, template mode, export and offline support.
 - Wrote the unit, screen and end-to-end tests, the scripts that generate the invented sample classes with a fixed seed, and
   the drivers that run Gemini Nano in real Google Chrome in a container.

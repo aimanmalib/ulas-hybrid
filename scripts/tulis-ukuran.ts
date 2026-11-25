@@ -2,7 +2,7 @@
 // Usage: node scripts/tulis-ukuran.ts > docs/MEASUREMENTS.md   (or: bash scripts/ukur-semua.sh tulis)
 // Inputs: config/ukuran.json (flag sets), docs/bukti/j9/peranti-<label>/ (scripts/ukur-semua.sh peranti), docs/bukti/j9/awan/kit-hidup.json
 // (… awan), docs/bukti/j2/awan-20.json (J2h, optional), earlier live kit evidence (p3b, j1, j3h), docs/bukti/j9/gpu.json (S10, optional),
-// docs/bukti/j19/<label>/ (J19h: 60 labelled notes per flag set, `bash scripts/ukur-semua.sh nota`) and config/pemerhatian.json (`dilumpuh`).
+// docs/bukti/j19/<label>/ (J19h: 60 labelled notes per flag set, `bash scripts/ukur-semua.sh nota`) , config/pemerhatian.json (`dilumpuh`) and docs/bukti/j28/ringkasan-bait.json (J28).
 // `node scripts/tulis-ukuran.ts --ringkas-j19` prints docs/bukti/j19/ringkasan.json (false codes, exact readings, drafts passed, per flag set).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -44,6 +44,8 @@ export type Gpu = { peranti: string; chrome: string; murid: number; median_s: nu
 /** J19h: one labelled note read on device. `ramalan` = codes the app keeps after the note-evidence filter; null = error. */
 export type BacaanNota = { id: string; label: string[]; ramalan: string[] | null };
 export type Nota = { chrome: string; hasil: BacaanNota[] };
+/** J28 (PRAHANTAR 6.16): serialised class summary per sample class, the value the outbound gate compares with its limit. */
+export type Ringkasan = { had_bait: number; kelas: { kelas: string; bahasa_contoh: string | null; murid: number; bait_ringkasan: number; medan_murid: number }[] };
 export interface Input {
   bendera: Bendera[];
   /** J19h note readings per flag label (docs/bukti/j19/<label>/); null = not measured. */
@@ -56,6 +58,8 @@ export interface Input {
   /** Earlier live kit calls kept as evidence: file → HTTP statuses. */
   awanLain: { fail: string; status: number[] }[];
   gpu: Gpu | null;
+  /** docs/bukti/j28/ringkasan-bait.json (tests/ringkasan-bait.test.ts); optional. */
+  ringkasan?: Ringkasan | null;
 }
 
 const B = 'bukti'; // links are relative to docs/
@@ -194,11 +198,14 @@ export function janaUkuran(i: Input): string {
       `| URL, time (UTC) | ${pautan(`${a.url}, ${a.masa}`, 'j9/awan/kit-hidup.json')} |`,
       `| Kit source shown | ${pautan(`\`${a.sumber_kit}\``, 'j9/awan/kit-hidup.json')} |`,
       `| AI Logic requests and HTTP status | ${pautan(a.status_ai_logic.join(', '), 'j9/awan/kit-hidup.json')} |`,
-      `| Request body bytes (limit ${a.had_bait}) | ${pautan(a.bait_badan_ai_logic.join(', '), 'j9/awan/kit-hidup.json')} |`,
+      ...(i.ringkasan?.kelas.filter((k) => k.bahasa_contoh === 'en') ?? []).map((k) =>
+        `| Class summary bytes (limit ${i.ringkasan?.had_bait}), English sample class of ${k.murid} | ${pautan(k.bait_ringkasan, 'j28/ringkasan-bait.json')} |`),
+      `| Request body bytes, summary + prompt (${a.masa.slice(0, 10)}) | ${pautan(a.bait_badan_ai_logic.join(', '), 'j9/awan/kit-hidup.json')} |`,
       `| Student names found in the request body | ${pautan(a.medan_murid_dalam_badan, 'j9/awan/kit-hidup.json')} |`,
       `| Canary values found in the request body | ${pautan(a.kanari_dalam_badan, 'j9/awan/kit-hidup.json')} |`);
     if (a.saat_ke_kit != null) out.push(`| Seconds from opening the URL to the kit on screen | ${pautan(a.saat_ke_kit, 'j9/awan/kit-hidup.json')} |`);
-    out.push('');
+    out.push('', 'The outbound gate blocks a class summary over the limit before any request is made. The request body adds the kit'
+      + ' prompt and the response schema around that summary, so it is larger and is not what the limit measures.', '');
   } else out.push('Not measured: run `bash scripts/ukur-semua.sh awan`.', '');
 
   if (i.awan20?.length) {
@@ -283,7 +290,7 @@ export function bacaInput(akar: string): Input {
   }));
   const dilumpuh = (baca<{ kod: { kod: string; dilumpuh?: boolean }[] }>('config/pemerhatian.json')?.kod ?? []).filter((k) => k.dilumpuh).map((k) => k.kod);
   return { bendera, peranti, nota, dilumpuh, awan: baca<KitHidup>('docs/bukti/j9/awan/kit-hidup.json'), awan20: a20 ? (Array.isArray(a20) ? a20 : a20.cubaan) : null,
-    awanLain, gpu: baca<Gpu>('docs/bukti/j9/gpu.json') };
+    awanLain, gpu: baca<Gpu>('docs/bukti/j9/gpu.json'), ringkasan: baca<Ringkasan>('docs/bukti/j28/ringkasan-bait.json') };
 }
 
 if (import.meta.main) {

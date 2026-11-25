@@ -20,6 +20,16 @@ const asas = (o: Partial<Input> = {}): Input => ({
   awan20: null, awanLain: [{ fail: 'p3b/kit-hidup.json', status: [200] }, { fail: 'j1/kit-hidup.json', status: [500] }], gpu: null, ...o });
 
 describe('MEASUREMENTS.md generator (J9)', () => {
+  it('J28: class summary bytes and request body bytes are two separate rows, the limit sits on the summary', () => {
+    const t = janaUkuran(asas({ ringkasan: { had_bait: 8192, kelas: [
+      { kelas: 'a', bahasa_contoh: 'en', murid: 30, bait_ringkasan: 466, medan_murid: 0 },
+      { kelas: 'b', bahasa_contoh: 'ms', murid: 30, bait_ringkasan: 482, medan_murid: 0 }] } }));
+    expect(t).toContain('| Class summary bytes (limit 8192), English sample class of 30 | [466](bukti/j28/ringkasan-bait.json) |');
+    expect(t).toContain('| Request body bytes, summary + prompt (t) | [5221](bukti/j9/awan/kit-hidup.json) |');
+    expect(t).not.toMatch(/Request body bytes \(limit/);
+    expect(t).not.toContain('482');
+  });
+
   it('median of even and odd lists', () => {
     expect(median([3, 1, 2])).toBe(2);
     expect(median([4, 1, 3, 2])).toBe(2.5);

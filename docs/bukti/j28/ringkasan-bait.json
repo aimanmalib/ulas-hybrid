@@ -1,0 +1,22 @@
+{
+  "dijana": "TULIS_BUKTI=1 pnpm vitest run tests/ringkasan-bait.test.ts",
+  "had_bait": 8192,
+  "kelas": [
+    {
+      "kelas": "kelas-4-amanah-english",
+      "bahasa_contoh": "en",
+      "murid": 30,
+      "status": "sedia",
+      "bait_ringkasan": 466,
+      "medan_murid": 0
+    },
+    {
+      "kelas": "kelas-5-bestari",
+      "bahasa_contoh": "ms",
+      "murid": 30,
+      "status": "sedia",
+      "bait_ringkasan": 482,
+      "medan_murid": 0
+    }
+  ]
+}

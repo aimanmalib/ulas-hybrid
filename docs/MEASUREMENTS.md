@@ -106,10 +106,13 @@ All 30 reviews built and saved from the class kit in [0.1 s](bukti/j9/peranti-la
 | URL, time (UTC) | [https://ulas-hybrid.web.app, 2026-11-17T02:50:49.286Z](bukti/j9/awan/kit-hidup.json) |
 | Kit source shown | [`IN_CLOUD`](bukti/j9/awan/kit-hidup.json) |
 | AI Logic requests and HTTP status | [200](bukti/j9/awan/kit-hidup.json) |
-| Request body bytes (limit 8192) | [5478](bukti/j9/awan/kit-hidup.json) |
+| Class summary bytes (limit 8192), English sample class of 30 | [466](bukti/j28/ringkasan-bait.json) |
+| Request body bytes, summary + prompt (2026-11-17) | [5478](bukti/j9/awan/kit-hidup.json) |
 | Student names found in the request body | [0](bukti/j9/awan/kit-hidup.json) |
 | Canary values found in the request body | [0](bukti/j9/awan/kit-hidup.json) |
 | Seconds from opening the URL to the kit on screen | [36](bukti/j9/awan/kit-hidup.json) |
+
+The outbound gate blocks a class summary over the limit before any request is made. The request body adds the kit prompt and the response schema around that summary, so it is larger and is not what the limit measures.
 
 App Check rejected [20 of 20](bukti/j2/awan-20.json) timed attempts at the token exchange (HTTP 403): reCAPTCHA Enterprise scored the headless host browser as automated, the app received HTTP 401 and fell back to the template kit. These attempts never reached the cloud model and are not counted as model failures.
 
