@@ -4,6 +4,9 @@
 // if the first App Check exchange returns 403. Each attempt = the English sample class, "Write kit", wait until the kit is shown.
 //   in the container:  node scripts/ukur-awan-chrome.ts            (env N, JARAK_S, KELUAR; via bash scripts/ukur-semua.sh awan-chrome)
 //   on the host:       node scripts/ukur-awan-chrome.ts tulis <cuba.jsonl> <hasil.json>
+// J32: SKEMA_MODEL=<model> (bash scripts/ukur-semua.sh skema) = ONE kit attempt, any hour, on the live URL with every AI Logic call
+// sent to that one model (CDP Fetch rewrites the model segment of the request URL; App Check, headers and body are untouched), to
+// check the model accepts the kit JSON schema before it joins config/ai.json. Writes $KELUAR/skema.json (no tokens, no bodies).
 // J20b (D90): RAKAM_KIT=en,ms (bash scripts/ukur-semua.sh rakam-kit) records ONE cloud kit per sample class from the same browser
 // instead of measuring: the raw Firebase AI Logic answer of the successful call is written to $KELUAR/kit-<class>.json (same format as
 // scripts/rakam-kit.ts; deploy/chrome/rakam.sh step 2 reads it). Up to RAKAM_CUBA attempts per class, JARAK_S apart; nothing is written
@@ -73,6 +76,7 @@ async function ukur(rakam: ('en' | 'ms')[] | null) {
   const ms = baca<Record<string, string>>('src/i18n/ms.json');
   const teksUi = { en, ms };
   const keluarCfg = baca<{ url_awan: string }>('config/keluar.json');
+  const SKEMA_MODEL = process.env.SKEMA_MODEL;
   const contoh = baca<{ kanari: { nilai: string }[] }>('config/contoh.json');
   const kelasCfg = baca<{ contoh_ikut_bahasa: Record<string, string> }>('config/kelas.json');
   const namaKelas = (b: 'en' | 'ms') => baca<{ murid: { nama: string }[] }>(`data/contoh/${kelasCfg.contoh_ikut_bahasa[b]}.json`).murid.map((m) => m.nama.toLowerCase());
@@ -120,7 +124,7 @@ async function ukur(rakam: ('en' | 'ms')[] | null) {
         const t = String((r as { body: string }).body);
         let msg = t;
         try { msg = String(JSON.parse(t)?.error?.message ?? t); } catch { /* plain text */ }
-        x.badan = msg.replace(/\s+/g, ' ').slice(0, 160);
+        x.badan = msg.replace(/\s+/g, ' ').slice(0, SKEMA_MODEL ? 400 : 160);
       }, () => undefined);
     }
   });
@@ -138,6 +142,47 @@ async function ukur(rakam: ('en' | 'ms')[] | null) {
     const saat = await tunggu('!![...document.querySelectorAll("[data-sumber]")].find((e) => e.offsetParent !== null)', hadKitS, 'kit');
     const sumber = await c.nilai<string>('[...document.querySelectorAll("[data-sumber]")].find((e) => e.offsetParent !== null).dataset.sumber');
     return { saat: Math.round(saat * 10) / 10, sumber };
+  }
+
+  if (SKEMA_MODEL) {
+    await c.cdp('Fetch.enable', { patterns: [{ urlPattern: `*://${keluarCfg.url_awan}/*`, requestStage: 'Request' }] });
+    // Network events keep the page's URL after a CDP rewrite, so the rewrite itself is recorded here (method + model before/after).
+    const ditulisSemula: { kaedah: string; asal: string; baharu: string }[] = [];
+    c.pada((m) => {
+      if (m.method !== 'Fetch.requestPaused') return;
+      const p = m.params as { requestId: string; request: { url: string; method: string } };
+      const url = p.request.url.replace(/models\/[^:/]+:/, `models/${SKEMA_MODEL}:`);
+      const model = (u: string) => /models\/([^:/]+):/.exec(u)?.[1] ?? '';
+      ditulisSemula.push({ kaedah: p.request.method, asal: model(p.request.url), baharu: model(url) });
+      void c.cdp('Fetch.continueRequest', { requestId: p.requestId, url });
+    });
+    const mula = Date.now();
+    let hasil: { saat: number; sumber: string } | null = null;
+    let ralat = '';
+    try {
+      hasil = await aliran();
+      if ([...pgl.values()].find((p) => p.jenis === 'appcheck')?.http === 403) { pgl = new Map(); hasil = await aliran(); }
+    } catch (e) { ralat = String(e).split('\n')[0]!.slice(0, 160); }
+    await tidur(1500);
+    const aiP = [...pgl.values()].filter((p) => p.jenis === 'ai');
+    // Every POST went to SKEMA_MODEL when each one was rewritten; otherwise the page's model answered.
+    const semuaDitulis = aiP.length > 0 && ditulisSemula.filter((d) => d.kaedah === 'POST' && d.baharu === SKEMA_MODEL).length >= aiP.length;
+    const menjawab = aiP.some((p) => p.http === 200) ? (semuaDitulis ? SKEMA_MODEL : aiP.find((p) => p.http === 200)!.model) : null;
+    const skema = {
+      masa: new Date(mula).toISOString(), chrome: c.versi.product, model: SKEMA_MODEL,
+      http: aiP.map((p) => ({ model: p.model, http: p.http })), ditulis_semula: ditulisSemula, model_menjawab: menjawab, sumber_kit: hasil?.sumber ?? null,
+      tempoh_s: hasil?.saat ?? null, badan: [...new Set(aiP.filter((p) => p.http !== 200).map((p) => p.badan).filter(Boolean))],
+      // The app parses and validates the kit JSON before it shows an IN_CLOUD kit; a 200 the app rejected shows another source.
+      skema_sah: hasil?.sumber === 'IN_CLOUD' && menjawab === SKEMA_MODEL,
+      app_check_http: [...pgl.values()].filter((p) => p.jenis === 'appcheck').map((p) => p.http),
+      nama_murid_dalam_badan: nama.filter((n) => aiP.some((p) => p.teks.includes(n))).length,
+      kanari_dalam_badan: contoh.kanari.filter((k) => aiP.some((p) => p.teks.includes(k.nilai.toLowerCase()))).length, ralat,
+    };
+    writeFileSync(join(KELUAR, 'skema.json'), `${JSON.stringify(skema, null, 1)}\n`);
+    log('skema', JSON.stringify(skema));
+    if (hasil?.sumber === 'IN_CLOUD') await c.tangkap(join(KELUAR, `kit-skema-${skema.masa.replace(/[:.]/g, '')}.png`));
+    await c.tutup();
+    return;
   }
 
   if (rakam) {

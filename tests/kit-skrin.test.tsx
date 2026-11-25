@@ -98,7 +98,8 @@ describe('skrin Kit', () => {
       .fn<(json: string, isyarat?: AbortSignal) => Promise<JawapanAwan>>()
       .mockRejectedValueOnce(ralat500)
       .mockImplementation(() => new Promise<JawapanAwan>((r) => (lepas = r)));
-    setKilangUjian(async () => ({ model: 'model-sibuk', hantar }));
+    // J32: two models, so the next attempt exists whatever `cuba_semula` the owner sets (0 = next model, 1 = same model again).
+    setKilangUjian(async () => [{ model: 'model-sibuk', hantar }, { model: 'model-dua', hantar }]);
     await tulisDariKonteks();
     expect(await screen.findByText(ms['kit.sibuk.500'], {}, { timeout: 5000 })).toBeTruthy();
     const butang = screen.getByRole('button', { name: ms['rakaman.main'] });
@@ -123,7 +124,8 @@ describe('skrin Kit', () => {
       .fn<(json: string, isyarat?: AbortSignal) => Promise<JawapanAwan>>()
       .mockRejectedValueOnce(ralat(500, 'high demand'))
       .mockImplementation(() => new Promise<JawapanAwan>((_, t) => (tolak403 = t)));
-    setKilangUjian(async () => ({ model: 'model-sibuk', hantar }));
+    // J32: two models, so the next attempt exists whatever `cuba_semula` the owner sets (0 = next model, 1 = same model again).
+    setKilangUjian(async () => [{ model: 'model-sibuk', hantar }, { model: 'model-dua', hantar }]);
     await tulisDariKonteks();
     expect(await screen.findByText(ms['kit.sibuk.500'], {}, { timeout: 5000 })).toBeTruthy();
     await waitFor(() => expect(hantar).toHaveBeenCalledTimes(2));

@@ -11,6 +11,7 @@
 #                                        config/ukuran.json awan_chrome (attempts, spacing, windows) -> appended to docs/bukti/j31/cuba.jsonl,
 #                                        then docs/bukti/j31/hasil.json (raw run folder + screenshots stay in state/ukur/j31/)
 #   bash scripts/ukur-semua.sh rakam-kit J20b (D90): record one cloud kit per sample class (same Chrome) -> state/rakaman/kit-<class>.json
+#   bash scripts/ukur-semua.sh skema     J32: one kit attempt, every cloud call sent to SKEMA_MODEL -> docs/bukti/j32/skema.json
 #   bash scripts/ukur-semua.sh tulis     regenerate docs/MEASUREMENTS.md from docs/bukti/ (also after J2h writes docs/bukti/j2/awan-20.json)
 # Flag sets come from config/ukuran.json. GPU numbers are not measured here (owner laptop, S10).
 set -euo pipefail
@@ -70,6 +71,18 @@ case "$langkah" in
     if [ -s "$keluar/cuba.jsonl" ]; then cat "$keluar/cuba.jsonl" >> docs/bukti/j31/cuba.jsonl; fi
     node scripts/ukur-awan-chrome.ts tulis docs/bukti/j31/cuba.jsonl docs/bukti/j31/hasil.json
     ;;
+  skema)
+    # J32: one kit attempt with every AI Logic call sent to SKEMA_MODEL (default gemini-4-hydrogen) -> docs/bukti/j32/skema.json
+    df -h / | tail -1
+    keluar="$PWD/state/ukur/j32/skema-$(date -u +%Y%m%dT%H%M)"
+    mkdir -p "$keluar" docs/bukti/j32
+    KELUAR_HOS="$keluar" SKRIP_NANO=scripts/ukur-awan-chrome.ts bash deploy/chrome/rakam.sh "SKEMA_MODEL=${SKEMA_MODEL:-gemini-4-hydrogen}" </dev/null || echo "rakam.sh rc $?" >&2
+    # Every attempt is kept in skema-cuba.jsonl; skema.json = the latest attempt (the one J32 cites).
+    if [ -s "$keluar/skema.json" ]; then
+      cp "$keluar/skema.json" docs/bukti/j32/skema.json
+      python3 -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1])), ensure_ascii=False))' "$keluar/skema.json" >> docs/bukti/j32/skema-cuba.jsonl
+    fi
+    ;;
   rakam-kit)
     # J20b (D90): one cloud kit per sample class from the same unmodified Chrome -> state/rakaman/kit-<class>.json (deploy/chrome/rakam.sh step 2)
     df -h / | tail -1
@@ -80,5 +93,5 @@ case "$langkah" in
     node scripts/tulis-ukuran.ts > docs/MEASUREMENTS.md
     echo "docs/MEASUREMENTS.md: $(wc -l < docs/MEASUREMENTS.md) baris"
     ;;
-  *) echo "guna: $0 awan|peranti|nota|awan20|awan-chrome|rakam-kit|tulis" >&2; exit 2 ;;
+  *) echo "guna: $0 awan|peranti|nota|awan20|awan-chrome|skema|rakam-kit|tulis" >&2; exit 2 ;;
 esac

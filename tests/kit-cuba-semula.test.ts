@@ -204,6 +204,50 @@ describe('J31: had jumlah tunggu awan', () => {
     expect(bajetTungguMs(aiConfig, aiConfig.model_awan.length)).toBe((1 + aiConfig.cuba_semula) * aiConfig.model_awan.length * aiConfig.had_masa_s * 1000);
   });
 
+  // J32: body shape from the SDK's FETCH_ERROR message (`[status statusText] message details-JSON`), as quoted in the 25 Nov 429 body.
+  const KUOTA = { http_kuota: [429], corak_kuota_harian: ['per day', 'PerDay'] };
+  const ralat429 = (badan: string) =>
+    Object.assign(new Error(`Error fetching from https://x/models/m:generateContent: [429 ] ${badan}`), { customErrorData: { status: 429 } });
+  const HARIAN =
+    'Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: m ' +
+    '[{"quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]';
+
+  it('J32: 429 with a daily-quota body = no second try and no backoff on that model, next model at once', async () => {
+    const a = penghantar('model-a', [ralat429(HARIAN), 'ok']);
+    const b = penghantar('model-b', ['ok']);
+    const tidur = vi.fn(async () => {});
+    const h = await hantarDenganCubaSemula(calon, [], [a.p, b.p], { config: { ...C, cuba_semula: 1, had_masa_s: 5, ...KUOTA }, tidur });
+    expect(h).toMatchObject({ status: 'berjaya', model: 'model-b', cubaan: 2 });
+    expect(a.p.hantar).toHaveBeenCalledTimes(1);
+    expect(b.p.hantar).toHaveBeenCalledTimes(1);
+    expect(tidur).not.toHaveBeenCalled();
+  });
+
+  it('J32: daily quota spent on every model = one call per model, the last failure is returned', async () => {
+    const a = penghantar('model-a', [ralat429(HARIAN)]);
+    const b = penghantar('model-b', [ralat429(HARIAN)]);
+    const h = await hantarDenganCubaSemula(calon, [], [a.p, b.p], { config: { ...C, cuba_semula: 2, had_masa_s: 5, ...KUOTA }, tidur: async () => {} });
+    expect(h).toMatchObject({ status: 'gagal', http: 429, model: 'model-b', cubaan: 2 });
+    expect(a.p.hantar).toHaveBeenCalledTimes(1);
+    expect(b.p.hantar).toHaveBeenCalledTimes(1);
+  });
+
+  it('J32: 429 without a daily-quota body (per-minute limit) is still retried on the same model', async () => {
+    const a = penghantar('model-a', [ralat429('Resource has been exhausted (e.g. check quota). [{"quotaId":"PerMinute"}]'), 'ok']);
+    const tidur = vi.fn(async () => {});
+    const h = await hantarDenganCubaSemula(calon, [], [a.p], { config: { ...C, cuba_semula: 1, had_masa_s: 5, ...KUOTA }, tidur, rawak: () => 0.5 });
+    expect(h).toMatchObject({ status: 'berjaya', model: 'model-a', cubaan: 2 });
+    expect(a.p.hantar).toHaveBeenCalledTimes(2);
+    expect(tidur).toHaveBeenCalledTimes(1);
+  });
+
+  it('J32: a daily-quota pattern with a non-quota HTTP code does not skip the retry', async () => {
+    const e = Object.assign(new Error(`[500 ] ${HARIAN}`), { customErrorData: { status: 500 } });
+    const a = penghantar('model-a', [e, 'ok']);
+    const h = await hantarDenganCubaSemula(calon, [], [a.p], { config: { ...C, cuba_semula: 1, had_masa_s: 5, ...KUOTA }, tidur: async () => {} });
+    expect(h).toMatchObject({ status: 'berjaya', cubaan: 2 });
+  });
+
   it('J31: bajet tunggu config semasa tidak melepasi janji bajet_tunggu_awan_maks_s', async () => {
     const { bajetTungguMs } = await import('../src/kit/cubaSemula');
     expect(bajetTungguMs(aiConfig, aiConfig.model_awan.length)).toBeLessThanOrEqual(aiConfig.bajet_tunggu_awan_maks_s * 1000);

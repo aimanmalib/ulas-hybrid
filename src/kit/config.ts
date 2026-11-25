@@ -33,6 +33,11 @@ export const SkemaAiConfig = z
     http_app_check: z.array(z.number().int().min(400).max(499)),
     /** J31: kod HTTP yang bermaksud kuota (mesej `kit.sebab.kuota`); kod lain bukan App Check = awan gagal. */
     http_kuota: z.array(z.number().int().min(400).max(599)),
+    /**
+     * J32: substrings of the error body (case-insensitive) that mean the model's DAILY free quota is spent (with an `http_kuota` code).
+     * Such a model is not retried; the next model in `model_awan` is tried at once.
+     */
+    corak_kuota_harian: z.array(Teks),
     /** Subrentetan mesej ralat `fetch` (tanpa kod HTTP) yang bermaksud rangkaian gagal; dipadan tanpa kira huruf besar. */
     corak_ralat_rangkaian: z.array(Teks),
     suhu: z.number().min(0).max(2),
