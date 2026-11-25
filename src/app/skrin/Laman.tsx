@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { kelasConfig } from '../../config';
-import { useI18n } from '../../i18n';
+import { kelasConfig, lamanConfig } from '../../config';
+import { useI18n, type KunciTeks } from '../../i18n';
 import { binaLaluan } from '../laluan';
 import { Pautan, pergi } from '../navigasi';
 import { RajahData } from './RajahData';
@@ -11,6 +11,8 @@ import gaya from './Laman.module.css';
 const repo = () => import('../../kelas/repo');
 
 const PRIVASI = ['laman.privasi.1', 'laman.privasi.2', 'laman.privasi.3'] as const;
+const LANGKAH = [1, 2, 3] as const;
+const SOAL = [1, 2, 3, 4] as const;
 
 /** Bilangan murid kelas contoh (dari fail) dan sama ada larian rakaman wujud untuknya. */
 function useInfoContoh(nama: string) {
@@ -29,7 +31,23 @@ function useInfoContoh(nama: string) {
   return info?.nama === nama ? info : null;
 }
 
-/** Laman utama (PRD §4.1 skrin 1, J8): satu ayat, status Nano langsung, CTA kelas contoh, rajah aliran data, privasi ringkas. */
+/**
+ * J24: tangkapan produk SEBENAR (scripts/aset-laman.py), satu fail setiap bahasa dan tema. Kedua-dua <img> wujud; CSS
+ * memapar yang sepadan dengan tema (data-tema atau prefers-color-scheme), dan pelayar tidak memuat <img> lazy yang tersembunyi.
+ */
+function Tangkapan({ nama, alt }: { nama: string; alt: string }) {
+  const { bahasa } = useI18n();
+  const saiz = lamanConfig.aset.potong[nama];
+  const atribut = { width: saiz?.w, height: saiz?.h, loading: 'lazy', decoding: 'async' } as const;
+  return (
+    <>
+      <img className={gaya.imejTerang} src={`/laman/${nama}-${bahasa}-terang.webp`} alt={alt} {...atribut} />
+      <img className={gaya.imejGelap} src={`/laman/${nama}-${bahasa}-gelap.webp`} alt={alt} {...atribut} />
+    </>
+  );
+}
+
+/** Laman utama (PRD §4.1 skrin 1, J8, J24): janji, status Nano langsung, CTA kelas contoh, produk berbingkai, cara kerja, angka, rajah data, jawapan ringkas. */
 export function Laman() {
   const { t, bahasa } = useI18n();
   const [sibuk, setSibuk] = useState(false);
@@ -51,26 +69,85 @@ export function Laman() {
   }
 
   return (
-    <div className={gaya.laman}>
+    <div className={gaya.laman} data-lebar="jadual">
       <div className={gaya.wira}>
-        <h1 className={gaya.janji}>{t('laman.tajuk')}</h1>
-        <div className={gaya.tindakan}>
-          <button type="button" className={gaya.cta} disabled={sibuk} onClick={() => void buka(async () => (await repo()).muatContoh(namaContoh))}>
-            {t('laman.contoh')}
-            {info ? <span className={gaya.ctaBilangan}> {t('laman.contoh_bilangan', { n: info.bilangan })}</span> : null}
-          </button>
-          <button type="button" className={gaya.ctaKedua} disabled={sibuk} onClick={() => void buka(async () => (await repo()).ciptaKelas())}>
-            {t('laman.mula')}
-          </button>
+        <div className={gaya.wiraTeks}>
+          <h1 className={gaya.janji}>{t('laman.tajuk')}</h1>
+          <p className={gaya.lede}>{t('laman.lede')}</p>
+          <div className={gaya.tindakan}>
+            <button type="button" className={gaya.cta} disabled={sibuk} onClick={() => void buka(async () => (await repo()).muatContoh(namaContoh))}>
+              {t('laman.contoh')}
+              {info ? <span className={gaya.ctaBilangan}> {t('laman.contoh_bilangan', { n: info.bilangan })}</span> : null}
+            </button>
+            <button type="button" className={gaya.ctaKedua} disabled={sibuk} onClick={() => void buka(async () => (await repo()).ciptaKelas())}>
+              {t('laman.mula')}
+            </button>
+          </div>
+          {ralat ? (
+            <p role="alert" className={gaya.ralat}>
+              {t('laman.ralat_muat')}
+            </p>
+          ) : null}
+          <StatusNano rakaman={info?.rakaman ?? false} sibuk={sibuk} onRakaman={() => void buka(async () => (await repo()).muatContoh(namaContoh), 'ulasan')} />
+          {lamanConfig.video_youtube ? (
+            <a className={gaya.pautanKecil} href={lamanConfig.video_youtube} rel="noopener">
+              {t('laman.video')}
+            </a>
+          ) : null}
         </div>
-        {ralat ? (
-          <p role="alert" className={gaya.ralat}>
-            {t('laman.ralat_muat')}
-          </p>
-        ) : null}
-        <StatusNano rakaman={info?.rakaman ?? false} sibuk={sibuk} onRakaman={() => void buka(async () => (await repo()).muatContoh(namaContoh), 'ulasan')} />
+        <figure className={gaya.produk} aria-labelledby="wira-kapsyen">
+          <div className={gaya.bingkai}>
+            <div className={gaya.bingkaiBar} aria-hidden="true">
+              <span className={gaya.titikBar} />
+              <span className={gaya.titikBar} />
+              <span className={gaya.titikBar} />
+              <span className={gaya.alamat}>{new URL(lamanConfig.url_laman).host}</span>
+            </div>
+            <Tangkapan nama="wira" alt={t('laman.tangkap.alt')} />
+          </div>
+          <figcaption id="wira-kapsyen" className={gaya.kapsyen}>{t('laman.tangkap.kapsyen')}</figcaption>
+        </figure>
       </div>
+
+      <section className={gaya.cara} aria-labelledby="cara-tajuk">
+        <h2 id="cara-tajuk" className={gaya.tajukBahagian}>
+          {t('laman.cara.tajuk')}
+        </h2>
+        <ol className={gaya.langkah}>
+          {LANGKAH.map((n) => (
+            <li key={n} className={gaya.satuLangkah}>
+              <div className={gaya.imejLangkah}>
+                <Tangkapan nama={`langkah-${n}`} alt={t(`laman.cara.${n}.alt` as KunciTeks)} />
+              </div>
+              <p className={gaya.teksLangkah}>
+                <strong>{t(`laman.cara.${n}.tajuk` as KunciTeks)}</strong> {t(`laman.cara.${n}.teks` as KunciTeks)}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className={gaya.ukur}>
+          <span className={gaya.ukurBaris}>{t('laman.ukur.baris')}</span>
+          {lamanConfig.pautan_ukuran ? (
+            <a className={gaya.ukurPautan} href={lamanConfig.pautan_ukuran} rel="noopener">
+              {t('laman.ukur.pautan')}
+            </a>
+          ) : (
+            <span className={gaya.ukurPautan}>{t('laman.ukur.fail')}</span>
+          )}
+        </p>
+      </section>
+
       <RajahData />
+
+      <section className={gaya.soal}>
+        {SOAL.map((n) => (
+          <div key={n} className={gaya.satuSoal}>
+            <h2>{t(`laman.soal.${n}.tajuk` as KunciTeks)}</h2>
+            <p>{t(`laman.soal.${n}.teks` as KunciTeks)}</p>
+          </div>
+        ))}
+      </section>
+
       <section className={gaya.privasi} aria-labelledby="privasi-tajuk">
         <h2 id="privasi-tajuk">{t('laman.privasi.tajuk')}</h2>
         <ul>

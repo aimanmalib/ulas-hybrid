@@ -18,6 +18,7 @@ import { keadaanNano } from '../src/app/skrin/StatusNano';
 import { PembekalI18n } from '../src/i18n';
 import ms from '../src/i18n/ms.json';
 import kelasCfg from '../config/kelas.json';
+import lamanCfg from '../config/laman.json';
 import { setSemulaStatusModel, tetapStatusModel } from '../src/model/status';
 
 const isi = (teks: string, n: Record<string, string | number>) => teks.replace(/\{(\w+)\}/g, (_, k: string) => String(n[k]));
@@ -103,5 +104,49 @@ describe('keadaanNano', () => {
     expect(keadaanNano({ status: 'menyemak' })).toBe('menyemak');
     expect(keadaanNano({ status: 'available' })).toBe('available');
     expect(keadaanNano({ status: 'unavailable', sebab: 'telefon' })).toBe('tiada');
+  });
+});
+
+describe('laman utama J24', () => {
+  it('kepala: tanda jenama dari favicon.svg + slogan, di setiap skrin', () => {
+    lukis();
+    const kepala = screen.getByRole('banner');
+    expect(kepala.querySelector('img[src="/favicon.svg"]')).not.toBeNull();
+    expect(within(kepala).getByText(ms['app.slogan'])).toBeTruthy();
+  });
+
+  it('wira = teks §6.14 (BM setara) + tangkapan produk berbingkai, satu fail terang dan satu gelap setiap tangkapan', () => {
+    lukis();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(ms['laman.tajuk']);
+    expect(screen.getByText(ms['laman.lede'])).toBeTruthy();
+    const wira = screen.getByRole('figure', { name: ms['laman.tangkap.kapsyen'] });
+    const imej = [...wira.querySelectorAll('img')].map((i) => i.getAttribute('src'));
+    expect(imej).toEqual(['/laman/wira-ms-terang.webp', '/laman/wira-ms-gelap.webp']);
+    for (const i of wira.querySelectorAll('img')) {
+      expect(i.getAttribute('alt')).toBe(ms['laman.tangkap.alt']);
+      expect(Number(i.getAttribute('width')) / Number(i.getAttribute('height'))).toBeCloseTo(
+        lamanCfg.aset.potong.wira.w / lamanCfg.aset.potong.wira.h,
+      );
+    }
+  });
+
+  it('cara kerja: tiga langkah bertertib, setiap satu bergambar dengan alt; baris angka + rujukan fail ukuran', () => {
+    lukis();
+    const cara = screen.getByRole('region', { name: ms['laman.cara.tajuk'] });
+    const langkah = within(cara).getAllByRole('listitem');
+    expect(langkah).toHaveLength(3);
+    langkah.forEach((li, i) => {
+      expect(within(li).getAllByRole('img', { name: ms[`laman.cara.${i + 1}.alt` as keyof typeof ms] })).toHaveLength(2);
+      expect(li.textContent).toContain(ms[`laman.cara.${i + 1}.tajuk` as keyof typeof ms]);
+    });
+    expect(within(cara).getByText(ms['laman.ukur.baris'])).toBeTruthy();
+    // Tiada URL repo awam dalam config = nama fail sebagai teks, bukan pautan mati.
+    expect(lamanCfg.pautan_ukuran ? within(cara).getByRole('link', { name: ms['laman.ukur.pautan'] }) : within(cara).getByText(ms['laman.ukur.fail'])).toBeTruthy();
+  });
+
+  it('empat jawapan ringkas; pautan video hanya bila config ada URL YouTube', () => {
+    lukis();
+    for (const n of [1, 2, 3, 4]) expect(screen.getByRole('heading', { level: 2, name: ms[`laman.soal.${n}.tajuk` as keyof typeof ms] })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: ms['laman.video'] }) !== null).toBe(lamanCfg.video_youtube !== '');
   });
 });

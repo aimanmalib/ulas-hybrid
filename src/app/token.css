@@ -7,8 +7,8 @@
   --saiz-asas: 1rem;
   --saiz-tajuk: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
   /* Ayat janji laman utama (J8): lebih besar dari tajuk skrin kerja. */
-  --saiz-janji: clamp(1.625rem, 1.1rem + 2.2vw, 2.5rem);
-  --saiz-janji-telefon: 1.5rem;
+  --saiz-janji: clamp(2rem, 1.2rem + 2.6vw, 3.25rem);
+  --saiz-janji-telefon: 2rem;
   --ruang-1: 0.25rem;
   --ruang-2: 0.5rem;
   --ruang-3: 0.75rem;

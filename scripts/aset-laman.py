@@ -1,0 +1,76 @@
+"""J24: home page product captures, light and dark, EN and BM, from the REAL app (synthetic sample class only).
+
+Builds the app in e2e mode, serves it on 127.0.0.1:4317, runs docs/media/video/tangkap.py once per theme and language
+(stops after the flagged-draft screen, HENTI), then crops the boxes it records into public/laman/*.webp.
+Crop sizes and quality live in config/laman.json ("aset"). Run on the host:
+  python3 scripts/aset-laman.py
+  python3 scripts/aset-laman.py --potong-sahaja   # crop again from the last captures
+"""
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+from PIL import Image
+
+AKAR = Path(__file__).resolve().parents[1]
+KERJA = AKAR / "docs/media/video/work/laman"
+KELUAR = AKAR / "public/laman"
+CFG = json.loads((AKAR / "config/laman.json").read_text())["aset"]
+ASAS = "http://127.0.0.1:4317"
+VARIAN = [(b, t) for b in ("en", "ms") for t in ("terang", "gelap")]
+
+
+def tangkap():
+    subprocess.run(["pnpm", "-s", "build", "--mode", "e2e"], cwd=AKAR, check=True)
+    pelayan = subprocess.Popen(["pnpm", "-s", "preview", "--host", "127.0.0.1", "--port", "4317", "--strictPort"], cwd=AKAR,
+                               start_new_session=True)
+    try:
+        for _ in range(60):
+            try:
+                urllib.request.urlopen(ASAS + "/", timeout=2)
+                break
+            except OSError:
+                time.sleep(1)
+        for b, t in VARIAN:
+            d = KERJA / f"{b}-{t}"
+            d.mkdir(parents=True, exist_ok=True)
+            env = {**os.environ, "ASAS": ASAS, "ASET": str(d), "BAHASA": b, "TEMA": t, "HENTI": "d-ulasan-bendera"}
+            print("capture", b, t, flush=True)
+            subprocess.run([sys.executable, str(AKAR / "docs/media/video/tangkap.py")], env=env, check=True)
+    finally:
+        os.killpg(pelayan.pid, signal.SIGTERM)  # pnpm + vite child: kill the whole group, port 4317 is freed
+        pelayan.wait(timeout=30)
+
+
+def potong():
+    KELUAR.mkdir(parents=True, exist_ok=True)
+    for b, t in VARIAN:
+        d = KERJA / f"{b}-{t}"
+        kotak = json.loads((d / "kotak.json").read_text())
+        for nama, s in CFG["potong"].items():
+            kk = [kotak[s["fail"]][n] for n in s["kotak"]]
+            skala = CFG["skala_peranti"]
+            x = min(k["x"] for k in kk) + s["dx"]
+            y = min(k["y"] for k in kk) + s["dy"]
+            w, h = s["w"], s["h"]
+            img = Image.open(d / f"{s['fail']}.png").convert("RGB")
+            img = img.crop((x * skala, y * skala, (x + w) * skala, (y + h) * skala))
+            lebar = s["lebar_keluar"]
+            img = img.resize((lebar, round(img.height * lebar / img.width)), Image.LANCZOS)
+            out = KELUAR / f"{nama}-{b}-{t}.webp"
+            img.save(out, "WEBP", quality=CFG["kualiti_webp"], method=6)
+            saiz = out.stat().st_size
+            print(out.relative_to(AKAR), img.size, saiz)
+            if saiz > CFG["bait_maks"]:
+                sys.exit(f"{out.name}: {saiz} bytes > {CFG['bait_maks']}")
+
+
+if __name__ == "__main__":
+    if "--potong-sahaja" not in sys.argv:
+        tangkap()
+    potong()

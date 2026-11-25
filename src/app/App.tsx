@@ -41,9 +41,13 @@ export function App() {
       </a>
       <header className={gaya.kepala}>
         <div className={gaya.kepalaDalam}>
-          <Pautan className={gaya.jenama} href="/">
-            {t('app.nama')}
-          </Pautan>
+          <div className={gaya.jenamaBaris}>
+            <Pautan className={gaya.jenama} href="/">
+              <img className={gaya.tanda} src="/favicon.svg" alt="" width={28} height={28} />
+              {t('app.nama')}
+            </Pautan>
+            <span className={gaya.slogan}>{t('app.slogan')}</span>
+          </div>
           <div className={gaya.pilihan}>
             <fieldset className={gaya.kumpulan}>
               <legend>{t('app.bahasa')}</legend>

@@ -1,24 +1,245 @@
-/* Laman utama (J8, docs/RUPA.md). Warna melalui token sahaja; satu detik gerak (panah data), dihormati prefers-reduced-motion. */
+/* Laman utama (J8, J24, docs/RUPA.md). Warna melalui token sahaja; satu detik gerak (panah data), dihormati prefers-reduced-motion. */
 .laman {
   display: grid;
-  gap: var(--ruang-8);
+  gap: calc(var(--ruang-8) * 2);
   padding-block: var(--ruang-4) var(--ruang-8);
 }
 
+/* Wira: janji + tindakan di kiri, produk sebenar berbingkai di kanan (desktop); bertindan di telefon. */
 .wira {
   display: grid;
+  gap: var(--ruang-8);
+  align-items: center;
+}
+
+.wiraTeks {
+  display: grid;
   gap: var(--ruang-6);
-  max-width: 46rem;
+  min-width: 0;
 }
 
 .janji {
   margin: 0;
   font-size: var(--saiz-janji);
-  line-height: 1.18;
-  font-weight: 650;
-  letter-spacing: -0.015em;
-  max-width: 36ch;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  max-width: 18ch;
   text-wrap: balance;
+}
+
+.lede {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--warna-teks-lembut);
+  text-wrap: pretty;
+}
+
+@media (min-width: 64rem) {
+  .wira {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    gap: calc(var(--ruang-8) * 1.5);
+  }
+}
+
+/* Bingkai pelayar (CSS, bukan imej): tangkapan ulasan murid sebenar. Bayang berofset lembut sahaja, tiada kesan kabur. */
+.produk {
+  margin: 0;
+  display: grid;
+  gap: var(--ruang-3);
+  min-width: 0;
+}
+
+.bingkai {
+  overflow: hidden;
+  border: 1px solid var(--warna-garis);
+  border-radius: calc(var(--jejari) * 2);
+  background: var(--warna-permukaan);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--warna-teks) 8%, transparent),
+    0 24px 48px -20px color-mix(in srgb, var(--warna-utama) 38%, transparent);
+}
+
+.bingkaiBar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: var(--ruang-2) var(--ruang-3);
+  border-bottom: 1px solid var(--warna-garis);
+  background: color-mix(in srgb, var(--warna-latar) 70%, var(--warna-permukaan));
+}
+
+.titikBar {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--warna-garis);
+  flex: none;
+}
+
+.alamat {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--ruang-3);
+  padding: 0.125rem var(--ruang-3);
+  border-radius: 999px;
+  background: var(--warna-permukaan);
+  color: var(--warna-teks-lembut);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Satu fail setiap tema: tema peranti (auto) atau pilihan data-tema guru. */
+.imejTerang,
+.imejGelap {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.imejGelap {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-tema='terang'])) .imejGelap {
+    display: block;
+  }
+
+  :global(:root:not([data-tema='terang'])) .imejTerang {
+    display: none;
+  }
+}
+
+:global(:root[data-tema='gelap']) .imejGelap {
+  display: block;
+}
+
+:global(:root[data-tema='gelap']) .imejTerang {
+  display: none;
+}
+
+.kapsyen {
+  max-width: 60ch;
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+}
+
+/* Cara kerja: urutan sebenar (1, 2, 3), nombor dalam bulatan seperti navigasi langkah apl. */
+.tajukBahagian {
+  margin: 0 0 var(--ruang-6);
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.langkah {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--ruang-8);
+  counter-reset: langkah;
+}
+
+@media (min-width: 48rem) {
+  .langkah {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ruang-6);
+  }
+}
+
+.satuLangkah {
+  counter-increment: langkah;
+  display: grid;
+  gap: var(--ruang-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.imejLangkah {
+  overflow: hidden;
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  background: var(--warna-permukaan);
+}
+
+.teksLangkah {
+  margin: 0;
+  max-width: 38ch;
+}
+
+.teksLangkah::before {
+  content: counter(langkah);
+  display: inline-grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  margin-right: var(--ruang-2);
+  border-radius: 50%;
+  background: var(--warna-utama);
+  color: var(--warna-utama-teks);
+  font-size: var(--saiz-kecil);
+  font-weight: 700;
+  vertical-align: 0.1em;
+}
+
+/* Baris angka: satu ayat diukur, pautan ke fail ukuran; bukan blok metrik besar. */
+.ukur {
+  display: grid;
+  gap: var(--ruang-2);
+  margin: var(--ruang-8) 0 0;
+  padding-block: var(--ruang-6);
+  border-block: 1px solid var(--warna-garis);
+}
+
+.ukurBaris {
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+}
+
+.ukurPautan {
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+}
+
+a.ukurPautan {
+  color: var(--warna-utama);
+}
+
+/* Jawapan ringkas: dua lajur di desktop, garis atas sahaja (bukan kad). */
+.soal {
+  display: grid;
+  gap: var(--ruang-8) calc(var(--ruang-8) * 1.5);
+}
+
+@media (min-width: 48rem) {
+  .soal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.satuSoal {
+  padding-top: var(--ruang-4);
+  border-top: 2px solid var(--warna-teks);
+  min-width: 0;
+}
+
+.satuSoal h2 {
+  margin: 0 0 var(--ruang-2);
+  font-size: 1.125rem;
+}
+
+.satuSoal p {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--warna-teks-lembut);
 }
 
 .tindakan {
@@ -321,6 +542,10 @@
 
   .janji {
     font-size: var(--saiz-janji-telefon);
+  }
+
+  .lede {
+    font-size: 1rem;
   }
 
   .cta,

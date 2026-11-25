@@ -19,14 +19,69 @@
     "Slackbot",
     "Discordbot"
   ],
+  "video_youtube": "",
+  "pautan_ukuran": "",
   "en": {
     "tajuk": "Ulas: report card comments drafted on the teacher's computer",
     "huraian": "Gemini Nano in Chrome drafts each pupil's report comment on the device. The cloud, through Firebase AI Logic, gets class totals and writes a phrase kit.",
-    "alt_imej": "Ulas home page: what Ulas does, and a diagram of which data stays on this computer and which goes to Firebase in the cloud"
+    "alt_imej": "Ulas home page: the headline, the button to try the sample class, and the student comments screen in a browser frame"
   },
   "ms": {
     "tajuk": "Ulas: ulasan rapor didraf di komputer guru",
     "huraian": "Gemini Nano di Chrome mendraf ulasan rapor setiap murid di peranti. Awan, melalui Firebase AI Logic, menerima jumlah kelas dan menulis kit frasa.",
-    "alt_imej": "Laman utama Ulas: apa yang Ulas buat, dan rajah data yang kekal di komputer ini dan yang pergi ke Firebase di awan"
+    "alt_imej": "Laman utama Ulas: tajuk, butang untuk mencuba kelas contoh, dan skrin ulasan murid dalam bingkai pelayar"
+  },
+  "aset": {
+    "_nota": "J24: home page captures (scripts/aset-laman.py). x, y = top-left of the named boxes (CSS px, tangkap.py kotak.json) + dx, dy; w x h = fixed crop, also the width/height ratio the page reserves.",
+    "skala_peranti": 2,
+    "kualiti_webp": 80,
+    "bait_maks": 153600,
+    "potong": {
+      "wira": {
+        "fail": "d-ulasan-bendera",
+        "kotak": [
+          "senarai",
+          "butiran"
+        ],
+        "dx": -16,
+        "dy": -16,
+        "w": 1280,
+        "h": 800,
+        "lebar_keluar": 1280
+      },
+      "langkah-1": {
+        "fail": "d-murid",
+        "kotak": [
+          "jadual"
+        ],
+        "dx": 0,
+        "dy": 0,
+        "w": 700,
+        "h": 420,
+        "lebar_keluar": 700
+      },
+      "langkah-2": {
+        "fail": "d-konteks-semak",
+        "kotak": [
+          "panel"
+        ],
+        "dx": 4,
+        "dy": 0,
+        "w": 700,
+        "h": 420,
+        "lebar_keluar": 700
+      },
+      "langkah-3": {
+        "fail": "d-ulasan-bendera",
+        "kotak": [
+          "en"
+        ],
+        "dx": -24,
+        "dy": -44,
+        "w": 700,
+        "h": 420,
+        "lebar_keluar": 700
+      }
+    }
   }
 }

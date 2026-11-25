@@ -3,6 +3,7 @@ import mentah from '../config/app.json';
 import mentahKelas from '../config/kelas.json';
 import mentahCorak from '../config/corak.json';
 import mentahKeluar from '../config/keluar.json';
+import mentahLaman from '../config/laman.json';
 
 const Julat = z
   .object({ min_perkataan: z.number().int().positive(), maks_perkataan: z.number().int().positive() })
@@ -96,3 +97,19 @@ export const SkemaKeluarConfig = z
   })
   .strict();
 export const keluarConfig = SkemaKeluarConfig.parse(mentahKeluar);
+
+
+const UrlAtauKosong = z.union([z.literal(''), z.string().url().startsWith('https://')]);
+
+/** Laman utama (J24): tangkapan produk (nisbah w:h CSS px), pautan pilihan. Medan meta (J23) dibaca oleh scripts/meta-laman.ts. */
+export const SkemaLamanConfig = z.object({
+  url_laman: z.string().url().startsWith('https://'),
+  /** URL YouTube video demo; kosong = tiada pautan video (P13 pemilik). */
+  video_youtube: UrlAtauKosong,
+  /** URL docs/MEASUREMENTS.md dalam repo awam; kosong = nama fail sebagai teks (P12r mengisi). */
+  pautan_ukuran: UrlAtauKosong,
+  aset: z.object({
+    potong: z.record(z.string(), z.object({ w: z.number().int().positive(), h: z.number().int().positive() })),
+  }),
+});
+export const lamanConfig = SkemaLamanConfig.parse(mentahLaman);

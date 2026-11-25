@@ -40,11 +40,42 @@
   gap: var(--ruang-3);
 }
 
+/* J24: tanda jenama (public/favicon.svg) + nama + slogan produk di kepala setiap skrin. */
+.jenamaBaris {
+  display: flex;
+  align-items: center;
+  gap: var(--ruang-2) var(--ruang-4);
+  min-width: 0;
+}
+
 .jenama {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ruang-2);
   font-weight: 700;
   font-size: 1.125rem;
   color: var(--warna-teks);
   text-decoration: none;
+}
+
+.tanda {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.slogan {
+  padding-left: var(--ruang-4);
+  border-left: 1px solid var(--warna-garis);
+  color: var(--warna-teks-lembut);
+  font-size: var(--saiz-kecil);
+  line-height: 1.3;
+}
+
+@media (max-width: 52rem) {
+  .slogan {
+    display: none;
+  }
 }
 
 .pilihan {

@@ -4,6 +4,7 @@ Runs against the local production build in e2e mode (`pnpm -s build --mode e2e &
 EN, light theme, 1440 x 900 at 2x. Every request that is not 127.0.0.1 is blocked; the cloud call (generateContent) gets HTTP 400,
 so the app offers its recorded run (J3, real Firebase AI Logic output, labelled "recorded" with its date). Synthetic data only.
   python3 docs/media/video/tangkap.py
+J24: home page captures reuse this flow with TEMA=gelap, BAHASA=ms, ASET=<dir> and HENTI=d-ulasan-bendera (scripts/aset-laman.py).
 """
 import json
 import os
@@ -12,10 +13,14 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 AKAR = Path(__file__).resolve().parents[3]
-ASET = Path(__file__).parent / "work" / "aset"
+ASET = Path(os.environ.get("ASET", Path(__file__).parent / "work" / "aset"))
 ASET.mkdir(parents=True, exist_ok=True)
 ASAS = os.environ.get("ASAS", "http://127.0.0.1:4317")
-EN = json.loads((AKAR / "src/i18n/en.json").read_text())
+BAHASA = os.environ.get("BAHASA", "en")
+TEMA = os.environ.get("TEMA", "terang")
+HENTI = os.environ.get("HENTI", "")
+# EN = the UI strings of the capture language (name kept from P8; BAHASA=ms reads ms.json).
+EN = json.loads((AKAR / f"src/i18n/{BAHASA}.json").read_text())
 kotak: dict = {}
 NOTA_TEKS = "Reads extra storybooks every week."
 NOTA_MURID = ["Wong Zhi Jia", "Kavya a/p Subramaniam"]
@@ -41,17 +46,21 @@ def tangkap(pg, nama, penuh=True, **k):
     kotak[nama] = {"saiz": pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]"),
                    **{n: kotak_el(pg, l) for n, l in k.items()}}
     print(nama, kotak[nama]["saiz"])
+    if nama == HENTI:
+        (ASET / "kotak.json").write_text(json.dumps(kotak, indent=1))
+        raise SystemExit(0)
 
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    ctx = b.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=2, color_scheme="light", locale="en-GB")
+    ctx = b.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=2, color_scheme="dark" if TEMA == "gelap" else "light",
+                        locale="ms-MY" if BAHASA == "ms" else "en-GB")
     ctx.route("**/*", laluan)
     pg = ctx.new_page()
     pg.set_default_timeout(120_000)
     pg.goto(ASAS + "/", wait_until="networkidle")
-    pg.get_by_role("button", name=EN["app.bahasa.en"]).click()
-    pg.get_by_role("button", name=EN["app.tema.terang"]).click()
+    pg.get_by_role("button", name=EN[f"app.bahasa.{BAHASA}"]).click()
+    pg.get_by_role("button", name=EN[f"app.tema.{TEMA}"]).click()
     cth = pg.get_by_role("button", name=EN["laman.contoh"])
     tangkap(pg, "d-laman", penuh=False, contoh=cth)
     cth.click()
@@ -65,7 +74,8 @@ with sync_playwright() as p:
     pg.wait_for_timeout(800)
     tangkap(pg, "d-konteks-semak", tutup=pg.get_by_role("button", name=EN["keluar.panel_tutup"]),
             tajuk=pg.get_by_text(EN["keluar.panel_tajuk"]), payload=pg.get_by_label(EN["keluar.payload"]),
-            tulis=pg.get_by_role("button", name=EN["konteks.tulis_kit"]))
+            tulis=pg.get_by_role("button", name=EN["konteks.tulis_kit"]),
+            panel=pg.get_by_label(EN["keluar.payload"]).locator("xpath=ancestor::section[1]"))
     pg.get_by_role("button", name=EN["konteks.tulis_kit"]).click()
     pg.get_by_text(EN["kit.sumber.TEMPLAT"], exact=True).first.wait_for(timeout=60_000)
     tangkap(pg, "d-kit-templat", main=pg.get_by_role("button", name=EN["rakaman.main"]))
@@ -80,7 +90,9 @@ with sync_playwright() as p:
     pg.wait_for_timeout(800)
     semak = pg.get_by_role("list", name=EN["ulasan.bendera"]).first
     semak.scroll_into_view_if_needed()
-    tangkap(pg, "d-ulasan-bendera", semak=semak, en=pg.get_by_label(re.compile(re.escape(EN["ulasan.teks.en"]))))
+    tangkap(pg, "d-ulasan-bendera", semak=semak, en=pg.get_by_label(re.compile(re.escape(EN["ulasan.teks.en"]))),
+            senarai=pg.locator("section[aria-labelledby='tajuk-senarai-ulasan']"),
+            butiran=pg.locator("section[aria-labelledby='tajuk-murid-ulasan']"))
     teks = pg.get_by_label(re.compile(re.escape(EN["ulasan.teks.en"]))).first
     teks.click()
     pg.keyboard.press("Control+End")
