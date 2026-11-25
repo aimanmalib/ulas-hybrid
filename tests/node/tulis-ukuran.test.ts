@@ -182,6 +182,21 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     expect(lain).not.toMatch(/has not been recorded yet/);
   });
 
+  it('J31h (D93): one row per measured window from cuba.jsonl; success = IN_CLOUD only; no row for an unmeasured window', () => {
+    const c = (masa: string, tetingkap: string, http: (number | null)[], sumber_kit: string, saat: number) =>
+      ({ masa, tetingkap, http, sumber_kit, saat, bait_hantar: 7000 + saat });
+    const tetingkap = { puncak: [17, 19] as [number, number], luar: [4, 12] as [number, number] };
+    const t = janaUkuran(asas({ awanChrome: { jarak_s: 200, tetingkap, cubaan: [
+      c('2026-11-25T05:00:00Z', 'luar', [200], 'IN_CLOUD', 20), c('2026-11-25T05:04:00Z', 'luar', [null, 429], 'TEMPLAT', 60),
+      c('2026-11-25T05:08:00Z', 'luar', [200], 'IN_CLOUD', 30)] } }));
+    expect(t).toContain('| 04:00 to 12:00 | 2026-11-25 | [3](bukti/j31/cuba.jsonl) | [2](bukti/j31/cuba.jsonl) | [25.0](bukti/j31/cuba.jsonl) | TEMPLAT × 1 | [200 × 2, 429 × 1, no answer × 1](bukti/j31/cuba.jsonl) | [7030](bukti/j31/cuba.jsonl) |');
+    expect(t).toContain('attempts 200 s apart');
+    expect(t).not.toContain('17:00 to 19:00');
+    const semuaGagal = janaUkuran(asas({ awanChrome: { jarak_s: 200, tetingkap, cubaan: [c('2026-11-25T17:00:00Z', 'puncak', [500, 500], 'TEMPLAT', 50)] } }));
+    expect(semuaGagal).toContain('| 17:00 to 19:00 | 2026-11-25 | [1](bukti/j31/cuba.jsonl) | [0](bukti/j31/cuba.jsonl) | none | TEMPLAT × 1 | [500 × 2](bukti/j31/cuba.jsonl)');
+    expect(janaUkuran(asas())).not.toContain('Timed windows from unmodified Google Chrome');
+  });
+
   it('J19h note readings: false code = a kept code the label does not support; errors and exact readings counted apart', () => {
     const hasil = [
       { id: 'a', label: ['confident'], ramalan: ['confident'] },

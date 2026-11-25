@@ -107,6 +107,19 @@ No timed attempt passed App Check, so no cloud model success rate is claimed fro
 
 Live cloud kit calls kept as evidence: 5 of 5 returned HTTP 200 ([p3b/kit-hidup.json](bukti/p3b/kit-hidup.json), [j1/kit-hidup.json](bukti/j1/kit-hidup.json), [j9/awan/kit-hidup.json](bukti/j9/awan/kit-hidup.json), [j3h/kit-awan.json](bukti/j3h/kit-awan.json)).
 
+### Timed windows from unmodified Google Chrome
+
+Google Chrome stable in a container, no automation flags, one profile per window, the live URL, the English sample class,
+one "Write kit" per attempt, attempts 200 s apart. Every AI Logic call of every attempt is kept with its HTTP status.
+
+| Window (UTC) | Dates | Attempts | Kit from the cloud | Median s, cloud kits | Other kit sources | HTTP statuses of all calls | Request body bytes, median |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 17:00 to 19:00 | 2026-11-25 | [10](bukti/j31/cuba.jsonl) | [0](bukti/j31/cuba.jsonl) | none | TEMPLAT × 10 | [429 × 20, 500 × 18, no answer × 2](bukti/j31/cuba.jsonl) | [7436](bukti/j31/cuba.jsonl) |
+| 04:00 to 12:00 | 2026-11-25 | [10](bukti/j31/cuba.jsonl) | [7](bukti/j31/cuba.jsonl) | [25.1](bukti/j31/cuba.jsonl) | TEMPLAT × 3 | [200 × 7, 429 × 4, no answer × 10](bukti/j31/cuba.jsonl) | [7436](bukti/j31/cuba.jsonl) |
+
+A call with no answer was cancelled by the app at its time limit (`config/ai.json` `had_masa_s`). Only kits with source
+`IN_CLOUD` count as from the cloud; when the cloud fails the app falls back and the kit screen names the source.
+
 ## GPU
 
 Not measured on GPU. All device numbers above are CPU-only.

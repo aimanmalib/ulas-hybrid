@@ -105,11 +105,14 @@ Every number below comes from [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md), wh
 
 With the flag on, Chrome stored its model outside the folder the measurement reads, so I do not name that model. Template mode built all
 30 comments in 0.1 s. The class summary that leaves the browser is 466 bytes for the sample class (the gate blocks anything
-over 8,192), with 0 student names. With the prompt around it, the whole request from <https://ulas-hybrid.web.app> on 17 Nov
-was 5,478 bytes with 0 planted values, and the kit was on screen 36 s after opening the URL. All 5 live cloud kit calls kept as evidence
-returned HTTP 200 (16 and 17 Nov). From 18 Nov App Check refused every call from the test server, including all 20 timed
-attempts, so there is no cloud success rate to report. If App Check refuses your browser too, Ulas says so on the kit screen
-and offers the recorded run.
+over 8,192), with 0 student names. With the prompt around it, the whole request was 7,436 bytes on 25 Nov, with 0 planted values.
+
+The free Gemini tier is not always there. On 25 Nov I timed 10 kit calls from unmodified Google Chrome in each of two windows
+([measurements](docs/MEASUREMENTS.md)). Between 17:04 and 17:35 UTC, which is morning in California, all 10 got HTTP 500,
+"This model is currently experiencing high demand", from the first model and HTTP 429 (free quota used up) from the second, so none
+returned a cloud kit. Between 05:46 and 06:16 UTC, 7 of 10 returned a kit, with a median wait of 25.1 s. When the cloud says no,
+Ulas tries a second model, then Gemini Nano writes what it can on the laptop, and the kit screen says who wrote the kit. In the 13
+timed attempts without a cloud kit, the screen showed the template kit.
 
 ## Run it from a clone
 
@@ -172,8 +175,8 @@ existing project.
 - The Malay and English comments are written separately. They can differ in detail, so the teacher should read both.
 - Note reading is not always right: on 60 labelled notes it found exactly the right codes for 55 and 58, in two runs. When it
   misses, the comment leaves the note out.
-- App Check refused the test server from 18 Nov, so there is no measured cloud success rate. The reCAPTCHA iframe logs a
-  `requestStorageAccess` error in the console; it does not stop the app.
+- The cloud kit depends on the free Gemini tier. In the morning window in California on 25 Nov it returned no kit in 10 of 10
+  timed attempts (HTTP 500 and 429). The reCAPTCHA iframe logs a `requestStorageAccess` error in the console; it does not stop the app.
 - The sample pupils are invented. I have not tested Ulas with teachers yet.
 
 ## Deliberately out of scope
@@ -255,7 +258,7 @@ Inggeris 30 murid rekaan.
 | Nilai kanari murid dalam mana-mana permintaan | 0 daripada 6 | 0 daripada 6 |
 
 Ringkasan kelas yang keluar dari pelayar ialah 466 bait bagi kelas contoh (gerbang menyekat apa-apa melebihi 8,192), dengan 0 nama
-murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 17 Nov ialah 5,478 bait. Mod templat membina 30 ulasan dalam
+murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah 7,436 bait. Mod templat membina 30 ulasan dalam
 0.1 s.
 
 ### Had
@@ -270,7 +273,10 @@ murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 17 Nov ialah
 - Ulasan Melayu dipasang dari frasa kit, jadi ia kurang pelbagai berbanding draf Inggeris.
 - Ulasan Melayu dan Inggeris ditulis berasingan dan boleh berbeza butirannya; guru patut membaca kedua-duanya.
 - Bacaan nota tidak selalu betul: daripada 60 nota berlabel, kodnya tepat bagi 55 dan 58 dalam dua larian.
-- App Check menolak pelayan ujian sejak 18 Nov, jadi tiada kadar kejayaan awan yang diukur.
+- Kit awan bergantung pada peringkat percuma Gemini. Pada 25 Nov saya mengukur 10 panggilan kit dari Google Chrome tanpa ubah suai
+  dalam setiap satu daripada dua tetingkap. Antara 17:04 dan 17:35 UTC (pagi di California), kesemua 10 mendapat HTTP 500 ("high
+  demand") dari model pertama dan HTTP 429 (kuota percuma habis) dari model kedua, jadi tiada kit awan. Antara 05:46 dan 06:16 UTC,
+  7 daripada 10 memulangkan kit, dengan masa menunggu median 25.1 s. Tanpa kit awan, skrin kit menyatakan kit itu daripada templat.
 - Murid contoh ialah rekaan. Saya belum menguji Ulas bersama guru.
 
 ### Cara AI dipakai

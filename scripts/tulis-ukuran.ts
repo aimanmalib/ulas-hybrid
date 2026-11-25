@@ -3,6 +3,7 @@
 // Inputs: config/ukuran.json (flag sets), docs/bukti/j9/peranti-<label>/ (scripts/ukur-semua.sh peranti), docs/bukti/j9/awan/kit-hidup.json
 // (… awan), docs/bukti/j2/awan-20.json (J2h, optional), earlier live kit evidence (p3b, j1, j3h), docs/bukti/j9/gpu.json (S10, optional),
 // docs/bukti/j19/<label>/ (J19h: 60 labelled notes per flag set, `bash scripts/ukur-semua.sh nota`) , config/pemerhatian.json (`dilumpuh`) and docs/bukti/j28/ringkasan-bait.json (J28).
+// J31h (D93): docs/bukti/j31/cuba.jsonl (cloud kit from unmodified Google Chrome, two UTC windows from config/ukuran.json `awan_chrome`).
 // `node scripts/tulis-ukuran.ts --ringkas-j19` prints docs/bukti/j19/ringkasan.json (false codes, exact readings, drafts passed, per flag set).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -40,6 +41,8 @@ export type KitHidup = { url: string; masa: string; sumber_kit: string | null; s
 /** app_check_http (D65): status of the App Check token exchange in the attempt; any non-200 = the attempt was stopped by App Check
  *  (reCAPTCHA Enterprise scoring the host browser), so it says nothing about the cloud model and is counted apart (D67). */
 export type CubaanAwan = { masa: string; model: string; http: number; saat: number; bait: number; app_check_http?: number[] };
+/** One J31h attempt (docs/bukti/j31/cuba.jsonl, scripts/ukur-awan-chrome.ts). `http` = status of every AI Logic POST (null = no answer). */
+export type CubaanChrome = { masa: string; tetingkap: string | null; http: (number | null)[]; sumber_kit: string | null; saat: number | null; bait_hantar: number | null };
 export type Gpu = { peranti: string; chrome: string; murid: number; median_s: number; maks_s: number };
 /** J19h: one labelled note read on device. `ramalan` = codes the app keeps after the note-evidence filter; null = error. */
 export type BacaanNota = { id: string; label: string[]; ramalan: string[] | null };
@@ -60,6 +63,8 @@ export interface Input {
   gpu: Gpu | null;
   /** docs/bukti/j28/ringkasan-bait.json (tests/ringkasan-bait.test.ts); optional. */
   ringkasan?: Ringkasan | null;
+  /** J31h attempts + the UTC window hours they were taken in (config/ukuran.json `awan_chrome.tetingkap`); optional. */
+  awanChrome?: { cubaan: CubaanChrome[]; tetingkap: Record<string, [number, number]>; jarak_s: number } | null;
 }
 
 const B = 'bukti'; // links are relative to docs/
@@ -166,6 +171,36 @@ export function ringkasJ19(i: Input): Record<string, { palsu: number; jumlah: nu
   }));
 }
 
+const J31 = 'j31/cuba.jsonl';
+const jam = (h: number) => `${String(h).padStart(2, '0')}:00`;
+/** J31h (D93): one row per timed window. Success = kit shown with source IN_CLOUD; every other kit source is counted by name. */
+function seksyenChrome(i: Input): string[] {
+  const a = i.awanChrome;
+  if (!a?.cubaan.length) return [];
+  const out = ['### Timed windows from unmodified Google Chrome', '',
+    'Google Chrome stable in a container, no automation flags, one profile per window, the live URL, the English sample class,',
+    `one "Write kit" per attempt, attempts ${a.jarak_s} s apart. Every AI Logic call of every attempt is kept with its HTTP status.`, '',
+    '| Window (UTC) | Dates | Attempts | Kit from the cloud | Median s, cloud kits | Other kit sources | HTTP statuses of all calls | Request body bytes, median |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |'];
+  for (const [nama, [dari, hingga]] of Object.entries(a.tetingkap)) {
+    const b = a.cubaan.filter((c) => c.tetingkap === nama);
+    if (!b.length) continue;
+    const ok = b.filter((c) => c.sumber_kit === 'IN_CLOUD');
+    const kira = (x: (string | number)[]) => [...x.reduce((m, k) => m.set(k, (m.get(k) ?? 0) + 1), new Map<string | number, number>())]
+      .sort((p, q) => String(p[0]).localeCompare(String(q[0]))).map(([k, n]) => `${k} × ${n}`).join(', ');
+    const lain = kira(b.filter((c) => c.sumber_kit !== 'IN_CLOUD').map((c) => c.sumber_kit ?? 'none'));
+    const http = kira(b.flatMap((c) => c.http).map((h) => (h === null ? 'no answer' : h)));
+    const bait = b.map((c) => c.bait_hantar).filter((x): x is number => x !== null);
+    const tarikh = [...new Set(b.map((c) => c.masa.slice(0, 10)))].join(', ');
+    out.push(`| ${jam(dari)} to ${jam(hingga)} | ${tarikh} | ${pautan(b.length, J31)} | ${pautan(ok.length, J31)} | `
+      + `${ok.length ? pautan(s1(median(ok.map((c) => c.saat ?? 0))), J31) : 'none'} | ${lain || 'none'} | ${pautan(http, J31)} | `
+      + `${bait.length ? pautan(median(bait), J31) : 'not measured'} |`);
+  }
+  out.push('', 'A call with no answer was cancelled by the app at its time limit (`config/ai.json` `had_masa_s`). Only kits with source',
+    '`IN_CLOUD` count as from the cloud; when the cloud fails the app falls back and the kit screen names the source.', '');
+  return out;
+}
+
 export function janaUkuran(i: Input): string {
   const out: string[] = [
     '# Measurements', '',
@@ -233,6 +268,8 @@ export function janaUkuran(i: Input): string {
   if (!i.awan20?.length) out.push('The timed 20-attempt run (`docs/bukti/j2/awan-20.json`) has not been recorded yet, so no success rate is claimed here.');
   if (i.awanLain.length || !i.awan20?.length) out.push('');
 
+  out.push(...seksyenChrome(i));
+
   out.push('## GPU', '');
   out.push(i.gpu
     ? `${i.gpu.peranti}, Chrome ${i.gpu.chrome}: ${i.gpu.murid} drafts, median ${pautan(`${s1(i.gpu.median_s)} s`, 'j9/gpu.json')}, max ${pautan(`${s1(i.gpu.maks_s)} s`, 'j9/gpu.json')}.`
@@ -290,9 +327,14 @@ export function bacaInput(akar: string): Input {
     if (!r || !existsSync(join(akar, d, 'hasil.jsonl'))) return [b.label, null];
     return [b.label, { chrome: r.chrome, hasil: readFileSync(join(akar, d, 'hasil.jsonl'), 'utf8').split('\n').filter((x) => x.trim()).map((x) => JSON.parse(x) as BacaanNota) }];
   }));
+  const j31 = join(akar, 'docs/bukti', J31);
+  const awanChrome = existsSync(j31) ? {
+    cubaan: readFileSync(j31, 'utf8').split('\n').filter((x) => x.trim()).map((x) => JSON.parse(x) as CubaanChrome),
+    ...(({ tetingkap, jarak_s }) => ({ tetingkap, jarak_s }))(baca<{ awan_chrome: { tetingkap: Record<string, [number, number]>; jarak_s: number } }>('config/ukuran.json')!.awan_chrome),
+  } : null;
   const dilumpuh = (baca<{ kod: { kod: string; dilumpuh?: boolean }[] }>('config/pemerhatian.json')?.kod ?? []).filter((k) => k.dilumpuh).map((k) => k.kod);
   return { bendera, peranti, nota, dilumpuh, awan: baca<KitHidup>('docs/bukti/j9/awan/kit-hidup.json'), awan20: a20 ? (Array.isArray(a20) ? a20 : a20.cubaan) : null,
-    awanLain, gpu: baca<Gpu>('docs/bukti/j9/gpu.json'), ringkasan: baca<Ringkasan>('docs/bukti/j28/ringkasan-bait.json') };
+    awanLain, gpu: baca<Gpu>('docs/bukti/j9/gpu.json'), ringkasan: baca<Ringkasan>('docs/bukti/j28/ringkasan-bait.json'), awanChrome };
 }
 
 if (import.meta.main) {
