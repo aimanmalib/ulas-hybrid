@@ -17,6 +17,11 @@ export const SkemaAiConfig = z
     model_awan: z.array(Teks).min(1).refine((m) => new Set(m).size === m.length, 'model_awan berulang'),
     cuba_semula: z.number().int().min(0).max(5),
     had_masa_s: z.number().positive(),
+    /**
+     * J31 (D86): janji tunggu awan kepada guru, dalam saat. `(1 + cuba_semula) × model_awan × had_masa_s` mesti tidak melepasinya
+     * (ujian `kit-cuba-semula`); mengubah cuba semula, had masa atau model tanpa mengubah janji ini = ujian merah.
+     */
+    bajet_tunggu_awan_maks_s: z.number().positive(),
     undur: z
       .object({ asas_ms: z.number().int().min(0), maks_ms: z.number().int().min(0), jitter: z.number().min(0).max(1) })
       .strict()
@@ -26,6 +31,8 @@ export const SkemaAiConfig = z
     http_sibuk: z.array(z.number().int().min(400).max(599)),
     /** J31: kod HTTP yang bermaksud App Check menolak; HANYA kod ini (atau mesej tanpa kod HTTP) memberi mesej App Check. */
     http_app_check: z.array(z.number().int().min(400).max(499)),
+    /** J31: kod HTTP yang bermaksud kuota (mesej `kit.sebab.kuota`); kod lain bukan App Check = awan gagal. */
+    http_kuota: z.array(z.number().int().min(400).max(599)),
     /** Subrentetan mesej ralat `fetch` (tanpa kod HTTP) yang bermaksud rangkaian gagal; dipadan tanpa kira huruf besar. */
     corak_ralat_rangkaian: z.array(Teks),
     suhu: z.number().min(0).max(2),

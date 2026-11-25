@@ -30,7 +30,14 @@ describe('kelasRalatAwan', () => {
     [401, 'app_check'],
     [403, 'app_check'],
   ] as const)('HTTP %s = %s walaupun mesej menyebut 403', (http, sebab) => {
-    expect(kelasRalatAwan(`[${http} ] model high demand (ref 403)`, true, CORAK, http, [401, 403])).toBe(sebab);
+    expect(kelasRalatAwan(`[${http} ] model high demand (ref 403)`, true, CORAK, http, [401, 403], [429])).toBe(sebab);
+  });
+
+  it('J31: kod kuota dibaca dari config (http_kuota), bukan tertanam', async () => {
+    const { aiConfig } = await import('../src/kit/config');
+    for (const kod of aiConfig.http_kuota) expect(kelasRalatAwan('x', true, CORAK, kod)).toBe('kuota');
+    expect(kelasRalatAwan('x', true, CORAK, 429, [401, 403], [])).toBe('awan_gagal');
+    expect(kelasRalatAwan('x', true, CORAK, 418, [401, 403], [418])).toBe('kuota');
   });
 
   it('J31: setiap kod http_sibuk config ada teks sibuk BM dan EN yang menyebut kodnya', async () => {

@@ -204,6 +204,11 @@ describe('J31: had jumlah tunggu awan', () => {
     expect(bajetTungguMs(aiConfig, aiConfig.model_awan.length)).toBe((1 + aiConfig.cuba_semula) * aiConfig.model_awan.length * aiConfig.had_masa_s * 1000);
   });
 
+  it('J31: bajet tunggu config semasa tidak melepasi janji bajet_tunggu_awan_maks_s', async () => {
+    const { bajetTungguMs } = await import('../src/kit/cubaSemula');
+    expect(bajetTungguMs(aiConfig, aiConfig.model_awan.length)).toBeLessThanOrEqual(aiConfig.bajet_tunggu_awan_maks_s * 1000);
+  });
+
   it('isyarat dibatalkan (guru memilih rakaman): cubaan dalam penerbangan berhenti, tiada cubaan lagi', async () => {
     const a = penghantar('model-a', ['gantung']);
     const b = penghantar('model-b', ['gantung']);
