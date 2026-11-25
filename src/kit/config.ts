@@ -22,6 +22,10 @@ export const SkemaAiConfig = z
       .strict()
       .refine((u) => u.asas_ms <= u.maks_ms, 'undur.asas_ms mesti <= undur.maks_ms'),
     http_cuba_semula: z.array(z.number().int().min(400).max(599)),
+    /** J31: kod HTTP yang skrin kit baca sebagai "tahap percuma Gemini sibuk" semasa mencuba semula (subset `http_cuba_semula`). */
+    http_sibuk: z.array(z.number().int().min(400).max(599)),
+    /** J31: kod HTTP yang bermaksud App Check menolak; HANYA kod ini (atau mesej tanpa kod HTTP) memberi mesej App Check. */
+    http_app_check: z.array(z.number().int().min(400).max(499)),
     /** Subrentetan mesej ralat `fetch` (tanpa kod HTTP) yang bermaksud rangkaian gagal; dipadan tanpa kira huruf besar. */
     corak_ralat_rangkaian: z.array(Teks),
     suhu: z.number().min(0).max(2),

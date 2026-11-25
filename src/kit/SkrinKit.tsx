@@ -37,7 +37,8 @@ export function SkrinKit({ id }: { id: string }) {
       <h1 className={gayaKelas.tajuk}>{t('kit.tajuk')}</h1>
       <p className={gayaKelas.lembut}>{t('kit.ringkasan')}</p>
       <StatusKerja kerja={basi ? { status: 'rehat' } : kerja} id={id} />
-      {menulis ? null : <PanelRakaman kelasId={id} kit={kit} tawar={!kit || kit.sumber !== 'IN_CLOUD'} tempat="kit" />}
+      {/* J31: semasa menunggu (awan sibuk atau sandaran peranti) larian rakaman kekal ditawarkan; memilihnya menghentikan penulisan. */}
+      <PanelRakaman kelasId={id} kit={menulis ? undefined : kit} tawar={menulis || !kit || kit.sumber !== 'IN_CLOUD'} tempat="kit" menunggu={menulis} />
       {kit ? (
         <KepalaKit kit={kit} kelas={kelas} bilangan={bilangan} menulis={menulis} tempoh={kerja.status === 'selesai' && kerja.hasil.status === 'siap' ? kerja.hasil.tempoh_ms : null} />
       ) : (
@@ -58,7 +59,9 @@ function StatusKerja({ kerja, id }: { kerja: KeadaanKerja; id: string }) {
   const h = kerja.status === 'selesai' ? kerja.hasil : null;
   let mesej: string | null = null;
   let jenis: 'info' | 'amaran' | 'ralat' = 'info';
-  if (kerja.status === 'menulis') mesej = t(kerja.peranti ? 'kit.peranti.menulis' : 'kit.menulis');
+  const httpSibuk = kerja.status === 'menulis' && !kerja.peranti ? kerja.kemajuan?.http_lalu : undefined;
+  if (httpSibuk !== undefined && aiConfig.http_sibuk.includes(httpSibuk)) [mesej, jenis] = [t('kit.sibuk', { http: httpSibuk }), 'amaran'];
+  else if (kerja.status === 'menulis') mesej = t(kerja.peranti ? 'kit.peranti.menulis' : 'kit.menulis');
   else if (h?.status === 'siap' && h.sandaran)
     [mesej, jenis] = [
       h.sandaran.siap === h.sandaran.jumlah ? t('kit.sandaran.penuh') : t('kit.sandaran.separa', { n: h.sandaran.siap, m: h.sandaran.jumlah }),
@@ -66,7 +69,7 @@ function StatusKerja({ kerja, id }: { kerja: KeadaanKerja; id: string }) {
     ];
   else if (h?.status === 'siap' && h.sebab) [mesej, jenis] = [t(`kit.sebab.${h.sebab}` as KunciTeks, { s: aiConfig.sandaran_peranti.had_masa_s }), 'amaran'];
   else if (h?.status === 'had_kadar') [mesej, jenis] = [t('kit.had_kadar', { n: h.baki_s }), 'amaran'];
-  else if (h && h.status !== 'siap') [mesej, jenis] = [t(`kit.gagal.${h.status}` as KunciTeks, h.status === 'disekat' ? { n: h.padanan.length } : undefined), 'ralat'];
+  else if (h && h.status !== 'siap' && h.status !== 'dibatal') [mesej, jenis] = [t(`kit.gagal.${h.status}` as KunciTeks, h.status === 'disekat' ? { n: h.padanan.length } : undefined), 'ralat'];
   return (
     <div role="status" className={gaya.status} data-jenis={mesej ? jenis : undefined}>
       {mesej ? <p>{mesej}</p> : null}
@@ -83,7 +86,7 @@ function StatusKerja({ kerja, id }: { kerja: KeadaanKerja; id: string }) {
           ))}
         </ul>
       ) : null}
-      {h && h.status !== 'siap' && h.status !== 'had_kadar' ? (
+      {h && h.status !== 'siap' && h.status !== 'had_kadar' && h.status !== 'dibatal' ? (
         <Pautan className={gayaKelas.butangKedua} href={binaLaluan('konteks', { id })}>
           {t('kit.betulkan_konteks')}
         </Pautan>

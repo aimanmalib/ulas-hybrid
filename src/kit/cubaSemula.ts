@@ -6,6 +6,8 @@ export interface KemajuanAwan {
   cubaan: number;
   jumlah: number;
   model: string;
+  /** J31: kod HTTP cubaan sebelumnya yang gagal (cubaan ini mencuba semula selepasnya); tiada pada cubaan pertama atau tanpa kod. */
+  http_lalu?: number;
 }
 
 export interface PilihanCuba {
@@ -17,6 +19,10 @@ export interface PilihanCuba {
   /** Luar talian = tiada cubaan lagi (permintaan tidak akan sampai). */
   dalamTalian?: () => boolean;
   config?: Pick<typeof aiConfig, 'cuba_semula' | 'had_masa_s' | 'undur' | 'http_cuba_semula' | 'corak_ralat_rangkaian'>;
+  /** Lalai `Date.now`; ujian memberi jam palsu. */
+  jam?: () => number;
+  /** J31: guru memilih larian rakaman semasa menunggu = tiada cubaan lagi; cubaan dalam penerbangan dibatalkan. */
+  isyarat?: AbortSignal;
 }
 
 export type HasilCuba = HasilKeluar & { model: string; cubaan: number };
@@ -37,10 +43,16 @@ export function bolehCubaSemula(h: Extract<HasilKeluar, { status: 'gagal' }>, c:
   return c.corak_ralat_rangkaian.some((p) => m.includes(p.toLowerCase()));
 }
 
+/** J31: jumlah tunggu paling lama bagi SEMUA cubaan termasuk undur = `(1 + cuba_semula) × model × had_masa_s`. */
+export function bajetTungguMs(c: Pick<typeof aiConfig, 'cuba_semula' | 'had_masa_s'>, model: number): number {
+  return (1 + c.cuba_semula) * model * c.had_masa_s * 1000;
+}
+
 /**
  * Awan tahan lasak (J2): setiap model dicuba `1 + cuba_semula` kali, kemudian model seterusnya. SETIAP cubaan melalui `hantarAwan`
  * (gerbang + satu entri log keluar setiap cubaan, D5). Disekat / tidak sah / terlalu besar / kegagalan kekal (cth 400, 403) = berhenti
- * serta-merta, tiada cubaan lain.
+ * serta-merta, tiada cubaan lain. J31: undur dan had masa setiap cubaan dipotong supaya jumlah tunggu tidak melepasi `bajetTungguMs`
+ * (guru menunggu paling lama satu nombor yang diketahui, bukan beberapa minit pada waktu sibuk).
  */
 export async function hantarDenganCubaSemula(
   calon: unknown,
@@ -50,19 +62,27 @@ export async function hantarDenganCubaSemula(
 ): Promise<HasilCuba> {
   const c = p.config ?? aiConfig;
   const tidur = p.tidur ?? tidurLalai;
+  const jam = p.jam ?? Date.now;
   const setiap = c.cuba_semula + 1;
   const jumlah = senarai.length * setiap;
+  const tamat = jam() + bajetTungguMs(c, senarai.length);
+  const baki = () => Math.max(0, tamat - jam());
   let cubaan = 0;
   let akhir: HasilCuba | undefined;
+  let httpLalu: number | undefined;
   for (const penghantar of senarai) {
     for (let k = 0; k < setiap; k++) {
-      if (cubaan > 0 && k > 0) await tidur(masaUndur(k - 1, c.undur, p.rawak));
+      if (akhir && (p.isyarat?.aborted || baki() <= 0)) return akhir;
+      if (cubaan > 0 && k > 0) await tidur(Math.min(masaUndur(k - 1, c.undur, p.rawak), baki()));
+      if (akhir && (p.isyarat?.aborted || baki() <= 0)) return akhir;
       cubaan += 1;
-      p.kemajuan?.({ cubaan, jumlah, model: penghantar.model });
-      const h = await hantarAwan(calon, senaraiNama, penghantar, { had_masa_ms: c.had_masa_s * 1000 });
+      p.kemajuan?.({ cubaan, jumlah, model: penghantar.model, ...(httpLalu !== undefined ? { http_lalu: httpLalu } : {}) });
+      const had = Math.min(c.had_masa_s * 1000, baki());
+      const h = await hantarAwan(calon, senaraiNama, penghantar, { had_masa_ms: had, ...(p.isyarat ? { isyarat: p.isyarat } : {}) });
       akhir = { ...h, model: penghantar.model, cubaan };
       if (h.status !== 'gagal' || !bolehCubaSemula(h, c)) return akhir;
       if (p.dalamTalian && !p.dalamTalian()) return akhir;
+      httpLalu = h.http;
     }
   }
   if (!akhir) throw new Error('hantarDenganCubaSemula: senarai penghantar kosong');

@@ -4,7 +4,7 @@ import { binaPenghantarAwan } from './awan';
 import type { KemajuanAwan } from './cubaSemula';
 import { binaPenulisKitPeranti, type PenulisKitPeranti } from './peranti';
 import type { KemajuanPeranti } from './sandaranPeranti';
-import { tulisKit, type HasilKit } from './tulisKit';
+import { SEBAB_RAKAMAN, tulisKit, type HasilKit } from './tulisKit';
 
 /** Keadaan kerja kit setiap kelas, hidup merentas skrin (butang di Konteks, hasil di skrin Kit). */
 /**
@@ -62,9 +62,12 @@ export async function mulaTulisKit(kelasId: string, paksa = false): Promise<Hasi
   return hasil;
 }
 
-/** Butang "Berhenti" (J7): hentikan sandaran peranti; band yang sudah siap dikekalkan, selebihnya templat. */
-export function batalKit(kelasId: string): void {
-  pembatal.get(kelasId)?.abort();
+/**
+ * Butang "Berhenti" (J7): hentikan sandaran peranti; band yang sudah siap dikekalkan, selebihnya templat. `sebab` `SEBAB_RAKAMAN` (J31):
+ * guru memilih larian rakaman semasa menunggu = awan atau peranti berhenti dan TIADA kit disimpan.
+ */
+export function batalKit(kelasId: string, sebab?: typeof SEBAB_RAKAMAN): void {
+  pembatal.get(kelasId)?.abort(sebab);
 }
 
 export function useKerjaKit(kelasId: string): KeadaanKerja {

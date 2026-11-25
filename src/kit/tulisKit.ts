@@ -26,7 +26,9 @@ export type HasilKit =
   | { status: 'siap'; kit: Kit; tempoh_ms: number; sebab?: SebabTemplat; sandaran?: SandaranKit }
   | { status: 'had_kadar'; baki_s: number }
   | { status: 'disekat'; padanan: Padanan[] }
-  | { status: 'tidak_sah' | 'terlalu_besar' | 'tiada_kelas' | 'ralat' };
+  | { status: 'tidak_sah' | 'terlalu_besar' | 'tiada_kelas' | 'ralat' }
+  /** J31: guru memilih larian rakaman semasa menunggu; tiada kit disimpan (rakaman sudah menggantikannya). */
+  | { status: 'dibatal' };
 
 export interface PilihanTulis extends Pick<PilihanCuba, 'tidur' | 'rawak' | 'kemajuan'> {
   /** "Tulis semula kit" = tindakan sedar (PRD §4.4); tanpanya kit cache dipulangkan. */
@@ -38,13 +40,15 @@ export interface PilihanTulis extends Pick<PilihanCuba, 'tidur' | 'rawak' | 'kem
   dalamTalian?: () => boolean;
   /** J7: penulis kit padat di peranti bila awan gagal; `null` = Nano tidak sedia (terus templat). Tiada = tiada sandaran peranti. */
   peranti?: () => Promise<PenulisKitPeranti | null>;
-  /** Butang "Berhenti" guru semasa sandaran peranti. */
+  /** Butang "Berhenti" guru semasa sandaran peranti; sebab `SEBAB_RAKAMAN` (J31) = berhenti di mana-mana fasa tanpa menyimpan kit. */
   isyarat?: AbortSignal;
   kemajuanPeranti?: (k: KemajuanPeranti) => void;
   configPeranti?: PilihanPeranti['config'];
 }
 
 const MODEL_TEMPLAT = 'templat';
+/** J31: sebab batal bila guru memilih larian rakaman semasa kit sedang ditulis. */
+export const SEBAB_RAKAMAN = 'rakaman';
 
 /** Had kadar klien 1 kit setiap `had_kadar_kit_saat` (PRD §7 kuota). Disimpan di localStorage supaya muat semula tidak memintasnya. */
 function bakiHad(sekarang: number): number {
@@ -108,7 +112,10 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
     rawak: p.rawak,
     kemajuan: p.kemajuan,
     dalamTalian,
+    ...(p.isyarat ? { isyarat: p.isyarat } : {}),
   });
+  const dibatal = () => p.isyarat?.aborted === true && p.isyarat.reason === SEBAB_RAKAMAN;
+  if (dibatal()) return { status: 'dibatal' };
   if (hasil.status === 'disekat' || hasil.status === 'tidak_sah' || hasil.status === 'terlalu_besar') {
     // Tiada permintaan dibuat: had kadar tidak dikira.
     pulihHad();
@@ -118,13 +125,14 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
     const penulis = p.peranti ? await p.peranti().catch(() => null) : null;
     if (!penulis) return templat(sebab);
     const r = await tulisKitPeranti(kelas, murid, penulis, { isyarat: p.isyarat, kemajuan: p.kemajuanPeranti, config: p.configPeranti });
+    if (dibatal()) return { status: 'dibatal' };
     if (!r.awan) return templat(r.henti === 'batal' ? 'peranti_batal' : r.henti === 'tamat' ? 'peranti_tamat' : sebab);
     const kit = binaKit(kelas, { sumber: 'ON_DEVICE', model: penulis.model }, r.awan, undefined, true);
     await simpanKit(kit);
     return { status: 'siap', kit, tempoh_ms: jam() - mula, sandaran: { siap: r.siap, jumlah: r.jumlah, henti: r.henti, sebab_awan: sebab } };
   };
   if (hasil.status === 'gagal') {
-    const sebab = kelasRalatAwan(hasil.ralat, dalamTalian());
+    const sebab = kelasRalatAwan(hasil.ralat, dalamTalian(), undefined, hasil.http);
     // Permintaan yang tidak sampai (luar talian) tidak dikira dalam had kadar: guru boleh cuba semula sebaik talian pulih.
     if (sebab === 'luar_talian') pulihHad();
     return sandaran(sebab);

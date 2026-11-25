@@ -4,7 +4,8 @@ import { pergi } from '../app/navigasi';
 import { useI18n } from '../i18n';
 import { useKueri } from '../kelas/guna';
 import type { Kit } from '../kelas/skema';
-import { mulaTulisKit } from '../kit/kerja';
+import { batalKit, mulaTulisKit } from '../kit/kerja';
+import { SEBAB_RAKAMAN } from '../kit/tulisKit';
 import { chromeUtama, tarikhRakaman } from './label';
 import { cariRakaman, mainRakaman } from './main';
 import type { Rakaman } from './skema';
@@ -20,10 +21,12 @@ export function PanelRakaman(p: {
   kit?: Kit;
   tawar: boolean;
   tempat: 'kit' | 'ulasan';
+  /** J31: kit sedang ditulis; teks tawaran menyebut bahawa memainkan rakaman menghentikan cubaan semasa. */
+  menunggu?: boolean;
   /** Sumber rakaman (lalai fail `data/rakaman/`); diganti dalam ujian. */
   cari?: (kelasId: string) => Promise<Rakaman | null>;
 }) {
-  const { kelasId, kit, tawar, tempat, cari = cariRakaman } = p;
+  const { kelasId, kit, tawar, tempat, menunggu = false, cari = cariRakaman } = p;
   const { t, bahasa } = useI18n();
   const muatan = useKueri(() => cari(kelasId), [kelasId, cari]);
   const [sibuk, setSibuk] = useState(false);
@@ -57,6 +60,8 @@ export function PanelRakaman(p: {
   }
   if (!r || !tawar) return null;
   const main = async () => {
+    // J31: kit yang sedang ditulis (awan sibuk) dihentikan dahulu supaya ia tidak menindih kit rakaman bila awan menjawab kemudian.
+    batalKit(kelasId, SEBAB_RAKAMAN);
     setSibuk(true);
     setGagal(false);
     try {
@@ -76,7 +81,7 @@ export function PanelRakaman(p: {
         {t('rakaman.tajuk')}
       </h2>
       <p>
-        {t(`rakaman.tawar.${tempat}`, {
+        {t(menunggu ? 'rakaman.tawar.menunggu' : `rakaman.tawar.${tempat}`, {
           tarikh: tarikhRakaman(r.nano.tarikh, bahasa),
           chrome: chromeUtama(r.nano.versi_chrome),
           model: r.nano.model,

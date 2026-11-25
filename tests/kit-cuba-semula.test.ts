@@ -48,12 +48,14 @@ describe('hantarDenganCubaSemula', () => {
     const b = penghantar('model-b', ['ok']);
     const tidur = vi.fn(async () => {});
     const kemajuan: KemajuanAwan[] = [];
-    const h = await hantarDenganCubaSemula(calon, [], [a.p, b.p], { config: C, tidur, rawak: () => 0.5, kemajuan: (k) => kemajuan.push(k) });
+    // had_masa_s besar: penghantar tidak tergantung, jadi bajet J31 tidak memotong undur dalam ujian bentuk ini.
+    const h = await hantarDenganCubaSemula(calon, [], [a.p, b.p], { config: { ...C, had_masa_s: 5 }, tidur, rawak: () => 0.5, kemajuan: (k) => kemajuan.push(k) });
     expect(h).toMatchObject({ status: 'berjaya', model: 'model-a', cubaan: 3 });
     expect(a.p.hantar).toHaveBeenCalledTimes(3);
     expect(b.p.hantar).not.toHaveBeenCalled();
     expect(tidur.mock.calls).toEqual([[1000], [2000]]);
-    expect(kemajuan).toEqual([1, 2, 3].map((cubaan) => ({ cubaan, jumlah: 6, model: 'model-a' })));
+    // J31: cubaan 2 dan 3 membawa kod HTTP cubaan yang gagal sebelumnya (skrin memapar "tahap percuma sibuk").
+    expect(kemajuan).toEqual([1, 2, 3].map((cubaan) => ({ cubaan, jumlah: 6, model: 'model-a', ...(cubaan > 1 ? { http_lalu: 500 } : {}) })));
     const log = (await senaraiLog()).sort((x, y) => x.masa - y.masa);
     expect(log.map((l) => l.status).sort()).toEqual(['berjaya', 'gagal', 'gagal']);
     expect(new Set(log.map((l) => l.payload))).toEqual(new Set([JSON.stringify(calon)]));
@@ -105,7 +107,7 @@ describe('hantarDenganCubaSemula', () => {
 
   it('429 dan ralat rangkaian dicuba semula; ralat lain tanpa kod HTTP tidak', async () => {
     const a = penghantar('model-a', [429, new Error('Failed to fetch'), 'ok']);
-    expect(await hantarDenganCubaSemula(calon, [], [a.p], { config: C, tidur: async () => {} })).toMatchObject({ status: 'berjaya', cubaan: 3 });
+    expect(await hantarDenganCubaSemula(calon, [], [a.p], { config: { ...C, had_masa_s: 5 }, tidur: async () => {} })).toMatchObject({ status: 'berjaya', cubaan: 3 });
     const b = penghantar('model-b', [new Error('Schema tidak sah'), 'ok']);
     expect(await hantarDenganCubaSemula(calon, [], [b.p], { config: C, tidur: async () => {} })).toMatchObject({ status: 'gagal', cubaan: 1 });
   });
@@ -170,7 +172,7 @@ describe('tulisKit dengan senarai model', () => {
     const h = await tulisKit('k1', { penghantar: async () => [a.p, b], tidur: async () => {}, kemajuan, dalamTalian: () => true });
     expect(h).toMatchObject({ status: 'siap', kit: { model: 'model-b', sumber: 'IN_CLOUD' } });
     expect(h.status === 'siap' && h.sebab).toBe(undefined);
-    expect(kemajuan).toHaveBeenLastCalledWith({ cubaan: 1 + aiConfig.cuba_semula + 1, jumlah: 2 * (aiConfig.cuba_semula + 1), model: 'model-b' });
+    expect(kemajuan).toHaveBeenLastCalledWith({ cubaan: 1 + aiConfig.cuba_semula + 1, jumlah: 2 * (aiConfig.cuba_semula + 1), model: 'model-b', http_lalu: 500 });
   });
 
   it('semua model gagal 500: kit TEMPLAT bersebab awan_gagal', async () => {
@@ -178,5 +180,40 @@ describe('tulisKit dengan senarai model', () => {
     const h = await tulisKit('k1', { penghantar: async () => [a.p], tidur: async () => {}, dalamTalian: () => true });
     expect(h).toMatchObject({ status: 'siap', sebab: 'awan_gagal', kit: { sumber: 'TEMPLAT' } });
     expect(a.p.hantar).toHaveBeenCalledTimes(aiConfig.cuba_semula + 1);
+  });
+});
+
+// J31 (PRAHANTAR §5 J31 (a)): pada waktu sibuk guru menunggu paling lama (1 + cuba_semula) × model × had_masa_s, termasuk undur.
+describe('J31: had jumlah tunggu awan', () => {
+  // Fixture beku dengan undur yang BESAR berbanding had masa: tanpa bajet, 4 × 50 ms + 2 × 80 ms undur = 360 ms.
+  const J = { ...C, cuba_semula: 1, had_masa_s: 0.05, undur: { asas_ms: 80, maks_ms: 80, jitter: 0 } };
+  const bajetMs = (1 + J.cuba_semula) * 2 * J.had_masa_s * 1000;
+
+  it('semua cubaan tergantung: jumlah tunggu ≤ (1 + cuba_semula) × model × had_masa_s', async () => {
+    const a = penghantar('model-a', ['gantung']);
+    const b = penghantar('model-b', ['gantung']);
+    const mula = performance.now();
+    const h = await hantarDenganCubaSemula(calon, [], [a.p, b.p], { config: J, rawak: () => 0.5 });
+    const tempoh = performance.now() - mula;
+    expect(h).toMatchObject({ status: 'gagal', tamat_masa: true });
+    expect(tempoh).toBeLessThanOrEqual(bajetMs + 40);
+  });
+
+  it('bajet dari config semasa: formula yang sama dengan bilangan model config', async () => {
+    const { bajetTungguMs } = await import('../src/kit/cubaSemula');
+    expect(bajetTungguMs(aiConfig, aiConfig.model_awan.length)).toBe((1 + aiConfig.cuba_semula) * aiConfig.model_awan.length * aiConfig.had_masa_s * 1000);
+  });
+
+  it('isyarat dibatalkan (guru memilih rakaman): cubaan dalam penerbangan berhenti, tiada cubaan lagi', async () => {
+    const a = penghantar('model-a', ['gantung']);
+    const b = penghantar('model-b', ['gantung']);
+    const batal = new AbortController();
+    const janji = hantarDenganCubaSemula(calon, [], [a.p, b.p], { config: { ...J, had_masa_s: 5 }, isyarat: batal.signal });
+    await new Promise((r) => setTimeout(r, 20));
+    batal.abort('rakaman');
+    const h = await janji;
+    expect(h).toMatchObject({ status: 'gagal' });
+    expect(a.p.hantar).toHaveBeenCalledTimes(1);
+    expect(b.p.hantar).not.toHaveBeenCalled();
   });
 });

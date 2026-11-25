@@ -22,6 +22,17 @@ describe('kelasRalatAwan', () => {
     expect(kelasRalatAwan(mesej, talian, CORAK)).toBe(sebab);
   });
 
+  // J31: kod HTTP memutuskan. Mesej 500 "high demand" yang kebetulan menyebut 403 bukan App Check; 401/403 sahaja App Check.
+  it.each([
+    [500, 'awan_gagal'],
+    [503, 'awan_gagal'],
+    [429, 'kuota'],
+    [401, 'app_check'],
+    [403, 'app_check'],
+  ] as const)('HTTP %s = %s walaupun mesej menyebut 403', (http, sebab) => {
+    expect(kelasRalatAwan(`[${http} ] model high demand (ref 403)`, true, CORAK, http, [401, 403])).toBe(sebab);
+  });
+
   it('corak config lalai: kuota didahulukan; setiap sebab ada teks BM dan EN', () => {
     expect(kelasRalatAwan('429 quota', true)).toBe('kuota');
     for (const s of ['luar_talian', 'kuota', 'app_check', 'awan_gagal']) {

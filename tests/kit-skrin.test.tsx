@@ -90,6 +90,49 @@ describe('skrin Kit', () => {
     await waitFor(() => expect(dd()).toBe(tarikhRakaman('2026-11-17', 'ms')));
   });
 
+  // J31 (PRAHANTAR §5 J31 (b)): HTTP 500/503/429 semasa mencuba semula = "tahap percuma Gemini sibuk", larian rakaman kekal ditawarkan.
+  it('J31: 500 → mesej sibuk + butang rakaman kelihatan; memilih rakaman menghentikan awan dan jawapan awan lewat tidak menindihnya', async () => {
+    const ralat500 = Object.assign(new Error('[500 ] This model is currently experiencing high demand'), { customErrorData: { status: 500 } });
+    let lepas: (j: JawapanAwan) => void = () => {};
+    const hantar = vi
+      .fn<(json: string, isyarat?: AbortSignal) => Promise<JawapanAwan>>()
+      .mockRejectedValueOnce(ralat500)
+      .mockImplementation(() => new Promise<JawapanAwan>((r) => (lepas = r)));
+    setKilangUjian(async () => ({ model: 'model-sibuk', hantar }));
+    await tulisDariKonteks();
+    expect(await screen.findByText(isi(ms['kit.sibuk'], { http: 500 }), {}, { timeout: 5000 })).toBeTruthy();
+    const butang = screen.getByRole('button', { name: ms['rakaman.main'] });
+    expect(screen.queryByText(ms['kit.sebab.app_check'])).toBeNull();
+    await act(async () => {
+      fireEvent.click(butang);
+    });
+    await waitFor(async () => expect((await db.kit.toArray())[0]?.rakaman).toBeTruthy(), { timeout: 5000 });
+    // Larian rakaman membawa guru ke skrin ulasan; tunggu di sini supaya navigasinya tidak bocor ke ujian seterusnya.
+    await waitFor(() => expect(window.location.pathname).not.toMatch(/kit/), { timeout: 5000 });
+    await act(async () => lepas({ teks: '{"x":1}', sumber: 'IN_CLOUD' }));
+    await new Promise((r) => setTimeout(r, 50));
+    const kit = await db.kit.toArray();
+    expect(kit).toHaveLength(1);
+    expect(kit[0]!.rakaman).toBeTruthy();
+  });
+
+  it('J31: 500 lalu 403 → mesej sibuk semasa mencuba, kemudian mesej App Check sahaja', async () => {
+    const ralat = (status: number, teks: string) => Object.assign(new Error(`[${status} ] ${teks}`), { customErrorData: { status } });
+    let tolak403: (e: Error) => void = () => {};
+    const hantar = vi
+      .fn<(json: string, isyarat?: AbortSignal) => Promise<JawapanAwan>>()
+      .mockRejectedValueOnce(ralat(500, 'high demand'))
+      .mockImplementation(() => new Promise<JawapanAwan>((_, t) => (tolak403 = t)));
+    setKilangUjian(async () => ({ model: 'model-sibuk', hantar }));
+    await tulisDariKonteks();
+    expect(await screen.findByText(isi(ms['kit.sibuk'], { http: 500 }), {}, { timeout: 5000 })).toBeTruthy();
+    await waitFor(() => expect(hantar).toHaveBeenCalledTimes(2));
+    await act(async () => tolak403(ralat(403, 'App Check token is invalid')));
+    expect(await screen.findByText(ms['kit.sebab.app_check'], {}, { timeout: 5000 })).toBeTruthy();
+    expect(screen.queryByText(isi(ms['kit.sibuk'], { http: 500 }))).toBeNull();
+    expect(screen.queryByText(isi(ms['kit.sibuk'], { http: 403 }))).toBeNull();
+  });
+
   it('J2: semasa menulis, skrin memapar cubaan n daripada m dan model yang sedang dicuba', async () => {
     let lepas: (j: JawapanAwan) => void = () => {};
     const hantar = vi.fn(() => new Promise<JawapanAwan>((r) => (lepas = r)));

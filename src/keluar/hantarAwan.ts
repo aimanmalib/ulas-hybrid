@@ -47,6 +47,8 @@ export type HasilKeluar =
 export interface PilihanHantar {
   /** Had masa SATU cubaan (J2, `config/ai.json` `had_masa_s`); tiada = tiada had di sini (SDK memakai lalainya). */
   had_masa_ms?: number;
+  /** J31: dibatalkan dari luar (guru memilih larian rakaman); diteruskan kepada isyarat `fetch` SDK. */
+  isyarat?: AbortSignal;
 }
 
 type PratontonUmum<T> =
@@ -96,7 +98,7 @@ export async function hantarAwan(calon: unknown, senaraiNama: string[], penghant
   const id = await tulisLog({ ...asas, saiz: p.bait, payload: p.json, status: 'menghantar' });
   const lepas = izinkanTeks(penghantar.prompt ? penghantar.prompt(p.json) : p.json);
   try {
-    const jawapan = await denganHadMasa((isyarat) => penghantar.hantar(p.json, isyarat), pilihan.had_masa_ms);
+    const jawapan = await denganHadMasa((isyarat) => penghantar.hantar(p.json, isyarat), pilihan.had_masa_ms, pilihan.isyarat);
     await kemaskiniLog(id, jawapan.sumber === 'ON_DEVICE' ? 'peranti' : 'berjaya');
     return { status: 'berjaya', jawapan, json: p.json, bait: p.bait };
   } catch (e) {
@@ -222,21 +224,36 @@ export async function ujiPengawal(): Promise<HasilUjianPengawal> {
 const TAMAT_MASA = 'TimeoutError';
 
 /** Had masa dikuatkuasakan di sini (bukan hanya dalam SDK) supaya sandaran peranti SDK yang tidak membaca isyarat juga dihadkan. */
-async function denganHadMasa<T>(kerja: (isyarat: AbortSignal) => Promise<T>, ms?: number): Promise<T> {
+async function denganHadMasa<T>(kerja: (isyarat: AbortSignal) => Promise<T>, ms?: number, luar?: AbortSignal): Promise<T> {
   const pengawal = new AbortController();
-  if (ms === undefined) return kerja(pengawal.signal);
+  if (ms === undefined && !luar) return kerja(pengawal.signal);
   let pemasa: ReturnType<typeof setTimeout> | undefined;
+  let lepasLuar = () => {};
   const tamat = new Promise<never>((_, tolak) => {
-    pemasa = setTimeout(() => {
-      const e = new DOMException(`had masa ${ms} ms tamat`, TAMAT_MASA);
-      pengawal.abort(e);
-      tolak(e);
-    }, ms);
+    if (ms !== undefined)
+      pemasa = setTimeout(() => {
+        const e = new DOMException(`had masa ${ms} ms tamat`, TAMAT_MASA);
+        pengawal.abort(e);
+        tolak(e);
+      }, ms);
+    if (luar) {
+      const batal = () => {
+        const e = new DOMException('dibatalkan', 'AbortError');
+        pengawal.abort(e);
+        tolak(e);
+      };
+      if (luar.aborted) batal();
+      else {
+        luar.addEventListener('abort', batal, { once: true });
+        lepasLuar = () => luar.removeEventListener('abort', batal);
+      }
+    }
   });
   try {
     return await Promise.race([kerja(pengawal.signal), tamat]);
   } finally {
     clearTimeout(pemasa);
+    lepasLuar();
   }
 }
 
