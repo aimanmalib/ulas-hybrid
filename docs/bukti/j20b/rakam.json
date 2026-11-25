@@ -1,0 +1,285 @@
+{
+ "keterangan": "J20b (D90) recording run, 25 Nov 2026. kit_cubaan = every cloud kit attempt from unmodified Google Chrome 158 in the deploy/chrome container (status of each Firebase AI Logic call; sample names and canary values found in request bodies). draf/nota = Gemini Nano runs (Chrome default, no flag; installed base model from the profile manifest); hos = every non-localhost host the page contacted; kanari_jumpa = canary values found in any request.",
+ "kit_cubaan": [
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T08:52:57.768Z",
+   "saat": 93.4,
+   "sumber_kit": "TEMPLAT",
+   "status_ai_logic": [
+    null,
+    500,
+    null,
+    null
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T08:54:57.769Z",
+   "saat": 91.4,
+   "sumber_kit": "TEMPLAT",
+   "status_ai_logic": [
+    null,
+    null,
+    500,
+    null
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T08:56:57.777Z",
+   "saat": 79.3,
+   "sumber_kit": "TEMPLAT",
+   "status_ai_logic": [
+    null,
+    null,
+    500,
+    500
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T08:58:57.782Z",
+   "saat": 81.4,
+   "sumber_kit": "TEMPLAT",
+   "status_ai_logic": [
+    null,
+    null,
+    500,
+    429
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-5-bestari",
+   "masa": "2026-11-25T09:00:26.227Z",
+   "saat": 25.2,
+   "sumber_kit": "IN_CLOUD",
+   "status_ai_logic": [
+    200
+   ],
+   "bait_hantar": 7452,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T09:01:22.884Z",
+   "saat": 43.2,
+   "sumber_kit": "TEMPLAT",
+   "status_ai_logic": [
+    500,
+    null,
+    429,
+    429
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T09:05:22.892Z",
+   "saat": 49.2,
+   "sumber_kit": "TEMPLAT",
+   "status_ai_logic": [
+    null,
+    500,
+    429,
+    429
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T09:09:22.895Z",
+   "saat": 43.3,
+   "sumber_kit": "TEMPLAT",
+   "status_ai_logic": [
+    500,
+    null,
+    429,
+    429
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T09:13:22.897Z",
+   "saat": 53.2,
+   "sumber_kit": "TEMPLAT",
+   "status_ai_logic": [
+    null,
+    null,
+    429,
+    429
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T09:57:59.743Z",
+   "saat": 131.9,
+   "sumber_kit": "TEMPLAT",
+   "status_ai_logic": [
+    null,
+    500,
+    429,
+    429
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T10:01:59.751Z",
+   "saat": 144.1,
+   "sumber_kit": "ON_DEVICE",
+   "status_ai_logic": [
+    null,
+    null,
+    429,
+    429
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T10:05:59.754Z",
+   "saat": 159,
+   "sumber_kit": "ON_DEVICE",
+   "status_ai_logic": [
+    500,
+    null,
+    null,
+    429
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T10:09:59.756Z",
+   "saat": 144,
+   "sumber_kit": "ON_DEVICE",
+   "status_ai_logic": [
+    null,
+    null,
+    429,
+    429
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  },
+  {
+   "kelas": "kelas-4-amanah-english",
+   "masa": "2026-11-25T10:13:59.762Z",
+   "saat": 51.2,
+   "sumber_kit": "IN_CLOUD",
+   "status_ai_logic": [
+    null,
+    200
+   ],
+   "bait_hantar": 7436,
+   "medan_murid_dalam_badan": 0,
+   "kanari_dalam_badan": 0
+  }
+ ],
+ "model_peranti_manifest": {
+  "kelas-4-amanah": {
+   "name": "v3Nano",
+   "version": "2025.08.14.1358",
+   "supported_performance_hints": [
+    3
+   ]
+  },
+  "kelas-5-bestari": {
+   "name": "v3Nano",
+   "version": "2025.08.14.1358",
+   "supported_performance_hints": [
+    3
+   ]
+  }
+ },
+ "larian_peranti": [
+  {
+   "kelas": "kelas-5-bestari",
+   "jenis": "draf",
+   "tamat_utc": "2026-11-25T09:53:10Z",
+   "permintaan_http": 69,
+   "hos": [
+    "localhost:8124"
+   ],
+   "kanari_jumpa": 0,
+   "ralat": 0
+  },
+  {
+   "kelas": "kelas-5-bestari",
+   "jenis": "nota",
+   "tamat_utc": "2026-11-25T09:56:49Z",
+   "hos_bukan_localhost": [],
+   "ralat": 0
+  },
+  {
+   "kelas": "kelas-4-amanah",
+   "jenis": "draf",
+   "tamat_utc": "2026-11-25T10:30:26Z",
+   "permintaan_http": 69,
+   "hos": [
+    "localhost:8124"
+   ],
+   "kanari_jumpa": 0,
+   "ralat": 1,
+   "nota_ralat": "one model error (pupil 14), filled by the resumed run below"
+  },
+  {
+   "kelas": "kelas-4-amanah",
+   "jenis": "nota",
+   "tamat_utc": "2026-11-25T10:34:27Z",
+   "hos_bukan_localhost": [],
+   "ralat": 2,
+   "nota_ralat": "two model errors, filled by the resumed run below"
+  },
+  {
+   "kelas": "kelas-4-amanah",
+   "jenis": "draf (sambung)",
+   "tamat_utc": "2026-11-25T10:35:49Z",
+   "permintaan_http": 69,
+   "hos": [
+    "localhost:8124"
+   ],
+   "kanari_jumpa": 0,
+   "ralat": 0
+  },
+  {
+   "kelas": "kelas-4-amanah",
+   "jenis": "nota (sambung)",
+   "tamat_utc": "2026-11-25T10:36:30Z",
+   "hos_bukan_localhost": [],
+   "ralat": 0
+  }
+ ],
+ "har_kanari": 0
+}
