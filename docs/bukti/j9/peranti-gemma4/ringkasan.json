@@ -1,57 +1,57 @@
 {
-  "chrome": "Chrome/158.0.8127.36",
+  "chrome": "Chrome/158.0.8127.88",
   "bendera": [
     "gemma4-for-built-in-ai@1"
   ],
   "kelas": "kelas-4-amanah-english",
   "kit_dari": "data/rakaman/kelas-4-amanah.json",
-  "mula": "2026-11-23T06:23:18.510Z",
+  "mula": "2026-11-25T08:09:20.250Z",
   "baris_arahan": "/usr/bin/google-chrome --user-data-dir=/profil --remote-debugging-port=9222 --no-first-run --no-default-browser-check --no-sandbox --disable-dev-shm-usage --ozone-platform=x11 --flag-switches-begin --enable-features=AIApiFoundationalModel:model_version/v4,OptimizationGuideManifestBroker --flag-switches-end about:blank",
-  "status_awal": "available",
+  "status_awal": "downloadable",
   "status_akhir": "available",
-  "muat_turun_s": null,
+  "muat_turun_s": 280,
   "murid": 30,
   "draf": 30,
   "ralat": [],
   "masa_draf_ms": [
-    23611,
-    20922,
-    22493,
-    21859,
-    20549,
-    21881,
-    22209,
-    21476,
-    21632,
-    18746,
-    22550,
-    20521,
-    20882,
-    20422,
-    20055,
-    21325,
-    23590,
-    22052,
-    24844,
-    20094,
-    24132,
-    22354,
-    21322,
-    21759,
-    22439,
-    21002,
-    24840,
-    18726,
-    23641,
-    28571
+    31315,
+    21774,
+    25628,
+    25042,
+    25139,
+    25577,
+    22566,
+    25892,
+    23506,
+    24077,
+    24720,
+    23872,
+    23017,
+    21453,
+    27379,
+    21107,
+    24793,
+    23591,
+    25012,
+    22910,
+    23705,
+    21800,
+    26400,
+    22545,
+    25578,
+    26018,
+    23880,
+    30436,
+    26441,
+    26043
   ],
   "pengesah": {
     "murid": 30,
-    "lulus": 20,
-    "ditolak": 10
+    "lulus": 27,
+    "ditolak": 3
   },
   "kit_peranti": {
-    "siap": 0,
+    "siap": 1,
     "jumlah": 6,
     "henti": "tamat",
     "masa_s": 90,
@@ -60,15 +60,15 @@
   "templat": [
     {
       "murid": 30,
+      "masa_ms": 59
+    },
+    {
+      "murid": 30,
       "masa_ms": 71
     },
     {
       "murid": 30,
-      "masa_ms": 47
-    },
-    {
-      "murid": 30,
-      "masa_ms": 53
+      "masa_ms": 78
     }
   ],
   "pemerhatian": {
@@ -76,12 +76,18 @@
     "ralat": []
   },
   "model": "not exposed",
-  "model_dipasang": [],
+  "model_dipasang": [
+    {
+      "komponen": "2025.8.21.1028",
+      "asas": "v3Nano",
+      "versi_asas": "2025.08.14.1358"
+    }
+  ],
   "permintaan_http": 69,
   "hos": [
     "localhost:8124"
   ],
   "kanari_diuji": 6,
   "kanari_jumpa": [],
-  "tamat": "2026-11-23T06:38:29.680Z"
+  "tamat": "2026-11-25T08:30:58.136Z"
 }

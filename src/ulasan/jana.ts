@@ -35,6 +35,21 @@ const sebabTeks = (s: SebabDraf[], b: 'ms' | 'en') => s.map((x) => terjemah(b, `
 
 const kiraPerkataan = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
+/**
+ * J26: a draft that copied the teacher note can end with a lone quote mark (`…rich vocabulary. "`). An unmatched quote at the end is
+ * dropped before the validator and the name step; a quote with its partner stays. Exported for the regression test.
+ */
+export function bersihDraf(draf: string): string {
+  let t = draf.trim();
+  for (;;) {
+    const akhir = t.at(-1);
+    const lurus = akhir === '"' && (t.match(/"/g) ?? []).length % 2 === 1;
+    const lengkung = (akhir === '\u201C' || akhir === '\u201D') && (t.match(/\u201C/g) ?? []).length !== (t.match(/\u201D/g) ?? []).length;
+    if (!lurus && !lengkung) return t;
+    t = t.slice(0, -1).trimEnd();
+  }
+}
+
 /** Sambung ayat ke draf bila jumlahnya masih dalam had panjang kelas; jika tidak draf dikekalkan (ulasan tidak dipanjangkan melebihi had). */
 function sambungMuat(draf: string, ayat: string[], panjang: Kelas['panjang']): string {
   if (ayat.length === 0) return draf;
@@ -69,10 +84,11 @@ export function binaUlasan(i: InputUlasan): Ulasan {
   if (i.jawapan) {
     const salin = semakSalinan(i.jawapan.salinan, pilihan, kit.band);
     flag.push(...salin.bendera);
-    const tolak = [...salin.tolak, ...semakDraf(i.jawapan.draf_en, pilihan.band, k)];
+    const draf = bersihDraf(i.jawapan.draf_en);
+    const tolak = [...salin.tolak, ...semakDraf(draf, pilihan.band, k)];
     if (tolak.length === 0) {
       const nama = namaPaparan(murid.nama, kit.gaya.nama);
-      en = denganPemerhatian(gantiNama(i.jawapan.draf_en.trim(), nama, ulasanConfig.pemegang_nama_draf), kit, pilihan, kelas.panjang, nama);
+      en = denganPemerhatian(gantiNama(draf, nama, ulasanConfig.pemegang_nama_draf), kit, pilihan, kelas.panjang, nama);
       sumber = 'ON_DEVICE';
     } else {
       flag.push(bendera('draf_ditolak', 'amaran', (b) => ({ sebab: sebabTeks(tolak, b) })));

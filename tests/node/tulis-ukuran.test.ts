@@ -47,10 +47,13 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     // A flag set without files is reported as not measured, never as numbers.
     expect(t).toMatch(/### Gemma\n\nNot measured: no files in `docs\/bukti\/j9\/peranti-gemma4\/`/);
     expect(t).not.toMatch(/TBD/);
-    expect(t).not.toContain('same installed base model'); // only one flag set has files
-    expect(janaUkuran(asas({ peranti: { lalai: ringkasan(), gemma4: ringkasan() } }))).toContain('same installed base model');
+    expect(t).not.toContain('share one Chrome profile'); // only one flag set has files
+    // J26 (D89): an equal manifest across flag sets is a shared profile, never a claim that the flags used the same model.
+    const sama = janaUkuran(asas({ peranti: { lalai: ringkasan(), gemma4: ringkasan() } }));
+    expect(sama).toContain('the manifest does not identify the model each set used');
+    expect(sama).not.toMatch(/same installed base model|did not install/);
     const lain = ringkasan({ dipasang: [{ komponen: '2026.1.1', asas: 'v4', versi_asas: '2026.01.01' }] });
-    expect(janaUkuran(asas({ peranti: { lalai: ringkasan(), gemma4: lain } }))).not.toContain('same installed base model');
+    expect(janaUkuran(asas({ peranti: { lalai: ringkasan(), gemma4: lain } }))).not.toContain('share one Chrome profile');
   });
 
   it('per-draft median comes from unrounded milliseconds (no double rounding)', () => {

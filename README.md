@@ -94,12 +94,12 @@ Every number below comes from [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md), wh
 
 | Measure | Chrome default | Flag "Gemma 4 for Built-in AI" on |
 | --- | --- | --- |
-| Chrome | 158.0.8127.36 | 158.0.8127.36 |
+| Chrome | 158.0.8127.88 | 158.0.8127.88 |
 | Base model in the Chrome profile (component manifest) | `v3Nano` | not identified |
-| Drafts written on device / errors | 27 / 3 | 30 / 0 |
-| Drafts that pass the current validator | 16 of 30 | 20 of 30 |
-| Seconds per draft, median / max | 29.4 / 38.3 | 21.8 / 28.6 |
-| On-device time for the class, drafts and note classifier | 17.2 minutes | 13.5 minutes |
+| Drafts written on device / errors | 29 / 1 | 30 / 0 |
+| Drafts that pass the current validator | 25 of 30 | 27 of 30 |
+| Seconds per draft, median / max | 28.4 / 66.6 | 24.8 / 31.3 |
+| On-device time for the class, drafts and note classifier | 20.1 minutes | 15.3 minutes |
 | Labelled teacher notes read: exact / false codes kept | 55 / 0 of 60 | 58 / 0 of 60 |
 | Planted pupil values found in any request | 0 of 6 | 0 of 6 |
 
@@ -162,10 +162,10 @@ existing project.
   browser has no `LanguageModel` ([firebase-js-sdk issue 10635](https://github.com/firebase/firebase-js-sdk/issues/10635)).
   Ulas relies on its own guard and `fetch` guard for that, and the tests above prove what they block. They do not cover
   browser extensions or a modified copy of the app.
-- On a 4-core CPU with no GPU a class of 30 took 13.5 to 17.2 minutes on the device. I have not measured it on a GPU.
-- About half of Nano's drafts fail a check: 16 of 30 passed with Chrome's default model and 20 of 30 with the flag on. A failed
+- On a 4-core CPU with no GPU a class of 30 took 15.3 to 20.1 minutes on the device. I have not measured it on a GPU.
+- Some of Nano's drafts fail a check: 25 of 30 passed with Chrome's default model and 27 of 30 with the flag on. A failed
   draft is replaced by kit phrases and flagged. I would rather drop a draft than print a claim the marks cannot support.
-- The on-device kit is slow on a CPU. In my two measured runs it finished 2 of 6 bands and 0 of 6 before its 90 s limit, and
+- The on-device kit is slow on a CPU. In my two measured runs it finished 1 of 6 bands in each before its 90 s limit, and
   Ulas used the template kit.
 - Gemini Nano needs recent desktop Chrome with enough disk space and memory. Phones and other browsers get template mode.
 - Malay comments are assembled from the kit's phrases, so they vary less than the English drafts.
@@ -243,14 +243,14 @@ pautan YouTube akan ditambah di sini selepas ia diterbitkan. Bahan hantar rasmi 
 
 ### Apa yang diukur
 
-Semua angka dari [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md). Hos CPU 4 teras tanpa GPU, Chrome 158.0.8127.36, kelas contoh
+Semua angka dari [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md). Hos CPU 4 teras tanpa GPU, Chrome 158.0.8127.88, kelas contoh
 Inggeris 30 murid rekaan.
 
 | Ukuran | Chrome lalai | Bendera "Gemma 4 for Built-in AI" hidup |
 | --- | --- | --- |
-| Draf lulus pengesah semasa | 16 daripada 30 | 20 daripada 30 |
-| Saat setiap draf, median / maks | 29.4 / 38.3 | 21.8 / 28.6 |
-| Masa peranti untuk kelas, draf dan pengelas nota | 17.2 minit | 13.5 minit |
+| Draf lulus pengesah semasa | 25 daripada 30 | 27 daripada 30 |
+| Saat setiap draf, median / maks | 28.4 / 66.6 | 24.8 / 31.3 |
+| Masa peranti untuk kelas, draf dan pengelas nota | 20.1 minit | 15.3 minit |
 | Nota guru berlabel dibaca: tepat / kod palsu disimpan | 55 / 0 daripada 60 | 58 / 0 daripada 60 |
 | Nilai kanari murid dalam mana-mana permintaan | 0 daripada 6 | 0 daripada 6 |
 
@@ -263,9 +263,9 @@ murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 17 Nov ialah
 - Setiap ulasan ialah draf. Guru mesti membacanya.
 - SDK sahaja tidak menyimpan rekod murid di peranti: dalam `@firebase/ai` 3.1.0, `ONLY_ON_DEVICE` memanggil awan bila pelayar
   tiada `LanguageModel` (isu firebase-js-sdk 10635). Ulas memakai pengawalnya sendiri, dan ujian membuktikan apa yang disekat.
-- Kira-kira separuh draf Nano gagal semakan: 16 daripada 30 lulus dengan model lalai Chrome dan 20 daripada 30 dengan bendera
+- Sebahagian draf Nano gagal semakan: 25 daripada 30 lulus dengan model lalai Chrome dan 27 daripada 30 dengan bendera
   hidup. Draf yang gagal diganti frasa kit dan ditanda. Lebih baik draf dibuang daripada mencetak dakwaan yang markah tidak sokong.
-- Kit peranti perlahan pada CPU. Dalam dua larian yang diukur, ia menyiapkan 2 daripada 6 band dan 0 daripada 6 sebelum had 90 s,
+- Kit peranti perlahan pada CPU. Dalam dua larian yang diukur, ia menyiapkan 1 daripada 6 band dalam setiap larian sebelum had 90 s,
   lalu Ulas memakai kit templat.
 - Ulasan Melayu dipasang dari frasa kit, jadi ia kurang pelbagai berbanding draf Inggeris.
 - Ulasan Melayu dan Inggeris ditulis berasingan dan boleh berbeza butirannya; guru patut membaca kedua-duanya.

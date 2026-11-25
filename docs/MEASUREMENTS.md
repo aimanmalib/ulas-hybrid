@@ -11,77 +11,64 @@ Device runs: real Google Chrome in a container on a 4-core CPU host with no GPU,
 
 | Measure | Value |
 | --- | --- |
-| Chrome | [Chrome/158.0.8127.36](bukti/j9/peranti-lalai/ringkasan.json) |
+| Chrome | [Chrome/158.0.8127.88](bukti/j9/peranti-lalai/ringkasan.json) |
 | Flags (chrome://flags) | none |
 | Model feature on the Chrome command line | [`none`](bukti/j9/peranti-lalai/ringkasan.json) |
 | Model name from Chrome | [not exposed (`chrome://on-device-internals` is disabled in Chrome stable)](bukti/j9/peranti-lalai/on-device-internals.txt) |
 | Base model installed in the Chrome profile (component manifest) | [`v3Nano` 2025.08.14.1358 (component 2025.8.21.1028)](bukti/j9/peranti-lalai/model-manifest.json) |
-| Model availability at start | [`available`](bukti/j9/peranti-lalai/ringkasan.json), model download took [60 s](bukti/j9/peranti-lalai/muat-turun.json) |
+| Model availability at start | [`downloadable`](bukti/j9/peranti-lalai/ringkasan.json), model download took [210 s](bukti/j9/peranti-lalai/muat-turun.json) |
 | Students in the class | [30](bukti/j9/peranti-lalai/ringkasan.json) |
-| Drafts written on device / errors | [27](bukti/j9/peranti-lalai/draf.jsonl) / [3](bukti/j9/peranti-lalai/ringkasan.json) |
-| Drafts that pass the current validator | [16 of 30](bukti/j9/peranti-lalai/pengesah.json) |
-| Seconds per draft, median / max | [29.4 / 38.3](bukti/j9/peranti-lalai/draf.jsonl) |
-| Seconds for all 27 drafts (sum) | [792](bukti/j9/peranti-lalai/draf.jsonl) |
+| Drafts written on device / errors | [29](bukti/j9/peranti-lalai/draf.jsonl) / [1](bukti/j9/peranti-lalai/ringkasan.json) |
+| Drafts that pass the current validator | [25 of 30](bukti/j9/peranti-lalai/pengesah.json) |
+| Seconds per draft, median / max | [28.4 / 66.6](bukti/j9/peranti-lalai/draf.jsonl) |
+| Seconds for all 29 drafts (sum) | [961](bukti/j9/peranti-lalai/draf.jsonl) |
 | Note classifier calls (J11): students with a note / answers / errors | [30](bukti/j9/peranti-lalai/ringkasan.json) / [30](bukti/j9/peranti-lalai/pemerhatian.jsonl) / [0](bukti/j9/peranti-lalai/ringkasan.json) |
 | Note classifier answers that parse to observation codes | [30 of 30](bukti/j9/peranti-lalai/pemerhatian.jsonl) |
-| Seconds per note classifier call, median / max | [7.9 / 12.5](bukti/j9/peranti-lalai/pemerhatian.jsonl) |
-| On-device time for the class: drafts + note classifier (sum) | [792 s](bukti/j9/peranti-lalai/draf.jsonl) + [242 s](bukti/j9/peranti-lalai/pemerhatian.jsonl) = 1034 s (17.2 minutes) |
-| Device kit fallback (J7): bands done / bands, seconds, limit | [2 / 6, 90.0 s (stopped: time limit reached)](bukti/j9/peranti-lalai/kit-peranti.json), [90 s](bukti/j9/peranti-lalai/ringkasan.json) |
+| Seconds per note classifier call, median / max | [8.1 / 10.7](bukti/j9/peranti-lalai/pemerhatian.jsonl) |
+| On-device time for the class: drafts + note classifier (sum) | [961 s](bukti/j9/peranti-lalai/draf.jsonl) + [244 s](bukti/j9/peranti-lalai/pemerhatian.jsonl) = 1205 s (20.1 minutes) |
+| Device kit fallback (J7): bands done / bands, seconds, limit | [1 / 6, 90.0 s (stopped: time limit reached)](bukti/j9/peranti-lalai/kit-peranti.json), [90 s](bukti/j9/peranti-lalai/ringkasan.json) |
 | Page requests (http) / hosts | [69 / localhost:8124](bukti/j9/peranti-lalai/rangkaian.json) |
 | Canary values found in any request | [0 of 6](bukti/j9/peranti-lalai/ringkasan.json) |
 
 Students whose English text comes from the kit phrase bank, and why (validator reasons, or no draft):
 
-- [kelas-4-amanah-m08: no draft from the model (error)](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m02: no draft from the model (error)](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m29: an absolute claim the marks cannot show, writes component codes](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m30: an absolute claim the marks cannot show](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m09: praise too strong for this band](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m17: component choice not copied](bukti/j9/peranti-lalai/pengesah.json)
+- [kelas-4-amanah-m22: no draft from the model (error)](bukti/j9/peranti-lalai/pengesah.json)
+- [kelas-4-amanah-m07: praises although the average mark is very low](bukti/j9/peranti-lalai/pengesah.json)
+- [kelas-4-amanah-m10: component choice not copied](bukti/j9/peranti-lalai/pengesah.json)
 - [kelas-4-amanah-m25: component choice not copied](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m03: component choice not copied, praise too strong for this band, claims progress without earlier results, praises although the average mark is very low](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m14: praise too strong for this band](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m16: no draft from the model (error)](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m26: an absolute claim the marks cannot show](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m04: praises although the average mark is very low](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m28: an absolute claim the marks cannot show](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m27: an absolute claim the marks cannot show](bukti/j9/peranti-lalai/pengesah.json)
+- [kelas-4-amanah-m04: praise too strong for this band, praises although the average mark is very low](bukti/j9/peranti-lalai/pengesah.json)
 
 ### Flag gemma4-for-built-in-ai enabled
 
 | Measure | Value |
 | --- | --- |
-| Chrome | [Chrome/158.0.8127.36](bukti/j9/peranti-gemma4/ringkasan.json) |
+| Chrome | [Chrome/158.0.8127.88](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Flags (chrome://flags) | `gemma4-for-built-in-ai@1` |
 | Model feature on the Chrome command line | [`AIApiFoundationalModel:model_version/v4`](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Model name from Chrome | [not exposed (`chrome://on-device-internals` is disabled in Chrome stable)](bukti/j9/peranti-gemma4/on-device-internals.txt) |
-| Base model installed in the Chrome profile (component manifest) | [none in the component folder this run reads; model not identified](bukti/j9/peranti-gemma4/model-manifest.json) |
-| Model availability at start | [`available`](bukti/j9/peranti-gemma4/ringkasan.json), model download took [250 s](bukti/j9/peranti-gemma4/muat-turun.json) |
+| Base model installed in the Chrome profile (component manifest) | [`v3Nano` 2025.08.14.1358 (component 2025.8.21.1028)](bukti/j9/peranti-gemma4/model-manifest.json) |
+| Model availability at start | [`downloadable`](bukti/j9/peranti-gemma4/ringkasan.json), model download took [280 s](bukti/j9/peranti-gemma4/muat-turun.json) |
 | Students in the class | [30](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Drafts written on device / errors | [30](bukti/j9/peranti-gemma4/draf.jsonl) / [0](bukti/j9/peranti-gemma4/ringkasan.json) |
-| Drafts that pass the current validator | [20 of 30](bukti/j9/peranti-gemma4/pengesah.json) |
-| Seconds per draft, median / max | [21.8 / 28.6](bukti/j9/peranti-gemma4/draf.jsonl) |
-| Seconds for all 30 drafts (sum) | [660](bukti/j9/peranti-gemma4/draf.jsonl) |
+| Drafts that pass the current validator | [27 of 30](bukti/j9/peranti-gemma4/pengesah.json) |
+| Seconds per draft, median / max | [24.8 / 31.3](bukti/j9/peranti-gemma4/draf.jsonl) |
+| Seconds for all 30 drafts (sum) | [741](bukti/j9/peranti-gemma4/draf.jsonl) |
 | Note classifier calls (J11): students with a note / answers / errors | [30](bukti/j9/peranti-gemma4/ringkasan.json) / [30](bukti/j9/peranti-gemma4/pemerhatian.jsonl) / [0](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Note classifier answers that parse to observation codes | [30 of 30](bukti/j9/peranti-gemma4/pemerhatian.jsonl) |
-| Seconds per note classifier call, median / max | [4.9 / 6.2](bukti/j9/peranti-gemma4/pemerhatian.jsonl) |
-| On-device time for the class: drafts + note classifier (sum) | [660 s](bukti/j9/peranti-gemma4/draf.jsonl) + [149 s](bukti/j9/peranti-gemma4/pemerhatian.jsonl) = 810 s (13.5 minutes) |
-| Device kit fallback (J7): bands done / bands, seconds, limit | [0 / 6, 90.0 s (stopped: time limit reached)](bukti/j9/peranti-gemma4/kit-peranti.json), [90 s](bukti/j9/peranti-gemma4/ringkasan.json) |
+| Seconds per note classifier call, median / max | [5.5 / 9.9](bukti/j9/peranti-gemma4/pemerhatian.jsonl) |
+| On-device time for the class: drafts + note classifier (sum) | [741 s](bukti/j9/peranti-gemma4/draf.jsonl) + [176 s](bukti/j9/peranti-gemma4/pemerhatian.jsonl) = 917 s (15.3 minutes) |
+| Device kit fallback (J7): bands done / bands, seconds, limit | [1 / 6, 90.0 s (stopped: time limit reached)](bukti/j9/peranti-gemma4/kit-peranti.json), [90 s](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Page requests (http) / hosts | [69 / localhost:8124](bukti/j9/peranti-gemma4/rangkaian.json) |
 | Canary values found in any request | [0 of 6](bukti/j9/peranti-gemma4/ringkasan.json) |
 
 Students whose English text comes from the kit phrase bank, and why (validator reasons, or no draft):
 
-- [kelas-4-amanah-m08: writes component codes, claims progress without earlier results](bukti/j9/peranti-gemma4/pengesah.json)
-- [kelas-4-amanah-m02: writes component codes](bukti/j9/peranti-gemma4/pengesah.json)
-- [kelas-4-amanah-m29: an absolute claim the marks cannot show](bukti/j9/peranti-gemma4/pengesah.json)
-- [kelas-4-amanah-m30: an absolute claim the marks cannot show](bukti/j9/peranti-gemma4/pengesah.json)
-- [kelas-4-amanah-m14: component choice not copied](bukti/j9/peranti-gemma4/pengesah.json)
-- [kelas-4-amanah-m05: component choice not copied](bukti/j9/peranti-gemma4/pengesah.json)
-- [kelas-4-amanah-m26: an absolute claim the marks cannot show](bukti/j9/peranti-gemma4/pengesah.json)
-- [kelas-4-amanah-m04: component choice not copied](bukti/j9/peranti-gemma4/pengesah.json)
-- [kelas-4-amanah-m28: an absolute claim the marks cannot show](bukti/j9/peranti-gemma4/pengesah.json)
-- [kelas-4-amanah-m27: an absolute claim the marks cannot show](bukti/j9/peranti-gemma4/pengesah.json)
+- [kelas-4-amanah-m08: writes component codes](bukti/j9/peranti-gemma4/pengesah.json)
+- [kelas-4-amanah-m28: writes component codes](bukti/j9/peranti-gemma4/pengesah.json)
+- [kelas-4-amanah-m27: component choice not copied](bukti/j9/peranti-gemma4/pengesah.json)
+
+The flag sets above share one Chrome profile in a run, so their component manifests are the same folder. A later flag set
+can store its model outside that folder (seen with a fresh profile), so the manifest does not identify the model each set used.
 
 ## Reading teacher notes on device (observation codes)
 

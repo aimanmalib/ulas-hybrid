@@ -1,7 +1,8 @@
 /**
  * Validator: code checks every on-device draft before the teacher sees it. The app computes the band from the marks; a draft
  * whose band is more than one band away is rejected and the computed band always wins. Each draft is also checked for Malay or
- * non-Latin words in English text, gendered pronouns, strong praise in the two lowest bands or for a very low class average,
+ * non-Latin words in English text, gendered pronouns, strong praise in the two lowest bands, when no component mark reaches the
+ * upper half of the bands, or for a very low class average,
  * absolute claims such as "native speaker" or "perfect" in any band, kit patterns a mark cannot show (`frasa_dilarang` in `config/kit.json`), component codes, banned words from the kit, another pupil's name, numbers that are not in the record, attendance wording that
  * contradicts the record, words copied from a non-English teacher note, progress claims with no data, and the same opener for
  * too many pupils in a row. Thresholds and word lists are in `config/pengesah.json`; every reason has Malay and English text.
@@ -12,7 +13,7 @@ import { terjemah, type KunciTeks } from '../i18n';
 import { adaPerkataan, bentukNama } from '../kelas/sahkan';
 import { padanDilarang } from '../kit/config';
 import type { Bendera, KategoriKehadiran, Kelas, Kit, Murid, Pilihan } from '../kelas/skema';
-import { kategoriKehadiran } from '../templat/pilihan';
+import { bandDari, kategoriKehadiran } from '../templat/pilihan';
 import { ulasanConfig } from '../ulasan/config';
 import { pengesahConfig, type PengesahConfig } from './config';
 
@@ -58,7 +59,7 @@ export function bendera(kod: string, tahap: Bendera['tahap'], nilai?: Nilai | ((
 
 const kiraPerkataan = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
-function cariPerkataan(teks: string, senarai: string[]): string | null {
+export function cariPerkataan(teks: string, senarai: readonly string[]): string | null {
   return senarai.find((p) => adaPerkataan(teks, p)) ?? null;
 }
 
@@ -113,6 +114,20 @@ export function perkataanNotaBukanEn(nota: string, cfg: PengesahConfig = pengesa
   return [...new Set(kata.filter((k) => k.length >= cfg.nota_min_aksara))];
 }
 
+/**
+ * J26: strong praise ("excels", "strong") also needs at least one component mark in the upper half of the kit bands. A pupil whose
+ * best component sits in the lower half (Speaking 53/100 is TP3 of six bands) gets no strong praise even when the average band is
+ * not one of the two lowest. The half comes from the kit band list, so no new threshold is added.
+ */
+export function komponenTerbaikBawah(k: { kelas: Pick<Kelas, 'komponen'>; kit: Pick<Kit, 'band'>; murid: Pick<Murid, 'markah'> }): boolean {
+  const band = k.kit.band;
+  const indeks = k.kelas.komponen.flatMap((c) => {
+    const v = k.murid.markah[c.kod];
+    return typeof v === 'number' && c.maks > 0 ? [band.findIndex((b) => b.kod === bandDari(Math.round((100 * v) / c.maks), band))] : [];
+  });
+  return band.length > 0 && indeks.length > 0 && Math.max(...indeks) < Math.floor(band.length / 2);
+}
+
 /** J5b: dakwaan kemajuan yang tidak berasas: teks menyebutnya tetapi nota guru tidak (tiada data penggal lepas dalam rekod). */
 export const kemajuanTanpaData = (teks: string, nota: string, cfg: PengesahConfig = pengesahConfig): string | null =>
   cariPerkataan(nota, cfg.frasa_kemajuan) ? null : cariPerkataan(teks, cfg.frasa_kemajuan);
@@ -141,7 +156,7 @@ export function semakDraf(draf: string, bandKod: string, k: KonteksSemak, cfg: P
   if (new RegExp(`[^\\P{L}\\p{Script=${cfg.skrip_huruf}}]`, 'u').test(t)) sebab.push('aksara_bukan_latin');
   if (cariPerkataan(t, cfg.kata_ganti)) sebab.push('kata_ganti');
   const iBand = k.kit.band.findIndex((b) => b.kod === bandKod);
-  if (iBand >= 0 && iBand < cfg.band_rendah_bilangan && cariPerkataan(t, cfg.pujian_kuat)) sebab.push('pujian_kuat');
+  if (((iBand >= 0 && iBand < cfg.band_rendah_bilangan) || komponenTerbaikBawah(k)) && cariPerkataan(t, cfg.pujian_kuat)) sebab.push('pujian_kuat');
   if (cariPerkataan(t, cfg.dakwaan_mutlak)) sebab.push('dakwaan_mutlak');
   // J20: the same kit patterns (behaviour, motor skills, events, school roles, peers) that no mark can show.
   if (padanDilarang(t)) sebab.push('frasa_dilarang');

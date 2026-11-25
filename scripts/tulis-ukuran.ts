@@ -177,8 +177,10 @@ export function janaUkuran(i: Input): string {
   for (const b of i.bendera) out.push(...seksyenPeranti(b, i.peranti[b.label] ?? null));
   const dipasang = i.bendera.map((b) => JSON.stringify(i.peranti[b.label]?.dipasang ?? null));
   if (i.bendera.length > 1 && dipasang[0] !== 'null' && dipasang.every((x) => x === dipasang[0])) {
-    out.push('All flag sets above ran on the same installed base model (same component manifest), so the flags did not install',
-      'another model on this host. Differences between the runs are run-to-run variation of the same model, not a model change.', '');
+    // J26 (D89): the flag sets of one `peranti` run share one Chrome profile, so an equal manifest can be the earlier set's model left
+    // in the profile (D82). It does not show that the flags used the same model, so no such claim is written.
+    out.push('The flag sets above share one Chrome profile in a run, so their component manifests are the same folder. A later flag set',
+      'can store its model outside that folder (seen with a fresh profile), so the manifest does not identify the model each set used.', '');
   }
 
   out.push(...seksyenNota(i));

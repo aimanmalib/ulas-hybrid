@@ -1,14 +1,14 @@
 [
   {
     "murid": 30,
+    "masa_ms": 59
+  },
+  {
+    "murid": 30,
     "masa_ms": 71
   },
   {
     "murid": 30,
-    "masa_ms": 47
-  },
-  {
-    "murid": 30,
-    "masa_ms": 53
+    "masa_ms": 78
   }
 ]

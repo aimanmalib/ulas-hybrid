@@ -1,0 +1,16 @@
+{
+  "keputusan": "lulus",
+  "tarikh": "2026-11-25",
+  "chrome": "Chrome/158.0.8127.88",
+  "kelas": "kelas-4-amanah-english",
+  "sasaran": { "lalai": 22, "bendera": 25, "jumlah": 30 },
+  "sebelum": { "lalai": 16, "bendera": 20, "sumber": "J19h, 23 Nov 2026 (docs/bukti/j19/ringkasan.json draf_lulus)" },
+  "lalai": { "lulus": 25, "jumlah": 30, "sumber": "docs/bukti/j9/peranti-lalai/pengesah.json" },
+  "bendera": { "lulus": 27, "jumlah": 30, "label": "gemma4", "sumber": "docs/bukti/j9/peranti-gemma4/pengesah.json" },
+  "config_pengesah_berubah": false,
+  "larian": [
+    { "semakan_prompt": 1, "mula_utc": "2026-11-25T06:46Z", "lalai": 18, "bendera": 20, "nota": "system line + kit-filtered example phrases only; raw files kept on the host, not in the repo" },
+    { "semakan_prompt": 2, "mula_utc": "2026-11-25T07:43Z", "lalai": 25, "bendera": 27, "nota": "also skips example phrases the validator would refuse and names the praise words the marks do not support; files in docs/bukti/j9/peranti-*" }
+  ],
+  "ujian_regresi": "tests/pengesah-j26.test.ts"
+}
