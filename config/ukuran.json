@@ -10,5 +10,7 @@
   "peranti_30_minit_maks": 10,
   "_nota_draf": "P5h review: Chrome + built-in model flow (e2e/nano/aliran.ts). draf_peranti_dipakai_peratus_min = share of students whose EN text is the on-device draft (rest = template after a validator rejection or a model failure), PRD 2.1 'usable EN drafts >= 70%'. peranti_gagal_maks = students where the model threw or returned an unusable answer.",
   "draf_peranti_dipakai_peratus_min": 70,
-  "peranti_gagal_maks": 0
+  "peranti_gagal_maks": 0,
+  "_nota_awan_chrome": "J31h (D88): scripts/ukur-awan-chrome.ts (bash scripts/ukur-semua.sh awan-chrome). tetingkap = UTC hours [start, end) of each measured window (puncak = Pacific morning, luar = Pacific night); cubaan = kit attempts per window run; jarak_s = minimum seconds between attempt starts.",
+  "awan_chrome": { "tetingkap": { "puncak": [17, 19], "luar": [4, 12] }, "cubaan": 10, "jarak_s": 200 }
 }

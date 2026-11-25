@@ -1,0 +1,17 @@
+{
+ "keterangan": "J31h (D88): unmodified Google Chrome stable in a container, one profile per window, live URL, English sample class, one cloud kit per attempt. Success = kit shown with source IN_CLOUD.",
+ "versi": "A",
+ "n": 10,
+ "kejayaan": 7,
+ "median_s": 25.1,
+ "tetingkap": {
+  "luar": {
+   "n": 10,
+   "kejayaan": 7,
+   "median_s": 25.1,
+   "median_bait_hantar": 7436,
+   "dari": "2026-11-25T05:46:08.512Z",
+   "hingga": "2026-11-25T06:16:08.754Z"
+  }
+ }
+}

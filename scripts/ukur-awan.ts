@@ -2,6 +2,7 @@
 //   node scripts/ukur-awan.ts cubaan <file.jsonl> [url]   one fresh browser context, sample class, one real cloud kit; appends one line
 //   node scripts/ukur-awan.ts tulis <file.jsonl> <out.json>  writes { cubaan: [...] } (D60 §3 shape) plus the success rate
 // Driver: bash scripts/ukur-semua.sh awan20 (20 attempts, 3 minutes apart, only inside the 17:00 to 19:00 UTC window).
+// J31h (D88): `chrome` = unmodified Google Chrome in the deploy/chrome container = scripts/ukur-awan-chrome.ts, driven by bash scripts/ukur-semua.sh awan-chrome.
 // No request bodies, headers or keys are stored: only status, model name from the URL path, byte counts and the field/canary checks.
 // App Check: by default the attempt goes through reCAPTCHA Enterprise like any visitor. reCAPTCHA can score this headless host browser
 // as automated ("App attestation failed", HTTP 403, then AI Logic 401): that is recorded as such (app_check_http), not hidden. An App

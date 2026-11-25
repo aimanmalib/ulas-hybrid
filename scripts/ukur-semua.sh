@@ -7,6 +7,9 @@
 #                                        for the shared browser slot itself -> docs/bukti/j2/awan-20.json (raw lines in state/ukur/j2/)
 #   bash scripts/ukur-semua.sh nota      J19h: Chrome container, each flag set: the 60 labelled notes (e2e/nano/ukurPemerhatian.ts) ->
 #                                        docs/bukti/j19/<label>/ and docs/bukti/j19/ringkasan.json (false codes must be 0)
+#   bash scripts/ukur-semua.sh awan-chrome  J31h (D88): unmodified Google Chrome (deploy/chrome container), one profile for the window,
+#                                        config/ukuran.json awan_chrome (attempts, spacing, windows) -> appended to docs/bukti/j31/cuba.jsonl,
+#                                        then docs/bukti/j31/hasil.json (raw run folder + screenshots stay in state/ukur/j31/)
 #   bash scripts/ukur-semua.sh tulis     regenerate docs/MEASUREMENTS.md from docs/bukti/ (also after J2h writes docs/bukti/j2/awan-20.json)
 # Flag sets come from config/ukuran.json. GPU numbers are not measured here (owner laptop, S10).
 set -euo pipefail
@@ -58,9 +61,17 @@ case "$langkah" in
     done
     node scripts/ukur-awan.ts tulis "$mentah" docs/bukti/j2/awan-20.json
     ;;
+  awan-chrome)
+    df -h / | tail -1
+    keluar="$PWD/state/ukur/j31/$(date -u +%Y%m%dT%H%M)"
+    mkdir -p "$keluar" docs/bukti/j31
+    KELUAR_HOS="$keluar" SKRIP_NANO=scripts/ukur-awan-chrome.ts bash deploy/chrome/rakam.sh "N=${N:-}" </dev/null || echo "rakam.sh rc $?" >&2
+    if [ -s "$keluar/cuba.jsonl" ]; then cat "$keluar/cuba.jsonl" >> docs/bukti/j31/cuba.jsonl; fi
+    node scripts/ukur-awan-chrome.ts tulis docs/bukti/j31/cuba.jsonl docs/bukti/j31/hasil.json
+    ;;
   tulis)
     node scripts/tulis-ukuran.ts > docs/MEASUREMENTS.md
     echo "docs/MEASUREMENTS.md: $(wc -l < docs/MEASUREMENTS.md) baris"
     ;;
-  *) echo "guna: $0 awan|peranti|nota|awan20|tulis" >&2; exit 2 ;;
+  *) echo "guna: $0 awan|peranti|nota|awan20|awan-chrome|tulis" >&2; exit 2 ;;
 esac

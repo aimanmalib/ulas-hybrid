@@ -40,8 +40,11 @@ export async function bukaChrome(o: { profil: string; keluar: string; bendera: s
   const konsol: { teks: string; url: string; sumber: string }[] = [];
   // P5h semakan: amaran konsol (cth `draf peranti gagal`) direkod berasingan supaya setiap jatuhan ke templat boleh dikira dengan sebabnya.
   const amaran: { teks: string; url: string }[] = [];
+  // J31h: extra CDP event listeners (cloud measurement reads Network.* responses); the app is not touched.
+  const pendengar: ((m: { method?: string; params?: Record<string, unknown> }) => void)[] = [];
   sock.addEventListener('message', (e) => {
     const m = JSON.parse(String(e.data));
+    for (const f of pendengar) f(m);
     if (m.id && menunggu.has(m.id)) { menunggu.get(m.id)?.(m); menunggu.delete(m.id); }
     if (m.method === 'Network.requestWillBeSent') {
       const r = m.params.request;
@@ -111,7 +114,8 @@ export async function bukaChrome(o: { profil: string; keluar: string; bendera: s
   }
   /** Raw CDP command on the page session (P8 video: device metrics, offline emulation). */
   const cdpHalaman = (method: string, params: object = {}) => cdp(method, params, sessionId);
-  return { versi, permintaan, konsol, amaran, skripAwal, buka, nilai, tangkap, tutup, cdp: cdpHalaman };
+  const pada = (f: (typeof pendengar)[number]) => { pendengar.push(f); };
+  return { versi, permintaan, konsol, amaran, skripAwal, buka, nilai, tangkap, tutup, cdp: cdpHalaman, pada };
 }
 
 type Nilai = <T>(ungkapan: string, gerak?: boolean, hadS?: number) => Promise<T>;
