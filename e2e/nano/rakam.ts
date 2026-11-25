@@ -54,7 +54,8 @@ const model = process.env.MODEL_NANO || (await n.namaModel(KELUAR, writeFileSync
 const tarikh = new Date().toISOString().slice(0, 10);
 const versiChrome = versi.product.replace(/^[^/]*\//, '');
 for (const h of hasil) {
-  const r = SkemaRakaman.parse({ versi: 1, sintetik: true, kelas: h.kelasId, versi_prompt: h.versi_prompt, kit: h.kit,
+  const kitR = h.kit as { tarikh: string };
+  const r = SkemaRakaman.parse({ versi: 1, sintetik: true, kelas: h.kelasId, tarikh_kit: kitR.tarikh, tarikh_draf: tarikh, versi_chrome: versiChrome, versi_prompt: h.versi_prompt, kit: h.kit,
     nano: { tarikh, versi_chrome: versiChrome, model, bendera_chrome: BENDERA.map((b) => b.replace(/@\d+$/, '')), draf: h.draf } });
   simpan(`${h.kelasId}.json`, r);
 }

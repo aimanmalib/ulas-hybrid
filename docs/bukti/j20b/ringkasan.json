@@ -1,0 +1,31 @@
+{
+ "keterangan": "J20b: data/rakaman/ replayed through mainRakaman with the code of this commit. peranti = comments whose text is the recorded Gemini Nano draft; templat = comments built from kit phrases after the validator rejected the draft (shown as \"Template\"); kit_diganti = kit phrases replaced by template phrases of the same band (frasa_dilarang).",
+ "kelas": {
+  "kelas-4-amanah": {
+   "tarikh_kit": "2026-11-25",
+   "tarikh_draf": "2026-11-25",
+   "versi_chrome": "158.0.8127.88",
+   "model_kit": "gemini-3.5-flash-lite",
+   "model_draf": "Gemini Nano",
+   "bendera_chrome": [],
+   "ulasan": 30,
+   "peranti": 24,
+   "templat": 6,
+   "nota_dibaca": 30,
+   "kit_diganti": 18
+  },
+  "kelas-5-bestari": {
+   "tarikh_kit": "2026-11-25",
+   "tarikh_draf": "2026-11-25",
+   "versi_chrome": "158.0.8127.88",
+   "model_kit": "gemini-3.5-flash-lite",
+   "model_draf": "Gemini Nano",
+   "bendera_chrome": [],
+   "ulasan": 30,
+   "peranti": 8,
+   "templat": 22,
+   "nota_dibaca": 30,
+   "kit_diganti": 26
+  }
+ }
+}

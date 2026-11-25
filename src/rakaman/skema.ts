@@ -12,6 +12,13 @@ export const SkemaRakaman = z
     versi: z.literal(1),
     sintetik: z.literal(true),
     kelas: z.string().min(1),
+    /**
+     * J20b (D90): tarikh kit awan, tarikh draf Nano dan versi Chrome perakam di aras atas supaya semakan (gerbang, juri) tidak perlu
+     * menyelam. Sama dengan `kit.tarikh`, `nano.tarikh`, `nano.versi_chrome`; pilihan kerana rakaman sebelum J20b tiada medan ini.
+     */
+    tarikh_kit: Tarikh.optional(),
+    tarikh_draf: Tarikh.optional(),
+    versi_chrome: z.string().min(1).optional(),
     /** Cincangan prompt ketika merakam (`versiPrompt`); berbeza = skrin menyatakan rakaman memakai prompt lebih awal. */
     versi_prompt: z.object({ kit: z.string().min(1), ulasan: z.string().min(1) }).strict(),
     kit: z.object({ tarikh: Tarikh, model: z.string().min(1), teks: z.string().min(1) }).strict(),
@@ -40,5 +47,8 @@ export const SkemaRakaman = z
       .strict()
       .optional(),
   })
-  .strict();
+  .strict()
+  .refine((r) => (r.tarikh_kit ?? r.kit.tarikh) === r.kit.tarikh && (r.tarikh_draf ?? r.nano.tarikh) === r.nano.tarikh && (r.versi_chrome ?? r.nano.versi_chrome) === r.nano.versi_chrome, {
+    message: 'tarikh_kit / tarikh_draf / versi_chrome mesti sama dengan kit.tarikh / nano.tarikh / nano.versi_chrome',
+  });
 export type Rakaman = z.infer<typeof SkemaRakaman>;

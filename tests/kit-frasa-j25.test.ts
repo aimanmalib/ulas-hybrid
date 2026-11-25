@@ -1,5 +1,5 @@
 // J25 (jury round 3, PRAHANTAR §5 J25): second pass of the kit phrase filter. The 22 English phrases below are quoted from the kit
-// recorded on 17 Nov (`data/rakaman/kelas-4-amanah.json`), as are their Malay twins: behaviour the marks cannot show, absolute claims,
+// recorded on 17 Nov (`tests/fixtures/rakaman-20261117/kelas-4-amanah.json`), as are their Malay twins: behaviour the marks cannot show, absolute claims,
 // openers that judge effort or need, and next steps that hand pupils roles. `config/kit.json` `frasa_dilarang` holds short PATTERNS
 // (not whole sentences) that catch each of them. The recorded runs then replay with zero matches in English and Malay, written to
 // `docs/bukti/j25/ringkasan.json` with `TULIS_BUKTI=1 pnpm vitest run tests/kit-frasa-j25.test.ts`.
@@ -10,6 +10,9 @@ import { muatContoh } from '../src/kelas/repo';
 import { kitConfig, kitLalai, padanDilarang } from '../src/kit/config';
 import { mainRakaman } from '../src/rakaman/main';
 import { SkemaRakaman } from '../src/rakaman/skema';
+
+// J20b (D90): data/rakaman/ was recorded again on 25 Nov; the 17 Nov recordings these regression phrases were quoted from are frozen here.
+const REKOD_17NOV = 'tests/fixtures/rakaman-20261117';
 
 const TINGKAH_LAKU = [
   'pays attention when the teacher reads the text together',
@@ -113,12 +116,12 @@ describe('J25: recorded runs replay with zero matches in English and Malay', () 
       .filter((f) => f.endsWith('.json'))
       .map((f) => [JSON.parse(readFileSync(`data/contoh/${f}`, 'utf8')).kelas.id as string, f.replace(/\.json$/, '')]),
   );
-  const fail = readdirSync('data/rakaman').filter((f) => f.endsWith('.json')).sort();
+  const fail = readdirSync(REKOD_17NOV).filter((f) => f.endsWith('.json')).sort();
 
   it('every recorded class: comments on screen hold no banned pattern; summary matches docs/bukti/j25/ringkasan.json', async () => {
     const kelas: Record<string, { ulasan: number; padan_en: number; padan_ms: number; diganti: number }> = {};
     for (const f of fail) {
-      const r = SkemaRakaman.parse(JSON.parse(readFileSync(`data/rakaman/${f}`, 'utf8')));
+      const r = SkemaRakaman.parse(JSON.parse(readFileSync(`${REKOD_17NOV}/${f}`, 'utf8')));
       await muatContoh(contoh.get(r.kelas)!);
       const h = await mainRakaman(r.kelas, r);
       if (h.status !== 'siap') throw new Error(`${f}: ${h.status}`);

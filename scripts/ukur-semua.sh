@@ -10,6 +10,7 @@
 #   bash scripts/ukur-semua.sh awan-chrome  J31h (D88): unmodified Google Chrome (deploy/chrome container), one profile for the window,
 #                                        config/ukuran.json awan_chrome (attempts, spacing, windows) -> appended to docs/bukti/j31/cuba.jsonl,
 #                                        then docs/bukti/j31/hasil.json (raw run folder + screenshots stay in state/ukur/j31/)
+#   bash scripts/ukur-semua.sh rakam-kit J20b (D90): record one cloud kit per sample class (same Chrome) -> state/rakaman/kit-<class>.json
 #   bash scripts/ukur-semua.sh tulis     regenerate docs/MEASUREMENTS.md from docs/bukti/ (also after J2h writes docs/bukti/j2/awan-20.json)
 # Flag sets come from config/ukuran.json. GPU numbers are not measured here (owner laptop, S10).
 set -euo pipefail
@@ -69,9 +70,15 @@ case "$langkah" in
     if [ -s "$keluar/cuba.jsonl" ]; then cat "$keluar/cuba.jsonl" >> docs/bukti/j31/cuba.jsonl; fi
     node scripts/ukur-awan-chrome.ts tulis docs/bukti/j31/cuba.jsonl docs/bukti/j31/hasil.json
     ;;
+  rakam-kit)
+    # J20b (D90): one cloud kit per sample class from the same unmodified Chrome -> state/rakaman/kit-<class>.json (deploy/chrome/rakam.sh step 2)
+    df -h / | tail -1
+    mkdir -p state/rakaman
+    KELUAR_HOS="$PWD/state/rakaman" SKRIP_NANO=scripts/ukur-awan-chrome.ts bash deploy/chrome/rakam.sh "RAKAM_KIT=${RAKAM_KIT:-en,ms}" "RAKAM_CUBA=${RAKAM_CUBA:-4}" "JARAK_S=${JARAK_S:-120}" </dev/null
+    ;;
   tulis)
     node scripts/tulis-ukuran.ts > docs/MEASUREMENTS.md
     echo "docs/MEASUREMENTS.md: $(wc -l < docs/MEASUREMENTS.md) baris"
     ;;
-  *) echo "guna: $0 awan|peranti|nota|awan20|awan-chrome|tulis" >&2; exit 2 ;;
+  *) echo "guna: $0 awan|peranti|nota|awan20|awan-chrome|rakam-kit|tulis" >&2; exit 2 ;;
 esac

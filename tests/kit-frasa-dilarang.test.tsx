@@ -1,5 +1,5 @@
 // J20 (jury round 2, PRAHANTAR §5 J20): kit phrases may state only what the marks show. The seven phrases below come from the kit
-// recorded on 17 Nov (`data/rakaman/`). Each one is replaced by a template phrase of the same band and counted; the recorded runs
+// recorded on 17 Nov (`tests/fixtures/rakaman-20261117/`). Each one is replaced by a template phrase of the same band and counted; the recorded runs
 // replay with zero banned phrases reaching the screen. Mutant check: an empty `frasa_dilarang` in `config/kit.json` turns this file red.
 import { readFileSync, readdirSync } from 'node:fs';
 import { cleanup, render, screen } from '@testing-library/react';
@@ -17,6 +17,9 @@ import { binaKit } from '../src/kit/templat';
 import { sahkanUbah } from '../src/kit/ubahFrasa';
 import { mainRakaman } from '../src/rakaman/main';
 import { SkemaRakaman } from '../src/rakaman/skema';
+
+// J20b (D90): data/rakaman/ was recorded again on 25 Nov; the 17 Nov recordings these regression phrases were quoted from are frozen here.
+const REKOD_17NOV = 'tests/fixtures/rakaman-20261117';
 
 const TUJUH = [
   'holds the writing tool in the correct way',
@@ -166,16 +169,16 @@ describe('J20: recorded runs replay with no banned phrase on screen', () => {
       .filter((f) => f.endsWith('.json'))
       .map((f) => [JSON.parse(readFileSync(`data/contoh/${f}`, 'utf8')).kelas.id as string, f.replace(/\.json$/, '')]),
   );
-  const fail = readdirSync('data/rakaman').filter((f) => f.endsWith('.json'));
+  const fail = readdirSync(REKOD_17NOV).filter((f) => f.endsWith('.json'));
 
   it('there are recordings that contain the recorded phrases (the test is not empty)', () => {
-    const mentah = fail.map((f) => readFileSync(`data/rakaman/${f}`, 'utf8')).join('\n');
+    const mentah = fail.map((f) => readFileSync(`${REKOD_17NOV}/${f}`, 'utf8')).join('\n');
     expect(fail.length).toBeGreaterThan(0);
     expect(TUJUH.filter((p) => mentah.toLowerCase().includes(p.toLowerCase())).length).toBeGreaterThan(0);
   });
 
   it.each(fail)('%s: kit and every comment free of frasa_dilarang', async (f) => {
-    const r = SkemaRakaman.parse(JSON.parse(readFileSync(`data/rakaman/${f}`, 'utf8')));
+    const r = SkemaRakaman.parse(JSON.parse(readFileSync(`${REKOD_17NOV}/${f}`, 'utf8')));
     const nama = contoh.get(r.kelas);
     expect(nama, r.kelas).toBeDefined();
     await muatContoh(nama!);
