@@ -26,7 +26,13 @@
     "contact number",
     "nombor telefon",
     "i suggest",
-    "i recommend"
+    "i recommend",
+    "mutlak", "tiada tolok bandingnya", "tiada sebarang cacat cela", "kesempurnaan", "karya agung", "peringkat tertinggi", "memukau",
+    "amat mendalam", "sangat matang", "kosa kata tahap tinggi", "absolute mastery", "masterpiece", "sophisticated command",
+    "complex texts", "high fluency", "mind-challenging",
+    "forum", "perbahasan", "taklimat rasmi", "pidato", "berpidato", "pengacaraan majlis", "kritikan sastera", "profesional",
+    "sastera klasik", "ilmiah peringkat tinggi", "cabaran semasa", "membimbing murid lain", "panel discussion", "mini-forum", "debate",
+    "official briefing", "lecturing", "literary", "advanced essay"
   ],
   "pemegang_nama": "{nama}",
   "pemegang_komponen": "{komponen}",

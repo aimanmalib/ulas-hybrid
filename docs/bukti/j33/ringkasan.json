@@ -2,12 +2,19 @@
  "keterangan": "J33: stored Gemini Nano drafts of 25 Nov 2026 re-checked with the validator and draft rules of this commit; no new Nano run. lulus = drafts kept as the English comment; ditolak = pupils whose English comment now comes from the kit phrase bank, with the reason. sebelum = kept before J33.",
  "perintah": "bash scripts/ukur-semua.sh draf",
  "lalai": {
-  "lulus": 22,
+  "lulus": 21,
   "jumlah": 30,
   "draf_tersimpan": 29,
   "sebelum": 25,
   "sumber": "docs/bukti/j9/peranti-lalai/draf.jsonl",
   "ditolak": [
+   {
+    "muridId": "kelas-4-amanah-m23",
+    "nama": "Adam bin Fauzi",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
    {
     "muridId": "kelas-4-amanah-m08",
     "nama": "Chong Jia Jun",
@@ -47,7 +54,7 @@
     "muridId": "kelas-4-amanah-m25",
     "nama": "Rishi a/l Ganesan",
     "sebab_en": [
-     "component choice not copied"
+     "component choice not copied, a claim about behaviour, skills, events or classmates that the marks cannot show"
     ]
    },
    {
@@ -67,12 +74,19 @@
   ]
  },
  "bendera": {
-  "lulus": 25,
+  "lulus": 23,
   "jumlah": 30,
   "draf_tersimpan": 30,
   "sebelum": 27,
   "sumber": "docs/bukti/j9/peranti-gemma4/draf.jsonl",
   "ditolak": [
+   {
+    "muridId": "kelas-4-amanah-m23",
+    "nama": "Adam bin Fauzi",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
    {
     "muridId": "kelas-4-amanah-m08",
     "nama": "Chong Jia Jun",
@@ -85,6 +99,13 @@
     "nama": "Qaseh binti Ismail",
     "sebab_en": [
      "does not name the student"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m25",
+    "nama": "Rishi a/l Ganesan",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
     ]
    },
    {
@@ -111,7 +132,7 @@
   ]
  },
  "rakaman_en": {
-  "lulus": 21,
+  "lulus": 13,
   "jumlah": 30,
   "tarikh_draf": "2026-11-25",
   "sebelum": 24,
@@ -126,10 +147,31 @@
     ]
    },
    {
+    "muridId": "kelas-4-amanah-m21",
+    "nama": "Hannah binti Hamdan",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
     "muridId": "kelas-4-amanah-m02",
     "nama": "Kavin a/l Muniandy",
     "sebab_en": [
      "claims progress without earlier results"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m29",
+    "nama": "Kavya a/p Subramaniam",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m30",
+    "nama": "Melvin Sinsuat",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
     ]
    },
    {
@@ -140,10 +182,31 @@
     ]
    },
    {
+    "muridId": "kelas-4-amanah-m20",
+    "nama": "Pravin a/l Subramaniam",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m17",
+    "nama": "Qaseh binti Azman",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m18",
+    "nama": "Rayyan bin Azman",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
     "muridId": "kelas-4-amanah-m25",
     "nama": "Rishi a/l Ganesan",
     "sebab_en": [
-     "component choice not copied"
+     "component choice not copied, a claim about behaviour, skills, events or classmates that the marks cannot show"
     ]
    },
    {
@@ -178,7 +241,21 @@
     "muridId": "kelas-4-amanah-m12",
     "nama": "Wong Jun En",
     "sebab_en": [
-     "uses gendered pronouns or addresses the student as \"you\""
+     "uses gendered pronouns or addresses the student as \"you\", a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m28",
+    "nama": "Wong Jun Jun",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m27",
+    "nama": "Wong Zhi Jia",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
     ]
    }
   ]

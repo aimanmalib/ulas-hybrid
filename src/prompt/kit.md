@@ -35,5 +35,7 @@ Rules:
   ceremonies, role model) or comparisons with classmates or native speakers: marks cannot show any of these.
 - No claims of progress or improvement over time ("has improved", "kemajuan", "semakin"): there are no results from earlier terms.
 - The lowest band (from an average of 0 percent) gets no praise words; describe the relatively stronger area plainly.
+- The school year ("tahap") is in the class context: next steps must be something a child in that year can do in class or at home.
+- TP3 and TP4 are middle bands: do not use excellent, high, mature, deep or perfect for them.
 - Inside sentences, write the component name ("nama") as it appears in the context, never its code. No invented facts, numbers, names or pronouns he/she.
 - Each sentence at most 30 words. Bahasa Melayu must be natural standard Malaysian Malay, not a word-for-word translation.
