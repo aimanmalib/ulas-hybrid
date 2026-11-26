@@ -102,7 +102,7 @@ describe('skrin Kit', () => {
     setKilangUjian(async () => [{ model: 'model-sibuk', hantar }, { model: 'model-dua', hantar }]);
     await tulisDariKonteks();
     expect(await screen.findByText(ms['kit.sibuk.500'], {}, { timeout: 5000 })).toBeTruthy();
-    const butang = screen.getByRole('button', { name: ms['rakaman.main'] });
+    const butang = await screen.findByRole('button', { name: ms['rakaman.main'] }, { timeout: 5000 }); // butang datang dari muatan rakaman tak segerak (CI perlahan)
     expect(screen.queryByText(ms['kit.sebab.app_check'])).toBeNull();
     await act(async () => {
       fireEvent.click(butang);
