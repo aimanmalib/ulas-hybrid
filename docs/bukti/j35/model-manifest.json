@@ -1,0 +1,12 @@
+{
+  "manifest_version": 2,
+  "name": "Optimization Guide On Device Model",
+  "version": "2025.8.21.1028",
+  "BaseModelSpec": {
+    "name": "v3Nano",
+    "version": "2025.08.14.1358",
+    "supported_performance_hints": [
+      3
+    ]
+  }
+}

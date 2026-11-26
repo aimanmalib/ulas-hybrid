@@ -3,6 +3,8 @@
 // CDP: sediakan model (gerak isyarat), kemudian SATU panggilan `tulis()` aplikasi setiap murid kelas contoh, atas kit awan yang dirakam
 // langkah 1 (state/rakaman/kit-<kelas>.json). Output $KELUAR: <kelas>.json (nama = id kelas, format data/rakaman, disahkan SkemaRakaman), draf-<kelas>.jsonl
 // (boleh disambung), status.json, rangkaian.json (semua permintaan halaman), ringkasan.json (kanari, hos bukan localhost).
+// J35: KIT_SEDIA=1 = no cloud call at all: the kit is the one already recorded in data/rakaman/<class id>.json (built again by today's
+// binaKit filter), only the Nano drafts are new; the recording keeps its kit date and versi_prompt.kit (the prompt that wrote that kit).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,9 +38,14 @@ status.awal = await n.ketersediaan();
 log('status awal', status.awal);
 simpan('status.json', status);
 
+const KIT_SEDIA = process.env.KIT_SEDIA === '1';
+const rakamanSedia = (nama: string) =>
+  baca<{ kit: unknown; versi_prompt: { kit: string } }>(`data/rakaman/${baca<{ kelas: { id: string } }>(`data/contoh/${nama}.json`).kelas.id}.json`);
+status.kit_sedia = KIT_SEDIA;
+
 const hasil: Record<string, unknown>[] = [];
 for (const nama of KELAS) {
-  const { kit } = baca<{ kit: unknown }>(`state/rakaman/kit-${nama}.json`);
+  const { kit } = KIT_SEDIA ? rakamanSedia(nama) : baca<{ kit: unknown }>(`state/rakaman/kit-${nama}.json`);
   const sesi = await n.sediakan(nama, kit);
   log('kelas', sesi.kelas, 'murid', sesi.n);
   const m = await n.pastikanModel();
@@ -46,6 +53,7 @@ for (const nama of KELAS) {
   if (m.akhir !== 'available') throw new Error(`model peranti tidak tersedia: ${m.akhir}`);
   const { draf, ralat } = await n.tulisSemua(nama, kit, sesi.n, join(KELUAR, `draf-${nama}.jsonl`));
   const versi_prompt = await nilai<{ kit: string; ulasan: string }>('window.sesi.versi_prompt');
+  if (KIT_SEDIA) versi_prompt.kit = rakamanSedia(nama).versi_prompt.kit;
   hasil.push({ nama, kelasId: sesi.kelas, kit, versi_prompt, draf, ralat });
 }
 

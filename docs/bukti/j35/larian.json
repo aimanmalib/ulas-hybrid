@@ -1,0 +1,116 @@
+{
+ "draf": {
+  "tarikh": "2026-11-26",
+  "chrome": "Chrome/158.0.8127.88",
+  "bendera": [],
+  "model_manifest": "v3Nano (docs/bukti/j35/model-manifest.json); recorded as Gemini Nano (D60)",
+  "kelas": [
+   {
+    "kelas": "kelas-5-bestari",
+    "draf": 30,
+    "ralat": 0,
+    "masa_s": [
+     36.3,
+     25.6,
+     28.6,
+     27.1,
+     27.6,
+     25,
+     27,
+     33.9,
+     27.5,
+     25.6,
+     28.3,
+     26.5,
+     31.8,
+     30.5,
+     26.1,
+     29.1,
+     26.4,
+     31.5,
+     27.3,
+     24.5,
+     27.2,
+     27.1,
+     29,
+     29.6,
+     26.5,
+     28.5,
+     30.6,
+     25.3,
+     30.9,
+     28.5
+    ]
+   },
+   {
+    "kelas": "kelas-4-amanah-english",
+    "draf": 30,
+    "ralat": 0,
+    "masa_s": [
+     26.1,
+     27.4,
+     28.3,
+     27.9,
+     24.1,
+     32.8,
+     26.7,
+     31.7,
+     28.5,
+     27.1,
+     30.1,
+     28.6,
+     25.5,
+     26.8,
+     26.2,
+     29.1,
+     26.6,
+     32.7,
+     27.7,
+     30.9,
+     27,
+     26.5,
+     28.9,
+     30.7,
+     24.2,
+     27.9,
+     26.6,
+     27.7,
+     29.3,
+     29.1
+    ]
+   }
+  ],
+  "permintaan_http": 71,
+  "hos": [
+   "localhost:8124"
+  ],
+  "kanari_diuji": 6,
+  "kanari_jumpa": [],
+  "tamat": "2026-11-26T09:29:53.235Z"
+ },
+ "pemerhatian": {
+  "tarikh": "2026-11-26",
+  "chrome": "Chrome/158.0.8127.88",
+  "bendera": [],
+  "larian": 2,
+  "ralat_larian_pertama": [
+   {
+    "kelas": "kelas-5-bestari",
+    "i": 1,
+    "ralat": "DOMException UnknownError (model)"
+   },
+   {
+    "kelas": "kelas-5-bestari",
+    "i": 18,
+    "ralat": "DOMException UnknownError (model)"
+   },
+   {
+    "kelas": "kelas-5-bestari",
+    "i": 22,
+    "ralat": "DOMException UnknownError (model)"
+   }
+  ],
+  "ralat": [],
+  "hos_bukan_localhost": []
+ }
+}

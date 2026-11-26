@@ -86,7 +86,8 @@ case "$langkah" in
     ;;
   draf)
     # J33 (d): no Nano run; replays docs/bukti/j9/peranti-*/draf.jsonl and data/rakaman/ (English class) through the current validator.
-    TULIS_BUKTI=1 pnpm -s vitest run tests/draf-j33-bukti.test.ts tests/rakaman-j20b.test.ts
+    # J35: also the re-recorded sample classes (docs/bukti/j35/ringkasan.json; run facts in docs/bukti/j35/larian.json).
+    TULIS_BUKTI=1 pnpm -s vitest run tests/draf-j33-bukti.test.ts tests/rakaman-j20b.test.ts tests/rakaman-j35.test.ts
     ;;
   rakam-kit)
     # J20b (D90): one cloud kit per sample class from the same unmodified Chrome -> state/rakaman/kit-<class>.json (deploy/chrome/rakam.sh step 2)

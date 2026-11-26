@@ -43,10 +43,14 @@ export function PanelRakaman(p: {
           {t('rakaman.tajuk')}
         </h2>
         <p>
-          {t(r ? 'rakaman.aktif' : 'rakaman.aktif_kit', {
-            tarikh: tarikhRakaman(kit.rakaman.tarikh, bahasa),
-            chrome: r ? chromeUtama(r.nano.versi_chrome) : '',
-          })}
+          {r
+            ? t('rakaman.aktif', {
+                tarikh_kit: tarikhRakaman(kit.rakaman.tarikh, bahasa),
+                tarikh: tarikhRakaman(r.nano.tarikh, bahasa),
+                chrome: chromeUtama(r.nano.versi_chrome),
+                model: r.nano.model,
+              })
+            : t('rakaman.aktif_kit', { tarikh: tarikhRakaman(kit.rakaman.tarikh, bahasa) })}
         </p>
         {kit.rakaman.prompt_sama ? null : <p className={gaya.lembut}>{t('rakaman.prompt_lama')}</p>}
         {kit.rakaman.pemerhatian_templat ? <p className={gaya.lembut}>{t('rakaman.pemerhatian_templat')}</p> : null}
@@ -82,6 +86,7 @@ export function PanelRakaman(p: {
       </h2>
       <p>
         {t(menunggu ? 'rakaman.tawar.menunggu' : `rakaman.tawar.${tempat}`, {
+          tarikh_kit: tarikhRakaman(r.kit.tarikh, bahasa),
           tarikh: tarikhRakaman(r.nano.tarikh, bahasa),
           chrome: chromeUtama(r.nano.versi_chrome),
           model: r.nano.model,

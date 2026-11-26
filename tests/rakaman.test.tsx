@@ -9,7 +9,7 @@ import en from '../src/i18n/en.json';
 import ms from '../src/i18n/ms.json';
 import { PembekalI18n, terjemah, type KunciTeks } from '../src/i18n';
 import { db } from '../src/kelas/db';
-import type { Kelas, Murid } from '../src/kelas/skema';
+import type { Kelas, Kit, Murid } from '../src/kelas/skema';
 import { setKilangUjian } from '../src/kit/kerja';
 import { binaJadual } from '../src/eksport/jadual';
 import { labelSumberKit, labelSumberUlasan } from '../src/rakaman/label';
@@ -194,6 +194,23 @@ describe('J3: panel butang', () => {
     );
     fireEvent.click(await screen.findByRole('button', { name: /Run live instead|Jalankan secara langsung/ }));
     await waitFor(() => expect(hantar).toHaveBeenCalledTimes(1));
+  });
+
+  it('J35: kit date and draft date are shown separately, offer and active panel, EN + BM', async () => {
+    const r2: Rakaman = { ...rakaman, kit: { ...rakaman.kit, tarikh: '2026-11-25' }, nano: { ...rakaman.nano, tarikh: '2026-11-26' } };
+    for (const [b, kit, draf] of [['en', '25 Nov 2026', '26 Nov 2026'], ['ms', '25 Nov 2026', '26 Nov 2026']] as const) {
+      localStorage.setItem('ulas.bahasa', b);
+      const a = lukis({ kelasId: kelas.id, tawar: true, tempat: 'ulasan', cari: fail(r2) });
+      const tawar = await screen.findByText((_, el) => el?.tagName === 'P' && /Kit: (cloud|awan)/.test(el.textContent ?? ''));
+      expect(tawar.textContent).toMatch(new RegExp(`Kit: (cloud, recorded|awan, dirakam) ${kit}\\. (Drafts|Draf): .*(recorded|dirakam) ${draf}`));
+      a.unmount();
+      const kitR = { kelasId: kelas.id, sumber: 'IN_CLOUD', rakaman: { tarikh: '2026-11-25', prompt_sama: true } } as unknown as Kit;
+      const c = lukis({ kelasId: kelas.id, kit: kitR, tawar: true, tempat: 'kit', cari: fail(r2) });
+      const aktif = await screen.findByText((_, el) => el?.tagName === 'P' && /Kit: (cloud|awan)/.test(el.textContent ?? ''));
+      expect(aktif.textContent).toContain(kit);
+      expect(aktif.textContent).toMatch(new RegExp(`(recorded|dirakam) ${draf} (in|dalam) Chrome`));
+      c.unmount();
+    }
   });
 
   it('tiada rakaman, atau Nano ada (tawar palsu): tiada butang', async () => {

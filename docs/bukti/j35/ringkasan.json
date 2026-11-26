@@ -1,0 +1,66 @@
+{
+ "keterangan": "J35: recordings replayed through mainRakaman with the code of this commit. rakaman_baharu = the 26 Nov recording (25 Nov cloud kit kept, new Gemini Nano drafts and teacher-note readings, no cloud call), kept in docs/bukti/j35/rakaman-20261126/; kelas = what data/rakaman/ (the app) holds. dikekalkan = comments whose English text is the recorded Gemini Nano draft (out of jumlah); padanan_corak = displayed comments (EN + BM) matching a banned kit pattern, or kept drafts showing a J33 draft defect; amaran_kehadiran_hilang_en = low-attendance pupils whose BM or EN comment lacks the kit attendance sentence; har_kanari = synthetic canary values seen in the recording runs' network traffic; undur = the English class kept fewer than 20 drafts in the new recording, so data/rakaman/ keeps the 25 Nov recording.",
+ "perintah": "deploy/chrome/rakam.sh KIT_SEDIA=1 BENDERA=, then SKRIP_NANO=e2e/nano/rakamPemerhatian.ts deploy/chrome/rakam.sh BENDERA= MODEL_NANO=\"Gemini Nano\"",
+ "har_kanari": 0,
+ "hos_luar": [],
+ "undur": true,
+ "sebab_undur": "the English class kept 19 of 30 drafts in the 2026-11-26 recording (threshold 20)",
+ "tarikh_kit": "2026-11-25",
+ "tarikh_draf": "2026-11-26",
+ "rakaman_baharu": {
+  "kelas-4-amanah": {
+   "tarikh_kit": "2026-11-25",
+   "tarikh_draf": "2026-11-26",
+   "versi_chrome": "158.0.8127.88",
+   "bendera_chrome": [],
+   "model_draf": "Gemini Nano",
+   "dikekalkan": 19,
+   "jumlah": 30,
+   "nota_dibaca": 30,
+   "padanan_corak": [],
+   "kehadiran_rendah": 5,
+   "amaran_kehadiran_hilang_en": []
+  },
+  "kelas-5-bestari": {
+   "tarikh_kit": "2026-11-25",
+   "tarikh_draf": "2026-11-26",
+   "versi_chrome": "158.0.8127.88",
+   "bendera_chrome": [],
+   "model_draf": "Gemini Nano",
+   "dikekalkan": 8,
+   "jumlah": 30,
+   "nota_dibaca": 30,
+   "padanan_corak": [],
+   "kehadiran_rendah": 5,
+   "amaran_kehadiran_hilang_en": []
+  }
+ },
+ "kelas": {
+  "kelas-4-amanah": {
+   "tarikh_kit": "2026-11-25",
+   "tarikh_draf": "2026-11-25",
+   "versi_chrome": "158.0.8127.88",
+   "bendera_chrome": [],
+   "model_draf": "Gemini Nano",
+   "dikekalkan": 13,
+   "jumlah": 30,
+   "nota_dibaca": 30,
+   "padanan_corak": [],
+   "kehadiran_rendah": 5,
+   "amaran_kehadiran_hilang_en": []
+  },
+  "kelas-5-bestari": {
+   "tarikh_kit": "2026-11-25",
+   "tarikh_draf": "2026-11-25",
+   "versi_chrome": "158.0.8127.88",
+   "bendera_chrome": [],
+   "model_draf": "Gemini Nano",
+   "dikekalkan": 6,
+   "jumlah": 30,
+   "nota_dibaca": 30,
+   "padanan_corak": [],
+   "kehadiran_rendah": 5,
+   "amaran_kehadiran_hilang_en": []
+  }
+ }
+}
