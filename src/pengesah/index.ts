@@ -47,7 +47,8 @@ export type SebabDraf =
   | 'nota_bukan_en'
   | 'kemajuan_tanpa_data'
   | 'pujian_purata_rendah'
-  | 'pembuka_berulang';
+  | 'pembuka_berulang'
+  | 'tanpa_nama';
 
 /** Bendera dengan mesej BM dan EN dari fail bahasa (CLAUDE.md: teks hanya dalam ms.json + en.json). */
 type Nilai = Record<string, string | number>;

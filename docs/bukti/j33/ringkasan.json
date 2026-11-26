@@ -1,0 +1,186 @@
+{
+ "keterangan": "J33: stored Gemini Nano drafts of 25 Nov 2026 re-checked with the validator and draft rules of this commit; no new Nano run. lulus = drafts kept as the English comment; ditolak = pupils whose English comment now comes from the kit phrase bank, with the reason. sebelum = kept before J33.",
+ "perintah": "bash scripts/ukur-semua.sh draf",
+ "lalai": {
+  "lulus": 22,
+  "jumlah": 30,
+  "draf_tersimpan": 29,
+  "sebelum": 25,
+  "sumber": "docs/bukti/j9/peranti-lalai/draf.jsonl",
+  "ditolak": [
+   {
+    "muridId": "kelas-4-amanah-m08",
+    "nama": "Chong Jia Jun",
+    "sebab_en": [
+     "does not name the student"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m22",
+    "nama": "Chong Mei Hui",
+    "sebab_en": [
+     "no stored draft (the model returned no draft for this pupil in that run)"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m07",
+    "nama": "Insyirah binti Kamal",
+    "sebab_en": [
+     "praises although the average mark is very low"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m02",
+    "nama": "Kavin a/l Muniandy",
+    "sebab_en": [
+     "praises although the average mark is very low"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m10",
+    "nama": "Qaseh binti Ismail",
+    "sebab_en": [
+     "component choice not copied, does not name the student"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m25",
+    "nama": "Rishi a/l Ganesan",
+    "sebab_en": [
+     "component choice not copied"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m03",
+    "nama": "Shalini a/p Velu",
+    "sebab_en": [
+     "praises although the average mark is very low"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m04",
+    "nama": "Umar bin Shukri",
+    "sebab_en": [
+     "praise too strong for this band, praises although the average mark is very low"
+    ]
+   }
+  ]
+ },
+ "bendera": {
+  "lulus": 25,
+  "jumlah": 30,
+  "draf_tersimpan": 30,
+  "sebelum": 27,
+  "sumber": "docs/bukti/j9/peranti-gemma4/draf.jsonl",
+  "ditolak": [
+   {
+    "muridId": "kelas-4-amanah-m08",
+    "nama": "Chong Jia Jun",
+    "sebab_en": [
+     "writes component codes"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m10",
+    "nama": "Qaseh binti Ismail",
+    "sebab_en": [
+     "does not name the student"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m05",
+    "nama": "Teh Wei Jun",
+    "sebab_en": [
+     "does not name the student"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m28",
+    "nama": "Wong Jun Jun",
+    "sebab_en": [
+     "writes component codes"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m27",
+    "nama": "Wong Zhi Jia",
+    "sebab_en": [
+     "component choice not copied"
+    ]
+   }
+  ]
+ },
+ "rakaman_en": {
+  "lulus": 21,
+  "jumlah": 30,
+  "tarikh_draf": "2026-11-25",
+  "sebelum": 24,
+  "sumber": "data/rakaman/kelas-4-amanah.json",
+  "sebelum_sumber": "docs/bukti/j20b/ringkasan.json at b1431a3",
+  "ditolak": [
+   {
+    "muridId": "kelas-4-amanah-m23",
+    "nama": "Adam bin Fauzi",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m02",
+    "nama": "Kavin a/l Muniandy",
+    "sebab_en": [
+     "claims progress without earlier results"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m06",
+    "nama": "Nisha a/p Muniandy",
+    "sebab_en": [
+     "claims progress without earlier results"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m25",
+    "nama": "Rishi a/l Ganesan",
+    "sebab_en": [
+     "component choice not copied"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m03",
+    "nama": "Shalini a/p Velu",
+    "sebab_en": [
+     "component choice not copied"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m14",
+    "nama": "Syahmi bin Rahman",
+    "sebab_en": [
+     "claims progress without earlier results"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m05",
+    "nama": "Teh Wei Jun",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m26",
+    "nama": "Tharun a/l Velu",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m12",
+    "nama": "Wong Jun En",
+    "sebab_en": [
+     "uses gendered pronouns or addresses the student as \"you\""
+    ]
+   }
+  ]
+ }
+}

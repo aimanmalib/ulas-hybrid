@@ -11,6 +11,7 @@
 #                                        config/ukuran.json awan_chrome (attempts, spacing, windows) -> appended to docs/bukti/j31/cuba.jsonl,
 #                                        then docs/bukti/j31/hasil.json (raw run folder + screenshots stay in state/ukur/j31/)
 #   bash scripts/ukur-semua.sh rakam-kit J20b (D90): record one cloud kit per sample class (same Chrome) -> state/rakaman/kit-<class>.json
+#   bash scripts/ukur-semua.sh draf      J33/J34: stored 25 Nov Nano drafts re-checked with the current rules (no model) -> docs/bukti/j33/ringkasan.json
 #   bash scripts/ukur-semua.sh skema     J32: one kit attempt, every cloud call sent to SKEMA_MODEL -> docs/bukti/j32/skema.json
 #   bash scripts/ukur-semua.sh tulis     regenerate docs/MEASUREMENTS.md from docs/bukti/ (also after J2h writes docs/bukti/j2/awan-20.json)
 # Flag sets come from config/ukuran.json. GPU numbers are not measured here (owner laptop, S10).
@@ -83,6 +84,10 @@ case "$langkah" in
       python3 -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1])), ensure_ascii=False))' "$keluar/skema.json" >> docs/bukti/j32/skema-cuba.jsonl
     fi
     ;;
+  draf)
+    # J33 (d): no Nano run; replays docs/bukti/j9/peranti-*/draf.jsonl and data/rakaman/ (English class) through the current validator.
+    TULIS_BUKTI=1 pnpm -s vitest run tests/draf-j33-bukti.test.ts tests/rakaman-j20b.test.ts
+    ;;
   rakam-kit)
     # J20b (D90): one cloud kit per sample class from the same unmodified Chrome -> state/rakaman/kit-<class>.json (deploy/chrome/rakam.sh step 2)
     df -h / | tail -1
@@ -93,5 +98,5 @@ case "$langkah" in
     node scripts/tulis-ukuran.ts > docs/MEASUREMENTS.md
     echo "docs/MEASUREMENTS.md: $(wc -l < docs/MEASUREMENTS.md) baris"
     ;;
-  *) echo "guna: $0 awan|peranti|nota|awan20|awan-chrome|skema|rakam-kit|tulis" >&2; exit 2 ;;
+  *) echo "guna: $0 awan|peranti|nota|awan20|awan-chrome|skema|draf|rakam-kit|tulis" >&2; exit 2 ;;
 esac

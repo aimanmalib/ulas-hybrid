@@ -71,8 +71,11 @@ describe('J19 attendance sentence in the English draft', () => {
     expect(sebutKehadiran(u.teks.en)).toBe(true);
   });
 
-  it('a draft that already mentions attendance is left as it is', () => {
+  // J33 replaces the J19 rule "a draft that already mentions attendance is left as it is": the draft's own attendance sentence is
+  // dropped and the kit sentence for the computed category is used, so English and Malay say the same thing (tests/draf-j33.test.ts).
+  it('a draft that already mentions attendance: its sentence is replaced by the kit sentence (J33)', () => {
     const d = '[NAME] reads with care and writes clear answers. Consistent attendance supports learning in speaking.';
-    expect(bina(d).teks.en).toBe(d.replace('[NAME]', 'Chong Mei Hui'));
+    const ayat = kit.frasa[pilihan.band]!.kehadiran[pilihan.kehadiran!].en.replace('{nama}', 'Chong Mei Hui');
+    expect(bina(d).teks.en).toBe(`Chong Mei Hui reads with care and writes clear answers. ${ayat}`);
   });
 });

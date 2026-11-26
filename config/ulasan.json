@@ -4,6 +4,7 @@
     "en"
   ],
   "pemegang_nama_draf": "[NAME]",
+  "pembuka_ganti_nama": ["The student", "This student"],
   "kehadiran_peratus_min": {
     "baik": 90,
     "sederhana": 75

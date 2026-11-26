@@ -38,9 +38,14 @@ const kiraPerkataan = (s: string) => s.split(/\s+/).filter(Boolean).length;
 /**
  * J26: a draft that copied the teacher note can end with a lone quote mark (`…rich vocabulary. "`). An unmatched quote at the end is
  * dropped before the validator and the name step; a quote with its partner stays. Exported for the regression test.
+ * J33: a sentence that opens with "The student" / "This student" (`pembuka_ganti_nama`) opens with the name placeholder instead.
  */
 export function bersihDraf(draf: string): string {
   let t = draf.trim();
+  for (const p of ulasanConfig.pembuka_ganti_nama) {
+    const corak = new RegExp(`(^|[.!?]\\s+)${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g');
+    t = t.replace(corak, (_, awal: string) => `${awal}${ulasanConfig.pemegang_nama_draf}`);
+  }
   for (;;) {
     const akhir = t.at(-1);
     const lurus = akhir === '"' && (t.match(/"/g) ?? []).length % 2 === 1;
@@ -58,15 +63,27 @@ function sambungMuat(draf: string, ayat: string[], panjang: Kelas['panjang']): s
   return kiraPerkataan(teks) <= appConfig.panjang_ulasan[panjang].maks_perkataan ? teks : draf;
 }
 
+const pecahAyat = (teks: string) => teks.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+const muat = (ayat: string[], panjang: Kelas['panjang']) => kiraPerkataan(ayat.join(' ')) <= appConfig.panjang_ulasan[panjang].maks_perkataan;
+
 /**
  * J11 (D64): ayat pemerhatian disambung ke draf EN Nano supaya BM dan EN membawa pemerhatian yang sama, selagi dalam had panjang.
- * J19: bila ulasan BM menyebut kehadiran (susunan kelas) dan draf EN tidak, ayat kehadiran EN dari kit disambung dengan syarat yang sama.
+ * J33 (menggantikan sambungan kehadiran J19): bila susunan kelas memasukkan kehadiran, ayat draf Nano yang menyebut kehadiran dibuang
+ * dan ayat kehadiran kit bagi kategori yang dikira SENTIASA disambung (BM dan EN sama). Melebihi had panjang = ayat TERAKHIR draf Nano
+ * digugurkan dahulu (sekurang-kurangnya satu kekal), kemudian ayat pemerhatian; ayat kehadiran tidak pernah digugurkan.
  */
 function denganPemerhatian(draf: string, kit: Kit, pilihan: Pilihan, panjang: Kelas['panjang'], nama: string): string {
-  const en = sambungMuat(draf, ayatPemerhatian(kit, pilihan, 'en', panjang).map((a) => gantiNama(a, nama)), panjang);
-  if (!ulasanConfig.susunan[panjang].kehadiran || !pilihan.kehadiran || sebutKehadiran(en)) return en;
+  const pem = ayatPemerhatian(kit, pilihan, 'en', panjang).map((a) => gantiNama(a, nama));
+  const nano = pecahAyat(draf).map((a) => (/[.!?]$/.test(a) ? a : `${a}.`));
+  if (!ulasanConfig.susunan[panjang].kehadiran) return sambungMuat(draf, pem, panjang);
+  let tanpaHadir = nano.filter((a) => !sebutKehadiran(a));
+  if (tanpaHadir.length === 0) tanpaHadir = nano.slice(0, 1);
   const f = kit.frasa[pilihan.band] ?? kit.frasa[kit.band[0]!.kod]!;
-  return sambungMuat(en, [gantiNama(f.kehadiran[pilihan.kehadiran].en, nama)], panjang);
+  const hadir = pilihan.kehadiran ? [gantiNama(f.kehadiran[pilihan.kehadiran].en, nama)] : [];
+  let p = pem;
+  while (!muat([...tanpaHadir, ...p, ...hadir], panjang) && tanpaHadir.length > 1) tanpaHadir = tanpaHadir.slice(0, -1);
+  if (!muat([...tanpaHadir, ...p, ...hadir], panjang)) p = [];
+  return [...tanpaHadir, ...p, ...hadir].join(' ');
 }
 
 /**
@@ -86,6 +103,7 @@ export function binaUlasan(i: InputUlasan): Ulasan {
     flag.push(...salin.bendera);
     const draf = bersihDraf(i.jawapan.draf_en);
     const tolak = [...salin.tolak, ...semakDraf(draf, pilihan.band, k)];
+    if (draf.trim() && !draf.includes(ulasanConfig.pemegang_nama_draf)) tolak.push('tanpa_nama');
     if (tolak.length === 0) {
       const nama = namaPaparan(murid.nama, kit.gaya.nama);
       en = denganPemerhatian(gantiNama(draf, nama, ulasanConfig.pemegang_nama_draf), kit, pilihan, kelas.panjang, nama);

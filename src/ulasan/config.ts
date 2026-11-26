@@ -20,6 +20,8 @@ export const SkemaUlasanConfig = z
     bahasa_peranti: z.array(z.enum(['en', 'ja', 'es', 'de', 'fr'])).min(1),
     /** Nano tidak pernah melihat nama murid; draf memakai pemegang ini dan pemasang menyuntik nama di peranti. */
     pemegang_nama_draf: z.string().min(1),
+    /** J33: sentence openers Nano writes instead of the placeholder ("The student"); replaced by the placeholder before validation. */
+    pembuka_ganti_nama: z.array(z.string().min(1)),
     kehadiran_peratus_min: z
       .object({ baik: z.number().min(0).max(100), sederhana: z.number().min(0).max(100) })
       .strict()
