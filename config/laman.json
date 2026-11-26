@@ -32,13 +32,22 @@
     "alt_imej": "Laman utama Ulas: tajuk, butang untuk mencuba kelas contoh, dan skrin ulasan murid dalam bingkai pelayar"
   },
   "aset": {
-    "_nota": "J24: home page captures (scripts/aset-laman.py). x, y = top-left of the named boxes (CSS px, tangkap.py kotak.json) + dx, dy; w x h = fixed crop, also the width/height ratio the page reserves.",
+    "_nota": "J24: home page captures (scripts/aset-laman.py). x, y = top-left of the named boxes (CSS px, tangkap.py kotak.json) + dx, dy; w x h = fixed crop, also the width/height ratio the page reserves. J36: wira and langkah-3 come from a pupil whose recorded on-device draft was kept (no validator flags). murid_pilihan = sample pupils tried first for that screen (the capture still requires the badge and no flags).",
+    "henti": "d-ulasan-dikekal",
+    "murid_pilihan": {
+      "en": [
+        "Zapata Kanarian"
+      ],
+      "ms": [
+        "Daniel Lajungan"
+      ]
+    },
     "skala_peranti": 2,
     "kualiti_webp": 80,
     "bait_maks": 153600,
     "potong": {
       "wira": {
-        "fail": "d-ulasan-bendera",
+        "fail": "d-ulasan-dikekal",
         "kotak": [
           "senarai",
           "butiran"
@@ -72,11 +81,11 @@
         "lebar_keluar": 700
       },
       "langkah-3": {
-        "fail": "d-ulasan-bendera",
+        "fail": "d-ulasan-dikekal",
         "kotak": [
           "en"
         ],
-        "dx": -24,
+        "dx": -28,
         "dy": -44,
         "w": 700,
         "h": 420,

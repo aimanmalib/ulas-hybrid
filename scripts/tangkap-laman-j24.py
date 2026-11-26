@@ -1,6 +1,7 @@
 """J24: home page evidence: Chromium 1440 x 900 and WebKit iPhone 13, light and dark, EN, plus 320 px; overflow check; public/og.jpg.
-Builds in e2e mode, serves 127.0.0.1:4318, every non-local request blocked. Output: docs/bukti/j24/*.jpg + limpahan.json.
-  python3 scripts/tangkap-laman-j24.py [--tanpa-bina]
+Builds in e2e mode, serves 127.0.0.1:4318, every non-local request blocked. Output: docs/bukti/j24/*.jpg + limpahan.json
+(J36: --keluar docs/bukti/j36 for a new evidence folder).
+  python3 scripts/tangkap-laman-j24.py [--tanpa-bina] [--keluar <dir>]
 """
 import json
 import os
@@ -14,7 +15,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 AKAR = Path(__file__).resolve().parents[1]
-KELUAR = AKAR / "docs/bukti/j24"
+KELUAR = AKAR / (sys.argv[sys.argv.index("--keluar") + 1] if "--keluar" in sys.argv else "docs/bukti/j24")
 ASAS = "http://127.0.0.1:4318"
 EN = json.loads((AKAR / "src/i18n/en.json").read_text())
 

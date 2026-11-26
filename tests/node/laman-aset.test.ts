@@ -38,3 +38,42 @@ describe('aset laman J24', () => {
     expect(laman.aset.bait_maks).toBeLessThanOrEqual(150 * 1024);
   });
 });
+
+// J36: the hero and step 3 come from a pupil whose recorded on-device draft was KEPT (badge "Built-in AI · recorded", no
+// "Validator checks" list), not from the flagged/template screen; README uses the new home page captures.
+describe('wajah produk J36', () => {
+  const tangkap = readFileSync('docs/media/video/tangkap.py', 'utf8');
+  const readme = readFileSync('README.md', 'utf8');
+
+  it('wira dan langkah-3 dipotong dari skrin draf dikekalkan (aset.henti)', () => {
+    expect(laman.aset.henti).toBe('d-ulasan-dikekal');
+    expect(laman.aset.potong.wira.fail).toBe(laman.aset.henti);
+    expect(laman.aset.potong['langkah-3'].fail).toBe(laman.aset.henti);
+  });
+
+  it('tangkap.py memilih baris berlencana rakaman TANPA senarai bendera, dan gagal bila tiada', () => {
+    expect(tangkap).toContain(`tangkap(pg, "${laman.aset.henti}"`);
+    expect(tangkap).toContain(`[data-status='rakaman']`);
+    expect(tangkap).toMatch(/get_by_role\("list", name=EN\["ulasan\.bendera"\]\)\.count\(\) == 0/);
+    expect(tangkap).toContain('no recorded draft without validator flags');
+  });
+
+  it('murid_pilihan: senarai nama bagi setiap bahasa tangkapan', () => {
+    for (const b of ['en', 'ms'] as const) {
+      expect(Array.isArray(laman.aset.murid_pilihan[b])).toBe(true);
+      expect(laman.aset.murid_pilihan[b].length).toBeGreaterThan(0);
+    }
+  });
+
+  it('README: tiada tangkapan laman 17 Nov; tangkapan baharu wujud', () => {
+    expect(readme).not.toContain('j8-laman-');
+    for (const f of ['docs/media/laman-d1440.jpg', 'docs/media/laman-iphone13.jpg', 'docs/media/ulas-demo.gif']) {
+      expect(readme).toContain(f);
+      expect(statSync(f).size).toBeGreaterThan(0);
+    }
+  });
+
+  it('GIF README <= 1 MiB (tayangan slaid tangkapan tajam)', () => {
+    expect(statSync('docs/media/ulas-demo.gif').size).toBeLessThanOrEqual(1024 * 1024);
+  });
+});

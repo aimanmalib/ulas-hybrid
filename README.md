@@ -10,7 +10,7 @@
 Ulas drafts a report card comment for every pupil in a class, in Malay and English. Each pupil's name, marks and note stay
 on the teacher's laptop, where Gemini Nano writes the comment; the cloud gets one request per class with class totals only.
 
-![Ulas with the network switched off: Gemini Nano keeps writing comments for the sample class on the device](docs/media/ulas-demo.gif)
+![Ulas playing the recorded run of the sample class, recorded 25 Nov: the badge on each row says where the comment was written, then a Gemini Nano draft that passed the checks and a draft the validator rejected, with its reason](docs/media/ulas-demo.gif)
 
 In Malaysian primary schools the class teacher writes a comment on every pupil's report, twice a year, often in Malay and in
 English. The quick way to write 30 of them today is to paste the children's names, marks and behaviour notes into a public
@@ -26,7 +26,7 @@ assembled on the device from the kit's phrases, and code checks every draft befo
 Built for #BuildHybridAI 2026 (Google Firebase on Devpost), November 2026. The narrated demo video runs 2 min 17 s; its YouTube
 link will be added here when it is published.
 
-<p align="center"><img src="docs/media/j8-laman-d1440-terang.png" width="720" alt="Ulas home page on a desktop: one sentence on what Ulas does, the live Gemini Nano status, and a two-column diagram of where each piece of data goes"> <img src="docs/media/j8-laman-iphone13-terang.png" width="180" alt="The same home page on an iPhone 13, where Ulas runs in template mode"></p>
+<p align="center"><img src="docs/media/laman-d1440.jpg" width="720" alt="Ulas home page on a desktop: the headline &quot;30 report comments, drafted on your own laptop&quot;, the live Gemini Nano status, and a framed capture of the comment screen for the sample class"> <img src="docs/media/laman-iphone13.jpg" width="180" alt="The same home page on an iPhone 13"></p>
 
 ## Judge path in 3 steps
 

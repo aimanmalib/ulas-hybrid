@@ -4,7 +4,7 @@ Runs against the local production build in e2e mode (`pnpm -s build --mode e2e &
 EN, light theme, 1440 x 900 at 2x. Every request that is not 127.0.0.1 is blocked; the cloud call (generateContent) gets HTTP 400,
 so the app offers its recorded run (J3, real Firebase AI Logic output, labelled "recorded" with its date). Synthetic data only.
   python3 docs/media/video/tangkap.py
-J24: home page captures reuse this flow with TEMA=gelap, BAHASA=ms, ASET=<dir> and HENTI=d-ulasan-bendera (scripts/aset-laman.py).
+J24: home page captures reuse this flow with TEMA=gelap, BAHASA=ms, ASET=<dir> and HENTI=<screen> (scripts/aset-laman.py; J36 = d-ulasan-dikekal).
 """
 import json
 import os
@@ -83,6 +83,27 @@ with sync_playwright() as p:
     pg.wait_for_url("**/ulasan")
     pg.wait_for_timeout(1500)
     tangkap(pg, "d-ulasan-rakaman", eksport=pg.get_by_role("link", name=EN["ulasan.ke_eksport"]))
+    # J36: a pupil whose recorded on-device draft was KEPT: list badge "Built-in AI · recorded" and no "Validator checks" list.
+    # MURID (comma list, config/laman.json aset.murid_pilihan) = preferred pupils, tried first; then the list order.
+    dikekal = pg.locator("ol li").filter(has=pg.locator("[data-status='rakaman']"))
+    print("kept recorded drafts in list:", dikekal.count())
+    pilihan = [n for n in os.environ.get("MURID", "").split(",") if n]
+    calon = [dikekal.filter(has_text=n).first for n in pilihan] + [dikekal.nth(i) for i in range(dikekal.count())]
+    for li in calon:
+        if not li.count():
+            continue
+        li.locator("button, a").first.click()
+        pg.wait_for_timeout(500)
+        if pg.get_by_role("list", name=EN["ulasan.bendera"]).count() == 0:
+            break
+    else:
+        raise SystemExit("J36: no recorded draft without validator flags")
+    print("kept pupil:", pg.locator("#tajuk-murid-ulasan").inner_text())
+    pg.evaluate("window.scrollTo(0, 0)")
+    tangkap(pg, "d-ulasan-dikekal", en=pg.get_by_label(re.compile(re.escape(EN["ulasan.teks.en"]))),
+            senarai=pg.locator("section[aria-labelledby='tajuk-senarai-ulasan']"),
+            butiran=pg.locator("section[aria-labelledby='tajuk-murid-ulasan']"),
+            murid=pg.locator("#tajuk-murid-ulasan"))
     # A student whose recorded draft failed today's validator: list badge "Template" or "Flagged", reasons under "Validator checks".
     lis = pg.locator("ol li").filter(has_text=re.compile(f'{EN["ulasan.status.TEMPLAT"]}|{EN["ulasan.status.bendera"]}'))
     print("flagged/template in list:", lis.count())

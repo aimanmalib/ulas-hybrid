@@ -115,7 +115,7 @@ for (const bahasa of ['ms', 'en'] as const) {
     const teksModel = test.info().project.name === 'webkit' ? t['ulasan.model.telefon'] : t['ulasan.model.downloadable'];
     await expect(page.getByText(isi(teksModel, { n: modelCfg.anggaran_minit_muat_turun }))).toBeVisible();
     await page.getByRole('button', { name: isi(t['ulasan.jana.templat'], { n: nama.length }) }).click();
-    await expect(page.getByText(isi(t['ulasan.kemajuan.siap'], { selesai: nama.length, jumlah: nama.length }))).toBeVisible();
+    await expect(page.getByText(isi(t['ulasan.kemajuan.siap'], { selesai: nama.length, jumlah: nama.length }))).toBeVisible({ timeout: 60_000 }); // 30 template drafts: ~8 s in WebKit on a busy host (J36)
     await expect(page.getByRole('textbox', { name: t['ulasan.teks.ms'] })).toHaveValue(/\S{3}/);
     await expect(page.getByRole('textbox', { name: t['ulasan.teks.en'] })).toHaveValue(/\S{3}/);
     await page.getByRole('button', { name: new RegExp(nama[nama.length - 1]!.split(' ')[0]!) }).first().click();

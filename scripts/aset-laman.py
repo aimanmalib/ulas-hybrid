@@ -1,7 +1,7 @@
 """J24: home page product captures, light and dark, EN and BM, from the REAL app (synthetic sample class only).
 
 Builds the app in e2e mode, serves it on 127.0.0.1:4317, runs docs/media/video/tangkap.py once per theme and language
-(stops after the flagged-draft screen, HENTI), then crops the boxes it records into public/laman/*.webp.
+(stops after the screen named in config aset.henti; J36: a pupil whose recorded draft was kept), then crops the boxes it records into public/laman/*.webp.
 Crop sizes and quality live in config/laman.json ("aset"). Run on the host:
   python3 scripts/aset-laman.py
   python3 scripts/aset-laman.py --potong-sahaja   # crop again from the last captures
@@ -39,7 +39,8 @@ def tangkap():
         for b, t in VARIAN:
             d = KERJA / f"{b}-{t}"
             d.mkdir(parents=True, exist_ok=True)
-            env = {**os.environ, "ASAS": ASAS, "ASET": str(d), "BAHASA": b, "TEMA": t, "HENTI": "d-ulasan-bendera"}
+            env = {**os.environ, "ASAS": ASAS, "ASET": str(d), "BAHASA": b, "TEMA": t, "HENTI": CFG["henti"],
+                   "MURID": ",".join(CFG["murid_pilihan"][b])}
             print("capture", b, t, flush=True)
             subprocess.run([sys.executable, str(AKAR / "docs/media/video/tangkap.py")], env=env, check=True)
     finally:
