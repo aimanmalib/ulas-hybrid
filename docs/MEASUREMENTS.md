@@ -72,13 +72,13 @@ can store its model outside that folder (seen with a fresh profile), so the mani
 
 ## Reading teacher notes on device (observation codes)
 
-Each of the 60 labelled synthetic notes in `tests/fixtures/nota-berlabel.json` (30 English, 30 Malay) is read once by the built-in
+Each of the 84 labelled synthetic notes in `tests/fixtures/nota-berlabel.json` (42 English, 42 Malay) is read once by the built-in
 model; the app keeps a code only when the note's own words support it. A false code = a kept code the label does not support.
 
 | Flag set | Chrome | Notes | Exact | False codes | Errors |
 | --- | --- | --- | --- | --- | --- |
-| Chrome default (no flag) | [Chrome/158.0.8127.36](bukti/j19/lalai/ringkasan.json) | [60](bukti/j19/lalai/hasil.jsonl) | [55](bukti/j19/lalai/hasil.jsonl) | [0](bukti/j19/lalai/hasil.jsonl) | [4](bukti/j19/lalai/hasil.jsonl) |
-| Flag gemma4-for-built-in-ai enabled | [Chrome/158.0.8127.36](bukti/j19/gemma4/ringkasan.json) | [60](bukti/j19/gemma4/hasil.jsonl) | [58](bukti/j19/gemma4/hasil.jsonl) | [0](bukti/j19/gemma4/hasil.jsonl) | [0](bukti/j19/gemma4/hasil.jsonl) |
+| Chrome default (no flag) | [Chrome/158.0.8127.88](bukti/j38/lalai/ringkasan.json) | [84](bukti/j38/lalai/hasil.jsonl) | [78](bukti/j38/lalai/hasil.jsonl) | [0](bukti/j38/lalai/hasil.jsonl) | [2](bukti/j38/lalai/hasil.jsonl) |
+| Flag gemma4-for-built-in-ai enabled | [Chrome/158.0.8127.88](bukti/j38/gemma4/ringkasan.json) | [84](bukti/j38/gemma4/hasil.jsonl) | [77](bukti/j38/gemma4/hasil.jsonl) | [0](bukti/j38/gemma4/hasil.jsonl) | [0](bukti/j38/gemma4/hasil.jsonl) |
 
 No observation code is switched off (`config/pemerhatian.json`).
 

@@ -58,7 +58,9 @@
     "homework_incomplete": { "ms": "Menyiapkan latihan di rumah dengan lebih konsisten akan membantu {nama}.", "en": "Finishing practice at home more regularly will help {nama}." },
     "rushed_work": { "ms": "{nama} digalakkan menyemak semula kerja sebelum menghantarnya.", "en": "{nama} is encouraged to check work again before handing it in." },
     "reads_widely": { "ms": "{nama} gemar membaca bahan bacaan tambahan.", "en": "{nama} enjoys reading extra books." },
-    "needs_guidance": { "ms": "Langkah yang ringkas dan jelas membantu {nama} memulakan tugasan.", "en": "Short, clear steps help {nama} start a task." }
+    "needs_guidance": { "ms": "Langkah yang ringkas dan jelas membantu {nama} memulakan tugasan.", "en": "Short, clear steps help {nama} start a task." },
+    "writes_well": { "ms": "Karangan {nama} tersusun dan menggunakan kosa kata yang baik.", "en": "{nama} writes well organised essays with good word choice." },
+    "short_sentences": { "ms": "{nama} digalakkan membina ayat yang lebih panjang dengan kata hubung.", "en": "{nama} is encouraged to join ideas into longer sentences." }
   },
   "band_rendah": ["TP1", "TP2", "TP3"],
   "larangan": ["malas", "bodoh", "lembap", "nakal", "degil", "lemah otak", "lazy", "stupid", "slow learner", "naughty", "stubborn", "ADHD", "disleksia", "dyslexia", "autisme", "autism", "berbanding rakan", "compared to classmates"],

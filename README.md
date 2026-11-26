@@ -100,7 +100,7 @@ Every number below comes from [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md), wh
 | Drafts that pass the current validator | 25 of 30 | 27 of 30 |
 | Seconds per draft, median / max | 28.4 / 66.6 | 24.8 / 31.3 |
 | On-device time for the class, drafts and note classifier | 20.1 minutes | 15.3 minutes |
-| Labelled teacher notes read: exact / false codes kept | 55 / 0 of 60 | 58 / 0 of 60 |
+| Labelled teacher notes read: exact / false codes kept | 78 / 0 of 84 | 77 / 0 of 84 |
 | Planted pupil values found in any request | 0 of 6 | 0 of 6 |
 
 With the flag on, Chrome stored its model outside the folder the measurement reads, so I do not name that model. Template mode built all
@@ -173,7 +173,7 @@ existing project.
 - Gemini Nano needs recent desktop Chrome with enough disk space and memory. Phones and other browsers get template mode.
 - Malay comments are assembled from the kit's phrases, so they vary less than the English drafts.
 - The Malay and English comments are written separately. They can differ in detail, so the teacher should read both.
-- Note reading is not always right: on 60 labelled notes it found exactly the right codes for 55 and 58, in two runs. When it
+- Note reading is not always right: on 84 labelled notes it found exactly the right codes for 78 and 77, in two runs. When it
   misses, the comment leaves the note out.
 - The cloud kit depends on the free Gemini tier. In the morning window in California on 25 Nov it returned no kit in 10 of 10
   timed attempts (HTTP 500 and 429). The reCAPTCHA iframe logs a `requestStorageAccess` error in the console; it does not stop the app.
@@ -254,7 +254,7 @@ Inggeris 30 murid rekaan.
 | Draf lulus pengesah semasa | 25 daripada 30 | 27 daripada 30 |
 | Saat setiap draf, median / maks | 28.4 / 66.6 | 24.8 / 31.3 |
 | Masa peranti untuk kelas, draf dan pengelas nota | 20.1 minit | 15.3 minit |
-| Nota guru berlabel dibaca: tepat / kod palsu disimpan | 55 / 0 daripada 60 | 58 / 0 daripada 60 |
+| Nota guru berlabel dibaca: tepat / kod palsu disimpan | 78 / 0 daripada 84 | 77 / 0 daripada 84 |
 | Nilai kanari murid dalam mana-mana permintaan | 0 daripada 6 | 0 daripada 6 |
 
 Ringkasan kelas yang keluar dari pelayar ialah 466 bait bagi kelas contoh (gerbang menyekat apa-apa melebihi 8,192), dengan 0 nama
@@ -272,7 +272,7 @@ murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah
   lalu Ulas memakai kit templat.
 - Ulasan Melayu dipasang dari frasa kit, jadi ia kurang pelbagai berbanding draf Inggeris.
 - Ulasan Melayu dan Inggeris ditulis berasingan dan boleh berbeza butirannya; guru patut membaca kedua-duanya.
-- Bacaan nota tidak selalu betul: daripada 60 nota berlabel, kodnya tepat bagi 55 dan 58 dalam dua larian.
+- Bacaan nota tidak selalu betul: daripada 84 nota berlabel, kodnya tepat bagi 78 dan 77 dalam dua larian.
 - Kit awan bergantung pada peringkat percuma Gemini. Pada 25 Nov saya mengukur 10 panggilan kit dari Google Chrome tanpa ubah suai
   dalam setiap satu daripada dua tetingkap. Antara 17:04 dan 17:35 UTC (pagi di California), kesemua 10 mendapat HTTP 500 ("high
   demand") dari model pertama dan HTTP 429 (kuota percuma habis) dari model kedua, jadi tiada kit awan. Antara 05:46 dan 06:16 UTC,

@@ -1,7 +1,7 @@
 // J11 gate (D64). Runs INSIDE the deploy/chrome container (deploy/chrome/rakam.sh with SKRIP_NANO=e2e/nano/ukurPemerhatian.ts):
 // Vite dev server (mode e2e, synthetic Firebase config; ONLY_ON_DEVICE never calls the network) → real Google Chrome → e2e/nano/rakam.html
 // → CDP: build the app classifier (`binaPengelas`, same module the queue uses), make sure the built-in model is available, then classify
-// each of the 60 labelled synthetic notes in tests/fixtures/nota-berlabel.json ONCE. Output $KELUAR: hasil.jsonl (resumable), status.json,
+// each labelled synthetic note (J11/J19h: 60, J38: 84) in tests/fixtures/nota-berlabel.json ONCE. Output $KELUAR: hasil.jsonl (resumable), status.json,
 // rangkaian.json (every page request), ringkasan.json (accuracy, false codes, median seconds, non-localhost hosts).
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

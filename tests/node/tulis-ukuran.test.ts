@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { bacaInput, janaUkuran, kiraNota, median, namaModelDari, ringkasJ19, type Input, type Peranti } from '../../scripts/tulis-ukuran.ts';
+import { bacaInput, janaUkuran, kiraNota, median, namaModelDari, ringkasJ19, ringkasJ38, type Input, type Peranti } from '../../scripts/tulis-ukuran.ts';
 
 const ringkasan = (o: Partial<Peranti> = {}, draf_ms = [30000, 10000, 20000]): Peranti => ({ draf_ms, pengesah: { murid: 3, lulus: 2, ditolak: 1 },
   ringkasan: { chrome: 'Chrome/1.2.3', baris_arahan: '--enable-features=AIApiFoundationalModel:model_version/v4,X', status_awal: 'available',
@@ -214,6 +214,23 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     expect(janaUkuran(asas({ nota: { lalai: null, gemma4: null } }))).toContain('No observation code is switched off');
     expect(janaUkuran(asas())).not.toContain('Reading teacher notes');
     expect(ringkasJ19(i)).toEqual({ lalai: { jumlah: 5, tepat: 1, palsu: 2, ralat: 1, draf_lulus: 2, murid: 3 } });
+  });
+
+  it('J38 note readings: j38 folder linked, set size counted from the readings, kod_palsu summed over flag sets', () => {
+    const hasil = [
+      { id: 'a', bahasa: 'en', label: ['writes_well'], ramalan: ['writes_well'] },
+      { id: 'b', bahasa: 'ms', label: ['short_sentences'], ramalan: [] }, // missed, not false
+      { id: 'c', bahasa: 'ms', label: [], ramalan: ['short_sentences'] }, // false code
+    ];
+    const i = asas({ nota: { lalai: { chrome: 'Chrome/9', hasil, dir: 'j38/lalai' }, gemma4: null } });
+    const t = janaUkuran(i);
+    expect(t).toContain('Each of the 3 labelled synthetic notes in `tests/fixtures/nota-berlabel.json` (1 English, 2 Malay) is read');
+    expect(t).toContain('| Default | [Chrome/9](bukti/j38/lalai/ringkasan.json) | [3](bukti/j38/lalai/hasil.jsonl) | [1](bukti/j38/lalai/hasil.jsonl) | [1](bukti/j38/lalai/hasil.jsonl)');
+    const r = ringkasJ38(i, ['writes_well', 'short_sentences']);
+    expect(r.kod_palsu).toBe(1);
+    expect(r.tepat).toEqual({ lalai: 1 });
+    expect(r.bendera.lalai).toMatchObject({ jumlah: 3, kod: { writes_well: { label: 1, dikekal: 1, palsu: 0 }, short_sentences: { label: 1, dikekal: 0, palsu: 1 } } });
+    expect(ringkasJ38(asas({ nota: { lalai: { chrome: 'Chrome/9', hasil: hasil.slice(0, 2), dir: 'j38/lalai' }, gemma4: null } }), ['writes_well']).kod_palsu).toBe(0);
   });
 
   it('rejected drafts are listed with the validator reasons; runs without reasons list nothing', () => {

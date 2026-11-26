@@ -5,8 +5,9 @@
 #                                        30 students of the English sample class each (about 15 to 30 minutes per flag set on 4 CPU cores)
 #   bash scripts/ukur-semua.sh awan20   J2h (D65): 20 timed cloud kits, 3 minutes apart, only 17:00 to 19:00 UTC; each attempt queues
 #                                        for the shared browser slot itself -> docs/bukti/j2/awan-20.json (raw lines in state/ukur/j2/)
-#   bash scripts/ukur-semua.sh nota      J19h: Chrome container, each flag set: the 60 labelled notes (e2e/nano/ukurPemerhatian.ts) ->
-#                                        docs/bukti/j19/<label>/ and docs/bukti/j19/ringkasan.json (false codes must be 0)
+#   bash scripts/ukur-semua.sh nota      J38 (D104): Chrome container, each flag set: every labelled note (e2e/nano/ukurPemerhatian.ts) ->
+#                                        docs/bukti/j38/<label>/ and docs/bukti/j38/ringkasan.json (kod_palsu must be 0; J19h record stays in j19/;
+#                                        slow model download: TUNGGU_MINIT=<minutes>, one flag set: UKURAN_CONFIG=<file with that set>)
 #   bash scripts/ukur-semua.sh awan-chrome  J31h (D88): unmodified Google Chrome (deploy/chrome container), one profile for the window,
 #                                        config/ukuran.json awan_chrome (attempts, spacing, windows) -> appended to docs/bukti/j31/cuba.jsonl,
 #                                        then docs/bukti/j31/hasil.json (raw run folder + screenshots stay in state/ukur/j31/)
@@ -43,13 +44,13 @@ case "$langkah" in
     trap 'rc=$?; bash deploy/chrome/profil.sh buang || echo "profil.sh buang gagal" >&2; exit "$rc"' EXIT
     UKURAN_CONFIG="${UKURAN_CONFIG:-config/ukuran.json}" node -e 'for (const b of require(require("node:path").resolve(process.env.UKURAN_CONFIG)).bendera) console.log(`${b.label} ${b.chrome.join(",")}`)' |
     while read -r label bendera; do
-      keluar="$PWD/state/ukur/j19/$label"
+      keluar="$PWD/state/ukur/j38/$label"
       rm -rf "$keluar"; mkdir -p "$keluar"
-      SIMPAN_PROFIL=1 KELUAR_HOS="$keluar" SKRIP_NANO=e2e/nano/ukurPemerhatian.ts bash deploy/chrome/rakam.sh "BENDERA=$bendera" </dev/null
-      rm -rf "docs/bukti/j19/$label"; mkdir -p "docs/bukti/j19/$label"
-      cp "$keluar/hasil.jsonl" "$keluar/ringkasan.json" "$keluar/status.json" "docs/bukti/j19/$label/"
+      SIMPAN_PROFIL=1 KELUAR_HOS="$keluar" SKRIP_NANO=e2e/nano/ukurPemerhatian.ts bash deploy/chrome/rakam.sh "BENDERA=$bendera" "TUNGGU_MINIT=${TUNGGU_MINIT:-30}" </dev/null
+      rm -rf "docs/bukti/j38/$label"; mkdir -p "docs/bukti/j38/$label"
+      cp "$keluar/hasil.jsonl" "$keluar/ringkasan.json" "$keluar/status.json" "docs/bukti/j38/$label/"
     done
-    node scripts/tulis-ukuran.ts --ringkas-j19 > docs/bukti/j19/ringkasan.json
+    node scripts/tulis-ukuran.ts --ringkas-j38 > docs/bukti/j38/ringkasan.json
     ;;
   awan20)
     jam=$(date -u +%H)

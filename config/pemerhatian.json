@@ -48,6 +48,18 @@
       "huraian_en": "needs guidance, reminders or support to start or carry out a task",
       "bukti_en": ["guidance", "guided", "reminder", "reminders", "reminded", "support", "supported", "needs help", "step-by-step", "waits for the teacher", "prompting"],
       "bukti_ms": ["bimbingan", "dibimbing", "peringatan", "diingatkan", "sokongan", "bantuan", "menunggu arahan", "langkah demi langkah"]
+    },
+    {
+      "kod": "writes_well",
+      "huraian_en": "writes well organised essays or uses a rich vocabulary",
+      "bukti_en": ["well organised", "well-organised", "well organized", "well-organized", "rich vocabulary", "wide vocabulary"],
+      "bukti_ms": ["tersusun", "kosa kata"]
+    },
+    {
+      "kod": "short_sentences",
+      "huraian_en": "writes in short sentences and needs to build longer ones",
+      "bukti_en": ["longer sentences", "short sentences", "very short sentences"],
+      "bukti_ms": ["ayat lebih panjang", "ayat pendek", "ayat yang pendek", "ayat yang lebih panjang"]
     }
   ],
   "kata_nafi": ["not", "no", "never", "rarely", "seldom", "hardly", "lacks", "lack", "less", "without", "isn't", "doesn't", "don't", "tidak", "tak", "belum", "bukan", "kurang", "jarang", "tanpa"],

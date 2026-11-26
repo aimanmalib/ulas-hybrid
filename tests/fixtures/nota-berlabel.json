@@ -1,6 +1,6 @@
 {
  "sintetik": true,
- "keterangan": "J11: 60 nota guru sintetik berlabel (ditulis tangan, tiada murid sebenar). Label = kod config/pemerhatian.json yang nota itu nyatakan; [] = tiada pemerhatian. Gerbang: ramalan Nano sama tepat dengan label (set) >= ambang_tepat.",
+ "keterangan": "J11: Nota guru sintetik berlabel (ditulis tangan, tiada murid sebenar). Label = kod config/pemerhatian.json yang nota itu nyatakan; [] = tiada pemerhatian. Gerbang: ramalan Nano sama tepat dengan label (set) >= ambang_tepat. J38: n61 hingga n84 (12 bagi setiap kod writes_well dan short_sentences).",
  "nota": [
   {
    "id": "n01",
@@ -472,6 +472,206 @@
    "nota": "Membaca setiap hari di rumah dan bertanya tentang perkataan baharu.",
    "label": [
     "reads_widely",
+    "asks_questions"
+   ]
+  },
+  {
+   "id": "n61",
+   "bahasa": "en",
+   "nota": "Essays are well organised with a rich vocabulary.",
+   "label": [
+    "writes_well"
+   ]
+  },
+  {
+   "id": "n62",
+   "bahasa": "en",
+   "nota": "Her stories are well organised from start to end.",
+   "label": [
+    "writes_well"
+   ]
+  },
+  {
+   "id": "n63",
+   "bahasa": "en",
+   "nota": "Uses a rich vocabulary in written work.",
+   "label": [
+    "writes_well"
+   ]
+  },
+  {
+   "id": "n64",
+   "bahasa": "en",
+   "nota": "Writes well-organised paragraphs with clear points.",
+   "label": [
+    "writes_well"
+   ]
+  },
+  {
+   "id": "n65",
+   "bahasa": "en",
+   "nota": "Essays are well organised and she helps friends plan theirs.",
+   "label": [
+    "writes_well",
+    "helps_peers"
+   ]
+  },
+  {
+   "id": "n66",
+   "bahasa": "en",
+   "nota": "Has a wide vocabulary from reading novels at home.",
+   "label": [
+    "writes_well",
+    "reads_widely"
+   ]
+  },
+  {
+   "id": "n67",
+   "bahasa": "en",
+   "nota": "Understands texts but needs to build longer sentences.",
+   "label": [
+    "short_sentences"
+   ]
+  },
+  {
+   "id": "n68",
+   "bahasa": "en",
+   "nota": "Writes in short sentences and stops after one idea.",
+   "label": [
+    "short_sentences"
+   ]
+  },
+  {
+   "id": "n69",
+   "bahasa": "en",
+   "nota": "Answers are correct but in very short sentences.",
+   "label": [
+    "short_sentences"
+   ]
+  },
+  {
+   "id": "n70",
+   "bahasa": "en",
+   "nota": "Practising longer sentences with joining words.",
+   "label": [
+    "short_sentences"
+   ]
+  },
+  {
+   "id": "n71",
+   "bahasa": "en",
+   "nota": "Writes short sentences and needs reminders to add details.",
+   "label": [
+    "short_sentences",
+    "needs_guidance"
+   ]
+  },
+  {
+   "id": "n72",
+   "bahasa": "en",
+   "nota": "Shy when speaking and writes only short sentences.",
+   "label": [
+    "short_sentences",
+    "needs_confidence"
+   ]
+  },
+  {
+   "id": "n73",
+   "bahasa": "ms",
+   "nota": "Karangan tersusun dan kaya kosa kata.",
+   "label": [
+    "writes_well"
+   ]
+  },
+  {
+   "id": "n74",
+   "bahasa": "ms",
+   "nota": "Isi karangan tersusun dengan baik.",
+   "label": [
+    "writes_well"
+   ]
+  },
+  {
+   "id": "n75",
+   "bahasa": "ms",
+   "nota": "Menggunakan kosa kata yang luas dalam penulisan.",
+   "label": [
+    "writes_well"
+   ]
+  },
+  {
+   "id": "n76",
+   "bahasa": "ms",
+   "nota": "Jawapan bertulis tersusun dan mudah difahami.",
+   "label": [
+    "writes_well"
+   ]
+  },
+  {
+   "id": "n77",
+   "bahasa": "ms",
+   "nota": "Gemar membaca novel, jadi kosa katanya kaya dan karangannya tersusun.",
+   "label": [
+    "writes_well",
+    "reads_widely"
+   ]
+  },
+  {
+   "id": "n78",
+   "bahasa": "ms",
+   "nota": "Karangan tersusun tetapi dihantar tanpa menyemak semula.",
+   "label": [
+    "writes_well",
+    "rushed_work"
+   ]
+  },
+  {
+   "id": "n79",
+   "bahasa": "ms",
+   "nota": "Faham isi bacaan tetapi perlu membina ayat lebih panjang.",
+   "label": [
+    "short_sentences"
+   ]
+  },
+  {
+   "id": "n80",
+   "bahasa": "ms",
+   "nota": "Menulis ayat pendek sahaja dalam karangan.",
+   "label": [
+    "short_sentences"
+   ]
+  },
+  {
+   "id": "n81",
+   "bahasa": "ms",
+   "nota": "Jawapan betul tetapi dalam ayat yang pendek.",
+   "label": [
+    "short_sentences"
+   ]
+  },
+  {
+   "id": "n82",
+   "bahasa": "ms",
+   "nota": "Sedang berlatih menulis ayat yang lebih panjang.",
+   "label": [
+    "short_sentences"
+   ]
+  },
+  {
+   "id": "n83",
+   "bahasa": "ms",
+   "nota": "Menulis ayat pendek dan perlu bimbingan untuk menambah isi.",
+   "label": [
+    "short_sentences",
+    "needs_guidance"
+   ]
+  },
+  {
+   "id": "n84",
+   "bahasa": "ms",
+   "nota": "Rajin bertanya tetapi masih menulis ayat pendek.",
+   "label": [
+    "short_sentences",
     "asks_questions"
    ]
   }

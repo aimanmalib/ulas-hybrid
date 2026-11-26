@@ -42,6 +42,18 @@ describe('J19 tapisBukti', () => {
     expect(tapisBukti('Sering tidak siap kerja rumah.', ['homework_incomplete']).diterima).toEqual(['homework_incomplete']);
   });
 
+  it('J38: writes_well and short_sentences need their own words; a negation cancels them', () => {
+    expect(tapisBukti('Essays are well organised with a rich vocabulary.', ['writes_well']).diterima).toEqual(['writes_well']);
+    expect(tapisBukti('Karangan tersusun dan kaya kosa kata.', ['writes_well']).diterima).toEqual(['writes_well']);
+    expect(tapisBukti('Karangan tidak tersusun.', ['writes_well']).ditolak).toEqual(['writes_well']);
+    expect(tapisBukti('Tulisan kemas.', ['writes_well']).ditolak).toEqual(['writes_well']);
+    expect(tapisBukti('Faham isi bacaan tetapi perlu membina ayat lebih panjang.', ['short_sentences']).diterima).toEqual(['short_sentences']);
+    expect(tapisBukti('Understands texts but needs to build longer sentences.', ['short_sentences', 'writes_well'])).toEqual({
+      diterima: ['short_sentences'],
+      ditolak: ['writes_well'],
+    });
+  });
+
   it('a code with no evidence list is never accepted; every config code has lower-case evidence in both languages', () => {
     const cfg = { ...pemerhatianConfig, kod: pemerhatianConfig.kod.map((k) => (k.kod === 'confident' ? { ...k, bukti_en: [], bukti_ms: [] } : k)) };
     expect(tapisBukti('Speaks confidently.', ['confident'], cfg).ditolak).toEqual(['confident']);

@@ -2,9 +2,10 @@
 // Usage: node scripts/tulis-ukuran.ts > docs/MEASUREMENTS.md   (or: bash scripts/ukur-semua.sh tulis)
 // Inputs: config/ukuran.json (flag sets), docs/bukti/j9/peranti-<label>/ (scripts/ukur-semua.sh peranti), docs/bukti/j9/awan/kit-hidup.json
 // (… awan), docs/bukti/j2/awan-20.json (J2h, optional), earlier live kit evidence (p3b, j1, j3h), docs/bukti/j9/gpu.json (S10, optional),
-// docs/bukti/j19/<label>/ (J19h: 60 labelled notes per flag set, `bash scripts/ukur-semua.sh nota`) , config/pemerhatian.json (`dilumpuh`) and docs/bukti/j28/ringkasan-bait.json (J28).
+// docs/bukti/j38/<label>/ or else docs/bukti/j19/<label>/ (labelled notes per flag set, `bash scripts/ukur-semua.sh nota`; J19h = 60 notes, J38 = the larger set) , config/pemerhatian.json (`dilumpuh`) and docs/bukti/j28/ringkasan-bait.json (J28).
 // J31h (D93): docs/bukti/j31/cuba.jsonl (cloud kit from unmodified Google Chrome, two UTC windows from config/ukuran.json `awan_chrome`).
-// `node scripts/tulis-ukuran.ts --ringkas-j19` prints docs/bukti/j19/ringkasan.json (false codes, exact readings, drafts passed, per flag set).
+// docs/bukti/j19/ringkasan.json = the J19h record (60 notes), written by `ringkasJ19` at J19h; J38 measures into docs/bukti/j38/ instead.
+// `node scripts/tulis-ukuran.ts --ringkas-j38` prints docs/bukti/j38/ringkasan.json (J38: total false codes, exact readings, the two new codes).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -45,8 +46,9 @@ export type CubaanAwan = { masa: string; model: string; http: number; saat: numb
 export type CubaanChrome = { masa: string; tetingkap: string | null; http: (number | null)[]; sumber_kit: string | null; saat: number | null; bait_hantar: number | null };
 export type Gpu = { peranti: string; chrome: string; murid: number; median_s: number; maks_s: number };
 /** J19h: one labelled note read on device. `ramalan` = codes the app keeps after the note-evidence filter; null = error. */
-export type BacaanNota = { id: string; label: string[]; ramalan: string[] | null };
-export type Nota = { chrome: string; hasil: BacaanNota[] };
+export type BacaanNota = { id: string; label: string[]; ramalan: string[] | null; bahasa?: string };
+/** `dir` = evidence folder under docs/bukti (J38: `j38/<label>`); missing = `j19/<label>`. */
+export type Nota = { chrome: string; hasil: BacaanNota[]; dir?: string };
 /** J28 (PRAHANTAR 6.16): serialised class summary per sample class, the value the outbound gate compares with its limit. */
 export type Ringkasan = { had_bait: number; kelas: { kelas: string; bahasa_contoh: string | null; murid: number; bait_ringkasan: number; medan_murid: number }[] };
 export interface Input {
@@ -143,16 +145,44 @@ export function kiraNota(h: BacaanNota[]): { jumlah: number; tepat: number; pals
     palsu: h.filter((x) => x.ramalan?.some((k) => !x.label.includes(k))).length, ralat: h.filter((x) => !x.ramalan).length };
 }
 
+/** [84, " (42 English, 42 Malay)"] from the first measured flag set; the language split only when every reading carries one. */
+function kiraSet(i: Input): [number, string] {
+  const h = Object.values(i.nota ?? {}).find((n) => n)?.hasil ?? [];
+  const en = h.filter((x) => x.bahasa === 'en').length;
+  const ms = h.filter((x) => x.bahasa === 'ms').length;
+  return [h.length, en + ms === h.length && h.length ? ` (${en} English, ${ms} Malay)` : ''];
+}
+
+/** J38: docs/bukti/j38/ringkasan.json. `kod_palsu` = notes with a kept code the label does not support, summed over flag sets (gate: 0). */
+export function ringkasJ38(i: Input, kodBaharu: string[]): { kod_palsu: number; tepat: Record<string, number>; bendera: Record<string, unknown> } {
+  const bendera: Record<string, unknown> = {};
+  let palsu = 0;
+  const tepat: Record<string, number> = {};
+  for (const b of i.bendera) {
+    const n = i.nota?.[b.label];
+    if (!n) continue;
+    const k = kiraNota(n.hasil);
+    palsu += k.palsu;
+    tepat[b.label] = k.tepat;
+    bendera[b.label] = { ...k, chrome: n.chrome, kod: Object.fromEntries(kodBaharu.map((c) => [c, {
+      label: n.hasil.filter((x) => x.label.includes(c)).length,
+      dikekal: n.hasil.filter((x) => x.label.includes(c) && x.ramalan?.includes(c)).length,
+      palsu: n.hasil.filter((x) => !x.label.includes(c) && x.ramalan?.includes(c)).length,
+    }])) };
+  }
+  return { kod_palsu: palsu, tepat, bendera };
+}
+
 function seksyenNota(i: Input): string[] {
   if (!i.nota) return [];
   const out = ['## Reading teacher notes on device (observation codes)', '',
-    'Each of the 60 labelled synthetic notes in `tests/fixtures/nota-berlabel.json` (30 English, 30 Malay) is read once by the built-in',
+    `Each of the ${kiraSet(i)[0]} labelled synthetic notes in \`tests/fixtures/nota-berlabel.json\`${kiraSet(i)[1]} is read once by the built-in`,
     'model; the app keeps a code only when the note\'s own words support it. A false code = a kept code the label does not support.', '',
     '| Flag set | Chrome | Notes | Exact | False codes | Errors |', '| --- | --- | --- | --- | --- | --- |'];
   for (const b of i.bendera) {
     const n = i.nota[b.label];
     if (!n) { out.push(`| ${b.nama} | not measured | | | | |`); continue; }
-    const d = `j19/${b.label}`;
+    const d = n.dir ?? `j19/${b.label}`;
     const k = kiraNota(n.hasil);
     out.push(`| ${b.nama} | ${pautan(n.chrome, `${d}/ringkasan.json`)} | ${pautan(k.jumlah, `${d}/hasil.jsonl`)} | ${pautan(k.tepat, `${d}/hasil.jsonl`)}`
       + ` | ${pautan(k.palsu, `${d}/hasil.jsonl`)} | ${pautan(k.ralat, `${d}/hasil.jsonl`)} |`);
@@ -322,10 +352,11 @@ export function bacaInput(akar: string): Input {
   const j3h = baca<Record<string, { status_ai_logic: number[] }>>('docs/bukti/j3h/kit-awan.json');
   if (j3h) awanLain.push({ fail: 'j3h/kit-awan.json', status: Object.values(j3h).flatMap((k) => k.status_ai_logic) });
   const nota = Object.fromEntries(bendera.map((b): [string, Nota | null] => {
-    const d = `docs/bukti/j19/${b.label}`;
-    const r = baca<{ chrome: string }>(`${d}/ringkasan.json`);
-    if (!r || !existsSync(join(akar, d, 'hasil.jsonl'))) return [b.label, null];
-    return [b.label, { chrome: r.chrome, hasil: readFileSync(join(akar, d, 'hasil.jsonl'), 'utf8').split('\n').filter((x) => x.trim()).map((x) => JSON.parse(x) as BacaanNota) }];
+    // J38 (D104): the larger labelled set is measured into j38/; j19/ stays as the J19h record.
+    const dir = [`j38/${b.label}`, `j19/${b.label}`].find((x) => existsSync(join(akar, 'docs/bukti', x, 'hasil.jsonl')));
+    const r = dir ? baca<{ chrome: string }>(`docs/bukti/${dir}/ringkasan.json`) : null;
+    if (!dir || !r) return [b.label, null];
+    return [b.label, { chrome: r.chrome, dir, hasil: readFileSync(join(akar, 'docs/bukti', dir, 'hasil.jsonl'), 'utf8').split('\n').filter((x) => x.trim()).map((x) => JSON.parse(x) as BacaanNota) }];
   }));
   const j31 = join(akar, 'docs/bukti', J31);
   const awanChrome = existsSync(j31) ? {
@@ -339,5 +370,7 @@ export function bacaInput(akar: string): Input {
 
 if (import.meta.main) {
   const i = bacaInput(new URL('..', import.meta.url).pathname);
-  process.stdout.write(process.argv.includes('--ringkas-j19') ? `${JSON.stringify(ringkasJ19(i), null, 2)}\n` : `${janaUkuran(i)}\n`);
+  const j38 = () => ringkasJ38({ ...i, nota: Object.fromEntries(Object.entries(i.nota ?? {}).map(([k, n]) => [k, n?.dir?.startsWith('j38/') ? n : null])) },
+    ['writes_well', 'short_sentences']);
+  process.stdout.write(process.argv.includes('--ringkas-j38') ? `${JSON.stringify(j38(), null, 2)}\n` : `${janaUkuran(i)}\n`);
 }

@@ -1,0 +1,47 @@
+{
+  "kod_palsu": 0,
+  "tepat": {
+    "lalai": 78,
+    "gemma4": 77
+  },
+  "bendera": {
+    "lalai": {
+      "jumlah": 84,
+      "tepat": 78,
+      "palsu": 0,
+      "ralat": 2,
+      "chrome": "Chrome/158.0.8127.88",
+      "kod": {
+        "writes_well": {
+          "label": 12,
+          "dikekal": 10,
+          "palsu": 0
+        },
+        "short_sentences": {
+          "label": 12,
+          "dikekal": 12,
+          "palsu": 0
+        }
+      }
+    },
+    "gemma4": {
+      "jumlah": 84,
+      "tepat": 77,
+      "palsu": 0,
+      "ralat": 0,
+      "chrome": "Chrome/158.0.8127.88",
+      "kod": {
+        "writes_well": {
+          "label": 12,
+          "dikekal": 10,
+          "palsu": 0
+        },
+        "short_sentences": {
+          "label": 12,
+          "dikekal": 11,
+          "palsu": 0
+        }
+      }
+    }
+  }
+}

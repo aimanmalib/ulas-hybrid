@@ -37,10 +37,11 @@ describe('J11 pemerhatian: skema dan hurai', () => {
 });
 
 describe('J11 set berlabel', () => {
-  it('60 nota sintetik, BM dan EN, label dalam senarai kod dan <= maks, ada nota tanpa pemerhatian', () => {
+  it('nota sintetik, BM dan EN, label dalam senarai kod dan <= maks, ada nota tanpa pemerhatian', () => {
     expect(set.sintetik).toBe(true);
-    expect(set.nota).toHaveLength(60);
-    expect(new Set(set.nota.map((n) => n.id)).size).toBe(60);
+    // J11: 60 nota; J38 (D104): + 24 (12 bagi setiap kod writes_well dan short_sentences).
+    expect(set.nota).toHaveLength(84);
+    expect(new Set(set.nota.map((n) => n.id)).size).toBe(set.nota.length);
     for (const n of set.nota) {
       expect(['ms', 'en']).toContain(n.bahasa);
       expect(n.label.length).toBeLessThanOrEqual(pemerhatianConfig.maks);
@@ -49,6 +50,11 @@ describe('J11 set berlabel', () => {
     expect(set.nota.some((n) => n.label.length === 0)).toBe(true);
     // Setiap kod muncul dalam kedua-dua bahasa: gerbang menilai setiap pemerhatian, bukan beberapa yang mudah.
     for (const k of kod) for (const b of ['ms', 'en']) expect(set.nota.some((n) => n.bahasa === b && n.label.includes(k))).toBe(true);
+    // J38: setiap kod baharu >= 10 nota berlabel (PELAN J38).
+    for (const k of ['writes_well', 'short_sentences']) {
+      expect(kod).toContain(k);
+      expect(set.nota.filter((n) => n.label.includes(k)).length, k).toBeGreaterThanOrEqual(10);
+    }
   });
 });
 
