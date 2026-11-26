@@ -96,6 +96,9 @@ describe('J35: device part of both sample-class recordings recorded again on the
         'J35: recordings replayed through mainRakaman with the code of this commit. rakaman_baharu = the 26 Nov recording (25 Nov cloud kit kept, new Gemini Nano drafts and teacher-note readings, no cloud call), kept in docs/bukti/j35/rakaman-20261126/; kelas = what data/rakaman/ (the app) holds. dikekalkan = comments whose English text is the recorded Gemini Nano draft (out of jumlah); padanan_corak = displayed comments (EN + BM) matching a banned kit pattern, or kept drafts showing a J33 draft defect; amaran_kehadiran_hilang_en = low-attendance pupils whose BM or EN comment lacks the kit attendance sentence; har_kanari = synthetic canary values seen in the recording runs\' network traffic; undur = the English class kept fewer than 20 drafts in the new recording, so data/rakaman/ keeps the 25 Nov recording.',
       perintah: 'deploy/chrome/rakam.sh KIT_SEDIA=1 BENDERA=, then SKRIP_NANO=e2e/nano/rakamPemerhatian.ts deploy/chrome/rakam.sh BENDERA= MODEL_NANO="Gemini Nano"',
       har_kanari: larian.draf.kanari_jumpa.length,
+      // Totals over both sets (shipped + new recording); the per-class lists are below.
+      padanan_corak: [...Object.values(dipakai), ...Object.values(baharu)].reduce((n, v) => n + v.padanan_corak.length, 0),
+      amaran_kehadiran_hilang_en: [...Object.values(dipakai), ...Object.values(baharu)].reduce((n, v) => n + v.amaran_kehadiran_hilang_en.length, 0),
       hos_luar: [...larian.draf.hos.filter((x) => !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(x)), ...larian.pemerhatian.hos_bukan_localhost],
       undur,
       sebab_undur: undur ? `the English class kept ${baharu[idEn]!.dikekalkan} of 30 drafts in the ${larian.draf.tarikh} recording (threshold ${EN_MIN_DIKEKALKAN})` : null,
