@@ -1,6 +1,6 @@
 {
-  "model_awan": ["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.8-flash"],
-  "cuba_semula": 0,
+  "model_awan": ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
+  "cuba_semula": 1,
   "had_masa_s": 25,
   "bajet_tunggu_awan_maks_s": 100,
   "undur": { "asas_ms": 1000, "maks_ms": 8000, "jitter": 0.2 },

@@ -1,0 +1,69 @@
+{
+ "masa": "2026-11-27T10:16:23.608Z",
+ "chrome": "Chrome/158.0.8127.88",
+ "model": "gemini-4-hydrogen",
+ "http": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "http": null
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "http": null
+  },
+  {
+   "model": "gemini-3.8-flash",
+   "http": null
+  },
+  {
+   "model": "gemini-3.8-flash",
+   "http": 500
+  }
+ ],
+ "ditulis_semula": [
+  {
+   "kaedah": "OPTIONS",
+   "asal": "gemini-3.5-flash-lite",
+   "baharu": "gemini-4-hydrogen"
+  },
+  {
+   "kaedah": "POST",
+   "asal": "gemini-3.5-flash-lite",
+   "baharu": "gemini-4-hydrogen"
+  },
+  {
+   "kaedah": "POST",
+   "asal": "gemini-3.5-flash-lite",
+   "baharu": "gemini-4-hydrogen"
+  },
+  {
+   "kaedah": "OPTIONS",
+   "asal": "gemini-3.8-flash",
+   "baharu": "gemini-4-hydrogen"
+  },
+  {
+   "kaedah": "POST",
+   "asal": "gemini-3.8-flash",
+   "baharu": "gemini-4-hydrogen"
+  },
+  {
+   "kaedah": "POST",
+   "asal": "gemini-3.8-flash",
+   "baharu": "gemini-4-hydrogen"
+  }
+ ],
+ "model_menjawab": null,
+ "sumber_kit": "TEMPLAT",
+ "tempoh_s": 89.4,
+ "badan": [
+  "net::ERR_ABORTED",
+  "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ ],
+ "skema_sah": false,
+ "app_check_http": [
+  200
+ ],
+ "nama_murid_dalam_badan": 0,
+ "kanari_dalam_badan": 0,
+ "ralat": ""
+}

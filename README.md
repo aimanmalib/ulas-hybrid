@@ -51,8 +51,8 @@ link will be added here when it is published.
   how many pupils fall in each mark range. A pupil name, a MyKad-style number, a phone number or an email address anywhere in it
   blocks the request.
 - **The cloud writes the class kit once.** Phrases per mastery band (TP1 to TP6) in Malay and English, banned words, and one
-  sentence for each observation code. If the cloud fails, Ulas tries the next free model (`gemini-4-hydrogen`, then
-  `gemini-3.8-flash`), then lets Gemini Nano try a shorter English kit for up to 90 s, and finally uses a built-in template kit. The screen says which one
+  sentence for each observation code. If the cloud fails, Ulas retries, tries a second model (`gemini-3.8-flash`), then lets
+  Gemini Nano try a shorter English kit for up to 90 s, and finally uses a built-in template kit. The screen says which one
   wrote the kit.
 - **The device writes each comment.** The app computes the band, two strengths, one next step and the attendance category from
   the marks. Gemini Nano gets that one record with the name replaced by a placeholder and writes the English draft. It also reads
@@ -111,7 +111,7 @@ The free Gemini tier is not always there. On 25 Nov I timed 10 kit calls from un
 ([measurements](docs/MEASUREMENTS.md)). Between 17:04 and 17:35 UTC, which is morning in California, all 10 got HTTP 500,
 "This model is currently experiencing high demand", from the first model and HTTP 429 (free quota used up) from the second, so none
 returned a cloud kit. Between 05:46 and 06:16 UTC, 7 of 10 returned a kit, with a median wait of 25.1 s. When the cloud says no,
-Ulas tries the next free models, then Gemini Nano writes what it can on the laptop, and the kit screen says who wrote the kit. In the 13
+Ulas tries a second model, then Gemini Nano writes what it can on the laptop, and the kit screen says who wrote the kit. In the 13
 timed attempts without a cloud kit, the screen showed the template kit.
 
 ## Run it from a clone
@@ -154,7 +154,7 @@ The first commit is `93f7ff058e31115612e1245bfd8d14a900dc0a57` (9 Nov 2026, 16:0
 files and config, the invented sample classes with planted canary values, a Gemini Nano test in a Chrome container with its
 report, the IndexedDB data layer with class list import, and the class list and class context screens. Everything else was built
 after it: the outbound gate, the cloud kit with App Check and hosting, on-device comments, the validator, template mode, export,
-offline support, retries and fallback models, the on-device guard and `fetch` guard, the recorded run, the home page with live
+offline support, retries and a second model, the on-device guard and `fetch` guard, the recorded run, the home page with live
 model status, the measurement scripts, the phrase rewrite and the note classifier. For that reason the entry is marked as an
 existing project.
 
@@ -276,7 +276,7 @@ murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah
 - Kit awan bergantung pada peringkat percuma Gemini. Pada 25 Nov saya mengukur 10 panggilan kit dari Google Chrome tanpa ubah suai
   dalam setiap satu daripada dua tetingkap. Antara 17:04 dan 17:35 UTC (pagi di California), kesemua 10 mendapat HTTP 500 ("high
   demand") dari model pertama dan HTTP 429 (kuota percuma habis) dari model kedua, jadi tiada kit awan. Antara 05:46 dan 06:16 UTC,
-  7 daripada 10 memulangkan kit, dengan masa menunggu median 25.1 s. Bila awan menolak, Ulas mencuba model percuma seterusnya,
+  7 daripada 10 memulangkan kit, dengan masa menunggu median 25.1 s. Bila awan menolak, Ulas mencuba model kedua,
   kemudian Gemini Nano menulis apa yang boleh di komputer, dan skrin kit menyatakan siapa yang menulis kit. Tanpa kit awan, skrin
   kit menyatakan kit itu daripada templat.
 - Murid contoh ialah rekaan. Saya belum menguji Ulas bersama guru.
