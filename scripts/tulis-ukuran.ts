@@ -67,7 +67,10 @@ export interface Input {
   ringkasan?: Ringkasan | null;
   /** J31h attempts + the UTC window hours they were taken in (config/ukuran.json `awan_chrome.tetingkap`); optional. */
   awanChrome?: { cubaan: CubaanChrome[]; tetingkap: Record<string, [number, number]>; jarak_s: number } | null;
+  /** J32u (D106): docs/bukti/j32/hasil.json (scripts/j32u.ts); optional. */
+  puncakJ32?: HasilJ32 | null;
 }
+export type HasilJ32 = { tetingkap: Record<string, { n: number; k: number; median_s?: number | null; model_menjawab: Record<string, number>; http: Record<string, Record<string, number>>; dari: string; hingga: string }> };
 
 const B = 'bukti'; // links are relative to docs/
 const pautan = (teks: string | number, fail: string) => `[${teks}](${B}/${fail})`;
@@ -231,6 +234,23 @@ function seksyenChrome(i: Input): string[] {
   return out;
 }
 
+const J32 = 'j32/cuba.jsonl';
+/** J32u (D106): same harness on a day with no earlier builder calls to the two cloud models; one row per date and window. */
+function seksyenJ32(i: Input): string[] {
+  const t = Object.entries(i.puncakJ32?.tetingkap ?? {});
+  if (!t.length) return [];
+  const out = ['### Peak window with no earlier calls that day', '',
+    'Same browser and harness as above, at most 6 attempts, on a day when my measurements had sent no earlier call to the two cloud models.', '',
+    '| Date and window | Attempts | Kit from the cloud | Median s, cloud kits | Model that answered | HTTP statuses per model |', '| --- | --- | --- | --- | --- | --- |'];
+  for (const [kunci, w] of t) {
+    const model = Object.entries(w.model_menjawab).map(([m, n]) => `\`${m}\` × ${n}`).join(', ') || 'none';
+    const http = Object.entries(w.http).map(([m, k]) => `\`${m}\`: ${Object.entries(k).map(([s, n]) => `${s} × ${n}`).join(', ')}`).join('; ');
+    out.push(`| ${kunci.replace(' puncak', ', peak').replace(' luar', ', off-peak')}, ${w.dari.slice(11, 16)} to ${w.hingga.slice(11, 16)} UTC | ${pautan(w.n, J32)} | ${pautan(w.k, J32)} | ${w.median_s != null ? pautan(s1(w.median_s), J32) : 'none'} | ${model} | ${pautan(http || 'none', J32)} |`);
+  }
+  out.push('');
+  return out;
+}
+
 export function janaUkuran(i: Input): string {
   const out: string[] = [
     '# Measurements', '',
@@ -299,6 +319,7 @@ export function janaUkuran(i: Input): string {
   if (i.awanLain.length || !i.awan20?.length) out.push('');
 
   out.push(...seksyenChrome(i));
+  out.push(...seksyenJ32(i));
 
   out.push('## GPU', '');
   out.push(i.gpu
@@ -365,7 +386,8 @@ export function bacaInput(akar: string): Input {
   } : null;
   const dilumpuh = (baca<{ kod: { kod: string; dilumpuh?: boolean }[] }>('config/pemerhatian.json')?.kod ?? []).filter((k) => k.dilumpuh).map((k) => k.kod);
   return { bendera, peranti, nota, dilumpuh, awan: baca<KitHidup>('docs/bukti/j9/awan/kit-hidup.json'), awan20: a20 ? (Array.isArray(a20) ? a20 : a20.cubaan) : null,
-    awanLain, gpu: baca<Gpu>('docs/bukti/j9/gpu.json'), ringkasan: baca<Ringkasan>('docs/bukti/j28/ringkasan-bait.json'), awanChrome };
+    awanLain, gpu: baca<Gpu>('docs/bukti/j9/gpu.json'), ringkasan: baca<Ringkasan>('docs/bukti/j28/ringkasan-bait.json'), awanChrome,
+    puncakJ32: baca<HasilJ32>('docs/bukti/j32/hasil.json') };
 }
 
 if (import.meta.main) {

@@ -14,6 +14,8 @@
 #   bash scripts/ukur-semua.sh rakam-kit J20b (D90): record one cloud kit per sample class (same Chrome) -> state/rakaman/kit-<class>.json
 #   bash scripts/ukur-semua.sh draf      J33/J34: stored 25 Nov Nano drafts re-checked with the current rules (no model) -> docs/bukti/j33/ringkasan.json
 #   bash scripts/ukur-semua.sh skema     J32: one kit attempt, every cloud call sent to SKEMA_MODEL -> docs/bukti/j32/skema.json
+#   bash scripts/ukur-semua.sh puncak-j32  J32u (D106): the awan-chrome harness, N=6 at most, rows converted by scripts/j32u.ts
+#                                        -> appended to docs/bukti/j32/cuba.jsonl, then docs/bukti/j32/hasil.json
 #   bash scripts/ukur-semua.sh tulis     regenerate docs/MEASUREMENTS.md from docs/bukti/ (also after J2h writes docs/bukti/j2/awan-20.json)
 # Flag sets come from config/ukuran.json. GPU numbers are not measured here (owner laptop, S10).
 set -euo pipefail
@@ -73,6 +75,13 @@ case "$langkah" in
     if [ -s "$keluar/cuba.jsonl" ]; then cat "$keluar/cuba.jsonl" >> docs/bukti/j31/cuba.jsonl; fi
     node scripts/ukur-awan-chrome.ts tulis docs/bukti/j31/cuba.jsonl docs/bukti/j31/hasil.json
     ;;
+  puncak-j32)
+    df -h / | tail -1
+    keluar="$PWD/state/ukur/j32u/$(date -u +%Y%m%dT%H%M)"
+    mkdir -p "$keluar" docs/bukti/j32
+    KELUAR_HOS="$keluar" SKRIP_NANO=scripts/ukur-awan-chrome.ts bash deploy/chrome/rakam.sh "N=${N:-6}" </dev/null || echo "rakam.sh rc $?" >&2
+    if [ -s "$keluar/cuba.jsonl" ]; then node scripts/j32u.ts "$keluar/cuba.jsonl" docs/bukti/j32/cuba.jsonl docs/bukti/j32/hasil.json; fi
+    ;;
   skema)
     # J32: one kit attempt with every AI Logic call sent to SKEMA_MODEL (default gemini-4-hydrogen) -> docs/bukti/j32/skema.json
     df -h / | tail -1
@@ -100,5 +109,5 @@ case "$langkah" in
     node scripts/tulis-ukuran.ts > docs/MEASUREMENTS.md
     echo "docs/MEASUREMENTS.md: $(wc -l < docs/MEASUREMENTS.md) baris"
     ;;
-  *) echo "guna: $0 awan|peranti|nota|awan20|awan-chrome|skema|draf|rakam-kit|tulis" >&2; exit 2 ;;
+  *) echo "guna: $0 awan|peranti|nota|awan20|awan-chrome|puncak-j32|skema|draf|rakam-kit|tulis" >&2; exit 2 ;;
 esac

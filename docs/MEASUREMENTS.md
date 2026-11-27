@@ -120,6 +120,14 @@ one "Write kit" per attempt, attempts 200 s apart. Every AI Logic call of every 
 A call with no answer was cancelled by the app at its time limit (`config/ai.json` `had_masa_s`). Only kits with source
 `IN_CLOUD` count as from the cloud; when the cloud fails the app falls back and the kit screen names the source.
 
+### Peak window with no earlier calls that day
+
+Same browser and harness as above, at most 6 attempts, on a day when my measurements had sent no earlier call to the two cloud models.
+
+| Date and window | Attempts | Kit from the cloud | Median s, cloud kits | Model that answered | HTTP statuses per model |
+| --- | --- | --- | --- | --- | --- |
+| 2026-11-27, peak, 17:29 to 17:46 UTC | [6](bukti/j32/cuba.jsonl) | [6](bukti/j32/cuba.jsonl) | [23.1](bukti/j32/cuba.jsonl) | `gemini-3.5-flash-lite` × 6 | [`gemini-3.5-flash-lite`: 200 × 6, no answer × 1](bukti/j32/cuba.jsonl) |
+
 ## GPU
 
 Not measured on GPU. All device numbers above are CPU-only.

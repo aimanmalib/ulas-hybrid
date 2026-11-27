@@ -30,6 +30,14 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     expect(t).not.toContain('482');
   });
 
+  it('J32u: one row per date and window, from docs/bukti/j32/hasil.json; absent file = no section', () => {
+    const t = janaUkuran(asas({ puncakJ32: { tetingkap: { '2026-11-27 puncak': { n: 6, k: 2, median_s: 23.1, model_menjawab: { m1: 2 },
+      http: { m1: { 200: 2, 500: 4 }, m2: { 429: 1 } }, dari: '2026-11-27T17:30:04Z', hingga: '2026-11-27T17:47:00Z' } } } }));
+    expect(t).toContain('| 2026-11-27, peak, 17:30 to 17:47 UTC | [6](bukti/j32/cuba.jsonl) | [2](bukti/j32/cuba.jsonl) | [23.1](bukti/j32/cuba.jsonl) | `m1` × 2 |');
+    expect(t).toContain('`m1`: 200 × 2, 500 × 4; `m2`: 429 × 1');
+    expect(janaUkuran(asas())).not.toContain('Peak window with no earlier calls');
+  });
+
   it('median of even and odd lists', () => {
     expect(median([3, 1, 2])).toBe(2);
     expect(median([4, 1, 3, 2])).toBe(2.5);

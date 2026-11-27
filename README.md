@@ -110,7 +110,9 @@ over 8,192), with 0 student names. With the prompt around it, the whole request 
 The free Gemini tier is not always there. On 25 Nov I timed 10 kit calls from unmodified Google Chrome in each of two windows
 ([measurements](docs/MEASUREMENTS.md)). Between 17:04 and 17:35 UTC, which is morning in California, all 10 got HTTP 500,
 "This model is currently experiencing high demand", from the first model and HTTP 429 (free quota used up) from the second, so none
-returned a cloud kit. Between 05:46 and 06:16 UTC, 7 of 10 returned a kit, with a median wait of 25.1 s. When the cloud says no,
+returned a cloud kit. Between 05:46 and 06:16 UTC, 7 of 10 returned a kit, with a median wait of 25.1 s. On 27 Nov, with no
+earlier calls from me to either model that day, 6 of 6 kit calls between 17:29 and 17:46 UTC returned a kit from the first model,
+with a median wait of 23.1 s. When the cloud says no,
 Ulas tries a second model, then Gemini Nano writes what it can on the laptop, and the kit screen says who wrote the kit. In the 13
 timed attempts without a cloud kit, the screen showed the template kit.
 
@@ -276,7 +278,9 @@ murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah
 - Kit awan bergantung pada peringkat percuma Gemini. Pada 25 Nov saya mengukur 10 panggilan kit dari Google Chrome tanpa ubah suai
   dalam setiap satu daripada dua tetingkap. Antara 17:04 dan 17:35 UTC (pagi di California), kesemua 10 mendapat HTTP 500 ("high
   demand") dari model pertama dan HTTP 429 (kuota percuma habis) dari model kedua, jadi tiada kit awan. Antara 05:46 dan 06:16 UTC,
-  7 daripada 10 memulangkan kit, dengan masa menunggu median 25.1 s. Bila awan menolak, Ulas mencuba model kedua,
+  7 daripada 10 memulangkan kit, dengan masa menunggu median 25.1 s. Pada 27 Nov, tanpa panggilan saya yang lebih awal ke
+  kedua-dua model pada hari itu, 6 daripada 6 panggilan kit antara 17:29 dan 17:46 UTC memulangkan kit dari model pertama, dengan
+  masa menunggu median 23.1 s. Bila awan menolak, Ulas mencuba model kedua,
   kemudian Gemini Nano menulis apa yang boleh di komputer, dan skrin kit menyatakan siapa yang menulis kit. Tanpa kit awan, skrin
   kit menyatakan kit itu daripada templat.
 - Murid contoh ialah rekaan. Saya belum menguji Ulas bersama guru.

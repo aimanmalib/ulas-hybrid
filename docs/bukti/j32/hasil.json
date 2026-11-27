@@ -1,0 +1,22 @@
+{
+ "keterangan": "J32u (D106): unmodified Google Chrome stable in a container, the live URL, English sample class, one cloud kit per attempt, at most 6 attempts per date and window. k = kits shown with source IN_CLOUD.",
+ "tetingkap": {
+  "2026-11-27 puncak": {
+   "n": 6,
+   "k": 6,
+   "median_s": 23.1,
+   "model_menjawab": {
+    "gemini-3.5-flash-lite": 6
+   },
+   "had_harian": [],
+   "http": {
+    "gemini-3.5-flash-lite": {
+     "200": 6,
+     "no answer": 1
+    }
+   },
+   "dari": "2026-11-27T17:29:35.238Z",
+   "hingga": "2026-11-27T17:46:15.250Z"
+  }
+ }
+}
