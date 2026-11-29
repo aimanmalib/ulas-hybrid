@@ -8,6 +8,11 @@ The short version is also in the README under "How AI was used".
 - **Claude Code**, an AI coding agent running Anthropic Claude models. It worked under rules I set. It wrote the code, the
   tests, the documents, the measurement scripts and the script for the demo video.
 - **ElevenLabs** voice cloning for the demo video narration. The voice is a clone of my own voice, and the video says so.
+- **Firebase agent skills.** On 29 Nov 2026 I added Firebase's own skill `firebase-ai-logic-basics`
+  ([`.claude/skills/firebase-ai-logic-basics/`](.claude/skills/firebase-ai-logic-basics/), pinned at firebase/agent-skills
+  `99954a3`, Apache-2.0) to the repository for Claude Code. It was used for the last changes: the check of model names,
+  App Check and debug tokens against Firebase's guidance, and the decision not to add Remote Config (it would add requests
+  that the one-request promise of Ulas rules out). Earlier work did not use it.
 - No other generative tool produced code, text, images or audio in this repository. The screenshots and the preview image
   are captures of the real app.
 

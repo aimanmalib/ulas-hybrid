@@ -1,0 +1,47 @@
+# Changelog
+
+Notable changes to Ulas. Each version is a git tag, deployed to <https://ulas-hybrid.web.app> from the tagged commit. Dates are UTC.
+The reasons behind each change are in [`docs/02-DECISIONS.md`](docs/02-DECISIONS.md) (in Malay); the numbers are in
+[`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
+
+## v1.0.3 (29 Nov 2026)
+
+- A card on the Comments and Export screens, "Where this class was written", shows for the class kit, the teacher notes and the
+  comments the Firebase AI Logic mode Ulas asks for and where each step actually ran, from the SDK's `inferenceSource`.
+- Ten more blocked kit phrases in English and Malay, taken from mastery level 4 phrases of the recorded kit ("very mature",
+  "perfection", "speech contests"). The recorded run keeps the same 19 of 30 Gemini Nano drafts.
+- An eight-slide deck, [`docs/deck.pdf`](docs/deck.pdf). Gallery images, README captures and video scenes taken again.
+
+## v1.0.2 (29 Nov 2026)
+
+- Next steps for the top two mastery levels (TP5, TP6) always come from the built-in kit, so a strong pupil is not given an
+  activity beyond their age. Sixteen more blocked kit phrases.
+- The recorded run plays the drafts of 26 Nov: 19 of 30 English drafts kept, up from 13.
+- Over a recorded run, the Comments screen opens on the first kept Gemini Nano draft.
+- Pass rates in the text come from the current validator: 21 and 23 of 30.
+- Pupil names no longer break in the middle of a word; text links on phones have 44 px touch targets.
+
+## v1.0.1 (27 Nov 2026)
+
+- Validator: kept drafts always carry the kit attendance sentence, "The student" becomes the pupil's name, more patterns.
+- Third pass of blocked kit phrases in Malay and English, and two kit prompt rules (school year, wording for levels 3 and 4).
+- Two new observation codes for teacher notes, measured again on 84 labelled notes.
+- Home page, gallery and GIF built from kept Gemini Nano drafts. Final submission text.
+
+## v1.0.0 (25 Nov 2026)
+
+- Cloud kit: retries within a wait budget, a second model, and a clear message when the free tier is busy.
+- Kit phrases may only say what marks can show; the Gemini Nano prompt asks for performance only.
+- A sentence from a teacher note must be supported by the words of the note.
+- Both sample classes recorded again in full for the recorded run.
+- Home page with the live Gemini Nano status and real product captures. `AI_USAGE.md` and link previews.
+
+## v0.9.0 (18 Nov 2026), feature freeze
+
+- The outbound gate, the only path to the cloud: strict schema, scan for pupil names, MyKad-style numbers, phone numbers and
+  email addresses, size limit, log.
+- Class kit in the cloud with Firebase AI Logic `PREFER_IN_CLOUD`, protected by App Check (reCAPTCHA Enterprise).
+- Pupil comments and teacher-note reading on the device with `ONLY_ON_DEVICE` and Gemini Nano, a guard for
+  firebase-js-sdk issue 10635, and a `fetch` guard for model requests.
+- Validator, template mode, export (CSV, copy, print), offline support, Malay and English interface, light and dark.
+- Recorded run for browsers without Gemini Nano; phrase rewrite with `PREFER_ON_DEVICE`.
