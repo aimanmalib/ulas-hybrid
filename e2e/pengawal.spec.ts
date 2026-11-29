@@ -56,7 +56,8 @@ test('tanpa LanguageModel: ulasan dan butang Test the guard = 0 permintaan model
   const model = await rakamModel(page);
   await keUlasan(page, model);
   await page.getByRole('button', { name: awalan(en['ulasan.jana.templat']) }).click();
-  await expect(page.getByRole('textbox', { name: en['ulasan.teks.en'] })).toHaveValue(/\S{3}/);
+  // 30 template comments, then the list refreshes from IndexedDB: WebKit on a loaded host (load 31 on 16 cores, 30 Nov) needed > 5 s.
+  await expect(page.getByRole('textbox', { name: en['ulasan.teks.en'] })).toHaveValue(/\S{3}/, { timeout: 60_000 });
   expect(model, 'ulasan tanpa LanguageModel tidak membuat permintaan model').toHaveLength(1);
 
   await page.getByRole('link', { name: en['nav.keluar'] }).click();
