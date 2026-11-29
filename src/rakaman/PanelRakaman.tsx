@@ -23,12 +23,16 @@ export function PanelRakaman(p: {
   tempat: 'kit' | 'ulasan';
   /** J31: kit sedang ditulis; teks tawaran menyebut bahawa memainkan rakaman menghentikan cubaan semasa. */
   menunggu?: boolean;
+  /** R58 (juri J58): satu percubaan awan untuk kit ini sudah gagal; tanpanya dan tanpa kit, teks tawaran skrin kit adalah neutral. */
+  cubaGagal?: boolean;
+  /** R58: Gemini Nano ada dalam pelayar ini tetapi belum dimuat turun (teks tawaran skrin ulasan menyebutnya, bukan "tiada"). */
+  nanoMuat?: boolean;
   /** R63: teks pengantar skrin, dipindah ke dalam <details> bila kit semasa ialah rakaman. */
   pengantar?: string;
   /** Sumber rakaman (lalai fail `data/rakaman/`); diganti dalam ujian. */
   cari?: (kelasId: string) => Promise<Rakaman | null>;
 }) {
-  const { kelasId, kit, tawar, tempat, pengantar, menunggu = false, cari = cariRakaman } = p;
+  const { kelasId, kit, tawar, tempat, pengantar, menunggu = false, cubaGagal = false, nanoMuat = false, cari = cariRakaman } = p;
   const { t, bahasa } = useI18n();
   const muatan = useKueri(() => cari(kelasId), [kelasId, cari]);
   const [sibuk, setSibuk] = useState(false);
@@ -78,6 +82,17 @@ export function PanelRakaman(p: {
     );
   }
   if (!r || !tawar) return null;
+  // R58: "The cloud did not write this kit" only when a kit from elsewhere is on screen or a cloud attempt failed; before any attempt
+  // the offer is neutral. On the Comments screen a model that is not downloaded yet is not called "not available".
+  const kunci = menunggu
+    ? 'rakaman.tawar.menunggu'
+    : tempat === 'kit'
+      ? kit || cubaGagal
+        ? 'rakaman.tawar.kit'
+        : 'rakaman.tawar.kit_baru'
+      : nanoMuat
+        ? 'rakaman.tawar.ulasan_muat'
+        : 'rakaman.tawar.ulasan';
   const main = async () => {
     // J31: kit yang sedang ditulis (awan sibuk) dihentikan dahulu supaya ia tidak menindih kit rakaman bila awan menjawab kemudian.
     batalKit(kelasId, SEBAB_RAKAMAN);
@@ -100,7 +115,7 @@ export function PanelRakaman(p: {
         {t('rakaman.tajuk')}
       </h2>
       <p>
-        {t(menunggu ? 'rakaman.tawar.menunggu' : `rakaman.tawar.${tempat}`, {
+        {t(kunci, {
           tarikh_kit: tarikhRakaman(r.kit.tarikh, bahasa),
           tarikh: tarikhRakaman(r.nano.tarikh, bahasa),
           chrome: chromeUtama(r.nano.versi_chrome),

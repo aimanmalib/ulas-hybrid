@@ -68,3 +68,26 @@ test('senarai murid telefon dilipat: tidak 12,000 px; "with warnings" membuka ka
   await expect(fokus).toBeVisible();
   await expect(fokus).toHaveAttribute('data-isu', /amaran|ralat/);
 });
+
+// R58 (juri J58): "Watch a recorded run" is on the first screen whatever Gemini Nano says, and one click plays the recorded run of the
+// sample class (30 pupils) on the Comments screen. Also at 320 px: no horizontal overflow with the extra button.
+for (const lm of ['available', 'downloadable', 'tiada'] as const) {
+  test(`R58: Nano ${lm}: "Watch a recorded run" → recorded run with 30 pupils`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await sediakan(page, lm);
+    const butang = page.getByRole('link', { name: en['laman.rakaman'], exact: true });
+    await expect(butang).toBeVisible();
+    await expect(page.getByRole('link', { name: en['laman.rakaman'] })).toHaveCount(1);
+    await limpah(page);
+    if (lm === 'tiada') {
+      await page.setViewportSize({ width: 320, height: 700 });
+      await expect(butang).toBeVisible();
+      await limpah(page);
+    }
+    await butang.click();
+    await expect(page).toHaveURL(/\/kelas\/[^/]+\/ulasan$/, { timeout: 60_000 });
+    await expect(page.getByText(en['ulasan.status.rakaman'], { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: isi(en['ulasan.senarai'], { n: 30 }) })).toBeVisible();
+    await limpah(page);
+  });
+}

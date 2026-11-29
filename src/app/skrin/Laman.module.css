@@ -261,6 +261,7 @@ a.ukurPautan {
   border: 1px solid var(--warna-utama);
   font: inherit;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color var(--tempoh-pantas) ease-out;
 }

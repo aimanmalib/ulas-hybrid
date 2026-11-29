@@ -81,7 +81,7 @@ describe('laman utama J8', () => {
     expect(within(status).queryByText(ms['laman.status.templat'], { exact: false }) !== null).toBe(kunci === 'laman.status.tiada');
   });
 
-  it('tiada fail rakaman: status "tiada" tidak menawarkan larian rakaman', async () => {
+  it('tiada fail rakaman: tiada butang larian rakaman', async () => {
     rakamanPalsu.tiada = true;
     lukis();
     tetapStatusModel({ status: 'unavailable', sebab: 'perkakasan' });
@@ -89,13 +89,25 @@ describe('laman utama J8', () => {
     // Tunggu ringkasan kelas contoh dimuat (CTA menyebut bilangan) supaya penegasan tidak menang perlumbaan.
     const cta = await screen.findByRole('button', { name: new RegExp('^' + ms['laman.contoh']) });
     await waitFor(() => expect(cta.textContent).toContain(String(bilanganFail)));
-    expect(screen.queryByRole('button', { name: ms['laman.status.rakaman'] })).toBeNull();
+    expect(screen.queryByRole('link', { name: ms['laman.rakaman'] })).toBeNull();
   });
 
-  it('ada fail rakaman kelas contoh: status "tiada" menawarkan larian rakaman', async () => {
+  // R58 (juri J58): "Watch a recorded run" sits beside "Try the sample class" in EVERY Gemini Nano state, not only when Nano is absent,
+  // and opens /judge (which plays the recorded run). Exactly one way to the recorded run is shown on the home screen.
+  it.each([
+    { status: 'menyemak' } as const,
+    { status: 'available' } as const,
+    { status: 'downloadable' } as const,
+    { status: 'downloading', pecahan: 0.42 } as const,
+    { status: 'unavailable', sebab: 'bukan_chrome' } as const,
+  ])('R58: butang "Tonton larian rakaman" dalam keadaan %j menunjuk ke /judge', async (s) => {
     lukis();
-    tetapStatusModel({ status: 'unavailable', sebab: 'perkakasan' });
-    expect(await screen.findByRole('button', { name: ms['laman.status.rakaman'] })).toBeTruthy();
+    act(() => tetapStatusModel(s));
+    const pautan = await screen.findByRole('link', { name: ms['laman.rakaman'] });
+    expect(pautan.getAttribute('href')).toBe('/judge');
+    expect(screen.getAllByText(ms['laman.rakaman'])).toHaveLength(1);
+    const tindakan = pautan.parentElement!;
+    expect(within(tindakan).getByRole('button', { name: new RegExp('^' + ms['laman.contoh']) })).toBeTruthy();
   });
 });
 

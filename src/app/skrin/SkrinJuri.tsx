@@ -1,8 +1,8 @@
 /**
  * J57 (D120): one link for judges. `/judge` loads the sample class in the interface language, plays its recorded run (real Firebase AI
  * Logic output from a dated run, checked again with today's rules) and replaces itself with the Comments screen, where the hybrid card
- * and the row badges say where each step ran. It is the same as "Or watch a recorded run of the sample class" followed by "Play the
- * recorded run", in one step. No model is called and no request leaves the browser (e2e/juri.spec.ts).
+ * and the row badges say where each step ran. The home screen's "Watch a recorded run" button opens it (R58), in every Gemini Nano
+ * state. No model is called and no request leaves the browser (e2e/juri.spec.ts).
  */
 import { useEffect, useState } from 'react';
 import { kelasConfig } from '../../config';

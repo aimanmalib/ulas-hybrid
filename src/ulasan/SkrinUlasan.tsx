@@ -43,7 +43,7 @@ export function SkrinUlasan({ id }: { id: string }) {
         <LangkahKelas id={id} semasa="ulasan" />
         <h1 className={gayaKelas.tajuk}>{t('ulasan.tajuk')}</h1>
         <p className={gayaKelas.lembut}>{t('ulasan.tiada_kit')}</p>
-        <PanelRakaman kelasId={id} tawar={tawarRakaman(model)} tempat="ulasan" />
+        <PanelRakaman kelasId={id} tawar={tawarRakaman(model)} nanoMuat={nanoMuat(model)} tempat="ulasan" />
         <Pautan className={gayaKelas.butang} href={binaLaluan('kit', { id })}>
           {t('ulasan.ke_kit')}
         </Pautan>
@@ -84,7 +84,14 @@ export function SkrinUlasan({ id }: { id: string }) {
       <h1 className={gayaKelas.tajuk}>{t('ulasan.tajuk')}</h1>
       {padat ? null : <p className={gayaKelas.lembut}>{t('ulasan.ringkasan')}</p>}
       {sibuk ? null : (
-        <PanelRakaman kelasId={id} kit={kit} tawar={tawarRakaman(model)} tempat="ulasan" pengantar={t('ulasan.ringkasan')} />
+        <PanelRakaman
+          kelasId={id}
+          kit={kit}
+          tawar={tawarRakaman(model)}
+          nanoMuat={nanoMuat(model)}
+          tempat="ulasan"
+          pengantar={t('ulasan.ringkasan')}
+        />
       )}
       {kit.rakaman ? null : panelJana}
       {ikutMurid.size > 0 ? <KadHibrid r={ringkasHibrid(kit, murid, ulasan)} /> : null}
@@ -128,8 +135,10 @@ export function SkrinUlasan({ id }: { id: string }) {
   );
 }
 
-/** J3: larian rakaman ditawarkan bila Nano tiada di pelayar ini (bukan semasa status masih disemak). */
-const tawarRakaman = (m: StatusModel) => m.status !== 'menyemak' && !perantiBoleh(m);
+/** R58 (juri J58): Gemini Nano is in this browser but not downloaded yet. */
+const nanoMuat = (m: StatusModel) => m.status === 'downloadable' && perantiBoleh(m);
+/** J3 + R58: larian rakaman ditawarkan bila Nano tiada di pelayar ini atau belum dimuat turun (bukan semasa status masih disemak). */
+const tawarRakaman = (m: StatusModel) => m.status !== 'menyemak' && (!perantiBoleh(m) || nanoMuat(m));
 
 type Status = 'menjana' | 'menunggu' | 'perlu_dibetulkan' | 'bendera' | 'rakaman' | 'ON_DEVICE' | 'TEMPLAT';
 

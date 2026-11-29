@@ -38,7 +38,14 @@ export function SkrinKit({ id }: { id: string }) {
       <p className={gayaKelas.lembut}>{t('kit.ringkasan')}</p>
       <StatusKerja kerja={basi ? { status: 'rehat' } : kerja} id={id} />
       {/* J31: semasa menunggu (awan sibuk atau sandaran peranti) larian rakaman kekal ditawarkan; memilihnya menghentikan penulisan. */}
-      <PanelRakaman kelasId={id} kit={menulis ? undefined : kit} tawar={menulis || !kit || kit.sumber !== 'IN_CLOUD'} tempat="kit" menunggu={menulis} />
+      <PanelRakaman
+        kelasId={id}
+        kit={menulis ? undefined : kit}
+        tawar={menulis || !kit || kit.sumber !== 'IN_CLOUD'}
+        tempat="kit"
+        menunggu={menulis}
+        cubaGagal={kerja.status === 'selesai' && kerja.hasil.status !== 'siap'}
+      />
       {kit ? (
         <KepalaKit kit={kit} kelas={kelas} bilangan={bilangan} menulis={menulis} tempoh={kerja.status === 'selesai' && kerja.hasil.status === 'siap' ? kerja.hasil.tempoh_ms : null} />
       ) : (

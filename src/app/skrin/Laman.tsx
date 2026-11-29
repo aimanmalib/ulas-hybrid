@@ -55,12 +55,12 @@ export function Laman() {
   const namaContoh = kelasConfig.contoh_ikut_bahasa[bahasa];
   const info = useInfoContoh(namaContoh);
 
-  async function buka(cipta: () => Promise<{ id: string }>, skrin: 'murid' | 'ulasan' = 'murid') {
+  async function buka(cipta: () => Promise<{ id: string }>) {
     setSibuk(true);
     setRalat(false);
     try {
       const kelas = await cipta();
-      pergi(binaLaluan(skrin, { id: kelas.id }));
+      pergi(binaLaluan('murid', { id: kelas.id }));
     } catch (e) {
       console.error(e);
       setRalat(true);
@@ -79,7 +79,13 @@ export function Laman() {
               {t('laman.contoh')}
               {info ? <span className={gaya.ctaBilangan}> {t('laman.contoh_bilangan', { n: info.bilangan })}</span> : null}
             </button>
-            <button type="button" className={gaya.ctaKedua} disabled={sibuk} onClick={() => void buka(async () => (await repo()).ciptaKelas())}>
+            {/* R58 (juri J58): the recorded run is one click from the first screen in every Gemini Nano state; /judge plays it. */}
+            {info?.rakaman ? (
+              <Pautan className={gaya.ctaKedua} href={binaLaluan('juri')}>
+                {t('laman.rakaman')}
+              </Pautan>
+            ) : null}
+            <button type="button" className={gaya.butangPautan} disabled={sibuk} onClick={() => void buka(async () => (await repo()).ciptaKelas())}>
               {t('laman.mula')}
             </button>
           </div>
@@ -88,7 +94,7 @@ export function Laman() {
               {t('laman.ralat_muat')}
             </p>
           ) : null}
-          <StatusNano rakaman={info?.rakaman ?? false} sibuk={sibuk} onRakaman={() => void buka(async () => (await repo()).muatContoh(namaContoh), 'ulasan')} />
+          <StatusNano />
           {lamanConfig.video_youtube ? (
             <a className={gaya.pautanKecil} href={lamanConfig.video_youtube} rel="noopener">
               {t('laman.video')}

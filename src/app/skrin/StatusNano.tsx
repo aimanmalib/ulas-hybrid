@@ -14,8 +14,8 @@ export function keadaanNano(m: StatusModel): KeadaanNano {
   return m.status === 'unavailable' ? 'tiada' : m.status;
 }
 
-/** Lencana status model langsung (PRD §4.7, J8): ready / needs download / not in this browser, dengan jalan ke larian rakaman. */
-export function StatusNano({ rakaman, sibuk, onRakaman }: { rakaman: boolean; sibuk: boolean; onRakaman: () => void }) {
+/** Lencana status model langsung (PRD §4.7, J8): ready / needs download / not in this browser. R58: the recorded run is a button in the hero. */
+export function StatusNano() {
   const { t } = useI18n();
   const model = useStatusModel();
   const k = keadaanNano(model);
@@ -32,14 +32,7 @@ export function StatusNano({ rakaman, sibuk, onRakaman }: { rakaman: boolean; si
         </strong>
       </p>
       {k === 'tiada' ? (
-        <p className={gaya.statusNota}>
-          {t('laman.status.templat')}{' '}
-          {rakaman ? (
-            <button type="button" className={gaya.butangPautan} disabled={sibuk} onClick={onRakaman}>
-              {t('laman.status.rakaman')}
-            </button>
-          ) : null}
-        </p>
+        <p className={gaya.statusNota}>{t('laman.status.templat')}</p>
       ) : null}
       <Pautan className={gaya.pautanKecil} href={binaLaluan('had')}>
         {t('laman.status.kenapa')}
