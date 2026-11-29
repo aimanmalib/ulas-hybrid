@@ -423,6 +423,7 @@
   "rakaman.aktif_kit": "Kit ini ialah kit awan rakaman dari {tarikh}. Tiada apa-apa dijana sekarang.",
   "rakaman.prompt_lama": "Kit ini dirakam sebelum Ulas menambah dua peraturan pada prompt kit: langkah seterusnya mesti sesuai dengan tahun persekolahan murid, dan tahap 3 dan 4 ialah tahap pertengahan. Penapis frasa hari ini masih menyemak setiap frasa di dalamnya.",
   "rakaman.pemerhatian_templat": "Kit rakaman ini dibuat sebelum Ulas membaca nota guru, jadi ayat untuk nota guru datang dari frasa terbina Ulas, bukan dari awan.",
+  "rakaman.templat_band": "Kit rakaman ini dibuat sebelum Ulas memberitahu awan bahawa tahap 3 dan 4 ialah tahap pertengahan, dan ia memuji tahap itu sebagai cemerlang. Bagi tahap {band}, ayat pembuka, kekuatan dan langkah seterusnya diambil dari frasa terbina Ulas, bukan dari awan.",
   "rakaman.langsung": "Jalankan secara langsung",
   "rakaman.gagal": "Rakaman tidak sepadan dengan kelas ini, jadi ia tidak dimainkan.",
   "laman.contoh_bilangan": "({n} murid)",

@@ -106,6 +106,12 @@ export const SkemaKitConfig = z
      * activities beyond a primary pupil for the top bands, and a pattern list never catches every new variant.
      */
     langkah_templat_band: z.array(Teks),
+    /**
+     * R62 (juri J62): bands whose opening, strength and next-step phrases come from the built-in kit when a RECORDED kit is replayed under a
+     * different prompt (`rakaman.prompt_sama` false). The recorded kit predates the rule that levels 3 and 4 are middle levels and praises them
+     * as excellent; the recording file stays unedited (it is evidence), so the replay path swaps these bands.
+     */
+    templat_band_rakaman: z.array(Teks),
     pemegang_nama: Teks,
     pemegang_komponen: Teks,
     /** Subrentetan mesej ralat SDK yang menandakan sebab kegagalan awan (dipadan tanpa kira huruf besar; urutan = keutamaan). */
@@ -113,7 +119,8 @@ export const SkemaKitConfig = z
   })
   .strict()
   .refine((k) => new Set(k.band.map((b) => b.kod)).size === k.band.length, 'kod band berulang')
-  .refine((k) => k.langkah_templat_band.every((x) => k.band.some((b) => b.kod === x)), 'langkah_templat_band: band tiada');
+  .refine((k) => k.langkah_templat_band.every((x) => k.band.some((b) => b.kod === x)), 'langkah_templat_band: band tiada')
+  .refine((k) => k.templat_band_rakaman.every((x) => k.band.some((b) => b.kod === x)), 'templat_band_rakaman: band tiada');
 
 const KunciKehadiran = z.object({ baik: Dwi(Teks), sederhana: Dwi(Teks), rendah: Dwi(Teks) }).strict();
 

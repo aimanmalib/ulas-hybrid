@@ -72,8 +72,9 @@ export interface Kit {
   /**
    * J3: kit dimain semula dari rakaman (`data/rakaman/`), bukan ditulis sekarang. `prompt_sama` = prompt semasa sama dengan prompt rakaman.
    * D68: `pemerhatian_templat` = kit awan yang dirakam tiada ayat pemerhatian (dirakam sebelum J11), jadi ayat itu dari `kitLalai`.
+   * R62: `templat_band` = band yang pembuka, kekuatan dan langkahnya dari kit terbina kerana prompt rakaman lain (`config/kit.json` `templat_band_rakaman`).
    */
-  rakaman?: { tarikh: string; prompt_sama: boolean; pemerhatian_templat?: true };
+  rakaman?: { tarikh: string; prompt_sama: boolean; pemerhatian_templat?: true; templat_band?: string[] };
   /** J20: model phrases replaced by template phrases because they matched `frasa_dilarang` (absent = none). */
   diganti?: number;
   /** J40: bands whose next steps came from the built-in kit by design (`config/kit.json` `langkah_templat_band`); absent = none or a template kit. */

@@ -42,6 +42,7 @@
     "bermutu tinggi", "penguasaan tertinggi", "kelancaran sempurna", "serta sempurna", "sempurna dalam semua"
   ],
   "langkah_templat_band": ["TP5", "TP6"],
+  "templat_band_rakaman": ["TP3", "TP4"],
   "pemegang_nama": "{nama}",
   "pemegang_komponen": "{komponen}",
   "corak_ralat_awan": {

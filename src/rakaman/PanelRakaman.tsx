@@ -54,6 +54,11 @@ export function PanelRakaman(p: {
         </p>
         {kit.rakaman.prompt_sama ? null : <p className={gaya.lembut}>{t('rakaman.prompt_lama')}</p>}
         {kit.rakaman.pemerhatian_templat ? <p className={gaya.lembut}>{t('rakaman.pemerhatian_templat')}</p> : null}
+        {kit.rakaman.templat_band?.length ? (
+          <p className={gaya.lembut} data-rakaman-templat-band={kit.rakaman.templat_band.join(' ')}>
+            {t('rakaman.templat_band', { band: kit.rakaman.templat_band.join(', ') })}
+          </p>
+        ) : null}
         <div className={gayaKelas.barisButang}>
           <button type="button" className={gayaKelas.butangKedua} onClick={langsung}>
             {t('rakaman.langsung')}

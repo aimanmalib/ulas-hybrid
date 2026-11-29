@@ -2,6 +2,7 @@ import { db } from '../kelas/db';
 import { ikutNama } from '../kelas/guna';
 import type { Kit, Ulasan } from '../kelas/skema';
 import { huraiKit } from '../kit/skema';
+import { kitConfig } from '../kit/config';
 import { binaKit } from '../kit/templat';
 import { simpanKit } from '../kit/tulisKit';
 import { kiraPilihan } from '../templat/pilihan';
@@ -24,6 +25,19 @@ export async function cariRakaman(kelasId: string, fail: Record<string, () => Pr
   return null;
 }
 
+/**
+ * R62 (juri J62): pembuka, kekuatan dan langkah band `templat_band` diambil dari kit terbina; kehadiran kekal dari kit rakaman (corak J40,
+ * hanya laluan main semula). Rakaman itu sendiri tidak disunting.
+ */
+function gantiBandTemplat(asas: Kit, terbina: Kit, templat_band: string[]): Kit['frasa'] {
+  const frasa = { ...asas.frasa };
+  for (const b of templat_band) {
+    const t = terbina.frasa[b];
+    if (t) frasa[b] = { ...t, kehadiran: asas.frasa[b]!.kehadiran };
+  }
+  return frasa;
+}
+
 export type HasilMain =
   | { status: 'siap'; kit: Kit; ulasan: Ulasan[]; prompt_sama: boolean }
   | { status: 'tiada_kelas' | 'kelas_lain' | 'kit_tidak_sah' };
@@ -44,7 +58,17 @@ export async function mainRakaman(kelasId: string, r: Rakaman): Promise<HasilMai
   const prompt_sama = v.kit === r.versi_prompt.kit && v.ulasan === r.versi_prompt.ulasan;
   // D68: kit yang dirakam sebelum J11 tiada ayat pemerhatian; `binaKit` memakai ayat templat dan panel mesti menyebutnya.
   const pemerhatian_templat = !awan.pemerhatian?.length;
-  const kit: Kit = { ...asas, rakaman: { tarikh: r.kit.tarikh, prompt_sama, ...(pemerhatian_templat ? { pemerhatian_templat } : {}) } };
+  const templat_band = prompt_sama ? [] : asas.band.map((b) => b.kod).filter((b) => kitConfig.templat_band_rakaman.includes(b));
+  const kit: Kit = {
+    ...asas,
+    frasa: gantiBandTemplat(asas, binaKit(kelas, { sumber: 'TEMPLAT', model: '' }, undefined, asas.id), templat_band),
+    rakaman: {
+      tarikh: r.kit.tarikh,
+      prompt_sama,
+      ...(pemerhatian_templat ? { pemerhatian_templat } : {}),
+      ...(templat_band.length ? { templat_band } : {}),
+    },
+  };
 
   const tertib = (await db.murid.where('kelasId').equals(kelasId).toArray()).sort(ikutNama);
   const draf = new Map(r.nano.draf.map((d) => [d.muridId, d]));

@@ -95,7 +95,7 @@ describe('J3: main semula melalui pengesah SEMASA', () => {
     if (h.status !== 'siap') throw new Error(h.status);
     expect(h.kit.sumber).toBe('IN_CLOUD');
     expect(h.kit.model).toBe('gemini-3.5-flash-lite');
-    expect(h.kit.rakaman).toEqual({ tarikh: '2026-11-21', prompt_sama: false, pemerhatian_templat: true });
+    expect(h.kit.rakaman).toEqual({ tarikh: '2026-11-21', prompt_sama: false, pemerhatian_templat: true, templat_band: ['TP3', 'TP4'] });
     expect((await db.kelas.get(kelas.id))?.kitId).toBe(h.kit.id);
     const u = new Map((await db.ulasan.where('kelasId').equals(kelas.id).toArray()).map((x) => [x.muridId, x]));
     expect(u.size).toBe(3);
@@ -288,7 +288,7 @@ describe('J11: pemerhatian dalam rakaman', () => {
     const teks = JSON.stringify({ ...JSON.parse(rakaman.kit.teks), pemerhatian: [ayat] });
     const baru = await mainRakaman(kelas.id, { ...rakaman, kit: { ...rakaman.kit, teks } });
     if (baru.status !== 'siap') throw new Error(baru.status);
-    expect(baru.kit.rakaman).toEqual({ tarikh: '2026-11-21', prompt_sama: false });
+    expect(baru.kit.rakaman).toEqual({ tarikh: '2026-11-21', prompt_sama: false, templat_band: ['TP3', 'TP4'] });
     expect(baru.kit.pemerhatian?.confident).toEqual({ ms: ayat.ms, en: ayat.en });
     render(
       <PembekalI18n>
