@@ -1,10 +1,10 @@
 {
  "enjin": "pakej-juri",
  "versi": "e30d642d4b43",
- "masa": "2026-11-29T10:20:16Z",
+ "masa": "2026-11-29T14:22:33Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "b27ecf710d4d19c415606eebeb81ebfa5bba564e8ccb943b3080bdd3ad644696",
- "bait_mp4": 26909668,
+ "sha256_mp4": "c8632b24e02167ef87dfdbb0f5707088d970f3a98158dd9822be53d4b2b81544",
+ "bait_mp4": 26257561,
  "ukur": {
   "fail": "video/demo.mp4",
   "tempoh_video": 136.8,
@@ -90,16 +90,18 @@
   "sha256": "b15bccd1134acad4592b6c401a49aa33462fef0c4d1bafe5830321bfe33408ba"
  },
  "tema": {
-  "fail": [],
+  "fail": [
+   "deck/tema.css"
+  ],
   "token": {
-   "latar": "sandaran",
-   "dakwat": "sandaran",
-   "aksen": "sandaran",
-   "lembut": "sandaran",
-   "garis": "sandaran",
-   "fon_teks": "sandaran",
-   "fon_paparan": "sandaran",
-   "fon_mono": "sandaran"
+   "latar": "--paper",
+   "dakwat": "--ink",
+   "aksen": "--accent",
+   "lembut": "--muted",
+   "garis": "--rule",
+   "fon_teks": "--font-body",
+   "fon_paparan": "--font-display",
+   "fon_mono": "--font-mono"
   },
   "fon_dibuang": []
  }
