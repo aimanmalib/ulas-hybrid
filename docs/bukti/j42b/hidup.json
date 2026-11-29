@@ -1,0 +1,15 @@
+{
+ "keterangan": "J42b (D113): live v1.0.2, WebKit 1440 x 900 (no LanguageModel, like a judge without Gemini Nano), home -> 'Or watch a recorded run of the sample class' -> 'Play the recorded run' -> class kit. Counts are list badges after playback.",
+ "masa_utc": "2026-11-29T09:36Z",
+ "tag": "v1.0.2",
+ "komit": "b1a730b",
+ "aset_js": "assets/index-CMqzyZWl.js",
+ "url": "https://ulas-hybrid.web.app/",
+ "baris_rakaman_nano": 19,
+ "baris_templat": 11,
+ "baris_bendera": 0,
+ "murid_dipilih_mula": "Adam bin Fauzi",
+ "baris_langkah_terbina_kit": 1,
+ "permintaan_model_awan": 0,
+ "ralat_konsol": []
+}
