@@ -13,7 +13,8 @@ on the teacher's laptop, where Gemini Nano writes the comment; the cloud gets on
 ![Ulas playing the recorded run of the sample class (cloud kit recorded 25 Nov, Gemini Nano drafts recorded 26 Nov): the badge on each row says where the comment was written, then a Gemini Nano draft that passed the checks and a draft the validator rejected, with its reason](docs/media/ulas-demo.gif)
 
 In Malaysian primary schools the class teacher writes a comment on every pupil's report, twice a year, often in Malay and in
-English. The quick way to write 30 of them today is to paste the children's names, marks and behaviour notes into a public
+English. 461,198 children started Year One in 2025 ([Deputy Education Minister, via The Star](https://www.thestar.com.my/news/nation/2025/02/18/more-pupils-starting-school-this-session)); with cohorts of that
+size, Years 1 to 3 alone mean roughly 2.7 million written comments a year. The quick way to write 30 of them today is to paste the children's names, marks and behaviour notes into a public
 chatbot. A second problem showed up when I tested the model built into Chrome: it does not take Malay. Asked for `ms`,
 `LanguageModel.availability()` returns `unavailable` ([recorded run](docs/bukti/p8/video-nano.json)), and an early test with
 Malay input came back mixed with Indonesian words ([spike report](docs/SPIKE-NANO.md)).
@@ -232,7 +233,8 @@ murid kekal di komputer guru, tempat Gemini Nano menulis ulasan; awan menerima s
 jumlah kelas sahaja.
 
 Di sekolah rendah Malaysia, guru kelas menulis ulasan untuk setiap murid dalam rapor, dua kali setahun, selalunya dalam bahasa
-Melayu dan bahasa Inggeris. Cara cepat menulis 30 ulasan hari ini ialah menampal nama, markah dan nota tingkah laku murid ke
+Melayu dan bahasa Inggeris. Seramai 461,198 kanak-kanak memulakan Tahun Satu pada 2025 ([Timbalan Menteri Pendidikan, melalui
+The Star](https://www.thestar.com.my/news/nation/2025/02/18/more-pupils-starting-school-this-session)); dengan kohort sebesar itu, Tahun 1 hingga 3 sahaja bermakna kira-kira 2.7 juta ulasan bertulis setahun. Cara cepat menulis 30 ulasan hari ini ialah menampal nama, markah dan nota tingkah laku murid ke
 dalam chatbot awam. Masalah kedua muncul semasa saya menguji model terbina dalam Chrome: ia tidak menerima bahasa Melayu.
 Untuk `ms`, `LanguageModel.availability()` memulangkan `unavailable` ([larian dirakam](docs/bukti/p8/video-nano.json)), dan ujian
 awal dengan input Melayu menghasilkan teks bercampur perkataan Indonesia ([laporan spike](docs/SPIKE-NANO.md)).
