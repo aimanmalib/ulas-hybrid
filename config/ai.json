@@ -1,7 +1,7 @@
 {
   "model_awan": ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
-  "cuba_semula": 1,
-  "had_masa_s": 25,
+  "cuba_semula": 0,
+  "had_masa_s": 50,
   "bajet_tunggu_awan_maks_s": 100,
   "undur": { "asas_ms": 1000, "maks_ms": 8000, "jitter": 0.2 },
   "http_cuba_semula": [408, 429, 500, 502, 503, 504],
