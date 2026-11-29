@@ -17,6 +17,7 @@ const SkrinKit = lazy(() => import('../kit/SkrinKit').then((m) => ({ default: m.
 const SkrinUlasan = lazy(() => import('../ulasan/SkrinUlasan').then((m) => ({ default: m.SkrinUlasan })));
 const SkrinEksport = lazy(() => import('../eksport/SkrinEksport').then((m) => ({ default: m.SkrinEksport })));
 const SkrinHad = lazy(() => import('./skrin/SkrinHad').then((m) => ({ default: m.SkrinHad })));
+const SkrinJuri = lazy(() => import('./skrin/SkrinJuri').then((m) => ({ default: m.SkrinJuri })));
 
 export function App() {
   const { t, bahasa, tukarBahasa } = useI18n();
@@ -108,5 +109,6 @@ function Skrin({ nama, param, laluan }: Padanan) {
   if (nama === 'eksport') return <SkrinEksport id={param.id!} />;
   if (nama === 'keluar') return <SkrinKeluar />;
   if (nama === 'had') return <SkrinHad />;
+  if (nama === 'juri') return <SkrinJuri />;
   return <SkrinRangka nama={nama} laluan={laluan} />;
 }

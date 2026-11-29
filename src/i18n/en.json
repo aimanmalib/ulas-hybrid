@@ -535,5 +535,9 @@
   "hibrid.ulasan.templat": "{n} built from kit phrases.",
   "hibrid.ulasan.belum": "Not written yet.",
   "hibrid.privasi": "Names, marks and notes stayed on this computer.",
-  "hibrid.pautan_keluar": "See every cloud request"
+  "hibrid.pautan_keluar": "See every cloud request",
+  "juri.tajuk": "Judge path",
+  "juri.ringkasan": "Loading the sample class and playing its recorded run: real Firebase AI Logic output from a dated run, checked again with today's rules. Nothing is generated and nothing is sent.",
+  "juri.ralat": "The recorded run could not be loaded in this browser. Open the home page and choose the sample class.",
+  "juri.ke_laman": "Open the home page"
 }

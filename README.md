@@ -31,6 +31,9 @@ link will be added here when it is published.
 
 ## Judge path in 3 steps
 
+Fastest, in any browser: open <https://ulas-hybrid.web.app/judge>. It loads the sample class (30 invented pupils), plays the
+recorded run and opens the comments with the card that shows where each step ran. Nothing is generated or sent.
+
 1. Open <https://ulas-hybrid.web.app> in Chrome on a desktop. There is no login. Optional, before you start: open
    `chrome://flags`, set "Gemma 4 for Built-in AI" to Enabled and relaunch Chrome. The home page shows whether Gemini Nano is
    ready, needs a one-time download, or is not in this browser.
@@ -248,6 +251,10 @@ Dibina untuk #BuildHybridAI 2026 (Google Firebase di Devpost), November 2026. Vi
 pautan YouTube akan ditambah di sini selepas ia diterbitkan. Bahan hantar rasmi ialah bahagian Inggeris di atas.
 
 ### Laluan juri dalam 3 langkah
+
+Paling cepat, dalam mana-mana pelayar: buka <https://ulas-hybrid.web.app/judge>. Ia memuat kelas contoh (30 murid rekaan),
+memainkan larian rakaman dan membuka ulasan bersama kad yang menunjukkan di mana setiap langkah berjalan. Tiada apa-apa dijana
+atau dihantar.
 
 1. Buka <https://ulas-hybrid.web.app> dalam Chrome desktop. Tiada log masuk. Pilihan: buka `chrome://flags`, hidupkan
    "Gemma 4 for Built-in AI" dan mulakan semula Chrome. Laman utama menunjukkan sama ada Gemini Nano sedia, perlu dimuat turun

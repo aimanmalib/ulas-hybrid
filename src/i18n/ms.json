@@ -535,5 +535,9 @@
   "hibrid.ulasan.templat": "{n} dibina dari frasa kit.",
   "hibrid.ulasan.belum": "Belum ditulis.",
   "hibrid.privasi": "Nama, markah dan nota kekal di komputer ini.",
-  "hibrid.pautan_keluar": "Lihat setiap permintaan awan"
+  "hibrid.pautan_keluar": "Lihat setiap permintaan awan",
+  "juri.tajuk": "Laluan juri",
+  "juri.ringkasan": "Memuat kelas contoh dan memainkan larian rakamannya: output Firebase AI Logic sebenar dari larian bertarikh, disemak semula dengan peraturan hari ini. Tiada apa-apa dijana dan tiada apa-apa dihantar.",
+  "juri.ralat": "Larian rakaman tidak dapat dimuat dalam pelayar ini. Buka laman utama dan pilih kelas contoh.",
+  "juri.ke_laman": "Buka laman utama"
 }

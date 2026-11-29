@@ -28,21 +28,29 @@
   "links": []
  },
  {
-  "text": "Ulas for #BuildHybridAI 2026\nDesign\nNo Gemini Nano? The real run still plays\nPlay the recorded run: real Firebase AI Logic output from a dated run, checked again with today's rules.\n16 of its 30 English drafts are kept. The other 14 rows show kit phrases and the reason.\nEvery row says where its comment was written, and one card sums up where each step ran.\nA draft the validator rejected, with its reason, in the recorded run",
-  "links": []
+  "text": "Ulas for #BuildHybridAI 2026\nDesign\nNo Gemini Nano? The real run still plays\nOne link, https://ulas-hybrid.web.app/judge, plays the recorded run: real Firebase AI Logic output from a dated run, checked again with today's rules.\n16 of its 30 English drafts are kept. The other 14 rows show kit phrases and the reason.\nEvery row says where its comment was written, and one card sums up where each step ran.\nA draft the validator rejected, with its reason, in the recorded run",
+  "links": [
+   {
+    "href": "https://ulas-hybrid.web.app/judge",
+    "x": 329.796875,
+    "y": 314.15625,
+    "w": 574.40625,
+    "h": 42
+   }
+  ]
  },
  {
   "text": "Ulas for #BuildHybridAI 2026\nHonest limits\nLimits\nEvery comment is a draft. The teacher must read it.\nChrome's own requirements for Gemini Nano: desktop Chrome, 22 GB of free disk, and a GPU with more than 4 GB of memory or 16 GB of RAM. Other computers get template mode.\nI have not tested Ulas with teachers yet. The sample pupils are invented.",
   "links": []
  },
  {
-  "text": "Ulas for #BuildHybridAI 2026\nNext\nA sitting with class teachers, with invented pupils first.\nMalay written on the device, when Chrome's model supports it.\nTry it now: https://ulas-hybrid.web.app",
+  "text": "Ulas for #BuildHybridAI 2026\nNext\nA sitting with class teachers, with invented pupils first.\nMalay written on the device, when Chrome's model supports it.\nTry it now, one click: https://ulas-hybrid.web.app/judge",
   "links": [
    {
-    "href": "https://ulas-hybrid.web.app/",
-    "x": 352.828125,
+    "href": "https://ulas-hybrid.web.app/judge",
+    "x": 526.359375,
     "y": 367.859375,
-    "w": 467.875,
+    "w": 574.40625,
     "h": 42
    }
   ]

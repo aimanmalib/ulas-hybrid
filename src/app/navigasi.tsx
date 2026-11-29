@@ -12,9 +12,11 @@ function langgan(panggil: () => void): () => void {
   };
 }
 
-export function pergi(ke: string): void {
+/** `ganti` = replace the current history entry (J57: /judge hands over to the Comments screen without a back-button loop). */
+export function pergi(ke: string, ganti = false): void {
   if (ke === window.location.pathname) return;
-  window.history.pushState(null, '', ke);
+  if (ganti) window.history.replaceState(null, '', ke);
+  else window.history.pushState(null, '', ke);
   window.dispatchEvent(new Event(PERISTIWA));
 }
 

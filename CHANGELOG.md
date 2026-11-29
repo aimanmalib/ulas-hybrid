@@ -4,6 +4,11 @@ Notable changes to Ulas. Each version is a git tag, deployed to <https://ulas-hy
 The reasons behind each change are in [`docs/02-DECISIONS.md`](docs/02-DECISIONS.md) (in Malay); the numbers are in
 [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
+## v1.0.5 (30 Nov 2026)
+
+- One link for judges, <https://ulas-hybrid.web.app/judge>: it loads the sample class, plays the recorded run and opens the
+  comments with the card that shows where each step ran. No request leaves the browser.
+
 ## v1.0.4 (30 Nov 2026)
 
 - Fourteen more blocked kit phrases for praise a primary mark cannot show ("unmatched work standards", "extraordinarily great

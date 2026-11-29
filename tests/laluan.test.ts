@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { JADUAL_LALUAN, binaLaluan, padankan } from '../src/app/laluan';
 import ms from '../src/i18n/ms.json';
 
-describe('laluan 8 skrin PRD §4.1', () => {
-  it('lapan skrin, nama unik', () => {
-    expect(JADUAL_LALUAN).toHaveLength(8);
-    expect(new Set(JADUAL_LALUAN.map((l) => l.nama)).size).toBe(8);
+describe('laluan 8 skrin PRD §4.1 + laluan juri J57', () => {
+  it('lapan skrin + /judge, nama unik', () => {
+    expect(JADUAL_LALUAN).toHaveLength(9);
+    expect(new Set(JADUAL_LALUAN.map((l) => l.nama)).size).toBe(9);
   });
 
   it.each([
@@ -17,6 +17,7 @@ describe('laluan 8 skrin PRD §4.1', () => {
     ['/kelas/a%20b/eksport?x=1', 'eksport', { id: 'a b' }],
     ['/keluar', 'keluar', {}],
     ['/had#atas', 'had', {}],
+    ['/judge', 'juri', {}],
     ['/kelas/abc', 'tidak_jumpa', {}],
     ['/tiada', 'tidak_jumpa', {}],
   ])('%s -> %s', (laluan, nama, param) => {

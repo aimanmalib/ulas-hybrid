@@ -8,6 +8,8 @@ export const JADUAL_LALUAN = [
   { nama: 'eksport', corak: '/kelas/:id/eksport' },
   { nama: 'keluar', corak: '/keluar' },
   { nama: 'had', corak: '/had' },
+  /** J57: one link for judges; plays the recorded run of the sample class, then opens the Comments screen. */
+  { nama: 'juri', corak: '/judge' },
 ] as const;
 
 export type NamaLaluan = (typeof JADUAL_LALUAN)[number]['nama'] | 'tidak_jumpa';
