@@ -1,0 +1,26 @@
+{
+  "head_awam": "270dd5a1aa4cc6e5e17b2fe11a715615797ef642",
+  "imej": "node:24-bookworm-slim",
+  "mula": "2026-11-29T20:11:05Z",
+  "status_langkah": {
+    "install": 0,
+    "gerbang": 0,
+    "pelayar": 0,
+    "e2e": 0
+  },
+  "vitest": {
+    "lulus": 818,
+    "gagal": 0,
+    "langkau": 0
+  },
+  "e2e_chromium": {
+    "lulus": 19,
+    "gagal": 0,
+    "langkau": 1,
+    "tidak_stabil": 0
+  },
+  "lulus": 837,
+  "gagal": 0,
+  "langkau": 1,
+  "semua_langkah_lulus": true
+}

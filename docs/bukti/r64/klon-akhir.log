@@ -1,0 +1,107 @@
+# ci-klon-bersih: sumber=the public copy folder HEAD=270dd5a1aa4cc6e5e17b2fe11a715615797ef642 imej=node:24-bookworm-slim cpus=4 mula=2026-11-29T20:11:05Z
+Unable to find image 'node:24-bookworm-slim' locally
+24-bookworm-slim: Pulling from library/node
+d61feef31abd: Download complete
+1634ed2d73df: Download complete
+Digest: sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+Status: Downloaded newer image for node:24-bookworm-slim
+
+## node v24.22.3
+
+## npm i -g pnpm@12.9.1 && pnpm install --frozen-lockfile
++ typescript-eslint 8.72.1
++ vite 8.3.7
++ vitest 5.1.0
+
+Done in 5.1s using pnpm v12.9.1
+STATUS install 0
+
+## bash scripts/gerbang-ujian.sh
+
+== lint
+$ eslint .
+
+== tsc
+$ tsc -b --noEmit
+
+== vitest (pariti i18n, config, laluan, larangan)
+
+ RUN  v5.1.0 /work
+
+··················································································································································································································································································stderr | tests/ulasan-baris.test.ts > baris gilir ulasan > peranti tiada (konfigurasi belum dipasang) = gagal peranti tanpa menyimpan apa-apa; kelas tanpa kit = tiada_kit
+Error: belum_dipasang
+    at mulaJana (/work/src/ulasan/baris.ts:117:27)
+    at /work/tests/ulasan-baris.test.ts:113:12
+    at async file:///work/node_modules/.pnpm/vitest@5.1.0_@opentelemetry+api@1.9.1_@types+node@24.19.2_jsdom@31.0.0_vite@8.3.7_@types+node@24.19.2_/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20
+
+································································································································································································································································································································································································································································································································································
+
+ Test Files  74 passed (74)
+      Tests  818 passed (818)
+   Start at  20:11:44
+   Duration  54.46s (environment 43%, tests 30%, setup 12%, import 11%, transform 4%)
+
+Environment  jsdom was created 74 times · 61.76s total, 43% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+== larangan
+semak-larangan: 96 fail, 0 pelanggaran
+
+== build
+$ vite build
+
+== larangan dist
+
+gerbang-ujian: LULUS
+STATUS gerbang 0
+
+## pnpm exec playwright install --with-deps chromium
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.9 MiB
+Chrome Headless Shell 158.0.8127.18 (playwright chromium-headless-shell v1254) downloaded to /root/.cache/ms-playwright/chromium_headless_shell-1254
+STATUS pelayar 0
+
+## pnpm e2e --project=chromium
+$ playwright test --project=chromium
+[WebServer] $ vite build --mode e2e
+
+[WebServer] (node:2925) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] $ vite preview --host 127.0.0.1 --port 4317 --strictPort
+
+[WebServer] (node:2975) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 20 tests using 1 worker
+
+(node:3006) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/20] [chromium] › e2e/bahasa.spec.ts:10:5 › locale en-US › halaman pertama dalam en
+[2/20] [chromium] › e2e/bahasa.spec.ts:10:5 › locale ms-MY › halaman pertama dalam ms
+[3/20] [chromium] › e2e/bahasa.spec.ts:21:3 › locale en-US, kelas contoh + log › kelas contoh EN dan log keluar kekal merentas muat semula
+[4/20] [chromium] › e2e/juri.spec.ts:8:1 › /judge: one link plays the recorded run of the sample class; nothing leaves the browser
+[5/20] [chromium] › e2e/keluar-kanari.spec.ts:55:3 › kanari tidak keluar (ms)
+[6/20] [chromium] › e2e/keluar-kanari.spec.ts:55:3 › kanari tidak keluar (en)
+[7/20] [chromium] › e2e/kit-sandaran.spec.ts:64:1 › awan gagal + Nano lambat: kemajuan band, Berhenti = templat; SDK tidak menyerahkan kit dwibahasa
+[8/20] [chromium] › e2e/kit-sandaran.spec.ts:87:1 › awan gagal + Nano menjawab: lencana On device (fallback), BM dari templat
+[9/20] [chromium] › e2e/laman.spec.ts:26:1 › laman: satu ayat, CTA (30 pupils), rajah dengan satu anak panah, status langsung
+[10/20] [chromium] › e2e/laman.spec.ts:41:1 › laman: tiada LanguageModel = "Not in this browser" + mod templat; perlu muat turun = anggaran minit
+[11/20] [chromium] › e2e/laman.spec.ts:51:1 › senarai murid telefon dilipat: tidak 12,000 px; "with warnings" membuka kad dan memfokus medan
+[12/20] [chromium] › e2e/laman.spec.ts:75:3 › R58: Nano available: "Watch a recorded run" → recorded run with 30 pupils
+[13/20] [chromium] › e2e/laman.spec.ts:75:3 › R58: Nano downloadable: "Watch a recorded run" → recorded run with 30 pupils
+[14/20] [chromium] › e2e/laman.spec.ts:75:3 › R58: Nano tiada: "Watch a recorded run" → recorded run with 30 pupils
+[15/20] [chromium] › e2e/pemerhatian.spec.ts:63:1 › nota guru dibaca di peranti; ayat pemerhatian awan masuk BM dan EN; nota tidak ke rangkaian
+[16/20] [chromium] › e2e/pengawal.spec.ts:53:1 › tanpa LanguageModel: ulasan dan butang Test the guard = 0 permintaan model
+[17/20] [chromium] › e2e/pengawal.spec.ts:77:1 › LanguageModel hilang sebelum Generate on device: 0 permintaan model
+[18/20] [chromium] › e2e/rakaman.spec.ts:17:1 › awan gagal + tiada Nano: main larian rakaman, label recorded, Run live instead
+[19/20] [chromium] › e2e/rakaman.spec.ts:79:1 › R63: recorded run: first pupil row and first comment above the fold at 1440x900
+[20/20] [chromium] › e2e/ubah-frasa.spec.ts:60:1 › frasa EN ditulis semula di peranti; frasa BM ke awan melalui gerbang; Use this menggantikan baris
+  1 skipped
+  19 passed (30.2s)
+STATUS e2e 0
+# tamat=2026-11-29T20:14:09Z
