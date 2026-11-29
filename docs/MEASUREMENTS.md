@@ -19,7 +19,8 @@ Device runs: real Google Chrome in a container on a 4-core CPU host with no GPU,
 | Model availability at start | [`downloadable`](bukti/j9/peranti-lalai/ringkasan.json), model download took [210 s](bukti/j9/peranti-lalai/muat-turun.json) |
 | Students in the class | [30](bukti/j9/peranti-lalai/ringkasan.json) |
 | Drafts written on device / errors | [29](bukti/j9/peranti-lalai/draf.jsonl) / [1](bukti/j9/peranti-lalai/ringkasan.json) |
-| Drafts that pass the current validator | [25 of 30](bukti/j9/peranti-lalai/pengesah.json) |
+| Drafts that passed the validator on the day of the run | [25 of 30](bukti/j9/peranti-lalai/pengesah.json) |
+| Drafts that pass the current validator (the same stored drafts, re-checked by this version) | [21 of 30](bukti/j33/ringkasan.json) |
 | Seconds per draft, median / max | [28.4 / 66.6](bukti/j9/peranti-lalai/draf.jsonl) |
 | Seconds for all 29 drafts (sum) | [961](bukti/j9/peranti-lalai/draf.jsonl) |
 | Note classifier calls (J11): students with a note / answers / errors | [30](bukti/j9/peranti-lalai/ringkasan.json) / [30](bukti/j9/peranti-lalai/pemerhatian.jsonl) / [0](bukti/j9/peranti-lalai/ringkasan.json) |
@@ -30,13 +31,17 @@ Device runs: real Google Chrome in a container on a 4-core CPU host with no GPU,
 | Page requests (http) / hosts | [69 / localhost:8124](bukti/j9/peranti-lalai/rangkaian.json) |
 | Canary values found in any request | [0 of 6](bukti/j9/peranti-lalai/ringkasan.json) |
 
-Students whose English text comes from the kit phrase bank, and why (validator reasons, or no draft):
+Students whose English text comes from the kit phrase bank with the current validator, and why (validator reasons, or no draft):
 
-- [kelas-4-amanah-m22: no draft from the model (error)](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m07: praises although the average mark is very low](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m10: component choice not copied](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m25: component choice not copied](bukti/j9/peranti-lalai/pengesah.json)
-- [kelas-4-amanah-m04: praise too strong for this band, praises although the average mark is very low](bukti/j9/peranti-lalai/pengesah.json)
+- [kelas-4-amanah-m23: a claim about behaviour, skills, events or classmates that the marks cannot show](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m08: does not name the student](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m22: no stored draft (the model returned no draft for this pupil in that run)](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m07: praises although the average mark is very low](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m02: praises although the average mark is very low](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m10: component choice not copied, does not name the student](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m25: component choice not copied, a claim about behaviour, skills, events or classmates that the marks cannot show](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m03: praises although the average mark is very low](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m04: praise too strong for this band, praises although the average mark is very low](bukti/j33/ringkasan.json)
 
 ### Flag gemma4-for-built-in-ai enabled
 
@@ -50,7 +55,8 @@ Students whose English text comes from the kit phrase bank, and why (validator r
 | Model availability at start | [`downloadable`](bukti/j9/peranti-gemma4/ringkasan.json), model download took [280 s](bukti/j9/peranti-gemma4/muat-turun.json) |
 | Students in the class | [30](bukti/j9/peranti-gemma4/ringkasan.json) |
 | Drafts written on device / errors | [30](bukti/j9/peranti-gemma4/draf.jsonl) / [0](bukti/j9/peranti-gemma4/ringkasan.json) |
-| Drafts that pass the current validator | [27 of 30](bukti/j9/peranti-gemma4/pengesah.json) |
+| Drafts that passed the validator on the day of the run | [27 of 30](bukti/j9/peranti-gemma4/pengesah.json) |
+| Drafts that pass the current validator (the same stored drafts, re-checked by this version) | [23 of 30](bukti/j33/ringkasan.json) |
 | Seconds per draft, median / max | [24.8 / 31.3](bukti/j9/peranti-gemma4/draf.jsonl) |
 | Seconds for all 30 drafts (sum) | [741](bukti/j9/peranti-gemma4/draf.jsonl) |
 | Note classifier calls (J11): students with a note / answers / errors | [30](bukti/j9/peranti-gemma4/ringkasan.json) / [30](bukti/j9/peranti-gemma4/pemerhatian.jsonl) / [0](bukti/j9/peranti-gemma4/ringkasan.json) |
@@ -61,11 +67,15 @@ Students whose English text comes from the kit phrase bank, and why (validator r
 | Page requests (http) / hosts | [69 / localhost:8124](bukti/j9/peranti-gemma4/rangkaian.json) |
 | Canary values found in any request | [0 of 6](bukti/j9/peranti-gemma4/ringkasan.json) |
 
-Students whose English text comes from the kit phrase bank, and why (validator reasons, or no draft):
+Students whose English text comes from the kit phrase bank with the current validator, and why (validator reasons, or no draft):
 
-- [kelas-4-amanah-m08: writes component codes](bukti/j9/peranti-gemma4/pengesah.json)
-- [kelas-4-amanah-m28: writes component codes](bukti/j9/peranti-gemma4/pengesah.json)
-- [kelas-4-amanah-m27: component choice not copied](bukti/j9/peranti-gemma4/pengesah.json)
+- [kelas-4-amanah-m23: a claim about behaviour, skills, events or classmates that the marks cannot show](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m08: writes component codes](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m10: does not name the student](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m25: a claim about behaviour, skills, events or classmates that the marks cannot show](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m05: does not name the student](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m28: writes component codes](bukti/j33/ringkasan.json)
+- [kelas-4-amanah-m27: component choice not copied](bukti/j33/ringkasan.json)
 
 The flag sets above share one Chrome profile in a run, so their component manifests are the same folder. A later flag set
 can store its model outside that folder (seen with a fresh profile), so the manifest does not identify the model each set used.

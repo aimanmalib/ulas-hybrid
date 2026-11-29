@@ -23,6 +23,11 @@ export type Peranti = {
   pemerhatian?: { masa_ms: number; sah: boolean }[];
   /** Validator result from pengesah.json; `sebab` = per rejected draft: student id and the validator's reasons (J19h, English). */
   pengesah?: { murid: number; lulus: number; ditolak: number; sebab?: { murid: string; sebab: string }[] };
+  /**
+   * J39 (D111): the same stored drafts re-checked by the validator of THIS commit (`bash scripts/ukur-semua.sh draf` ->
+   * docs/bukti/j33/ringkasan.json). The run-day result above stays as history; the "current validator" row and the template list use this.
+   */
+  semasa?: { lulus: number; jumlah: number; sebab: { murid: string; sebab: string }[] };
   /** Device kit fallback from kit-peranti.json. */
   kit?: { siap: number; jumlah: number; henti: string | null; masa_ms: number };
   /** Template runs from templat.json. */
@@ -109,7 +114,8 @@ function seksyenPeranti(b: Bendera, p: Peranti | null): string[] {
     out.push(
       `| Students in the class | ${pautan(r.murid ?? 0, `${d}/ringkasan.json`)} |`,
       `| Drafts written on device / errors | ${pautan(ms.length, `${d}/draf.jsonl`)} / ${pautan(r.ralat?.length ?? 0, `${d}/ringkasan.json`)} |`,
-      `| Drafts that pass the current validator | ${pautan(`${p.pengesah.lulus} of ${p.pengesah.murid}`, `${d}/pengesah.json`)} |`,
+      `| Drafts that passed the validator on the day of the run | ${pautan(`${p.pengesah.lulus} of ${p.pengesah.murid}`, `${d}/pengesah.json`)} |`,
+      ...(p.semasa ? [`| Drafts that pass the current validator (the same stored drafts, re-checked by this version) | ${pautan(`${p.semasa.lulus} of ${p.semasa.jumlah}`, 'j33/ringkasan.json')} |`] : []),
       `| Seconds per draft, median / max | ${pautan(`${s1(median(ms) / 1000)} / ${s1(Math.max(...ms) / 1000)}`, `${d}/draf.jsonl`)} |`,
       `| Seconds for all ${ms.length} drafts (sum) | ${pautan(Math.round(ms.reduce((a, x) => a + x, 0) / 1000), `${d}/draf.jsonl`)} |`);
     const pm = p.pemerhatian;
@@ -134,7 +140,10 @@ function seksyenPeranti(b: Bendera, p: Peranti | null): string[] {
   out.push(
     `| Page requests (http) / hosts | ${pautan(`${p.http} / ${p.hos.join(', ') || 'none'}`, `${d}/rangkaian.json`)} |`,
     `| Canary values found in any request | ${pautan(`${r.kanari_jumpa.length} of ${r.kanari_diuji}`, `${d}/ringkasan.json`)} |`, '');
-  if (p.pengesah?.sebab?.length) {
+  if (p.semasa?.sebab.length) {
+    out.push('Students whose English text comes from the kit phrase bank with the current validator, and why (validator reasons, or no draft):', '',
+      ...p.semasa.sebab.map((x) => `- ${pautan(`${x.murid}: ${x.sebab}`, 'j33/ringkasan.json')}`), '');
+  } else if (p.pengesah?.sebab?.length) {
     out.push('Students whose English text comes from the kit phrase bank, and why (validator reasons, or no draft):', '',
       ...p.pengesah.sebab.map((x) => `- ${pautan(`${x.murid}: ${x.sebab}`, `${d}/pengesah.json`)}`), '');
   }
@@ -360,6 +369,10 @@ export function bacaInput(akar: string): Input {
         .map((x) => ({ murid: x.muridId, sebab: x.sebab_en.map((m) => /\(([^)]*)\)/.exec(m)?.[1] ?? m).join('; ') || 'no draft from the model (error)' }));
       if (sebab.length) p.pengesah.sebab = sebab;
     }
+    // J39 (D111): j33 keys = lalai (Chrome default) and bendera (the flag run); config/ukuran.json labels = lalai, gemma4.
+    const j33 = baca<Record<string, { lulus: number; jumlah: number; ditolak: { muridId: string; sebab_en: string[] }[] }>>('docs/bukti/j33/ringkasan.json');
+    const s33 = j33?.[b.label === 'lalai' ? 'lalai' : 'bendera'];
+    if (s33) p.semasa = { lulus: s33.lulus, jumlah: s33.jumlah, sebab: s33.ditolak.map((x) => ({ murid: x.muridId, sebab: x.sebab_en.join('; ') })) };
     const kp = baca<{ siap: number; jumlah: number; henti: string | null; masa_ms: number }>(`${d}/kit-peranti.json`);
     if (kp) p.kit = { siap: kp.siap, jumlah: kp.jumlah, henti: kp.henti, masa_ms: Number(kp.masa_ms) };
     return [b.label, p];

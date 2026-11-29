@@ -73,8 +73,8 @@ with reCAPTCHA Enterprise protects the cloud model.
 | --- | --- | --- |
 | Class kit in the cloud | `InferenceMode.PREFER_IN_CLOUD` with `inCloudParams` (JSON schema) and `onDeviceParams` | [`src/kit/awan.ts` line 60](src/kit/awan.ts#L60) |
 | App Check | reCAPTCHA Enterprise | [`src/kit/awan.ts` line 43](src/kit/awan.ts#L43) |
-| The single path to the cloud | schema, scan, size limit, log, then send | [`src/keluar/hantarAwan.ts` line 80](src/keluar/hantarAwan.ts#L80) |
-| `fetch` guard for model requests | refuses any `generateContent` body the gate did not approve | [`src/keluar/hantarAwan.ts` line 178](src/keluar/hantarAwan.ts#L178) |
+| The single path to the cloud | schema, scan, size limit, log, then send | [`src/keluar/hantarAwan.ts` line 82](src/keluar/hantarAwan.ts#L82) |
+| `fetch` guard for model requests | refuses any `generateContent` body the gate did not approve | [`src/keluar/hantarAwan.ts` line 180](src/keluar/hantarAwan.ts#L180) |
 | Pupil comment drafts | `InferenceMode.ONLY_ON_DEVICE` with `responseConstraint`, `initialPrompts` | [`src/ulasan/peranti.ts` line 39](src/ulasan/peranti.ts#L39) |
 | Model download behind a button | `initializeDeviceModel()` | [`src/ulasan/peranti.ts` line 51](src/ulasan/peranti.ts#L51) |
 | Reject answers not made on the device | `inferenceSource !== ON_DEVICE` | [`src/ulasan/peranti.ts` line 55](src/ulasan/peranti.ts#L55) |
@@ -97,7 +97,7 @@ Every number below comes from [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md), wh
 | Chrome | 158.0.8127.88 | 158.0.8127.88 |
 | Base model in the Chrome profile (component manifest) | `v3Nano` | not identified |
 | Drafts written on device / errors | 29 / 1 | 30 / 0 |
-| Drafts that pass the current validator | 25 of 30 | 27 of 30 |
+| Drafts that pass the current validator (the same stored drafts) | 21 of 30 | 23 of 30 |
 | Seconds per draft, median / max | 28.4 / 66.6 | 24.8 / 31.3 |
 | On-device time for the class, drafts and note classifier | 20.1 minutes | 15.3 minutes |
 | Labelled teacher notes read: exact / false codes kept | 78 / 0 of 84 | 77 / 0 of 84 |
@@ -168,11 +168,16 @@ existing project.
   Ulas relies on its own guard and `fetch` guard for that, and the tests above prove what they block. They do not cover
   browser extensions or a modified copy of the app.
 - On a 4-core CPU with no GPU a class of 30 took 15.3 to 20.1 minutes on the device. I have not measured it on a GPU.
-- Some of Nano's drafts fail a check: 25 of 30 passed with Chrome's default model and 27 of 30 with the flag on. A failed
-  draft is replaced by kit phrases and flagged. I would rather drop a draft than print a claim the marks cannot support.
+- Some of Nano's drafts fail a check. With today's validator, 21 of 30 stored drafts pass for Chrome's default model and 23 of
+  30 with the flag on (25 and 27 before I tightened the rules on 26 Nov). A failed draft is replaced by kit phrases and flagged.
+  I would rather drop a draft than print a claim the marks cannot support.
+- Gemini writes the kit phrases, and no teacher has checked them. A filter replaces phrases that claim what marks cannot show,
+  and the next steps for the two top bands always come from Ulas's built-in phrases. Some top-band praise still overstates.
 - The on-device kit is slow on a CPU. In my two measured runs it finished 1 of 6 bands in each before its 90 s limit, and
   Ulas used the template kit.
-- Gemini Nano needs recent desktop Chrome with enough disk space and memory. Phones and other browsers get template mode.
+- Gemini Nano needs desktop Chrome on Windows, macOS, Linux or a Chromebook Plus, 22 GB of free disk, and either a GPU with
+  more than 4 GB of memory or 16 GB of RAM (Chrome's own requirements). I do not know how many teachers' laptops meet them. On
+  the rest, Ulas uses template mode: the same cloud kit, no model on the device, and still no pupil record sent.
 - Malay comments are assembled from the kit's phrases, so they vary less than the English drafts.
 - The Malay and English comments are written separately. They can differ in detail, so the teacher should read both.
 - Note reading is not always right: on 84 labelled notes it found exactly the right codes for 78 and 77, in two runs. When it
@@ -253,7 +258,7 @@ Inggeris 30 murid rekaan.
 
 | Ukuran | Chrome lalai | Bendera "Gemma 4 for Built-in AI" hidup |
 | --- | --- | --- |
-| Draf lulus pengesah semasa | 25 daripada 30 | 27 daripada 30 |
+| Draf lulus pengesah semasa (draf tersimpan yang sama) | 21 daripada 30 | 23 daripada 30 |
 | Saat setiap draf, median / maks | 28.4 / 66.6 | 24.8 / 31.3 |
 | Masa peranti untuk kelas, draf dan pengelas nota | 20.1 minit | 15.3 minit |
 | Nota guru berlabel dibaca: tepat / kod palsu disimpan | 78 / 0 daripada 84 | 77 / 0 daripada 84 |
@@ -268,8 +273,14 @@ murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah
 - Setiap ulasan ialah draf. Guru mesti membacanya.
 - SDK sahaja tidak menyimpan rekod murid di peranti: dalam `@firebase/ai` 3.1.0, `ONLY_ON_DEVICE` memanggil awan bila pelayar
   tiada `LanguageModel` (isu firebase-js-sdk 10635). Ulas memakai pengawalnya sendiri, dan ujian membuktikan apa yang disekat.
-- Sebahagian draf Nano gagal semakan: 25 daripada 30 lulus dengan model lalai Chrome dan 27 daripada 30 dengan bendera
-  hidup. Draf yang gagal diganti frasa kit dan ditanda. Lebih baik draf dibuang daripada mencetak dakwaan yang markah tidak sokong.
+- Sebahagian draf Nano gagal semakan. Dengan pengesah hari ini, 21 daripada 30 draf tersimpan lulus bagi model lalai Chrome dan
+  23 daripada 30 dengan bendera hidup (25 dan 27 sebelum peraturan diketatkan pada 26 Nov). Draf yang gagal diganti frasa kit dan
+  ditanda. Lebih baik draf dibuang daripada mencetak dakwaan yang markah tidak sokong.
+- Frasa kit ditulis Gemini dan belum disemak guru. Penapis menggantikan frasa yang mendakwa perkara yang markah tidak tunjukkan,
+  dan langkah seterusnya bagi dua band teratas sentiasa dari frasa terbina Ulas. Sebahagian pujian band atas masih melampau.
+- Gemini Nano memerlukan Chrome desktop pada Windows, macOS, Linux atau Chromebook Plus, 22 GB ruang kosong, dan sama ada GPU
+  dengan memori lebih 4 GB atau RAM 16 GB (syarat Chrome sendiri). Saya tidak tahu berapa banyak laptop guru yang memenuhinya.
+  Selebihnya memakai mod templat: kit awan yang sama, tiada model di peranti, dan tetap tiada rekod murid dihantar.
 - Kit peranti perlahan pada CPU. Dalam dua larian yang diukur, ia menyiapkan 1 daripada 6 band dalam setiap larian sebelum had 90 s,
   lalu Ulas memakai kit templat.
 - Ulasan Melayu dipasang dari frasa kit, jadi ia kurang pelbagai berbanding draf Inggeris.
