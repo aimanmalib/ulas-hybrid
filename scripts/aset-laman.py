@@ -9,6 +9,7 @@ Crop sizes and quality live in config/laman.json ("aset"). Run on the host:
 import json
 import os
 import signal
+import socket
 import subprocess
 import sys
 import time
@@ -21,13 +22,23 @@ AKAR = Path(__file__).resolve().parents[1]
 KERJA = AKAR / "docs/media/video/work/laman"
 KELUAR = AKAR / "public/laman"
 CFG = json.loads((AKAR / "config/laman.json").read_text())["aset"]
-ASAS = "http://127.0.0.1:4317"
+# J48: port from ULAS_PORT_ASET (another project's preview may hold 4317); a busy port stops the run before any capture,
+# so the captures can never come from someone else's server.
+PORT = os.environ.get("ULAS_PORT_ASET", "4317")
+ASAS = f"http://127.0.0.1:{PORT}"
 VARIAN = [(b, t) for b in ("en", "ms") for t in ("terang", "gelap")]
 
 
+def port_bebas() -> bool:
+    with socket.socket() as s:
+        return s.connect_ex(("127.0.0.1", int(PORT))) != 0
+
+
 def tangkap():
+    if not port_bebas():
+        raise SystemExit(f"port {PORT} is in use by another server; set ULAS_PORT_ASET to a free port")
     subprocess.run(["pnpm", "-s", "build", "--mode", "e2e"], cwd=AKAR, check=True)
-    pelayan = subprocess.Popen(["pnpm", "-s", "preview", "--host", "127.0.0.1", "--port", "4317", "--strictPort"], cwd=AKAR,
+    pelayan = subprocess.Popen(["pnpm", "-s", "preview", "--host", "127.0.0.1", "--port", PORT, "--strictPort"], cwd=AKAR,
                                start_new_session=True)
     try:
         for _ in range(60):
@@ -44,7 +55,7 @@ def tangkap():
             print("capture", b, t, flush=True)
             subprocess.run([sys.executable, str(AKAR / "docs/media/video/tangkap.py")], env=env, check=True)
     finally:
-        os.killpg(pelayan.pid, signal.SIGTERM)  # pnpm + vite child: kill the whole group, port 4317 is freed
+        os.killpg(pelayan.pid, signal.SIGTERM)  # pnpm + vite child: kill the whole group, the port is freed
         pelayan.wait(timeout=30)
 
 

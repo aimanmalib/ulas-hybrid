@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/%23BuildHybridAI-2026-1f5f5b" alt="#BuildHybridAI 2026"> <img src="https://img.shields.io/badge/Firebase%20AI%20Logic-hybrid-1f5f5b" alt="Firebase AI Logic hybrid"> <img src="https://img.shields.io/badge/licence-MIT-1f5f5b" alt="Licence: MIT"></p>
 
 <p align="center"><b>Report card comments for a whole class, drafted on the teacher's own computer.</b> · <i>Ulasan rapor untuk seluruh kelas, didraf di komputer guru sendiri.</i><br>
-<a href="https://ulas-hybrid.web.app">live app</a> · <a href="#judge-path-in-3-steps">judge path</a> · <a href="#where-we-use-firebase-ai-logic">Firebase AI Logic in the code</a> · <a href="docs/MEASUREMENTS.md">measurements</a> · <a href="docs/ARCHITECTURE.md">architecture</a> · <a href="#bahasa-melayu">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
+<a href="https://ulas-hybrid.web.app">live app</a> · <a href="#judge-path-in-3-steps">judge path</a> · <a href="#where-we-use-firebase-ai-logic">Firebase AI Logic in the code</a> · <a href="docs/MEASUREMENTS.md">measurements</a> · <a href="docs/deck.pdf">8-slide deck (PDF)</a> · <a href="docs/ARCHITECTURE.md">architecture</a> · <a href="#bahasa-melayu">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
 Ulas drafts a report card comment for every pupil in a class, in Malay and English. Each pupil's name, marks and note stay
 on the teacher's laptop, where Gemini Nano writes the comment; the cloud gets one request per class with class totals only.

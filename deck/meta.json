@@ -1,0 +1,50 @@
+[
+ {
+  "text": "Ulas for #BuildHybridAI 2026\nUlas\n\nReport card comments for a whole class. Gemini Nano writes each pupil's comment on the teacher's laptop. The cloud sees class totals only.\n\nhttps://ulas-hybrid.web.app\n\nAiman Malib, Malaysia. Solo entry for #BuildHybridAI 2026, Web (Chrome).",
+  "links": [
+   {
+    "href": "https://ulas-hybrid.web.app/",
+    "x": 128,
+    "y": 890.8125,
+    "w": 330.265625,
+    "h": 30
+   }
+  ]
+ },
+ {
+  "text": "Ulas for #BuildHybridAI 2026\nPotential Impact\n30 comments, twice a year\nIn Malaysia's primary schools the class teacher writes a comment on every pupil's report. The Ministry's classroom assessment guide (2019) makes it compulsory in the Level 1 report for Years 1 to 3.\nThe quick way is to paste children's names, marks and notes into a public chatbot.\nChrome's on-device model has no Malay: LanguageModel.availability() returns unavailable for ms. Parents here read Malay, English, or both.\nThe home page: Gemini Nano status, the sample class and the recorded run",
+  "links": []
+ },
+ {
+  "text": "Ulas for #BuildHybridAI 2026\nQuality of the Idea\nThe data decides the split, then the language\nCloud, PREFER_IN_CLOUD: one request per class with subject, year, topic and how many pupils fall in each mark range. Gemini writes the Malay and English phrase kit.\nThis computer, ONLY_ON_DEVICE: Gemini Nano reads each teacher note into observation codes and writes each English draft from one record, the name replaced by a placeholder.\nCode decides the band, strengths, next step and attendance, and checks every draft. Nano only writes.\nWhere this class was written: the mode Ulas asks for and where each step ran",
+  "links": []
+ },
+ {
+  "text": "Ulas for #BuildHybridAI 2026\nTechnological Implementation\nPrivacy you can test\nOne file reaches the cloud. It validates the payload against a strict schema, blocks pupil names, MyKad numbers, phone numbers and email addresses, logs it, then sends it.\nA fetch guard refuses any model request the gate did not approve. Test the guard sends a planted pupil record and shows it blocked.\nONLY_ON_DEVICE still calls the cloud when a browser has no LanguageModel (firebase-js-sdk issue 10635). Ulas checks first and rejects any answer not made on the device.\nCheck what leaves: the exact JSON of the one cloud call",
+  "links": []
+ },
+ {
+  "text": "Ulas for #BuildHybridAI 2026\nMeasured on Chrome 158, a 4-core CPU, no GPU\n0 of 6\nplanted pupil values found in any request\n466 bytes\nclass summary sent, 0 student fields\n21 of 30\ndrafts pass the validator, Chrome default\n23 of 30\nwith the Gemma 4 flag on\n0 of 84\nteacher notes given a code the note does not support\n20.1 min\non-device time for a class of 30, Chrome default\n\nEvery number comes from raw measurement files in docs/bukti/ in the repository.",
+  "links": []
+ },
+ {
+  "text": "Ulas for #BuildHybridAI 2026\nDesign\nNo Gemini Nano? The real run still plays\nPlay the recorded run: real Firebase AI Logic output from a dated run, checked again with today's rules.\n19 of its 30 English drafts are kept. The other 11 rows show kit phrases and the reason.\nEvery row says where its comment was written, and one card sums up where each step ran.\nA draft the validator rejected, with its reason, in the recorded run",
+  "links": []
+ },
+ {
+  "text": "Ulas for #BuildHybridAI 2026\nHonest limits\nLimits\nEvery comment is a draft. The teacher must read it.\nChrome's own requirements for Gemini Nano: desktop Chrome, 22 GB of free disk, and a GPU with more than 4 GB of memory or 16 GB of RAM. Other computers get template mode.\nI have not tested Ulas with teachers yet. The sample pupils are invented.",
+  "links": []
+ },
+ {
+  "text": "Ulas for #BuildHybridAI 2026\nNext\nA sitting with class teachers, with invented pupils first.\nMalay written on the device, when Chrome's model supports it.\nTry it now: https://ulas-hybrid.web.app",
+  "links": [
+   {
+    "href": "https://ulas-hybrid.web.app/",
+    "x": 352.828125,
+    "y": 367.859375,
+    "w": 467.875,
+    "h": 42
+   }
+  ]
+ }
+]

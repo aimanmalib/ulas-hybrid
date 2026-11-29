@@ -1,0 +1,96 @@
+{
+  "_nota": "Dek juri Ulas (D117): python3 -P -E pakej dek. Setiap nombor mesti wujud dalam fail sumber. Gambar = potongan galeri docs/media/galeri/ (buat.sh).",
+  "tajuk": "Ulas",
+  "bahasa": "en",
+  "label": "Ulas for #BuildHybridAI 2026",
+  "sumber": ["README.md", "docs/MEASUREMENTS.md", "docs/hantar/HANTAR.md"],
+  "tema": ["deck/tema.css"],
+  "slaid": [
+    {
+      "jenis": "kulit",
+      "tajuk": "Ulas",
+      "lead": "Report card comments for a whole class. Gemini Nano writes each pupil's comment on the teacher's laptop. The cloud sees class totals only.",
+      "kaki": ["https://ulas-hybrid.web.app", "Aiman Malib, Malaysia. Solo entry for #BuildHybridAI 2026, Web (Chrome)."]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "30 comments, twice a year",
+      "kriteria": "Potential Impact",
+      "poin": [
+        "In Malaysia's primary schools the class teacher writes a comment on every pupil's report. The Ministry's classroom assessment guide (2019) makes it compulsory in the Level 1 report for Years 1 to 3.",
+        "The quick way is to paste children's names, marks and notes into a public chatbot.",
+        "Chrome's on-device model has no Malay: LanguageModel.availability() returns unavailable for ms. Parents here read Malay, English, or both."
+      ],
+      "gambar": "../docs/media/galeri/01-laman.jpg",
+      "kapsyen": "The home page: Gemini Nano status, the sample class and the recorded run"
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "The data decides the split, then the language",
+      "kriteria": "Quality of the Idea",
+      "poin": [
+        "Cloud, PREFER_IN_CLOUD: one request per class with subject, year, topic and how many pupils fall in each mark range. Gemini writes the Malay and English phrase kit.",
+        "This computer, ONLY_ON_DEVICE: Gemini Nano reads each teacher note into observation codes and writes each English draft from one record, the name replaced by a placeholder.",
+        "Code decides the band, strengths, next step and attendance, and checks every draft. Nano only writes."
+      ],
+      "gambar": "../docs/media/galeri/08-hibrid.jpg",
+      "kapsyen": "Where this class was written: the mode Ulas asks for and where each step ran"
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Privacy you can test",
+      "kriteria": "Technological Implementation",
+      "poin": [
+        "One file reaches the cloud. It validates the payload against a strict schema, blocks pupil names, MyKad numbers, phone numbers and email addresses, logs it, then sends it.",
+        "A fetch guard refuses any model request the gate did not approve. Test the guard sends a planted pupil record and shows it blocked.",
+        "ONLY_ON_DEVICE still calls the cloud when a browser has no LanguageModel (firebase-js-sdk issue 10635). Ulas checks first and rejects any answer not made on the device."
+      ],
+      "gambar": "../docs/media/galeri/02-semak-keluar.jpg",
+      "kapsyen": "Check what leaves: the exact JSON of the one cloud call"
+    },
+    {
+      "jenis": "angka",
+      "tajuk": "Measured on Chrome 158, a 4-core CPU, no GPU",
+      "angka": [
+        {"nilai": "0 of 6", "label": "planted pupil values found in any request"},
+        {"nilai": "466 bytes", "label": "class summary sent, 0 student fields"},
+        {"nilai": "21 of 30", "label": "drafts pass the validator, Chrome default"},
+        {"nilai": "23 of 30", "label": "with the Gemma 4 flag on"},
+        {"nilai": "0 of 84", "label": "teacher notes given a code the note does not support"},
+        {"nilai": "20.1 min", "label": "on-device time for a class of 30, Chrome default"}
+      ],
+      "kaki": ["Every number comes from raw measurement files in docs/bukti/ in the repository."]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "No Gemini Nano? The real run still plays",
+      "kriteria": "Design",
+      "poin": [
+        "Play the recorded run: real Firebase AI Logic output from a dated run, checked again with today's rules.",
+        "19 of its 30 English drafts are kept. The other 11 rows show kit phrases and the reason.",
+        "Every row says where its comment was written, and one card sums up where each step ran."
+      ],
+      "gambar": "../docs/media/galeri/05-pengesah.jpg",
+      "kapsyen": "A draft the validator rejected, with its reason, in the recorded run"
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Limits",
+      "kriteria": "Honest limits",
+      "poin": [
+        "Every comment is a draft. The teacher must read it.",
+        "Chrome's own requirements for Gemini Nano: desktop Chrome, 22 GB of free disk, and a GPU with more than 4 GB of memory or 16 GB of RAM. Other computers get template mode.",
+        "I have not tested Ulas with teachers yet. The sample pupils are invented."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Next",
+      "poin": [
+        "A sitting with class teachers, with invented pupils first.",
+        "Malay written on the device, when Chrome's model supports it.",
+        "Try it now: https://ulas-hybrid.web.app"
+      ]
+    }
+  ]
+}

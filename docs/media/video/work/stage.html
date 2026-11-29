@@ -232,8 +232,11 @@ function seek(t) {
   s7g.sorot(t < tLog ? GK.status : GK.log, t >= tBlok ? 1 : 0);
   // 10
   masuk(s8, t, B.rakaman); s8.tunjuk('d-ulasan-rakaman');
-  s8.gulung(laluanY(t, [[B.rakaman[0], 250], [kata('rakaman', 'every') - .3, 250], [kata('rakaman', 'every') + 1.2, 560]]));
-  s8.sorot(t < kata('rakaman', 'every') ? {x: 96, y: 330, w: 1248, h: 250} : {x: 200, y: 820, w: 220, h: 600}, t >= B.rakaman[0] + 1 ? 1 : 0);
+  // J48: after "every", scroll to the "Where this class was written" card (box from kotak.json) and light it: recorded kit, notes
+  // and drafts, each with its date and the place it ran.
+  const kadH = K('d-ulasan-rakaman').hibrid || {x: 96, y: 1000, w: 1248, h: 340}, tEvery = kata('rakaman', 'every');
+  s8.gulung(laluanY(t, [[B.rakaman[0], 250], [tEvery - .3, 250], [tEvery + 1.2, kadH.y - 160]]));
+  s8.sorot(t < tEvery ? {x: 96, y: 330, w: 1248, h: 250} : kadH, t >= B.rakaman[0] + 1 ? 1 : 0);
   // 9
   masuk(s9, t, B.eksport); s9.tunjuk('d-eksport'); s9.gulung(0);
   const bc = K('d-eksport').salin || {x: 290, y: 338, w: 106, h: 44}, tCopy = kata('eksport', 'copy') - .05;

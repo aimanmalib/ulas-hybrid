@@ -1,0 +1,7 @@
+/* Slide theme for the pakej deck engine: Ulas's own tokens (src/app/token.css), light mode, system fonts (D9: no external fonts). */
+:root {
+  --paper: #f7f6f2; --ink: #1d2329; --accent: #1f5f5b; --muted: #55606b; --rule: #d9d6cd;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}

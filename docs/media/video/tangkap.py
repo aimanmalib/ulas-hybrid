@@ -82,7 +82,9 @@ with sync_playwright() as p:
     pg.get_by_role("button", name=EN["rakaman.main"]).click()
     pg.wait_for_url("**/ulasan")
     pg.wait_for_timeout(1500)
-    tangkap(pg, "d-ulasan-rakaman", eksport=pg.get_by_role("link", name=EN["ulasan.ke_eksport"]))
+    # J48: the "Where this class was written" card (gallery 08 and the video scene of the hybrid split).
+    tangkap(pg, "d-ulasan-rakaman", eksport=pg.get_by_role("link", name=EN["ulasan.ke_eksport"]),
+            hibrid=pg.get_by_role("region", name=EN["hibrid.tajuk"]))
     # J36: a pupil whose recorded on-device draft was KEPT: list badge "Built-in AI · recorded" and no "Validator checks" list.
     # MURID (comma list, config/laman.json aset.murid_pilihan) = preferred pupils, tried first; then the list order.
     dikekal = pg.locator("ol li").filter(has=pg.locator("[data-status='rakaman']"))
