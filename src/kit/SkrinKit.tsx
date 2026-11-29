@@ -44,7 +44,7 @@ export function SkrinKit({ id }: { id: string }) {
         tawar={menulis || !kit || kit.sumber !== 'IN_CLOUD'}
         tempat="kit"
         menunggu={menulis}
-        cubaGagal={kerja.status === 'selesai' && kerja.hasil.status !== 'siap'}
+        cubaGagal={kerja.status === 'selesai' && kerja.hasil.status !== 'siap' && kerja.hasil.status !== 'dibatal'}
       />
       {kit ? (
         <KepalaKit kit={kit} kelas={kelas} bilangan={bilangan} menulis={menulis} tempoh={kerja.status === 'selesai' && kerja.hasil.status === 'siap' ? kerja.hasil.tempoh_ms : null} />

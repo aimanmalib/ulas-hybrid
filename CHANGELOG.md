@@ -3,6 +3,14 @@
 Notable changes to Ulas. Each version is a git tag, deployed to <https://ulas-hybrid.web.app> from the tagged commit. Dates are UTC.
 The numbers are in [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
+## v1.0.7 (29 Nov 2026)
+
+- Opening the recorded run from the home page while the cloud is still writing the kit, or while a comment run waits for the
+  model, stops that work first. Before, a late cloud answer could replace the recorded run on the Comments screen.
+- A comment run stops without saving when the class kit is replaced while a pupil is being written.
+- The home page, the README and the submission text say when Ulas asks the second cloud model: when the cloud is busy or too slow.
+  The alt text of the home page capture now fits both the desktop and the phone crop.
+
 ## v1.0.6 (29 Nov 2026)
 
 - Each cloud kit attempt may take up to 50 seconds, up from 25. A model that runs out of time is not asked again; the next model

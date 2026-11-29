@@ -6,6 +6,7 @@ import { useKueri } from '../kelas/guna';
 import type { Kit } from '../kelas/skema';
 import { batalKit, mulaTulisKit } from '../kit/kerja';
 import { SEBAB_RAKAMAN } from '../kit/tulisKit';
+import { jedaJana } from '../ulasan/baris';
 import { chromeUtama, tarikhRakaman } from './label';
 import { cariRakaman, mainRakaman } from './main';
 import type { Rakaman } from './skema';
@@ -96,6 +97,8 @@ export function PanelRakaman(p: {
   const main = async () => {
     // J31: kit yang sedang ditulis (awan sibuk) dihentikan dahulu supaya ia tidak menindih kit rakaman bila awan menjawab kemudian.
     batalKit(kelasId, SEBAB_RAKAMAN);
+    // R66 (D132): a comment run (or its model download) stops too, so the drafts it finishes later are not written over the recording.
+    jedaJana(kelasId);
     setSibuk(true);
     setGagal(false);
     try {

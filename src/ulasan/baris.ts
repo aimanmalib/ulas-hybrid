@@ -163,6 +163,12 @@ export async function mulaJana(kelasId: string, mod: Mod, o: { hanya?: string; s
     const putaran = o.hanya ? Date.now() : 0;
     const u = binaUlasan({ kelas, kit, murid, namaLain, pilihan, jawapan, perantiGagal, pemerhatianGagal, notaTidakDipakai, masa_ms, putaran, pembukaSebelum: pembuka.sebelum(murid), id: lama?.id });
     pembuka.catat(murid.id, u.teks.en);
+    // R66 (D132): the class kit changed while this pupil was being written (the recorded run or a new kit replaced it). Stop without
+    // saving, so a comment for the old kit does not delete the recorded or newer comment of this pupil.
+    if ((await db.kelas.get(kelasId))?.kitId !== kit.id) {
+      tetap(kelasId, { status: 'dijeda', ...s, semasa: null });
+      return keadaan.get(kelasId)!;
+    }
     await simpan(u);
     masaJumlah += masa_ms;
     dijana++;

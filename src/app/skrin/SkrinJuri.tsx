@@ -18,8 +18,18 @@ export function SkrinJuri() {
     let hidup = true;
     void (async () => {
       try {
-        const [{ muatContoh }, { cariRakaman, mainRakaman }] = await Promise.all([import('../../kelas/repo'), import('../../rakaman/main')]);
+        const [{ muatContoh }, { cariRakaman, mainRakaman }, { batalKit }, { SEBAB_RAKAMAN }, { jedaJana }] = await Promise.all([
+          import('../../kelas/repo'),
+          import('../../rakaman/main'),
+          import('../../kit/kerja'),
+          import('../../kit/tulisKit'),
+          import('../../ulasan/baris'),
+        ]);
         const kelas = await muatContoh(kelasConfig.contoh_ikut_bahasa[bahasa]);
+        // R66 (D132): the home button opens /judge inside the app, so a kit write or a comment run for the same sample class can still
+        // be going. Both stop first, as in PanelRakaman (J31), so a late cloud or model answer cannot replace the recorded run.
+        batalKit(kelas.id, SEBAB_RAKAMAN);
+        jedaJana(kelas.id);
         const rakaman = await cariRakaman(kelas.id);
         if (!rakaman) throw new Error(`tiada rakaman untuk ${kelas.id}`);
         const hasil = await mainRakaman(kelas.id, rakaman);

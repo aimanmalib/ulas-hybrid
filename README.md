@@ -57,8 +57,9 @@ recorded run and opens the comments with the card that shows where each step ran
   how many pupils fall in each mark range. A pupil name, a MyKad-style number, a phone number or an email address anywhere in it
   blocks the request.
 - **The cloud writes the class kit once.** Phrases per mastery band (TP1 to TP6) in Malay and English, banned words, and one
-  sentence for each observation code. If the cloud fails, Ulas tries a second model (`gemini-3.8-flash`), then lets
-  Gemini Nano try a shorter English kit for up to 90 s, and finally uses a built-in template kit. The screen says which one
+  sentence for each observation code. If the cloud is busy or too slow, Ulas tries a second model
+  (`gemini-3.8-flash`). With still no cloud kit, Gemini Nano tries a shorter English kit for up to 90 s, and finally Ulas
+  uses a built-in template kit. The screen says which one
   wrote the kit.
 - **The device writes each comment.** The app computes the band, two strengths, one next step and the attendance category from
   the marks. Gemini Nano gets that one record with the name replaced by a placeholder and writes the English draft. It also reads
