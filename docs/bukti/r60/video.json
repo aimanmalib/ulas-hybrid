@@ -1,0 +1,35 @@
+{
+ "fail": "ulas-video-v7-20261130.mp4",
+ "sha256": "4726e31fec592d1d0807fe1c6eb8bb86fd05f334b4ea97855621d17bcd3bea7f",
+ "srt": "ulas-video-v7-20261130.srt",
+ "tempoh_s": 136.8,
+ "saiz": [
+  1920,
+  1080
+ ],
+ "lufs_I": -16.5,
+ "puncak_dbtp": -3.6,
+ "audio_md5_pcm": {
+  "v6": "6409a20ffac4ef02cd7ee56c94f3a969",
+  "v7": "6409a20ffac4ef02cd7ee56c94f3a969",
+  "sama": true
+ },
+ "audio_md5_aac": {
+  "v6": "7a6ffcbce97104317651f4d8f94c1b2f",
+  "v7": "7a6ffcbce97104317651f4d8f94c1b2f",
+  "sama": true
+ },
+ "srt_md5": {
+  "v6": "57985a21f58a36855df5dcbe566bb612",
+  "v7": "57985a21f58a36855df5dcbe566bb612",
+  "sama": true
+ },
+ "had": {
+  "tempoh_maks_s": 180,
+  "lufs": [
+   -17,
+   -16
+  ]
+ },
+ "lulus": true
+}

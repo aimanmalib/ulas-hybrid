@@ -95,8 +95,11 @@ mode: InferenceMode.<b style="color:var(--aksen-t)">ONLY_ON_DEVICE</b>`, kodMod)
 const s4 = adegan('keluar', 'ulas-hybrid.web.app/kelas/…/konteks', ['d-konteks', 'd-konteks-semak'], 'Check what leaves · before the only cloud request');
 
 // 5 KIT
-const s5 = adegan('kit', 'ulas-hybrid.web.app/kelas/…/kit', ['d-kit-rakaman'], 'Phrase bank · Malay and English · written once per class');
-const c5 = el('div', 'cip', {color: 'var(--awan)', right: px(1920 - L.x - L.w + 30), top: '30px'}, `Cloud · recorded run, ${(window.RAKAMAN_KIT || {}).tarikh || '17 Nov 2026'}`, s5.b);
+// R60 (v7): the kit written LIVE on the deployed site (R57h, D128; aset/d-kit-hidup.png from sedia.py), recorded kit only as fallback.
+const KH = window.KIT_HIDUP, KIT5 = KH ? 'd-kit-hidup' : 'd-kit-rakaman';
+const s5 = adegan('kit', 'ulas-hybrid.web.app/kelas/…/kit', [KIT5], KH ? 'Phrase bank · Malay and English' : 'Phrase bank · Malay and English · written once per class');
+const c5 = el('div', 'cip', {color: 'var(--awan)', right: px(1920 - L.x - L.w + 30), top: '30px'},
+  KH ? `Cloud · live run, ${KH.tarikh} · ${KH.model} · ${KH.saat} s` : `Cloud · recorded run, ${(window.RAKAMAN_KIT || {}).tarikh || '17 Nov 2026'}`, s5.b);
 
 // 6 ON DEVICE, NETWORK OFF (live URL, real Gemini Nano)
 const s6 = adegan('peranti', 'ulas-hybrid.web.app/kelas/…/ulasan', ['n-ulasan-sedia', 'n-jana-0', 'n-jana-dalam-talian', 'n-jana-luar-talian-0', 'n-jana-luar-talian'], 'Gemini Nano in Chrome · live run, 18 Nov 2026');
@@ -191,8 +194,11 @@ function seek(t) {
   const tNama = kata('keluar', 'no');
   s4.sorot({x: 372, y: 1186, w: 120, h: 62}, t >= tNama && t < B.keluar[1] ? 1 : 0);
   // 5
-  masuk(s5, t, B.kit); s5.tunjuk('d-kit-rakaman');
-  s5.gulung(laluanY(t, [[B.kit[0], 700], [B.kit[0] + 1.5, 700], [B.kit[1] - .5, 1050]]));
+  masuk(s5, t, B.kit); s5.tunjuk(KIT5);
+  if (KH) { // hold on "Written by Cloud · model · seconds", then down into the editable phrase bank
+    s5.gulung(laluanY(t, [[B.kit[0], 140], [B.kit[0] + 4.2, 140], [B.kit[1] - .6, 640]]));
+    s5.sorot(K(KIT5).kad, t >= B.kit[0] + .9 && t < B.kit[0] + 4.4 ? 1 : 0);
+  } else s5.gulung(laluanY(t, [[B.kit[0], 700], [B.kit[0] + 1.5, 700], [B.kit[1] - .5, 1050]]));
   c5.style.opacity = eo(pr(t, B.kit[0] + .5, B.kit[0] + 1));
   // 6
   masuk(s6, t, B.peranti);

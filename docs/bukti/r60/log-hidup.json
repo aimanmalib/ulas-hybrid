@@ -1,0 +1,9 @@
+{
+ "_nota": "R60: the one log row of the live cloud kit (R57h larian 1, D128), read from docs/bukti/r57/keluar-hidup-1920.png (the live /keluar page in Chrome 158, UTC). tangkap.py LOG_HIDUP=<this file> puts it in place of the local build's failed kit row, only if the local payload has the same byte size (same sample class, same request).",
+ "sumber_png": "docs/bukti/r57/keluar-hidup-1920.png",
+ "masa_utc": "2026-11-29T19:16:28Z",
+ "status": "berjaya",
+ "saiz": 466,
+ "model": "gemini-3.5-flash-lite",
+ "medan_murid": 0
+}

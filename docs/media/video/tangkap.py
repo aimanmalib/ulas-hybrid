@@ -27,6 +27,17 @@ EN = json.loads((AKAR / f"src/i18n/{BAHASA}.json").read_text())
 kotak: dict = {}
 NOTA_TEKS = "Reads extra storybooks every week."
 NOTA_MURID = ["Wong Zhi Jia", "Kavya a/p Subramaniam"]
+# R60: LOG_HIDUP=docs/bukti/r60/log-hidup.json = the log row of the one live cloud kit (R57h) replaces the local failed kit row before
+# the /keluar shots, so the guard scene shows the real successful request; refused unless the local payload has the same byte size.
+LOG_HIDUP = json.loads((AKAR / os.environ["LOG_HIDUP"]).read_text()) if os.environ.get("LOG_HIDUP") else None
+
+
+GANTI_LOG = """h => new Promise((jadi, gagal) => { const o = indexedDB.open('ulas'); o.onerror = () => gagal(o.error);
+  o.onsuccess = () => { const st = o.result.transaction('log_keluar', 'readwrite').objectStore('log_keluar'), r = st.getAll();
+    r.onsuccess = () => { const kit = r.result.filter(x => x.status !== 'pengawal');
+      if (kit.length !== 1 || kit[0].saiz !== h.saiz) return gagal(new Error('local kit rows ' + JSON.stringify(kit.map(x => [x.status, x.saiz]))));
+      st.put({...kit[0], status: h.status, model: h.model, masa: Date.parse(h.masa_utc)});
+      st.transaction.oncomplete = () => jadi([kit[0].status, kit[0].saiz, '->', h.status, h.model, h.masa_utc]); }; }; })"""
 
 
 def kotak_el(pg, loc):
@@ -66,7 +77,8 @@ def tangkap(pg, nama, penuh=True, **k):
 with sync_playwright() as p:
     b = p.chromium.launch()
     ctx = b.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=2, color_scheme="dark" if TEMA == "gelap" else "light",
-                        locale="ms-MY" if BAHASA == "ms" else "en-GB")
+                        locale="ms-MY" if BAHASA == "ms" else "en-GB",
+                        **({"timezone_id": "UTC"} if LOG_HIDUP else {}))
     ctx.route("**/*", laluan)
     pg = ctx.new_page()
     pg.set_default_timeout(120_000)
@@ -163,6 +175,9 @@ with sync_playwright() as p:
     (ASET / "salin.tsv").write_text(pg.evaluate("navigator.clipboard.readText()"))
     tangkap(pg, "d-eksport-salin", penuh=False, salin=salin)
     pg.goto(ASAS + "/keluar", wait_until="networkidle")
+    if LOG_HIDUP:
+        print("live log row:", pg.evaluate(GANTI_LOG, LOG_HIDUP))
+        pg.reload(wait_until="networkidle")
     tangkap(pg, "d-keluar")
     # J21: "Test the guard" sends the planted canary record through fetch; the guard blocks it and the log gains an entry.
     uji = pg.get_by_role("button", name=EN["keluar.pengawal_uji"])
