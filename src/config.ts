@@ -102,6 +102,7 @@ export const keluarConfig = SkemaKeluarConfig.parse(mentahKeluar);
 const UrlAtauKosong = z.union([z.literal(''), z.string().url().startsWith('https://')]);
 
 /** Laman utama (J24): tangkapan produk (nisbah w:h CSS px), pautan pilihan. Medan meta (J23) dibaca oleh scripts/meta-laman.ts. */
+const TinggiIkutBahasa = z.object({ en: z.number().int().positive(), ms: z.number().int().positive() });
 export const SkemaLamanConfig = z.object({
   url_laman: z.string().url().startsWith('https://'),
   /** URL YouTube video demo; kosong = tiada pautan video (P13 pemilik). */
@@ -109,7 +110,10 @@ export const SkemaLamanConfig = z.object({
   /** URL docs/MEASUREMENTS.md dalam repo awam; kosong = nama fail sebagai teks (P12r mengisi). */
   pautan_ukuran: UrlAtauKosong,
   aset: z.object({
-    potong: z.record(z.string(), z.object({ w: z.number().int().positive(), h: z.number().int().positive() })),
+    /** R65: h boleh satu nilai setiap bahasa (ulasan BM lebih panjang dalam tangkapan telefon). */
+    potong: z.record(z.string(), z.object({ w: z.number().int().positive(), h: z.union([z.number().int().positive(), TinggiIkutBahasa]) })),
+    /** R65: media query di bawahnya tangkapan `<nama>-telefon` (bila ada dalam `potong`) menggantikan tangkapan desktop. */
+    media_telefon: z.string().min(1),
   }),
 });
 export const lamanConfig = SkemaLamanConfig.parse(mentahLaman);

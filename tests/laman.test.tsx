@@ -142,6 +142,23 @@ describe('laman utama J24', () => {
     }
   });
 
+  it('R65 (J65): wira di telefon = tangkapan telefon sendiri melalui <picture>, ulasan terbaca (>= 11 px pada iPhone 13)', () => {
+    lukis();
+    const wira = screen.getByRole('figure', { name: ms['laman.tangkap.kapsyen'] });
+    const sumber = [...wira.querySelectorAll('picture > source')];
+    expect(sumber.map((s) => s.getAttribute('srcset'))).toEqual(['/laman/wira-telefon-ms-terang.webp', '/laman/wira-telefon-ms-gelap.webp']);
+    const tel = lamanCfg.aset.potong['wira-telefon'];
+    for (const s of sumber) {
+      expect(s.getAttribute('media')).toBe(lamanCfg.aset.media_telefon);
+      expect(Number(s.getAttribute('width')) / Number(s.getAttribute('height'))).toBeCloseTo(tel.w / tel.h.ms);
+    }
+    // Teks ulasan aplikasi 16 px; bingkai wira pada iPhone 13 = 390 - 2 x 16 (padding) - 2 (sempadan) = 356 px.
+    const lebarTelefon = Number(lamanCfg.aset.telefon.split('x')[0]);
+    expect((16 * (lebarTelefon - 34)) / tel.w).toBeGreaterThanOrEqual(11);
+    // Tangkapan desktop = panel ulasan sahaja, bukan skrin penuh (J24 lama: 1280 px CSS = 8 px teks dalam lajur wira).
+    expect(lamanCfg.aset.potong.wira.kotak).toEqual(['butiran']);
+  });
+
   it('cara kerja: tiga langkah bertertib, setiap satu bergambar dengan alt; baris angka + rujukan fail ukuran', () => {
     lukis();
     const cara = screen.getByRole('region', { name: ms['laman.cara.tajuk'] });

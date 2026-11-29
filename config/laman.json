@@ -49,14 +49,32 @@
       "wira": {
         "fail": "d-ulasan-dikekal",
         "kotak": [
-          "senarai",
           "butiran"
         ],
-        "dx": -16,
-        "dy": -16,
-        "w": 1280,
-        "h": 800,
-        "lebar_keluar": 1280
+        "dx": -8,
+        "dy": -8,
+        "w": 920,
+        "h": 632,
+        "lebar_keluar": 1380
+      },
+      "wira-telefon": {
+        "fail": "d-ulasan-dikekal-telefon",
+        "kotak": {
+          "en": [
+            "en"
+          ],
+          "ms": [
+            "bm"
+          ]
+        },
+        "dx": -17,
+        "dy": -44,
+        "w": 358,
+        "h": {
+          "en": 366,
+          "ms": 417
+        },
+        "lebar_keluar": 716
       },
       "langkah-1": {
         "fail": "d-murid",
@@ -91,6 +109,9 @@
         "h": 420,
         "lebar_keluar": 700
       }
-    }
+    },
+    "_nota_r65": "R65 (juri J65): the hero must be readable on a phone. wira = the comment panel only (desktop, about 11 px text in the hero column); wira-telefon = the same pupil captured again at the phone viewport `telefon` (scripts/aset-laman.py, tangkap.py TELEFON), cut to the comment in the capture language with its label, shown below `media_telefon` through <picture>. kotak and h may be one value or one value per language (the BM comment runs longer; the EN crop ends under its Copy button).",
+    "telefon": "390x844",
+    "media_telefon": "(max-width: 47.99rem)"
   }
 }

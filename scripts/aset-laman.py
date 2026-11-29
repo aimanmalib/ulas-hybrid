@@ -51,7 +51,8 @@ def tangkap():
             d = KERJA / f"{b}-{t}"
             d.mkdir(parents=True, exist_ok=True)
             env = {**os.environ, "ASAS": ASAS, "ASET": str(d), "BAHASA": b, "TEMA": t, "HENTI": CFG["henti"],
-                   "MURID": ",".join(CFG["murid_pilihan"][b])}
+                   "MURID": ",".join(CFG["murid_pilihan"][b]),
+                   "TELEFON": CFG.get("telefon", "")}
             print("capture", b, t, flush=True)
             subprocess.run([sys.executable, str(AKAR / "docs/media/video/tangkap.py")], env=env, check=True)
     finally:
@@ -65,11 +66,12 @@ def potong():
         d = KERJA / f"{b}-{t}"
         kotak = json.loads((d / "kotak.json").read_text())
         for nama, s in CFG["potong"].items():
-            kk = [kotak[s["fail"]][n] for n in s["kotak"]]
+            nama_kotak = s["kotak"][b] if isinstance(s["kotak"], dict) else s["kotak"]  # R65: one list per language
+            kk = [kotak[s["fail"]][n] for n in nama_kotak]
             skala = CFG["skala_peranti"]
             x = min(k["x"] for k in kk) + s["dx"]
             y = min(k["y"] for k in kk) + s["dy"]
-            w, h = s["w"], s["h"]
+            w, h = s["w"], (s["h"][b] if isinstance(s["h"], dict) else s["h"])  # R65: h per language
             img = Image.open(d / f"{s['fail']}.png").convert("RGB")
             img = img.crop((x * skala, y * skala, (x + w) * skala, (y + h) * skala))
             lebar = s["lebar_keluar"]

@@ -30,7 +30,8 @@ describe('aset laman J24', () => {
       expect(statSync(fail).size).toBeLessThanOrEqual(laman.aset.bait_maks);
       const { w, h } = saizWebp(readFileSync(fail));
       expect(w).toBe(s.lebar_keluar);
-      expect(Math.abs(w / h - s.w / s.h)).toBeLessThan(0.01);
+      const tinggi = typeof s.h === 'object' ? s.h[v.split('-')[0] as 'en' | 'ms'] : s.h; // R65: h per bahasa
+      expect(Math.abs(w / h - s.w / tinggi)).toBeLessThan(0.01);
     });
   }
 

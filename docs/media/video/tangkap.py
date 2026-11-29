@@ -19,6 +19,9 @@ ASAS = os.environ.get("ASAS", "http://127.0.0.1:4317")
 BAHASA = os.environ.get("BAHASA", "en")
 TEMA = os.environ.get("TEMA", "terang")
 HENTI = os.environ.get("HENTI", "")
+# R65: TELEFON="390x844" = after the HENTI screen, the same page again at that phone viewport (<HENTI>-telefon.png, same boxes),
+# so the home page hero on a phone shows the comment at a readable size instead of the desktop screen shrunk to a third.
+TELEFON = os.environ.get("TELEFON", "")
 # EN = the UI strings of the capture language (name kept from P8; BAHASA=ms reads ms.json).
 EN = json.loads((AKAR / f"src/i18n/{BAHASA}.json").read_text())
 kotak: dict = {}
@@ -46,6 +49,15 @@ def tangkap(pg, nama, penuh=True, **k):
     kotak[nama] = {"saiz": pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]"),
                    **{n: kotak_el(pg, l) for n, l in k.items()}}
     print(nama, kotak[nama]["saiz"])
+    if nama == HENTI and TELEFON:
+        lebar, tinggi = (int(n) for n in TELEFON.split("x"))
+        pg.set_viewport_size({"width": lebar, "height": tinggi})
+        pg.evaluate("window.scrollTo(0, 0)")
+        pg.wait_for_timeout(800)
+        pg.screenshot(path=ASET / f"{nama}-telefon.png", full_page=True)
+        kotak[f"{nama}-telefon"] = {"saiz": pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]"),
+                                     **{n: kotak_el(pg, l) for n, l in k.items()}}
+        print(f"{nama}-telefon", kotak[f"{nama}-telefon"]["saiz"])
     if nama == HENTI:
         (ASET / "kotak.json").write_text(json.dumps(kotak, indent=1))
         raise SystemExit(0)
@@ -103,9 +115,11 @@ with sync_playwright() as p:
     print("kept pupil:", pg.locator("#tajuk-murid-ulasan").inner_text())
     pg.evaluate("window.scrollTo(0, 0)")
     tangkap(pg, "d-ulasan-dikekal", en=pg.get_by_label(re.compile(re.escape(EN["ulasan.teks.en"]))),
+            bm=pg.get_by_label(re.compile(re.escape(EN["ulasan.teks.ms"]))),
             senarai=pg.locator("section[aria-labelledby='tajuk-senarai-ulasan']"),
             butiran=pg.locator("section[aria-labelledby='tajuk-murid-ulasan']"),
-            murid=pg.locator("#tajuk-murid-ulasan"))
+            murid=pg.locator("#tajuk-murid-ulasan"),
+            sumber=pg.locator("section[aria-labelledby='tajuk-murid-ulasan'] [data-sumber]"))
     # A student whose recorded draft failed today's validator: list badge "Template" or "Flagged", reasons under "Validator checks".
     lis = pg.locator("ol li").filter(has_text=re.compile(f'{EN["ulasan.status.TEMPLAT"]}|{EN["ulasan.status.bendera"]}'))
     print("flagged/template in list:", lis.count())

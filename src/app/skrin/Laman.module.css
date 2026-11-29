@@ -94,6 +94,11 @@
 }
 
 /* Satu fail setiap tema: tema peranti (auto) atau pilihan data-tema guru. */
+/* R65: <picture> pembalut tangkapan telefon tidak mengambil ruang sendiri; <img> di dalamnya kekal mengikut tema. */
+.gambar {
+  display: contents;
+}
+
 .imejTerang,
 .imejGelap {
   display: block;

@@ -1,0 +1,67 @@
+{
+ "d1440-terang": {
+  "limpahan": [
+   1440,
+   1440
+  ],
+  "imej_dipapar": [
+   "/favicon.svg",
+   "/laman/wira-en-terang.webp",
+   "/laman/langkah-1-en-terang.webp",
+   "/laman/langkah-2-en-terang.webp",
+   "/laman/langkah-3-en-terang.webp"
+  ]
+ },
+ "og": {
+  "limpahan": [
+   1200,
+   1200
+  ],
+  "bait": 112017
+ },
+ "d1440-gelap": {
+  "limpahan": [
+   1440,
+   1440
+  ],
+  "imej_dipapar": [
+   "/favicon.svg",
+   "/laman/wira-en-gelap.webp",
+   "/laman/langkah-1-en-gelap.webp",
+   "/laman/langkah-2-en-gelap.webp",
+   "/laman/langkah-3-en-gelap.webp"
+  ]
+ },
+ "iphone13-terang": {
+  "limpahan": [
+   390,
+   390
+  ],
+  "imej_dipapar": [
+   "/favicon.svg",
+   "/laman/wira-en-terang.webp",
+   "/laman/langkah-1-en-terang.webp",
+   "/laman/langkah-2-en-terang.webp",
+   "/laman/langkah-3-en-terang.webp"
+  ]
+ },
+ "w320": {
+  "limpahan": [
+   320,
+   320
+  ]
+ },
+ "iphone13-gelap": {
+  "limpahan": [
+   390,
+   390
+  ],
+  "imej_dipapar": [
+   "/favicon.svg",
+   "/laman/wira-en-gelap.webp",
+   "/laman/langkah-1-en-gelap.webp",
+   "/laman/langkah-2-en-gelap.webp",
+   "/laman/langkah-3-en-gelap.webp"
+  ]
+ }
+}

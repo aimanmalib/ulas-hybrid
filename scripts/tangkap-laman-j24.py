@@ -4,15 +4,12 @@ Builds in e2e mode, serves 127.0.0.1:4318, every non-local request blocked. Outp
   python3 scripts/tangkap-laman-j24.py [--tanpa-bina] [--keluar <dir>]
 """
 import json
-import os
-import signal
-import subprocess
 import sys
-import time
-import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+from pratonton import pelayan
 
 AKAR = Path(__file__).resolve().parents[1]
 KELUAR = AKAR / (sys.argv[sys.argv.index("--keluar") + 1] if "--keluar" in sys.argv else "docs/bukti/j24")
@@ -29,18 +26,8 @@ def ukur(pg):
 
 
 def main():
-    if "--tanpa-bina" not in sys.argv:
-        subprocess.run(["pnpm", "-s", "build", "--mode", "e2e"], cwd=AKAR, check=True)
-    pelayan = subprocess.Popen(["pnpm", "-s", "preview", "--host", "127.0.0.1", "--port", "4318", "--strictPort"], cwd=AKAR,
-                               start_new_session=True)
     hasil = {}
-    try:
-        for _ in range(60):
-            try:
-                urllib.request.urlopen(ASAS + "/", timeout=2)
-                break
-            except OSError:
-                time.sleep(1)
+    with pelayan("4318", bina="--tanpa-bina" not in sys.argv):
         KELUAR.mkdir(parents=True, exist_ok=True)
         with sync_playwright() as p:
             for enjin, nama, opsyen in [
@@ -75,9 +62,6 @@ def main():
                         hasil["w320"] = {"limpahan": ukur(pg)}
                     ctx.close()
                 b.close()
-    finally:
-        os.killpg(pelayan.pid, signal.SIGTERM)
-        pelayan.wait(timeout=30)
     (KELUAR / "limpahan.json").write_text(json.dumps(hasil, indent=1) + "\n")
     print(json.dumps(hasil, indent=1))
     buruk = [k for k, v in hasil.items() if v["limpahan"][0] > v["limpahan"][1]]

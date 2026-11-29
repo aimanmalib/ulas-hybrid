@@ -37,12 +37,38 @@ function useInfoContoh(nama: string) {
  */
 function Tangkapan({ nama, alt }: { nama: string; alt: string }) {
   const { bahasa } = useI18n();
-  const saiz = lamanConfig.aset.potong[nama];
-  const atribut = { width: saiz?.w, height: saiz?.h, loading: 'lazy', decoding: 'async' } as const;
+  const { potong, media_telefon } = lamanConfig.aset;
+  const tinggi = (s?: { h: number | { en: number; ms: number } }) => (typeof s?.h === 'object' ? s.h[bahasa] : s?.h);
+  const saiz = potong[nama];
+  // R65 (J65): tangkapan telefon sendiri (ulasan pada saiz terbaca), bukan skrin desktop yang dikecilkan ke satu pertiga.
+  const telefon = potong[`${nama}-telefon`];
+  const atribut = { width: saiz?.w, height: tinggi(saiz), loading: 'lazy', decoding: 'async' } as const;
   return (
     <>
-      <img className={gaya.imejTerang} src={`/laman/${nama}-${bahasa}-terang.webp`} alt={alt} {...atribut} />
-      <img className={gaya.imejGelap} src={`/laman/${nama}-${bahasa}-gelap.webp`} alt={alt} {...atribut} />
+      {(['terang', 'gelap'] as const).map((tema) => {
+        const imej = (
+          <img
+            key={tema}
+            className={tema === 'terang' ? gaya.imejTerang : gaya.imejGelap}
+            src={`/laman/${nama}-${bahasa}-${tema}.webp`}
+            alt={alt}
+            {...atribut}
+          />
+        );
+        return telefon ? (
+          <picture key={tema} className={gaya.gambar}>
+            <source
+              media={media_telefon}
+              srcSet={`/laman/${nama}-telefon-${bahasa}-${tema}.webp`}
+              width={telefon.w}
+              height={tinggi(telefon)}
+            />
+            {imej}
+          </picture>
+        ) : (
+          imej
+        );
+      })}
     </>
   );
 }

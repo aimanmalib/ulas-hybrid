@@ -1,0 +1,32 @@
+{
+ "iphone13": {
+  "src": "http://127.0.0.1:4319/laman/wira-telefon-en-terang.webp",
+  "lebar": 356,
+  "limpahan": [
+   390,
+   390
+  ],
+  "potong": "wira-telefon",
+  "teks_px": 15.91
+ },
+ "w320": {
+  "src": "http://127.0.0.1:4319/laman/wira-telefon-en-terang.webp",
+  "lebar": 286,
+  "limpahan": [
+   320,
+   320
+  ],
+  "potong": "wira-telefon",
+  "teks_px": 12.78
+ },
+ "d1440": {
+  "src": "http://127.0.0.1:4319/laman/wira-en-terang.webp",
+  "lebar": 644,
+  "limpahan": [
+   1440,
+   1440
+  ],
+  "potong": "wira",
+  "teks_px": 11.2
+ }
+}
