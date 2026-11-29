@@ -10,9 +10,10 @@ import { binaKitRequest } from '../src/keluar/permintaan';
 import { tulisKit } from '../src/kit/tulisKit';
 
 // Fixture beku (bukan config pemilik): ujian mengunci BENTUK tingkah laku, bukan nilai yang pemilik ubah.
+// Timings are scaled so a loaded CI host (timers firing hundreds of ms late) cannot flip the result (29 Nov: 50 ms flaked at load 40).
 const C = {
   cuba_semula: 2,
-  had_masa_s: 0.05,
+  had_masa_s: 0.25,
   undur: { asas_ms: 1000, maks_ms: 8000, jitter: 0.2 },
   http_cuba_semula: [408, 429, 500, 502, 503, 504],
   corak_ralat_rangkaian: ['Failed to fetch'],
@@ -185,8 +186,8 @@ describe('tulisKit dengan senarai model', () => {
 
 // J31 (PRAHANTAR §5 J31 (a)): pada waktu sibuk guru menunggu paling lama (1 + cuba_semula) × model × had_masa_s, termasuk undur.
 describe('J31: had jumlah tunggu awan', () => {
-  // Fixture beku dengan undur yang BESAR berbanding had masa: tanpa bajet, 4 × 50 ms + 2 × 80 ms undur = 360 ms.
-  const J = { ...C, cuba_semula: 1, had_masa_s: 0.05, undur: { asas_ms: 80, maks_ms: 80, jitter: 0 } };
+  // Fixture beku dengan undur yang BESAR berbanding had masa: tanpa bajet, 4 × 250 ms + 2 × 400 ms undur = 1800 ms; bajet = 1000 ms.
+  const J = { ...C, cuba_semula: 1, had_masa_s: 0.25, undur: { asas_ms: 400, maks_ms: 400, jitter: 0 } };
   const bajetMs = (1 + J.cuba_semula) * 2 * J.had_masa_s * 1000;
 
   it('semua cubaan tergantung: jumlah tunggu ≤ (1 + cuba_semula) × model × had_masa_s', async () => {
@@ -196,7 +197,8 @@ describe('J31: had jumlah tunggu awan', () => {
     const h = await hantarDenganCubaSemula(calon, [], [a.p, b.p], { config: J, rawak: () => 0.5 });
     const tempoh = performance.now() - mula;
     expect(h).toMatchObject({ status: 'gagal', tamat_masa: true });
-    expect(tempoh).toBeLessThanOrEqual(bajetMs + 40);
+    // Margin 400 ms for a loaded host; without the budget the run takes 1800 ms, so the check still fails when the budget is gone.
+    expect(tempoh).toBeLessThanOrEqual(bajetMs + 400);
   });
 
   it('bajet dari config semasa: formula yang sama dengan bilangan model config', async () => {
