@@ -421,7 +421,7 @@
   "rakaman.main": "Main larian rakaman",
   "rakaman.aktif": "Anda sedang melihat larian rakaman. Kit: awan, dirakam {tarikh_kit}. Draf: {model}, dirakam {tarikh} dalam Chrome {chrome}. Tiada apa-apa dijana sekarang. Setiap draf rakaman melalui semakan hari ini; draf yang gagal memakai frasa kit dan ditanda.",
   "rakaman.aktif_kit": "Kit ini ialah kit awan rakaman dari {tarikh}. Tiada apa-apa dijana sekarang.",
-  "rakaman.prompt_lama": "Kit ini dirakam dengan prompt kit yang lebih awal daripada versi Ulas ini.",
+  "rakaman.prompt_lama": "Kit ini dirakam sebelum Ulas menambah dua peraturan pada prompt kit: langkah seterusnya mesti sesuai dengan tahun persekolahan murid, dan tahap 3 dan 4 ialah tahap pertengahan. Penapis frasa hari ini masih menyemak setiap frasa di dalamnya.",
   "rakaman.pemerhatian_templat": "Kit rakaman ini dibuat sebelum Ulas membaca nota guru, jadi ayat untuk nota guru datang dari frasa terbina Ulas, bukan dari awan.",
   "rakaman.langsung": "Jalankan secara langsung",
   "rakaman.gagal": "Rakaman tidak sepadan dengan kelas ini, jadi ia tidak dimainkan.",

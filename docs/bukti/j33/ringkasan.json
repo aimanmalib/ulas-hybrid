@@ -132,7 +132,7 @@
   ]
  },
  "rakaman_en": {
-  "lulus": 19,
+  "lulus": 16,
   "jumlah": 30,
   "tarikh_draf": "2026-11-26",
   "sebelum": 24,
@@ -171,7 +171,7 @@
     "muridId": "kelas-4-amanah-m29",
     "nama": "Kavya a/p Subramaniam",
     "sebab_en": [
-     "claims progress without earlier results"
+     "a claim about behaviour, skills, events or classmates that the marks cannot show, claims progress without earlier results"
     ]
    },
    {
@@ -207,6 +207,27 @@
     "nama": "Rishi a/l Ganesan",
     "sebab_en": [
      "component choice not copied, contains non-Latin characters"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m26",
+    "nama": "Tharun a/l Velu",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m28",
+    "nama": "Wong Jun Jun",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
+    ]
+   },
+   {
+    "muridId": "kelas-4-amanah-m27",
+    "nama": "Wong Zhi Jia",
+    "sebab_en": [
+     "a claim about behaviour, skills, events or classmates that the marks cannot show"
     ]
    },
    {

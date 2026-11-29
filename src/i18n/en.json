@@ -421,7 +421,7 @@
   "rakaman.main": "Play the recorded run",
   "rakaman.aktif": "You are looking at a recorded run. Kit: cloud, recorded {tarikh_kit}. Drafts: {model}, recorded {tarikh} in Chrome {chrome}. Nothing was generated just now. Every recorded draft went through today's checks; drafts that failed use kit phrases and carry a flag.",
   "rakaman.aktif_kit": "This kit is a recorded cloud kit from {tarikh}. Nothing was generated just now.",
-  "rakaman.prompt_lama": "The kit was recorded with an earlier kit prompt than this version of Ulas uses.",
+  "rakaman.prompt_lama": "This kit was recorded before Ulas added two rules to its kit prompt: next steps must fit the pupils' school year, and levels 3 and 4 are middle levels. Today's phrase filter still checks every phrase in it.",
   "rakaman.pemerhatian_templat": "This recorded kit was made before Ulas read teacher notes, so the sentences for teacher notes come from Ulas's built-in phrases, not from the cloud.",
   "rakaman.langsung": "Run live instead",
   "rakaman.gagal": "The recording does not match this class, so it was not played.",

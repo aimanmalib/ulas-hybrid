@@ -9,10 +9,10 @@
    "model_draf": "Gemini Nano",
    "bendera_chrome": [],
    "ulasan": 30,
-   "peranti": 19,
-   "templat": 11,
+   "peranti": 16,
+   "templat": 14,
    "nota_dibaca": 30,
-   "kit_diganti": 45,
+   "kit_diganti": 58,
    "prompt_sama": false
   },
   "kelas-5-bestari": {
@@ -26,7 +26,7 @@
    "peranti": 8,
    "templat": 22,
    "nota_dibaca": 30,
-   "kit_diganti": 33,
+   "kit_diganti": 35,
    "prompt_sama": false
   }
  }

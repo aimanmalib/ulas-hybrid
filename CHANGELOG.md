@@ -4,6 +4,15 @@ Notable changes to Ulas. Each version is a git tag, deployed to <https://ulas-hy
 The reasons behind each change are in [`docs/02-DECISIONS.md`](docs/02-DECISIONS.md) (in Malay); the numbers are in
 [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
+## v1.0.4 (30 Nov 2026)
+
+- Fourteen more blocked kit phrases for praise a primary mark cannot show ("unmatched work standards", "extraordinarily great
+  public speaking mastery", "unggul dan mengagumkan"). Three recorded Gemini Nano drafts had copied "top-level creativity and
+  mature language style"; the validator now rejects them, so the recorded run keeps 16 of 30 English drafts.
+- The note on a recorded kit names the two kit prompt rules added after it was recorded.
+- Problem size with a cited source in the README and the deck; Firebase's agent skill `firebase-ai-logic-basics` in the
+  repository; this changelog.
+
 ## v1.0.3 (29 Nov 2026)
 
 - A card on the Comments and Export screens, "Where this class was written", shows for the class kit, the teacher notes and the
