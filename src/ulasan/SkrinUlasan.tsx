@@ -12,6 +12,7 @@ import { PanelRakaman } from '../rakaman/PanelRakaman';
 import { kiraPilihan } from '../templat/pilihan';
 import { anggaranBaki, jedaJana, mulaJana, useBaris, type KeadaanBaris, type Mod } from './baris';
 import { ulasanConfig } from './config';
+import { KadHibrid, ringkasHibrid } from './KadHibrid';
 import { PaparanMurid } from './PaparanMurid';
 import gayaKelas from '../kelas/Kelas.module.css';
 import gaya from './Ulasan.module.css';
@@ -79,6 +80,7 @@ export function SkrinUlasan({ id }: { id: string }) {
         disunting={[...ikutMurid.values()].filter((u) => u.disunting).length}
         rakaman={!!kit.rakaman}
       />
+      {ikutMurid.size > 0 ? <KadHibrid r={ringkasHibrid(kit, murid, ulasan)} /> : null}
       <div className={gaya.susun}>
         <section aria-labelledby="tajuk-senarai-ulasan" className={gaya.lajurSenarai}>
           <h2 id="tajuk-senarai-ulasan" className={gaya.subtajuk}>

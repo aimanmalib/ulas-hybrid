@@ -35,7 +35,9 @@
     "official briefing", "lecturing", "literary", "advanced essay",
     "genius", "oratorical", "mesmeris", "flawless", "absolute", "top-tier", "highest level", "top speech arts", "text critique",
     "surpassing expectations", "tahap tertinggi", "penguasaan yang sempurna", "bahasa penulisan sempurna", "kritikan teks",
-    "karya sastera mendalam", "bertaraf tinggi"
+    "karya sastera mendalam", "bertaraf tinggi",
+    "perfection", "very mature", "outstanding and stable", "in all tests", "speech contest", "event hosting", "world-renowned",
+    "dalam semua ujian", "pertandingan pidato", "tersohor dunia"
   ],
   "langkah_templat_band": ["TP5", "TP6"],
   "pemegang_nama": "{nama}",

@@ -1,0 +1,129 @@
+/* J48 (D116): kad "Where this class was written". Warna tempat = token sumber (PRD §4.8): awan, peranti, templat. */
+.kad {
+  margin-block: var(--ruang-4);
+  padding: var(--ruang-4);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--jejari);
+  background: var(--warna-permukaan);
+}
+
+.tajuk {
+  margin: 0;
+  font-size: var(--saiz-asas);
+}
+
+.ringkasan {
+  margin: var(--ruang-1) 0 var(--ruang-3);
+  color: var(--warna-teks-lembut);
+  font-size: var(--saiz-kecil);
+}
+
+.senarai {
+  display: grid;
+  gap: var(--ruang-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.langkah {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9rem) minmax(9rem, 11rem) minmax(13rem, 18rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ruang-2) var(--ruang-3);
+  padding: var(--ruang-2) 0;
+  border-top: 1px solid var(--warna-garis);
+}
+
+.langkah:first-child {
+  border-top: 0;
+}
+
+.nama {
+  font-weight: 600;
+}
+
+.mod {
+  justify-self: start;
+  padding: 0.125rem var(--ruang-2);
+  border-radius: var(--jejari);
+  background: var(--warna-latar);
+  font-family: var(--fon-mono);
+  font-size: var(--saiz-kecil);
+  overflow-wrap: anywhere;
+}
+
+.tempat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-inline-start: var(--ruang-2);
+  border-inline-start: var(--jalur-isu) solid var(--warna-templat);
+}
+
+.tempat[data-tempat='awan'] {
+  border-inline-start-color: var(--warna-awan);
+}
+
+.tempat[data-tempat='peranti'] {
+  border-inline-start-color: var(--warna-peranti);
+}
+
+.tempatNama {
+  font-weight: 600;
+}
+
+.tempatLabel {
+  color: var(--warna-teks-lembut);
+  font-size: var(--saiz-kecil);
+  overflow-wrap: anywhere;
+}
+
+.hasil {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.privasi {
+  margin: var(--ruang-3) 0 0;
+  font-size: var(--saiz-kecil);
+}
+
+.privasi a {
+  color: var(--warna-utama);
+}
+
+@media (max-width: 52rem) {
+  .langkah {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'nama mod'
+      'tempat tempat'
+      'hasil hasil';
+  }
+
+  .nama {
+    grid-area: nama;
+  }
+
+  .mod {
+    grid-area: mod;
+    justify-self: end;
+  }
+
+  .tempat {
+    grid-area: tempat;
+  }
+
+  .hasil {
+    grid-area: hasil;
+  }
+}
+
+@media (pointer: coarse) {
+  .privasi a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

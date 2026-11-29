@@ -46,6 +46,11 @@ test('awan gagal + tiada Nano: main larian rakaman, label recorded, Run live ins
   await expect(page.getByRole('button', { name: en['rakaman.langsung'] })).toBeVisible();
   // Lencana sumber murid pertama: "<model> · recorded (tarikh, Chrome n)", cth "Gemini Nano · recorded" atau Template bila pengesah semasa menolak draf itu.
   await expect(page.getByText(en['ulasan.sumber.ON_DEVICE'], { exact: true })).toHaveCount(0);
+  // J48: the hybrid card names the requested mode and the place each step ran, from the recorded run.
+  const kad = page.getByRole('region', { name: en['hibrid.tajuk'] });
+  await expect(kad.getByText(en['hibrid.mod.kit'], { exact: true })).toBeVisible();
+  await expect(kad.getByText(en['hibrid.mod.peranti'], { exact: true })).toHaveCount(2);
+  await expect(kad.getByText(en['hibrid.tempat.peranti'], { exact: true }).first()).toBeVisible();
   await limpah(page);
   const dir = process.env.AUTOPILOT_BUKTI_DIR;
   const nama = test.info().project.name;

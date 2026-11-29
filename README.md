@@ -40,8 +40,10 @@ link will be added here when it is published.
 3. Click "Generate comments for 30 students". With Gemini Nano, click "Set up the model" the first time; Chrome downloads the
    model once and each pupil then takes about half a minute on a CPU. Without Gemini Nano (another browser, a phone, or an older
    laptop), click "Play the recorded run": it replays real Firebase AI Logic output saved on a dated run, labelled "recorded"
-   with the date and the Chrome version, and checks every draft again with today's rules. Open "What leaves the device" at any
-   time to see every cloud request, and press "Test the guard" there to watch a planted pupil record being blocked.
+   with the date and the Chrome version, and checks every draft again with today's rules. The card "Where this class was
+   written" above the pupil list then shows, for the kit, the teacher notes and the comments, the Firebase AI Logic mode Ulas
+   asked for and where each step actually ran. Open "What leaves the device" at any time to see every cloud request, and press
+   "Test the guard" there to watch a planted pupil record being blocked.
 
 ## What it does
 
@@ -80,6 +82,7 @@ with reCAPTCHA Enterprise protects the cloud model.
 | Reject answers not made on the device | `inferenceSource !== ON_DEVICE` | [`src/ulasan/peranti.ts` line 55](src/ulasan/peranti.ts#L55) |
 | Kit fallback on the device | `InferenceMode.ONLY_ON_DEVICE`, English, time limit from config | [`src/kit/peranti.ts` line 40](src/kit/peranti.ts#L40) |
 | Rewrite one kit phrase | `InferenceMode.PREFER_ON_DEVICE` | [`src/kit/ubahFrasa.ts` line 74](src/kit/ubahFrasa.ts#L74) |
+| Where each step ran, on one card | the SDK's `inferenceSource`, stored on the kit and on each comment | [`src/ulasan/KadHibrid.tsx` line 26](src/ulasan/KadHibrid.tsx#L26) |
 
 Module names are in Malay: `keluar` means outbound, `awan` cloud, `peranti` device, `ulasan` comments. The full glossary is in
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#glossary-malay-module-names).
@@ -157,8 +160,8 @@ files and config, the invented sample classes with planted canary values, a Gemi
 report, the IndexedDB data layer with class list import, and the class list and class context screens. Everything else was built
 after it: the outbound gate, the cloud kit with App Check and hosting, on-device comments, the validator, template mode, export,
 offline support, retries and a second model, the on-device guard and `fetch` guard, the recorded run, the home page with live
-model status, the measurement scripts, the phrase rewrite and the note classifier. For that reason the entry is marked as an
-existing project.
+model status, the measurement scripts, the phrase rewrite, the note classifier and the card that shows where each step ran.
+For that reason the entry is marked as an existing project.
 
 ## Limitations
 
@@ -249,7 +252,9 @@ pautan YouTube akan ditambah di sini selepas ia diterbitkan. Bahan hantar rasmi 
    "Tulis kit". Itulah satu-satunya panggilan awan untuk kelas itu.
 3. Klik "Jana ulasan untuk 30 murid". Dengan Gemini Nano, klik "Sediakan model" kali pertama. Tanpa Gemini Nano, klik "Main larian rakaman":
    ia memainkan semula output Firebase AI Logic sebenar dari larian bertarikh, berlabel "recorded", dan setiap draf disemak
-   semula dengan peraturan hari ini. Buka "Apa yang keluar" untuk melihat setiap permintaan awan.
+   semula dengan peraturan hari ini. Kad "Di mana kelas ini ditulis" di atas senarai murid kemudian menunjukkan, bagi kit, nota
+   guru dan ulasan, mod Firebase AI Logic yang Ulas minta dan di mana setiap langkah benar-benar berjalan. Buka "Apa yang keluar"
+   untuk melihat setiap permintaan awan.
 
 ### Apa yang diukur
 

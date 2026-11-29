@@ -8,6 +8,7 @@ import { KelasTiada, LangkahKelas } from '../kelas/LangkahKelas';
 import { eksportConfig } from './config';
 import { binaJadual, keCsv, keTsv, namaFail, teksSatuMurid, type Teks } from './jadual';
 import { muatTurun, salinTeks } from './salin';
+import { KadHibrid, ringkasHibrid } from '../ulasan/KadHibrid';
 import gayaKelas from '../kelas/Kelas.module.css';
 import gaya from './Eksport.module.css';
 
@@ -70,6 +71,11 @@ export function SkrinEksport({ id }: { id: string }) {
         </div>
       ) : (
         <>
+          {kit ? (
+            <div className={gaya.hanyaSkrin}>
+              <KadHibrid r={ringkasHibrid(kit, murid, ulasan)} />
+            </div>
+          ) : null}
           <section className={`${gaya.alat} ${gaya.hanyaSkrin}`} aria-label={t('eksport.alat')}>
             <p className={gaya.kiraan}>
               {t('eksport.kiraan', { siap, jumlah: murid.length })}
