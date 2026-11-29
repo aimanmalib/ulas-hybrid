@@ -1,0 +1,19 @@
+{
+ "nama": "firebase-ai-logic-basics",
+ "repo": "firebase/agent-skills",
+ "komit": "99954a30898bb5ddc8152ee10e124dc3b4106bf7",
+ "lesen": "Apache-2.0",
+ "laluan_hulu": "skills/firebase-ai-logic-basics",
+ "tarball_sha256": "",
+ "dipin": "2026-11-29",
+ "nota": "Read in full on 29 Nov 2026: SKILL.md and five references are documentation only, with no scripts; the Firebase CLI commands in them are for an agent to run when needed, not run by the installer. LICENSE is the upstream repository's root licence (Apache-2.0). Installed for the #BuildHybridAI 2026 entry, whose rules strongly encourage Firebase agent skills.",
+ "fail": {
+  "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "SKILL.md": "44680ac433e46a3cc4f679774c4525ae87c735051d397df5483f5ec598401567",
+  "references/flutter_setup.md": "b5c42d58646626b60a97031951f4b913ca1af57315c2c2c810ed468804d0038b",
+  "references/ios_setup.md": "b5b3ef44d171a85c5c5b5926c7236fe7fd5574770e9704cabecbf642f1fb57a5",
+  "references/tts_generation.md": "41ce05a3d2fa29ba12834d5483588157da37ccf3c9b965fc97f648969693e974",
+  "references/usage_patterns_android.md": "8a9b231f0002a9b60b8d019adf19a59b8c0f393fbe5be2c5b91d887e5486f3b5",
+  "references/usage_patterns_web.md": "b4f179961291ab28e11cee26f57f8cdda6521cb5842034d3c26e9c3161e32115"
+ }
+}
