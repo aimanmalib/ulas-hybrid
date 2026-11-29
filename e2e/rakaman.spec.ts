@@ -73,3 +73,40 @@ test('awan gagal + tiada Nano: main larian rakaman, label recorded, Run live ins
   if (Date.now() - awanTerakhir < (app.had_kadar_kit_saat - 5) * 1000)
     await expect(page.getByText(new RegExp('^' + en['kit.had_kadar'].split('{n}')[0]!))).toBeVisible();
 });
+
+// R63 (juri J63): on the recorded-run Comments screen the explanation is one summary line plus a <details>, so at 1440x900 the first
+// pupil row and the first comment text sit above the fold. On a phone (WebKit iPhone 13) nothing overflows sideways.
+test('R63: recorded run: first pupil row and first comment above the fold at 1440x900', async ({ page }) => {
+  test.skip(!existsSync(FAIL), 'rakaman sebenar belum ada (J3h)');
+  test.setTimeout(90_000);
+  await page.goto('/judge');
+  await expect(page).toHaveURL(/\/kelas\/[^/]+\/ulasan$/, { timeout: 60_000 });
+  const baris = page.locator('section[aria-labelledby="tajuk-senarai-ulasan"] ol button').first();
+  await expect(baris).toBeVisible();
+  const ulasan = page.locator('textarea').first();
+  await expect(ulasan).toBeVisible();
+  const butiran = page.locator('details[data-rakaman-butiran]');
+  await expect(page.getByRole('region', { name: en['hibrid.tajuk'] })).toBeVisible();
+  const dir = process.env.AUTOPILOT_BUKTI_DIR;
+  const nama = test.info().project.name;
+  if (nama === 'chromium') {
+    await page.evaluate('window.scrollTo(0, 0)');
+    if (dir) await page.screenshot({ path: `${dir}/r63-d1440.png` });
+    for (const [apa, l] of [['baris murid pertama', baris], ['ulasan pertama', ulasan]] as const) {
+      const k = await l.boundingBox();
+      expect(k, apa).not.toBeNull();
+      expect(k!.y + k!.height, `${apa} di atas lipatan 900`).toBeLessThanOrEqual(900);
+    }
+    // The full explanation stays on the page, inside the <details>.
+    await expect(butiran).toHaveCount(1);
+  } else {
+    await limpah(page);
+    await expect(butiran).toHaveCount(1);
+    await butiran.locator('summary').click();
+    await expect(butiran.getByText(en['rakaman.templat_band'].split('{band}')[0]!.slice(0, 40))).toBeVisible();
+    await limpah(page);
+    if (dir) await page.screenshot({ path: `${dir}/r63-iphone13.png` });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await limpah(page);
+  }
+});

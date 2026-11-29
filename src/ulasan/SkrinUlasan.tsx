@@ -54,6 +54,21 @@ export function SkrinUlasan({ id }: { id: string }) {
   // whoever sorts first; the teacher's own choice always wins.
   const pertamaRakaman = kit.rakaman ? murid.find((m) => ikutMurid.get(m.id)?.rakaman) : undefined;
   const dipilih = murid.find((m) => m.id === pilih) ?? pertamaRakaman ?? murid[0];
+  const sibuk = baris.status === 'berjalan' || baris.status === 'menyediakan';
+  // R63 (juri J63): in a recorded run the recorded panel is one line with the full explanation (and this intro) in a <details>, and the
+  // generate panel sits under the list, so the first pupil row and its comment are above the fold at 1440x900.
+  const padat = !!kit.rakaman && !sibuk;
+  const panelJana = (
+    <PanelJana
+      id={id}
+      model={model}
+      baris={baris}
+      bilangan={murid.length}
+      siap={ikutMurid.size}
+      disunting={[...ikutMurid.values()].filter((u) => u.disunting).length}
+      rakaman={!!kit.rakaman}
+    />
+  );
   const pilihMurid = (mid: string) => {
     setPilih(mid);
     // Susun atur bertindan (telefon): bawa pandangan murid ke skrin selepas memilih.
@@ -67,19 +82,11 @@ export function SkrinUlasan({ id }: { id: string }) {
     <div data-lebar="jadual">
       <LangkahKelas id={id} semasa="ulasan" />
       <h1 className={gayaKelas.tajuk}>{t('ulasan.tajuk')}</h1>
-      <p className={gayaKelas.lembut}>{t('ulasan.ringkasan')}</p>
-      {baris.status === 'berjalan' || baris.status === 'menyediakan' ? null : (
-        <PanelRakaman kelasId={id} kit={kit} tawar={tawarRakaman(model)} tempat="ulasan" />
+      {padat ? null : <p className={gayaKelas.lembut}>{t('ulasan.ringkasan')}</p>}
+      {sibuk ? null : (
+        <PanelRakaman kelasId={id} kit={kit} tawar={tawarRakaman(model)} tempat="ulasan" pengantar={t('ulasan.ringkasan')} />
       )}
-      <PanelJana
-        id={id}
-        model={model}
-        baris={baris}
-        bilangan={murid.length}
-        siap={ikutMurid.size}
-        disunting={[...ikutMurid.values()].filter((u) => u.disunting).length}
-        rakaman={!!kit.rakaman}
-      />
+      {kit.rakaman ? null : panelJana}
       {ikutMurid.size > 0 ? <KadHibrid r={ringkasHibrid(kit, murid, ulasan)} /> : null}
       <div className={gaya.susun}>
         <section aria-labelledby="tajuk-senarai-ulasan" className={gaya.lajurSenarai}>
@@ -107,10 +114,11 @@ export function SkrinUlasan({ id }: { id: string }) {
             ulasan={ikutMurid.get(dipilih.id)}
             namaLain={murid.filter((m) => m.id !== dipilih.id).map((m) => m.nama)}
             mod={perantiBoleh(model) ? 'peranti' : 'templat'}
-            sibuk={baris.status === 'berjalan' || baris.status === 'menyediakan'}
+            sibuk={sibuk}
           />
         ) : null}
       </div>
+      {kit.rakaman ? panelJana : null}
       <div className={gayaKelas.barisButang}>
         <Pautan className={gayaKelas.butangKedua} href={binaLaluan('eksport', { id })}>
           {t('ulasan.ke_eksport')}

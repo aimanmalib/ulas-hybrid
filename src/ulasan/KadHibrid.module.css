@@ -7,20 +7,29 @@
   background: var(--warna-permukaan);
 }
 
+/* R63: title and its note share a line when there is room (wraps on narrow screens), so the pupil list starts higher. */
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ruang-1) var(--ruang-3);
+  margin-bottom: var(--ruang-2);
+}
+
 .tajuk {
   margin: 0;
   font-size: var(--saiz-asas);
 }
 
 .ringkasan {
-  margin: var(--ruang-1) 0 var(--ruang-3);
+  margin: 0;
   color: var(--warna-teks-lembut);
   font-size: var(--saiz-kecil);
 }
 
 .senarai {
   display: grid;
-  gap: var(--ruang-2);
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;

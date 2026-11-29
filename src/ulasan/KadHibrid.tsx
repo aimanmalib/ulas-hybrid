@@ -78,10 +78,12 @@ export function KadHibrid({ r }: { r: RingkasanHibrid }) {
     tempat === 'peranti' ? (ulasan.rakaman ? t('hibrid.model_rakaman', { model: ulasan.model ?? '', tarikh: tarikh(ulasan.rakaman) }) : t('hibrid.model_peranti')) : '';
   return (
     <section className={gaya.kad} aria-labelledby="tajuk-hibrid" data-hibrid-kad>
-      <h2 id="tajuk-hibrid" className={gaya.tajuk}>
-        {t('hibrid.tajuk')}
-      </h2>
-      <p className={gaya.ringkasan}>{t('hibrid.ringkasan')}</p>
+      <div className={gaya.kepala}>
+        <h2 id="tajuk-hibrid" className={gaya.tajuk}>
+          {t('hibrid.tajuk')}
+        </h2>
+        <p className={gaya.ringkasan}>{t('hibrid.ringkasan')}</p>
+      </div>
       <ol className={gaya.senarai}>
         <Langkah ujian="kit" nama={t('hibrid.langkah.kit')} mod={t('hibrid.mod.kit')} tempat={kit.tempat} label={labelKit} hasil={hasilKit} />
         <Langkah

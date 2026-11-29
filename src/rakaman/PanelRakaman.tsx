@@ -23,10 +23,12 @@ export function PanelRakaman(p: {
   tempat: 'kit' | 'ulasan';
   /** J31: kit sedang ditulis; teks tawaran menyebut bahawa memainkan rakaman menghentikan cubaan semasa. */
   menunggu?: boolean;
+  /** R63: teks pengantar skrin, dipindah ke dalam <details> bila kit semasa ialah rakaman. */
+  pengantar?: string;
   /** Sumber rakaman (lalai fail `data/rakaman/`); diganti dalam ujian. */
   cari?: (kelasId: string) => Promise<Rakaman | null>;
 }) {
-  const { kelasId, kit, tawar, tempat, menunggu = false, cari = cariRakaman } = p;
+  const { kelasId, kit, tawar, tempat, pengantar, menunggu = false, cari = cariRakaman } = p;
   const { t, bahasa } = useI18n();
   const muatan = useKueri(() => cari(kelasId), [kelasId, cari]);
   const [sibuk, setSibuk] = useState(false);
@@ -37,29 +39,37 @@ export function PanelRakaman(p: {
       void mulaTulisKit(kelasId, true);
       pergi(binaLaluan('kit', { id: kelasId }));
     };
+    const tarikh_kit = tarikhRakaman(kit.rakaman.tarikh, bahasa);
+    // R63 (juri J63): one line (what is on screen and when it was recorded) and the button; the full explanation is in the <details>.
     return (
       <section className={gaya.panel} data-keadaan="aktif" aria-labelledby={`tajuk-rakaman-${tempat}`}>
-        <h2 id={`tajuk-rakaman-${tempat}`} className={gaya.tajuk}>
-          {t('rakaman.tajuk')}
-        </h2>
-        <p>
-          {r
-            ? t('rakaman.aktif', {
-                tarikh_kit: tarikhRakaman(kit.rakaman.tarikh, bahasa),
-                tarikh: tarikhRakaman(r.nano.tarikh, bahasa),
-                chrome: chromeUtama(r.nano.versi_chrome),
-                model: r.nano.model,
-              })
-            : t('rakaman.aktif_kit', { tarikh: tarikhRakaman(kit.rakaman.tarikh, bahasa) })}
-        </p>
-        {kit.rakaman.prompt_sama ? null : <p className={gaya.lembut}>{t('rakaman.prompt_lama')}</p>}
-        {kit.rakaman.pemerhatian_templat ? <p className={gaya.lembut}>{t('rakaman.pemerhatian_templat')}</p> : null}
-        {kit.rakaman.templat_band?.length ? (
-          <p className={gaya.lembut} data-rakaman-templat-band={kit.rakaman.templat_band.join(' ')}>
-            {t('rakaman.templat_band', { band: kit.rakaman.templat_band.join(', ') })}
-          </p>
-        ) : null}
-        <div className={gayaKelas.barisButang}>
+        <div className={gaya.baris}>
+          <details className={gaya.butiran} data-rakaman-butiran>
+            <summary>
+              <h2 id={`tajuk-rakaman-${tempat}`} className={gaya.tajukBaris}>
+                {t('rakaman.tajuk')}
+              </h2>
+              <span className={gaya.ringkas}>
+                {r
+                  ? t('rakaman.baris', { tarikh_kit, tarikh: tarikhRakaman(r.nano.tarikh, bahasa), model: r.nano.model })
+                  : t('rakaman.baris_kit', { tarikh: tarikh_kit })}
+              </span>
+              <span className={gaya.buka}>{t('rakaman.butiran')}</span>
+            </summary>
+            {pengantar ? <p>{pengantar}</p> : null}
+            <p>
+              {r
+                ? t('rakaman.aktif', { tarikh_kit, tarikh: tarikhRakaman(r.nano.tarikh, bahasa), chrome: chromeUtama(r.nano.versi_chrome), model: r.nano.model })
+                : t('rakaman.aktif_kit', { tarikh: tarikh_kit })}
+            </p>
+            {kit.rakaman.prompt_sama ? null : <p>{t('rakaman.prompt_lama')}</p>}
+            {kit.rakaman.pemerhatian_templat ? <p>{t('rakaman.pemerhatian_templat')}</p> : null}
+            {kit.rakaman.templat_band?.length ? (
+              <p data-rakaman-templat-band={kit.rakaman.templat_band.join(' ')}>
+                {t('rakaman.templat_band', { band: kit.rakaman.templat_band.join(', ') })}
+              </p>
+            ) : null}
+          </details>
           <button type="button" className={gayaKelas.butangKedua} onClick={langsung}>
             {t('rakaman.langsung')}
           </button>

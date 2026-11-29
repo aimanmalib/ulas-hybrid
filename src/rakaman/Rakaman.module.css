@@ -24,3 +24,84 @@
 .lembut {
   color: var(--warna-teks-lembut);
 }
+
+/* R63 (juri J63): recorded run as one line + <details>; the button stays at the end of the line. */
+.baris {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ruang-2) var(--ruang-4);
+}
+
+.butiran {
+  flex: 1 1 24rem;
+  min-width: 0;
+}
+
+.butiran summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ruang-1) var(--ruang-3);
+  min-height: 44px;
+  padding-block: var(--ruang-2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.butiran summary::-webkit-details-marker {
+  display: none;
+}
+
+.butiran summary:focus-visible {
+  outline: 2px solid var(--warna-utama);
+  outline-offset: 2px;
+  border-radius: var(--jejari);
+}
+
+.tajukBaris {
+  margin: 0;
+  font-size: var(--saiz-asas);
+  font-weight: 700;
+}
+
+.ringkas {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.buka {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ruang-1);
+  color: var(--warna-utama);
+  font-size: var(--saiz-kecil);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.buka::after {
+  content: '';
+  inline-size: 0.45em;
+  block-size: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg);
+  transition: transform 160ms ease-out;
+}
+
+.butiran[open] .buka::after {
+  transform: translateY(0.1em) rotate(-135deg);
+}
+
+.butiran > p {
+  max-width: 75ch;
+  color: var(--warna-teks-lembut);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buka::after {
+    transition: none;
+  }
+}
