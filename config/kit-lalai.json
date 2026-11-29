@@ -21,8 +21,8 @@
       "en": ["{nama} shows very good mastery.", "{nama} has a solid and careful grasp of the content."]
     },
     "TP6": {
-      "ms": ["{nama} menunjukkan penguasaan cemerlang dan boleh membimbing rakan.", "{nama} menguasai kandungan dengan cemerlang dan kreatif."],
-      "en": ["{nama} shows excellent mastery and can support classmates.", "{nama} has an excellent and creative command of the content."]
+      "ms": ["{nama} menunjukkan penguasaan cemerlang dalam semua komponen.", "{nama} menguasai kandungan dengan cemerlang dan kreatif."],
+      "en": ["{nama} shows excellent mastery across the components.", "{nama} has an excellent and creative command of the content."]
     }
   },
   "kekuatan": {
