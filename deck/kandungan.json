@@ -1,5 +1,5 @@
 {
-  "_nota": "Dek juri Ulas (D117): python3 -P -E pakej dek. Setiap nombor mesti wujud dalam fail sumber. Gambar = potongan galeri docs/media/galeri/ (buat.sh).",
+  "_nota": "Slide content for docs/deck.pdf (8 slides). Every number must appear in one of the source files; images are crops from docs/media/galeri/.",
   "tajuk": "Ulas",
   "bahasa": "en",
   "label": "Ulas for #BuildHybridAI 2026",
