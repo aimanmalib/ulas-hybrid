@@ -40,6 +40,7 @@
   "kit.dicipta": "Written",
   "kit.diganti": "{n} model phrases described things the marks cannot show (behaviour, skills, events, school roles or classmates) and were replaced with template phrases for the same band.",
   "kit.diganti.satu": "{n} model phrase described something the marks cannot show (behaviour, skills, events, school roles or classmates) and was replaced with a template phrase for the same band.",
+  "kit.langkah_terbina": "Next steps for {band} come from the built-in kit, so a strong pupil is not given an activity beyond their age.",
   "kit.tempoh": "{s} s",
   "kit.cubaan": "Attempt {n} of {m} · {model} · {s} s",
   "kit.sibuk": "Gemini's free tier is busy (HTTP {http}). Trying again…",

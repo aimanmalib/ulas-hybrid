@@ -124,12 +124,20 @@ export function binaKit(
 ): Kit {
   const frasa: Record<string, BandKit> = {};
   const kira: Kiraan = { n: 0 };
+  // J40: next steps of these bands always come from the built-in kit (activities beyond the age kept slipping past the pattern list).
+  const terbina = kitConfig.band.map((b) => b.kod).filter((x) => kitConfig.langkah_templat_band.includes(x));
   for (const b of kitConfig.band) {
     const a = awan?.frasa.find((f) => f.band === b.kod);
     const pembuka = kitLalai.pembuka[b.kod] ?? kitLalai.pembuka[kitConfig.band[0]!.kod]!;
     const larang = laranganFrasa(b);
     const sel = (jenis: 'kekuatan' | 'langkah') =>
-      Object.fromEntries(kelas.komponen.map((k) => [k.kod, pilih(cariSel(a?.[jenis], k), selTemplat(jenis, b.kod, k.nama), larang, kira, bmTemplat)]));
+      Object.fromEntries(
+        kelas.komponen.map((k) => {
+          const templat = selTemplat(jenis, b.kod, k.nama);
+          if (jenis === 'langkah' && terbina.includes(b.kod)) return [k.kod, templat];
+          return [k.kod, pilih(cariSel(a?.[jenis], k), templat, larang, kira, bmTemplat)];
+        }),
+      );
     frasa[b.kod] = {
       pembuka: pilih(a?.pembuka, pembuka, larang, kira, bmTemplat),
       kekuatan: sel('kekuatan'),
@@ -150,5 +158,6 @@ export function binaKit(
     larangan,
     gaya: kitLalai.gaya,
     ...(kira.n > 0 ? { diganti: kira.n } : {}),
+    ...(awan && terbina.length > 0 ? { langkahTerbina: terbina } : {}),
   };
 }

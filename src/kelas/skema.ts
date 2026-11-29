@@ -76,6 +76,8 @@ export interface Kit {
   rakaman?: { tarikh: string; prompt_sama: boolean; pemerhatian_templat?: true };
   /** J20: model phrases replaced by template phrases because they matched `frasa_dilarang` (absent = none). */
   diganti?: number;
+  /** J40: bands whose next steps came from the built-in kit by design (`config/kit.json` `langkah_templat_band`); absent = none or a template kit. */
+  langkahTerbina?: string[];
 }
 
 export type KategoriKehadiran = 'baik' | 'sederhana' | 'rendah';

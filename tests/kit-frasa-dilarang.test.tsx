@@ -46,7 +46,9 @@ const kelas: Pick<Kelas, 'id' | 'komponen'> = {
     { kod: 'WRT', nama: 'Writing', min: 0, maks: 100 },
   ],
 };
-const tinggi = kitConfig.band.at(-1)!.kod;
+// J40: next steps of the bands in `langkah_templat_band` always come from the built-in kit, so the cloud cells of this test sit in the
+// highest band whose cells still come from the cloud.
+const tinggi = kitConfig.band.filter((b) => !kitConfig.langkah_templat_band.includes(b.kod)).at(-1)!.kod;
 const hadir = { baik: { ms: 'Kehadiran baik.', en: 'Good attendance.' }, sederhana: { ms: 'Sederhana.', en: 'Moderate.' }, rendah: { ms: 'Rendah.', en: 'Low.' } };
 
 /** Cloud kit whose top band carries the seven recorded phrases (EN cells; the Malay one in a Malay cell). */

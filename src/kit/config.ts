@@ -101,13 +101,19 @@ export const SkemaKitConfig = z
      * a mark cannot show). Matched as substrings after lower-casing and collapsing spaces, so "native speaker" also catches "native speakers".
      */
     frasa_dilarang: z.array(Teks),
+    /**
+     * J40: bands whose next steps (`langkah`) always come from the built-in kit, whatever the cloud wrote. The cloud kept proposing
+     * activities beyond a primary pupil for the top bands, and a pattern list never catches every new variant.
+     */
+    langkah_templat_band: z.array(Teks),
     pemegang_nama: Teks,
     pemegang_komponen: Teks,
     /** Subrentetan mesej ralat SDK yang menandakan sebab kegagalan awan (dipadan tanpa kira huruf besar; urutan = keutamaan). */
     corak_ralat_awan: z.object({ kuota: z.array(Teks).min(1), app_check: z.array(Teks).min(1) }).strict(),
   })
   .strict()
-  .refine((k) => new Set(k.band.map((b) => b.kod)).size === k.band.length, 'kod band berulang');
+  .refine((k) => new Set(k.band.map((b) => b.kod)).size === k.band.length, 'kod band berulang')
+  .refine((k) => k.langkah_templat_band.every((x) => k.band.some((b) => b.kod === x)), 'langkah_templat_band: band tiada');
 
 const KunciKehadiran = z.object({ baik: Dwi(Teks), sederhana: Dwi(Teks), rendah: Dwi(Teks) }).strict();
 

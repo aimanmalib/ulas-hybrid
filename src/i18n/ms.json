@@ -40,6 +40,7 @@
   "kit.dicipta": "Ditulis",
   "kit.diganti": "{n} frasa model menyebut perkara yang markah tidak tunjukkan (tingkah laku, kemahiran, peristiwa, peranan sekolah atau rakan) dan diganti frasa templat band yang sama.",
   "kit.diganti.satu": "{n} frasa model menyebut perkara yang markah tidak tunjukkan (tingkah laku, kemahiran, peristiwa, peranan sekolah atau rakan) dan diganti frasa templat band yang sama.",
+  "kit.langkah_terbina": "Langkah seterusnya bagi {band} datang dari kit terbina, supaya murid yang kuat tidak diberi aktiviti di luar umurnya.",
   "kit.tempoh": "{s} s",
   "kit.cubaan": "Cubaan {n} daripada {m} · {model} · {s} s",
   "kit.sibuk": "Tahap percuma Gemini sedang sibuk (HTTP {http}). Mencuba lagi…",

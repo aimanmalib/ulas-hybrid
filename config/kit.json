@@ -32,8 +32,12 @@
     "complex texts", "high fluency", "mind-challenging",
     "forum", "perbahasan", "taklimat rasmi", "pidato", "berpidato", "pengacaraan majlis", "kritikan sastera", "profesional",
     "sastera klasik", "ilmiah peringkat tinggi", "cabaran semasa", "membimbing murid lain", "panel discussion", "mini-forum", "debate",
-    "official briefing", "lecturing", "literary", "advanced essay"
+    "official briefing", "lecturing", "literary", "advanced essay",
+    "genius", "oratorical", "mesmeris", "flawless", "absolute", "top-tier", "highest level", "top speech arts", "text critique",
+    "surpassing expectations", "tahap tertinggi", "penguasaan yang sempurna", "bahasa penulisan sempurna", "kritikan teks",
+    "karya sastera mendalam", "bertaraf tinggi"
   ],
+  "langkah_templat_band": ["TP5", "TP6"],
   "pemegang_nama": "{nama}",
   "pemegang_komponen": "{komponen}",
   "corak_ralat_awan": {
