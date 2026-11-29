@@ -1,0 +1,11 @@
+# gitleaks: the default rules, plus one documented example that is not a secret.
+# Firebase's agent skill (.claude/skills/firebase-ai-logic-basics/SKILL.md, a pinned upstream copy that is not edited) shows the
+# shape of an App Check debug token with a made-up UUID. That exact value, and nothing else, is allowed.
+title = "Ulas"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Documentation example in the pinned Firebase agent skill"
+regexes = ['''^123a4567-b89c-12d3-e456-789012345678$''']
