@@ -216,6 +216,7 @@ every model call goes through Firebase AI Logic. Details: [AI_USAGE.md](AI_USAGE
 
 | Document | What it covers |
 | --- | --- |
+| [`docs/deck.pdf`](docs/deck.pdf) | Eight slides: the problem, the split, privacy you can test, what we measured, limits |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | The split, privacy layers, fallbacks, storage, configuration, glossary |
 | [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md) | Generated measurements with links to raw files |
 | [`docs/BUKTI-2.2.md`](docs/BUKTI-2.2.md) | Acceptance evidence: browsers, Lighthouse, timings (in Malay) |
