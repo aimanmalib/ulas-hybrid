@@ -1,0 +1,44 @@
+{
+ "tag": "v1.0.6",
+ "komit": "37d828a",
+ "url": "https://ulas-hybrid.web.app/",
+ "deploy_utc": "2026-11-29T19:14Z",
+ "aset_js": "assets/index-DWtjLxjz.js",
+ "kod_http": 200,
+ "meta_awam_rc": 0,
+ "meta_awam": "LULUS https://ulas-hybrid.web.app/  (og:image 109 KB)",
+ "tag_sebelum_laman": "v1.0.5 (assets/index-DWdWpxL3.js)",
+ "semak_hidup": {
+  "fail": "docs/bukti/r57/semak-hidup.json",
+  "lulus": true
+ },
+ "kit": {
+  "t": "2026-11-29T19:16:15.521Z",
+  "sumber": "IN_CLOUD",
+  "model": "gemini-3.5-flash-lite",
+  "saat_klik_ke_kit": 24.1,
+  "saat_dipapar_aplikasi": 23.7,
+  "ms_panggilan_ai_logic": 22272,
+  "http_ai_logic": [
+   200
+  ],
+  "app_check_http": [
+   200
+  ],
+  "chrome": "Chrome/158.0.8127.88",
+  "nama_murid_dalam_badan": 0,
+  "kanari_dalam_badan": 0,
+  "larian": "1 daripada had 2 (docs/bukti/r57/kit.jsonl)"
+ },
+ "video": {
+  "folder_hos": "docs/media/video/work/r57/20261129T191612/",
+  "fail": [
+   "kit-hidup.mp4 (1920x1080, 48.1 s)",
+   "kit-1920.png",
+   "keluar-1920.png",
+   "kit-penuh-1920.png",
+   "keluar-penuh-1920.png"
+  ]
+ },
+ "undur": "the rollback script (deploy semula v1.0.5)"
+}

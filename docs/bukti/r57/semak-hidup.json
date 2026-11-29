@@ -1,0 +1,25 @@
+{
+ "url": "https://ulas-hybrid.web.app",
+ "masa": "2026-11-29T19:20:09.779Z",
+ "lulus": true,
+ "hasil": [
+  {
+   "pelayar": "chromium-1440",
+   "ok": true,
+   "butang_rakaman": 1,
+   "limpah_laman": 0,
+   "limpah_ulasan": 0,
+   "permintaan_awan": 0
+  },
+  {
+   "pelayar": "webkit-iphone13",
+   "ok": true,
+   "butang_rakaman": 1,
+   "limpah_laman": 0,
+   "limpah_laman_320": 0,
+   "limpah_ulasan": 0,
+   "limpah_ulasan_320": 0,
+   "permintaan_awan": 0
+  }
+ ]
+}

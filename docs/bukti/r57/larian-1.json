@@ -1,0 +1,25 @@
+{
+ "t": "2026-11-29T19:16:15.521Z",
+ "url": "https://ulas-hybrid.web.app",
+ "chrome": "Chrome/158.0.8127.88",
+ "bahasa": "en",
+ "sumber": "IN_CLOUD",
+ "saat": 24.1,
+ "ok": true,
+ "model": "gemini-3.5-flash-lite",
+ "ai_logic": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "http": 200,
+   "ms": 22272
+  }
+ ],
+ "app_check_http": [
+  200
+ ],
+ "nama_murid_dalam_badan": 0,
+ "kanari_dalam_badan": 0,
+ "bingkai": 73,
+ "ralat_konsol": [],
+ "ralat": ""
+}
