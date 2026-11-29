@@ -1,15 +1,26 @@
 # Changelog
 
 Notable changes to Ulas. Each version is a git tag, deployed to <https://ulas-hybrid.web.app> from the tagged commit. Dates are UTC.
-The reasons behind each change are in [`docs/02-DECISIONS.md`](docs/02-DECISIONS.md) (in Malay); the numbers are in
-[`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
+The numbers are in [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
-## v1.0.5 (30 Nov 2026)
+## v1.0.6 (29 Nov 2026)
+
+- Each cloud kit attempt may take up to 50 seconds, up from 25. A model that runs out of time is not asked again; the next model
+  is. On 29 Nov the live app returned the cloud kit in 24.1 seconds.
+- "Watch a recorded run" sits beside the sample class in every Gemini Nano state, and the Comments screen offers the recorded
+  run while the model can still be downloaded.
+- The recorded run opens with the first pupil and comment in view on a 1440 by 900 screen. It takes the phrases for mastery
+  levels 3 and 4 from the built-in kit, because the recorded kit was written before the prompt rule for those levels.
+- The built-in opening for mastery level 6 no longer compares a pupil with classmates.
+- Phones get their own capture of a comment on the home page, so its text is readable (15.9 px, was 4.5 px).
+- The CI of the public repository passes from a clean clone in a Node 24 container.
+
+## v1.0.5 (29 Nov 2026)
 
 - One link for judges, <https://ulas-hybrid.web.app/judge>: it loads the sample class, plays the recorded run and opens the
   comments with the card that shows where each step ran. No request leaves the browser.
 
-## v1.0.4 (30 Nov 2026)
+## v1.0.4 (29 Nov 2026)
 
 - Fourteen more blocked kit phrases for praise a primary mark cannot show ("unmatched work standards", "extraordinarily great
   public speaking mastery", "unggul dan mengagumkan"). Three recorded Gemini Nano drafts had copied "top-level creativity and
