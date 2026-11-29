@@ -11,3 +11,4 @@ playwright-report/
 .firebase/
 # Log stderr Chrome kontena (deploy/chrome) dalam folder bukti: besar dan tidak bermakna untuk juri.
 docs/bukti/**/chrome.log
+__pycache__/
