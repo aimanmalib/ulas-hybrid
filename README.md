@@ -175,9 +175,9 @@ existing project.
   and the next steps for the two top bands always come from Ulas's built-in phrases. Some top-band praise still overstates.
 - The on-device kit is slow on a CPU. In my two measured runs it finished 1 of 6 bands in each before its 90 s limit, and
   Ulas used the template kit.
-- Gemini Nano needs desktop Chrome on Windows, macOS, Linux or a Chromebook Plus, 22 GB of free disk, and either a GPU with
-  more than 4 GB of memory or 16 GB of RAM (Chrome's own requirements). I do not know how many teachers' laptops meet them. On
-  the rest, Ulas uses template mode: the same cloud kit, no model on the device, and still no pupil record sent.
+- Chrome's own requirements for Gemini Nano: desktop Chrome on Windows, macOS, Linux or a Chromebook Plus, 22 GB of free disk,
+  and either a GPU with more than 4 GB of memory or 16 GB of RAM. I do not know how many teachers' laptops meet them. On the
+  rest, Ulas uses template mode: the same cloud kit, no model on the device, and still no pupil record sent.
 - Malay comments are assembled from the kit's phrases, so they vary less than the English drafts.
 - The Malay and English comments are written separately. They can differ in detail, so the teacher should read both.
 - Note reading is not always right: on 84 labelled notes it found exactly the right codes for 78 and 77, in two runs. When it
@@ -278,8 +278,8 @@ murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah
   ditanda. Lebih baik draf dibuang daripada mencetak dakwaan yang markah tidak sokong.
 - Frasa kit ditulis Gemini dan belum disemak guru. Penapis menggantikan frasa yang mendakwa perkara yang markah tidak tunjukkan,
   dan langkah seterusnya bagi dua band teratas sentiasa dari frasa terbina Ulas. Sebahagian pujian band atas masih melampau.
-- Gemini Nano memerlukan Chrome desktop pada Windows, macOS, Linux atau Chromebook Plus, 22 GB ruang kosong, dan sama ada GPU
-  dengan memori lebih 4 GB atau RAM 16 GB (syarat Chrome sendiri). Saya tidak tahu berapa banyak laptop guru yang memenuhinya.
+- Syarat Chrome sendiri untuk Gemini Nano: Chrome desktop pada Windows, macOS, Linux atau Chromebook Plus, 22 GB ruang kosong,
+  dan sama ada GPU dengan memori lebih 4 GB atau RAM 16 GB. Saya tidak tahu berapa banyak laptop guru yang memenuhinya.
   Selebihnya memakai mod templat: kit awan yang sama, tiada model di peranti, dan tetap tiada rekod murid dihantar.
 - Kit peranti perlahan pada CPU. Dalam dua larian yang diukur, ia menyiapkan 1 daripada 6 band dalam setiap larian sebelum had 90 s,
   lalu Ulas memakai kit templat.
