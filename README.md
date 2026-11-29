@@ -24,8 +24,8 @@ once, and writes a class kit: a phrase bank for each mastery band in Malay and E
 Gemini Nano in Chrome then writes each pupil's English draft on the device through Firebase AI Logic, the Malay comment is
 assembled on the device from the kit's phrases, and code checks every draft before the teacher sees it.
 
-Built for #BuildHybridAI 2026 (Google Firebase on Devpost), November 2026. The narrated demo video runs 2 min 17 s; its YouTube
-link will be added here when it is published.
+Built for #BuildHybridAI 2026 (Google Firebase on Devpost), November 2026. The narrated demo video runs 2 min 17 s and is linked
+from the Devpost project page.
 
 <p align="center"><img src="docs/media/laman-d1440.jpg" width="720" alt="Ulas home page on a desktop: the headline &quot;30 report comments, drafted on your own laptop&quot;, the live Gemini Nano status, and a framed capture of the comment screen for the sample class"> <img src="docs/media/laman-iphone13.jpg" width="180" alt="The same home page on an iPhone 13"></p>
 
@@ -57,7 +57,7 @@ recorded run and opens the comments with the card that shows where each step ran
   how many pupils fall in each mark range. A pupil name, a MyKad-style number, a phone number or an email address anywhere in it
   blocks the request.
 - **The cloud writes the class kit once.** Phrases per mastery band (TP1 to TP6) in Malay and English, banned words, and one
-  sentence for each observation code. If the cloud fails, Ulas retries, tries a second model (`gemini-3.8-flash`), then lets
+  sentence for each observation code. If the cloud fails, Ulas tries a second model (`gemini-3.8-flash`), then lets
   Gemini Nano try a shorter English kit for up to 90 s, and finally uses a built-in template kit. The screen says which one
   wrote the kit.
 - **The device writes each comment.** The app computes the band, two strengths, one next step and the attendance category from
@@ -121,7 +121,9 @@ returned a cloud kit. Between 05:46 and 06:16 UTC, 7 of 10 returned a kit, with 
 earlier calls from me to either model that day, 6 of 6 kit calls between 17:29 and 17:46 UTC returned a kit from the first model,
 with a median wait of 23.1 s. When the cloud says no,
 Ulas tries a second model, then Gemini Nano writes what it can on the laptop, and the kit screen says who wrote the kit. In the 13
-timed attempts without a cloud kit, the screen showed the template kit.
+timed attempts without a cloud kit, the screen showed the template kit. Part of the cause was mine: each attempt had a 25 s
+limit, a first answer took 21.2 to 24.1 s on 27 Nov, and in the quiet window of 25 Nov my app cancelled 10 calls at that limit.
+I raised it to 50 s. On 29 Nov the live app returned the cloud kit in 24.1 s.
 
 ## Run it from a clone
 
@@ -247,8 +249,8 @@ dan menulis kit kelas: bank frasa bagi setiap tahap penguasaan dalam bahasa Mela
 tidak boleh dipakai. Gemini Nano dalam Chrome kemudian menulis draf Inggeris setiap murid di peranti melalui Firebase AI Logic,
 ulasan Melayu dipasang di peranti dari frasa kit, dan kod menyemak setiap draf sebelum guru melihatnya.
 
-Dibina untuk #BuildHybridAI 2026 (Google Firebase di Devpost), November 2026. Video demo bernarasi sepanjang 2 minit 17 saat;
-pautan YouTube akan ditambah di sini selepas ia diterbitkan. Bahan hantar rasmi ialah bahagian Inggeris di atas.
+Dibina untuk #BuildHybridAI 2026 (Google Firebase di Devpost), November 2026. Video demo bernarasi sepanjang 2 minit 17 saat
+dipautkan dari halaman projek Devpost. Bahan hantar rasmi ialah bahagian Inggeris di atas.
 
 ### Laluan juri dalam 3 langkah
 
@@ -309,7 +311,9 @@ murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah
   kedua-dua model pada hari itu, 6 daripada 6 panggilan kit antara 17:29 dan 17:46 UTC memulangkan kit dari model pertama, dengan
   masa menunggu median 23.1 s. Bila awan menolak, Ulas mencuba model kedua,
   kemudian Gemini Nano menulis apa yang boleh di komputer, dan skrin kit menyatakan siapa yang menulis kit. Tanpa kit awan, skrin
-  kit menyatakan kit itu daripada templat.
+  kit menyatakan kit itu daripada templat. Sebahagian puncanya daripada saya: setiap cubaan dihadkan 25 s, jawapan pertama
+  mengambil 21.2 hingga 24.1 s pada 27 Nov, dan dalam tetingkap tenang 25 Nov aplikasi saya membatalkan 10 panggilan pada had itu.
+  Saya menaikkannya ke 50 s. Pada 29 Nov laman hidup memulangkan kit awan dalam 24.1 s.
 - Murid contoh ialah rekaan. Saya belum menguji Ulas bersama guru.
 
 ### Cara AI dipakai

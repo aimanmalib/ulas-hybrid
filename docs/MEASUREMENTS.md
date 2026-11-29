@@ -138,6 +138,15 @@ Same browser and harness as above, at most 6 attempts, on a day when my measurem
 | --- | --- | --- | --- | --- | --- |
 | 2026-11-27, peak, 17:29 to 17:46 UTC | [6](bukti/j32/cuba.jsonl) | [6](bukti/j32/cuba.jsonl) | [23.1](bukti/j32/cuba.jsonl) | `gemini-3.5-flash-lite` × 6 | [`gemini-3.5-flash-lite`: 200 × 6, no answer × 1](bukti/j32/cuba.jsonl) |
 
+### Live app after the time limit change
+
+Each cloud attempt now has 50 s and no retry on the same model (`config/ai.json`). Kit runs on the live app after the deploy,
+unmodified Google Chrome, the judge path. A run that is not `IN_CLOUD` is listed with the source the kit screen named.
+
+| Time (UTC) | Tag | Kit source | Model | Seconds, click to kit | AI Logic call, ms | HTTP | App Check HTTP | Pupil names and canary values in the request |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [2026-11-29 19:16](bukti/r57/kit.jsonl) | [v1.0.6](bukti/r57/kit.jsonl) | [`IN_CLOUD`](bukti/r57/kit.jsonl) | `gemini-3.5-flash-lite` | [24.1](bukti/r57/kit.jsonl) | [22272](bukti/r57/hidup.json) | [200](bukti/r57/hidup.json) | [200](bukti/r57/hidup.json) | [0](bukti/r57/hidup.json) |
+
 ## GPU
 
 Not measured on GPU. All device numbers above are CPU-only.

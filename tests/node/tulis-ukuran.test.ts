@@ -205,6 +205,17 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     expect(janaUkuran(asas())).not.toContain('Timed windows from unmodified Google Chrome');
   });
 
+  it('R61 (D130): one row per live kit run after the time limit change; request details only for the run hidup.json describes', () => {
+    const larian = (saat: number, ok: boolean, sumber = 'IN_CLOUD') => ({ t: '2026-11-29T19:16:12Z', tag: 'v1.0.6', sumber, model: 'gemini-x', saat, ok });
+    const hidup = { tag: 'v1.0.6', kit: { ms_panggilan_ai_logic: 22272, http_ai_logic: [200], app_check_http: [200], nama_murid_dalam_badan: 0, kanari_dalam_badan: 0 } };
+    const t = janaUkuran(asas({ hidupR57: { larian: [larian(24.1, true)], hidup, had_masa_s: 50, cuba_semula: 0 } }));
+    expect(t).toContain('Each cloud attempt now has 50 s and no retry on the same model');
+    expect(t).toContain('| [2026-11-29 19:16](bukti/r57/kit.jsonl) | [v1.0.6](bukti/r57/kit.jsonl) | [`IN_CLOUD`](bukti/r57/kit.jsonl) | `gemini-x` | [24.1](bukti/r57/kit.jsonl) | [22272](bukti/r57/hidup.json) | [200](bukti/r57/hidup.json) | [200](bukti/r57/hidup.json) | [0](bukti/r57/hidup.json) |');
+    const gagal = janaUkuran(asas({ hidupR57: { larian: [larian(100, false, 'TEMPLAT')], hidup, had_masa_s: 50, cuba_semula: 0 } }));
+    expect(gagal).toContain('| [`TEMPLAT`](bukti/r57/kit.jsonl) | `gemini-x` | [100.0](bukti/r57/kit.jsonl) | not kept | not kept | not kept | not kept |');
+    expect(janaUkuran(asas())).not.toContain('Live app after the time limit change');
+  });
+
   it('J19h note readings: false code = a kept code the label does not support; errors and exact readings counted apart', () => {
     const hasil = [
       { id: 'a', label: ['confident'], ramalan: ['confident'] },

@@ -74,7 +74,11 @@ export interface Input {
   awanChrome?: { cubaan: CubaanChrome[]; tetingkap: Record<string, [number, number]>; jarak_s: number } | null;
   /** J32u (D106): docs/bukti/j32/hasil.json (scripts/j32u.ts); optional. */
   puncakJ32?: HasilJ32 | null;
+  /** R57h (D128): live kit runs after the time limit change (docs/bukti/r57/kit.jsonl + hidup.json) and the limit in config/ai.json; optional. */
+  hidupR57?: { larian: LarianR57[]; hidup: HidupR57 | null; had_masa_s: number; cuba_semula: number } | null;
 }
+export type LarianR57 = { t: string; tag: string; sumber: string; model: string; saat: number; ok: boolean };
+export type HidupR57 = { tag: string; kit: { ms_panggilan_ai_logic: number; http_ai_logic: number[]; app_check_http: number[]; nama_murid_dalam_badan: number; kanari_dalam_badan: number } };
 export type HasilJ32 = { tetingkap: Record<string, { n: number; k: number; median_s?: number | null; model_menjawab: Record<string, number>; http: Record<string, Record<string, number>>; dari: string; hingga: string }> };
 
 const B = 'bukti'; // links are relative to docs/
@@ -260,6 +264,27 @@ function seksyenJ32(i: Input): string[] {
   return out;
 }
 
+const R57 = 'r57/kit.jsonl';
+const R57H = 'r57/hidup.json';
+/** R61 (D130): the live kit runs of R57h, one row per kit.jsonl line; request details only for the run hidup.json describes. */
+function seksyenR57(i: Input): string[] {
+  const r = i.hidupR57;
+  if (!r?.larian.length) return [];
+  const out = ['### Live app after the time limit change', '',
+    `Each cloud attempt now has ${r.had_masa_s} s and ${r.cuba_semula ? `${r.cuba_semula} retry` : 'no retry'} on the same model (\`config/ai.json\`). Kit runs on the live app after the deploy,`,
+    'unmodified Google Chrome, the judge path. A run that is not `IN_CLOUD` is listed with the source the kit screen named.', '',
+    '| Time (UTC) | Tag | Kit source | Model | Seconds, click to kit | AI Logic call, ms | HTTP | App Check HTTP | Pupil names and canary values in the request |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- |'];
+  for (const l of r.larian) {
+    const k = r.hidup && r.hidup.tag === l.tag && l.ok ? r.hidup.kit : null;
+    const butir = k ? [k.ms_panggilan_ai_logic, k.http_ai_logic.join(', '), k.app_check_http.join(', '), k.nama_murid_dalam_badan + k.kanari_dalam_badan]
+      .map((x) => pautan(x, R57H)) : Array<string>(4).fill('not kept');
+    out.push(`| ${pautan(l.t.slice(0, 16).replace('T', ' '), R57)} | ${pautan(l.tag, R57)} | ${pautan(`\`${l.sumber}\``, R57)} | \`${l.model}\` | ${pautan(s1(l.saat), R57)} | ${butir.join(' | ')} |`);
+  }
+  out.push('');
+  return out;
+}
+
 export function janaUkuran(i: Input): string {
   const out: string[] = [
     '# Measurements', '',
@@ -329,6 +354,7 @@ export function janaUkuran(i: Input): string {
 
   out.push(...seksyenChrome(i));
   out.push(...seksyenJ32(i));
+  out.push(...seksyenR57(i));
 
   out.push('## GPU', '');
   out.push(i.gpu
@@ -400,7 +426,15 @@ export function bacaInput(akar: string): Input {
   const dilumpuh = (baca<{ kod: { kod: string; dilumpuh?: boolean }[] }>('config/pemerhatian.json')?.kod ?? []).filter((k) => k.dilumpuh).map((k) => k.kod);
   return { bendera, peranti, nota, dilumpuh, awan: baca<KitHidup>('docs/bukti/j9/awan/kit-hidup.json'), awan20: a20 ? (Array.isArray(a20) ? a20 : a20.cubaan) : null,
     awanLain, gpu: baca<Gpu>('docs/bukti/j9/gpu.json'), ringkasan: baca<Ringkasan>('docs/bukti/j28/ringkasan-bait.json'), awanChrome,
-    puncakJ32: baca<HasilJ32>('docs/bukti/j32/hasil.json') };
+    puncakJ32: baca<HasilJ32>('docs/bukti/j32/hasil.json'), hidupR57: bacaR57(akar, baca) };
+}
+
+function bacaR57(akar: string, baca: <T>(f: string) => T | null): Input['hidupR57'] {
+  const f = join(akar, 'docs/bukti', R57);
+  if (!existsSync(f)) return null;
+  const ai = baca<{ had_masa_s: number; cuba_semula: number }>('config/ai.json')!;
+  return { larian: readFileSync(f, 'utf8').split('\n').filter((x) => x.trim()).map((x) => JSON.parse(x) as LarianR57),
+    hidup: baca<HidupR57>(`docs/bukti/${R57H}`), had_masa_s: ai.had_masa_s, cuba_semula: ai.cuba_semula };
 }
 
 if (import.meta.main) {
