@@ -49,7 +49,10 @@ export function SkrinUlasan({ id }: { id: string }) {
       </>
     );
   const ikutMurid = new Map(ulasan.filter((u) => u.kitId === kit.id).map((u) => [u.muridId, u]));
-  const dipilih = murid.find((m) => m.id === pilih) ?? murid[0];
+  // J45: in a recorded run the first pupil shown is the first whose comment is the kept Gemini Nano draft (the run's own words), not
+  // whoever sorts first; the teacher's own choice always wins.
+  const pertamaRakaman = kit.rakaman ? murid.find((m) => ikutMurid.get(m.id)?.rakaman) : undefined;
+  const dipilih = murid.find((m) => m.id === pilih) ?? pertamaRakaman ?? murid[0];
   const pilihMurid = (mid: string) => {
     setPilih(mid);
     // Susun atur bertindan (telefon): bawa pandangan murid ke skrin selepas memilih.
@@ -67,7 +70,15 @@ export function SkrinUlasan({ id }: { id: string }) {
       {baris.status === 'berjalan' || baris.status === 'menyediakan' ? null : (
         <PanelRakaman kelasId={id} kit={kit} tawar={tawarRakaman(model)} tempat="ulasan" />
       )}
-      <PanelJana id={id} model={model} baris={baris} bilangan={murid.length} siap={ikutMurid.size} disunting={[...ikutMurid.values()].filter((u) => u.disunting).length} />
+      <PanelJana
+        id={id}
+        model={model}
+        baris={baris}
+        bilangan={murid.length}
+        siap={ikutMurid.size}
+        disunting={[...ikutMurid.values()].filter((u) => u.disunting).length}
+        rakaman={!!kit.rakaman}
+      />
       <div className={gaya.susun}>
         <section aria-labelledby="tajuk-senarai-ulasan" className={gaya.lajurSenarai}>
           <h2 id="tajuk-senarai-ulasan" className={gaya.subtajuk}>
@@ -142,8 +153,8 @@ function masaBaki(s: number, t: ReturnType<typeof useI18n>['t']): string {
   return s < 60 ? t('ulasan.baki_saat', { n: s }) : t('ulasan.baki_minit', { n: Math.ceil(s / 60) });
 }
 
-function PanelJana(p: { id: string; model: StatusModel; baris: KeadaanBaris; bilangan: number; siap: number; disunting: number }) {
-  const { id, model, baris, bilangan, siap, disunting } = p;
+function PanelJana(p: { id: string; model: StatusModel; baris: KeadaanBaris; bilangan: number; siap: number; disunting: number; rakaman: boolean }) {
+  const { id, model, baris, bilangan, siap, disunting, rakaman } = p;
   const { t } = useI18n();
   const peranti = perantiBoleh(model);
   const jalan = baris.status === 'berjalan' || baris.status === 'menyediakan';
@@ -176,7 +187,8 @@ function PanelJana(p: { id: string; model: StatusModel; baris: KeadaanBaris; bil
               {t(model.status === 'available' ? kunciMula('peranti') : 'ulasan.sediakan', { n: baki || bilangan - disunting, m: ulasanConfig.anggaran_minit_muat_turun })}
             </button>
           ) : null}
-          <button type="button" className={peranti ? gayaKelas.butangKedua : gayaKelas.butang} onClick={() => mula('templat')} disabled={bilangan === 0}>
+          {/* J45: over a recorded run the template button is secondary (one click would replace the recorded drafts). */}
+          <button type="button" className={peranti || rakaman ? gayaKelas.butangKedua : gayaKelas.butang} onClick={() => mula('templat')} disabled={bilangan === 0}>
             {t(kunciMula('templat'), { n: baki || bilangan - disunting })}
           </button>
         </div>

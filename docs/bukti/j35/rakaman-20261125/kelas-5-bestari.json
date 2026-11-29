@@ -1,0 +1,334 @@
+{
+  "versi": 1,
+  "sintetik": true,
+  "kelas": "kelas-5-bestari",
+  "tarikh_kit": "2026-11-25",
+  "tarikh_draf": "2026-11-25",
+  "versi_chrome": "158.0.8127.88",
+  "versi_prompt": {
+    "kit": "38cb3e80",
+    "ulasan": "ff2b322d"
+  },
+  "kit": {
+    "tarikh": "2026-11-25",
+    "model": "gemini-3.5-flash-lite",
+    "teks": "{\n  \"frasa\": [\n    {\n      \"band\": \"TP1\",\n      \"pembuka\": {\n        \"ms\": [\n          \"{nama} berada pada Tahap Penguasaan 1 dalam Bahasa Melayu bagi Penggal 2.\",\n          \"{nama} menunjukkan penguasaan asas yang masih memerlukan bimbingan menyeluruh dalam subjek ini.\",\n          \"Prestasi {nama} secara keseluruhan untuk Penggal 2 berada pada tahap permulaan.\",\n          \"{nama} memerlukan sokongan tambahan yang berterusan untuk menguasai kemahiran asas.\"\n        ],\n        \"en\": [\n          \"{nama} is at Mastery Level 1 in Bahasa Melayu for Term 2.\",\n          \"{nama} shows foundational mastery that still requires comprehensive guidance in this subject.\",\n          \"{nama}'s overall performance for Term 2 is at the beginning stage.\",\n          \"{nama} needs continuous additional support to master foundational skills.\"\n        ]\n      },\n      \"kekuatan\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Dalam kemahiran Membaca, {nama} menunjukkan kebolehan mengenal pasti huruf dan bunyi asas.\",\n            \"{nama} dapat mengeja perkataan mudah dengan bimbingan guru.\",\n            \"Bacaan {nama} dalam komponen Membaca tertumpu pada suku kata terbuka.\",\n            \"{nama} mengenali beberapa perkataan bergambar dalam komponen Membaca.\"\n          ],\n          \"en\": [\n            \"In the Membaca skill, {nama} demonstrates the ability to identify basic letters and sounds.\",\n            \"{nama} can spell simple words with teacher guidance.\",\n            \"{nama}'s reading in the Membaca component focuses on open syllables.\",\n            \"{nama} recognises several pictorial words in the Membaca component.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Bagi komponen Menulis, {nama} boleh menyalin semula ayat mudah yang diberikan.\",\n            \"{nama} menunjukkan usaha membentuk huruf dalam komponen Menulis.\",\n            \"Latihan menulis {nama} melibatkan perkataan pendek dengan panduan.\",\n            \"{nama} menyalin frasa asas dalam komponen Menulis dengan teliti.\"\n          ],\n          \"en\": [\n            \"For the Menulis component, {nama} can copy simple sentences provided.\",\n            \"{nama} shows effort in forming letters within the Menulis component.\",\n            \"{nama}'s writing practice involves short words with guidance.\",\n            \"{nama} carefully copies basic phrases in the Menulis component.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Dalam kemahiran Lisan, {nama} boleh mendengar arahan mudah yang disampaikan.\",\n            \"{nama} memberikan respons secara bukan lisan semasa sesi Lisan.\",\n            \"Komponen Lisan menyaksikan {nama} menyebut beberapa perkataan harian.\",\n            \"{nama} mendengar pertuturan guru dalam aktiviti Lisan.\"\n          ],\n          \"en\": [\n            \"In the Lisan skill, {nama} can listen to simple instructions given.\",\n            \"{nama} responds non-verbally during Lisan sessions.\",\n            \"The Lisan component sees {nama} pronounce a few everyday words.\",\n            \"{nama} listens to the teacher's speech in Lisan activities.\"\n          ]\n        }\n      ],\n      \"langkah\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Latih {nama} membaca suku kata selama sepuluh minit setiap hari menggunakan kad imbas.\",\n            \"Bimbing {nama} membaca buku bergambar ringkas bersama keluarga di rumah.\",\n            \"Ulang bacaan perkataan mudah secara kerap untuk membina keyakinan.\",\n            \"Gunakan aplikasi pembelajaran interaktif untuk latihan membaca mingguan.\"\n          ],\n          \"en\": [\n            \"Practise reading syllables with {nama} for ten minutes daily using flashcards.\",\n            \"Guide {nama} in reading simple picture books with family at home.\",\n            \"Repeat reading simple words frequently to build confidence.\",\n            \"Use interactive learning apps for weekly reading practice.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Sediakan buku garis empat untuk latihan menulis huruf dengan betul setiap hari.\",\n            \"Minta {nama} menyalin semula tiga ayat mudah setiap petang.\",\n            \"Latih {nama} mengeja dan menulis perkataan asas secara berulang.\",\n            \"Bimbing {nama} menulis nama objek di sekeliling rumah.\"\n          ],\n          \"en\": [\n            \"Provide four-line books for correct letter-writing practice daily.\",\n            \"Ask {nama} to copy three simple sentences every afternoon.\",\n            \"Practise spelling and writing basic words repeatedly with {nama}.\",\n            \"Guide {nama} to write the names of objects around the house.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Galakkan {nama} menjawab soalan mudah menggunakan ayat pendek di rumah.\",\n            \"Dengar bersama-sama program kanak-kanak berbahasa Melayu setiap minggu.\",\n            \"Latih {nama} menyebut nama hari dan nombor dengan jelas.\",\n            \"Berbual mesra dalam bahasa Melayu tentang aktiviti harian.\"\n          ],\n          \"en\": [\n            \"Encourage {nama} to answer simple questions using short sentences at home.\",\n            \"Listen together to Malay children's programmes every week.\",\n            \"Practise pronouncing days and numbers clearly with {nama}.\",\n            \"Chat warmly in Bahasa Melayu about daily activities.\"\n          ]\n        }\n      ],\n      \"kehadiran\": {\n        \"baik\": {\n          \"ms\": \"Kehadiran {nama} ke sekolah adalah sangat memuaskan sepanjang penggal ini.\",\n          \"en\": \"{nama}'s attendance at school is very satisfactory throughout this term.\"\n        },\n        \"sederhana\": {\n          \"ms\": \"Kehadiran {nama} berada pada tahap sederhana dan perlu ditingkatkan.\",\n          \"en\": \"{nama}'s attendance is at a moderate level and needs to be improved.\"\n        },\n        \"rendah\": {\n          \"ms\": \"Kehadiran {nama} yang rendah menjejaskan konsistensi pembelajaran di sekolah.\",\n          \"en\": \"{nama}'s low attendance affects learning consistency at school.\"\n        }\n      }\n    },\n    {\n      \"band\": \"TP2\",\n      \"pembuka\": {\n        \"ms\": [\n          \"{nama} mencapai Tahap Penguasaan 2 dalam subjek Bahasa Melayu untuk Penggal 2.\",\n          \"Prestasi keseluruhan {nama} menunjukkan pemahaman peringkat asas yang sedang berkembang.\",\n          \"{nama} menguasai beberapa kemahiran asas dengan bimbingan yang konsisten.\",\n          \"Pencapaian {nama} pada Penggal ini mencerminkan usaha yang berterusan.\"\n        ],\n        \"en\": [\n          \"{nama} achieves Mastery Level 2 in Bahasa Melayu for Term 2.\",\n          \"{nama}'s overall performance shows developing foundational understanding.\",\n          \"{nama} masters several basic skills with consistent guidance.\",\n          \"{nama}'s achievement this term reflects continuous effort.\"\n        ]\n      },\n      \"kekuatan\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Dalam komponen Membaca, {nama} boleh membaca ayat pendek dengan lancar sederhana.\",\n            \"{nama} mengenal pasti perkataan tertutup dan terbuka dalam bahan bacaan.\",\n            \"Keupayaan {nama} membaca petikan ringkas semakin nampak.\",\n            \"{nama} memahami maksud tersurat daripada teks bacaan pendek.\"\n          ],\n          \"en\": [\n            \"In the Membaca component, {nama} can read short sentences with moderate fluency.\",\n            \"{nama} identifies closed and open-syllable words in reading materials.\",\n            \"{nama}'s ability to read brief passages is becoming evident.\",\n            \"{nama} understands explicit meanings from short reading texts.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Bagi kemahiran Menulis, {nama} mampu membina ayat tunggal dengan betul.\",\n            \"{nama} menulis karangan pendek berpandukan panduan struktur asas.\",\n            \"Tatabahasa asas dalam komponen Menulis digunakan dengan memuaskan.\",\n            \"{nama} menyusun perkataan menjadi ayat lengkap dalam tulisan.\"\n          ],\n          \"en\": [\n            \"For the Menulis skill, {nama} is able to construct single sentences correctly.\",\n            \"{nama} writes short essays guided by basic structural templates.\",\n            \"Basic grammar in the Menulis component is used satisfactorily.\",\n            \"{nama} arranges words into complete sentences in writing.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Dalam kemahiran Lisan, {nama} boleh menyampaikan maklumat mudah secara lisan.\",\n            \"{nama} menjawab soalan bertulis dengan memberi pendapat ringkas.\",\n            \"Sebutan perkataan {nama} dalam sesi Lisan agak jelas.\",\n            \"{nama} mengambil bahagian dalam perbualan kelas yang mudah.\"\n          ],\n          \"en\": [\n            \"In the Lisan skill, {nama} can convey simple information verbally.\",\n            \"{nama} answers spoken questions by giving brief opinions.\",\n            \"{nama}'s word pronunciation in Lisan sessions is quite clear.\",\n            \"{nama} takes part in simple classroom conversations.\"\n          ]\n        }\n      ],\n      \"langkah\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Amalkan membaca buku cerita pendek selama lima belas minit setiap hari.\",\n            \"Minta {nama} merumuskan semula cerita yang baru dibaca.\",\n            \"Cari perkataan baharu dalam kamus bersama {nama} setiap minggu.\",\n            \"Latih bacaan kuat untuk meningkatkan sebutan dan intonasi.\"\n          ],\n          \"en\": [\n            \"Practise reading short story books for fifteen minutes daily.\",\n            \"Ask {nama} to re-summarise stories just read.\",\n            \"Look up new words in the dictionary with {nama} weekly.\",\n            \"Practise loud reading to improve pronunciation and intonation.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Tulis perenggan pendek tentang pengalaman harian setiap hujung minggu.\",\n            \"Semak penggunaan tanda baca bersama {nama} selepas menyiapkan tugasan.\",\n            \"Latih penggunaan kata hubung yang betul dalam ayat majmuk.\",\n            \"Perbanyakkan latihan membina ayat berdasarkan gambar bersiri.\"\n          ],\n          \"en\": [\n            \"Write short paragraphs about daily experiences every weekend.\",\n            \"Check punctuation use with {nama} after completing tasks.\",\n            \"Practise correct conjunction use in compound sentences.\",\n            \"Increase practice in constructing sentences based on serial pictures.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Bincangkan topik semasa di rumah untuk melatih {nama} berbicara.\",\n            \"Galakkan {nama} membentangkan cerita ringkas di hadapan keluarga.\",\n            \"Latih {nama} mendengar dan mengulang semula pesanan.\",\n            \"Sertakan {nama} dalam perbualan meja makan yang membina.\"\n          ],\n          \"en\": [\n            \"Discuss current topics at home to train {nama} in speaking.\",\n            \"Encourage {nama} to present a short story in front of the family.\",\n            \"Practise listening to and repeating messages with {nama}.\",\n            \"Include {nama} in constructive dinner table conversations.\"\n          ]\n        }\n      ],\n      \"kehadiran\": {\n        \"baik\": {\n          \"ms\": \"Kehadiran {nama} yang cemerlang membantu kelancaran proses pembelajaran.\",\n          \"en\": \"{nama}'s excellent attendance helps the smoothness of the learning process.\"\n        },\n        \"sederhana\": {\n          \"ms\": \"Kehadiran {nama} yang sederhana perlu diberi perhatian agar tidak ketinggalan.\",\n          \"en\": \"{nama}'s moderate attendance needs attention so as not to fall behind.\"\n        },\n        \"rendah\": {\n          \"ms\": \"Kehadiran {nama} yang kurang memuaskan menjejaskan penguasaan subjek.\",\n          \"en\": \"{nama}'s unsatisfactory attendance affects subject mastery.\"\n        }\n      }\n    },\n    {\n      \"band\": \"TP3\",\n      \"pembuka\": {\n        \"ms\": [\n          \"{nama} menunjukkan pencapaian pada Tahap Penguasaan 3 untuk subjek Bahasa Melayu.\",\n          \"Prestasi {nama} pada Penggal 2 berada pada tahap memuaskan dan stabil.\",\n          \"{nama} menguasai kebolehan standard dalam pelbagai komponen pembelajaran.\",\n          \"Pencapaian {nama} mencerminkan kefahaman yang baik terhadap sukatan pelajaran.\"\n        ],\n        \"en\": [\n          \"{nama} demonstrates achievement at Mastery Level 3 for Bahasa Melayu.\",\n          \"{nama}'s performance in Term 2 is at a satisfactory and stable level.\",\n          \"{nama} masters standard abilities across various learning components.\",\n          \"{nama}'s achievement reflects a good understanding of the syllabus.\"\n        ]\n      },\n      \"kekuatan\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Dalam komponen Membaca, {nama} menunjukkan kebolehan membaca teks dengan baik.\",\n            \"{nama} memahami jalan cerita dalam bahan bacaan naratif.\",\n            \"Kelancaran Membaca {nama} membolehkannya menangkap isi penting teks.\",\n            \"{nama} mengenal pasti maklumat tersirat dengan tepat dalam pembacaan.\"\n          ],\n          \"en\": [\n            \"In the Membaca component, {nama} demonstrates the ability to read texts well.\",\n            \"{nama} understands storylines in narrative reading materials.\",\n            \"{nama}'s Membaca fluency enables grasping key points of texts.\",\n            \"{nama} accurately identifies implicit information in reading.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Bagi kemahiran Menulis, {nama} menghasilkan penulisan karangan yang tersusun.\",\n            \"Ayat majmuk dibina dengan tepat dalam komponen Menulis oleh {nama}.\",\n            \"{nama} menggunakan kosa kata yang menarik dalam penulisan karangan.\",\n            \"Struktur perenggan dalam Menulis kelihatan kemas dan teratur.\"\n          ],\n          \"en\": [\n            \"For the Menulis skill, {nama} produces well-organized essay writing.\",\n            \"Compound sentences are constructed accurately in the Menulis component by {nama}.\",\n            \"{nama} uses engaging vocabulary in essay writing.\",\n            \"Paragraph structures in Menulis appear neat and orderly.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Dalam kemahiran Lisan, {nama} berkomunikasi dengan jelas dan yakin.\",\n            \"{nama} menyampaikan pendapat bernas semasa aktiviti perbincangan Lisan.\",\n            \"Sebutan dan intonasi {nama} dalam sesi Lisan adalah tepat.\",\n            \"{nama} mendengar rakan sekelas dengan teliti semasa interaksi Lisan.\"\n          ],\n          \"en\": [\n            \"In the Lisan skill, {nama} communicates clearly and confidently.\",\n            \"{nama} conveys sound opinions during Lisan discussion activities.\",\n            \"{nama}'s pronunciation and intonation in Lisan sessions are accurate.\",\n            \"Classmates are listened to carefully by {nama} during Lisan interactions.\"\n          ]\n        }\n      ],\n      \"langkah\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Baca pelbagai genre buku seperti majalah dan biografi ringkas.\",\n            \"Latih kemahiran merumus petikan panjang secara bertulis.\",\n            \"Bincangkan nilai murni daripada bahan bacaan bersama keluarga.\",\n            \"Kembangkan perbendaharaan kata dengan mencatat perkataan baharu.\"\n          ],\n          \"en\": [\n            \"Read various book genres such as magazines and brief biographies.\",\n            \"Practise summarising long passages in writing.\",\n            \"Discuss moral values from reading materials with family.\",\n            \"Expand vocabulary by noting down new words.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Hasilkan cerita pendek rekaan sendiri menggunakan pelbagai penanda wacana.\",\n            \"Semak ketepatan ejaan dan tatabahasa sebelum menghantar tugasan Menulis.\",\n            \"Cuba gunakan peribahasa yang sesuai dalam karangan naratif.\",\n            \"Latih menulis karangan berformat seperti surat tidak rasmi.\"\n          ],\n          \"en\": [\n            \"Produce self-invented short stories using various discourse markers.\",\n            \"Check spelling and grammar accuracy before submitting Menulis tasks.\",\n            \"Try using appropriate idioms in narrative essays.\",\n            \"Practise writing formatted essays such as informal letters.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Sertai pertandingan pidato atau syarahan peringkat sekolah.\",\n            \"Latih {nama} menyampaikan ulasan buku secara lisan di rumah.\",\n            \"Gunakan bahasa baku yang betul semasa berbicara dalam kumpulan.\",\n            \"Amalkan perbincangan dua hala mengenai isu semasa.\"\n          ],\n          \"en\": [\n            \"Join school-level speech or public speaking competitions.\",\n            \"Practise {nama} delivering book reviews verbally at home.\",\n            \"Use correct standard language when speaking in groups.\",\n            \"Practise two-way discussions on current issues.\"\n          ]\n        }\n      ],\n      \"kehadiran\": {\n        \"baik\": {\n          \"ms\": \"{nama} hadir penuh ke sekolah dan menunjukkan komitmen yang tinggi.\",\n          \"en\": \"{nama} has full attendance at school and shows high commitment.\"\n        },\n        \"sederhana\": {\n          \"ms\": \"Kehadiran {nama} yang sederhana masih membolehkan pembelajaran diteruskan.\",\n          \"en\": \"{nama}'s moderate attendance still allows learning to continue.\"\n        },\n        \"rendah\": {\n          \"ms\": \"Kehadiran {nama} perlu ditingkatkan demi kecemerlangan akademik.\",\n          \"en\": \"{nama}'s attendance needs to be improved for academic excellence.\"\n        }\n      }\n    },\n    {\n      \"band\": \"TP4\",\n      \"pembuka\": {\n        \"ms\": [\n          \"{nama} menunjukkan pencapaian yang baik pada Tahap Penguasaan 4.\",\n          \"Prestasi {nama} dalam Bahasa Melayu bagi Penggal 2 adalah kukuh dan membanggakan.\",\n          \"{nama} menguasai pelbagai kemahiran bahasa dengan cemerlang dan konsisten.\",\n          \"Pencapaian {nama} membuktikan kefahaman mendalam terhadap subjek ini.\"\n        ],\n        \"en\": [\n          \"{nama} demonstrates good achievement at Mastery Level 4.\",\n          \"{nama}'s performance in Bahasa Melayu for Term 2 is solid and commendable.\",\n          \"{nama} masters various language skills excellently and consistently.\",\n          \"{nama}'s achievement proves a deep understanding of this subject.\"\n        ]\n      },\n      \"kekuatan\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Dalam komponen Membaca, {nama} menganalisis teks panjang dengan sangat baik.\",\n            \"{nama} memahami maksud tersirat dan tersurat secara menyeluruh.\",\n            \"Keupayaan Membaca {nama} merangkumi pelbagai gaya bahasa petikan.\",\n            \"{nama} menilai isi kandungan bahan bacaan dengan kritis.\"\n          ],\n          \"en\": [\n            \"In the Membaca component, {nama} analyses long texts very well.\",\n            \"{nama} thoroughly understands implicit and explicit meanings.\",\n            \"{nama}'s Membaca capability covers various passage language styles.\",\n            \"{nama} critically evaluates reading material content.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Bagi kemahiran Menulis, {nama} menghasilkan karangan naratif yang menarik dan kreatif.\",\n            \"Penggunaan bahasa dalam komponen Menulis adalah sangat gramatis.\",\n            \"{nama} menyusun idea penulisan dengan matang dan bernas.\",\n            \"Gaya penulisan {nama} dalam Menulis amat teratur dan kemas.\"\n          ],\n          \"en\": [\n            \"For the Menulis skill, {nama} produces engaging and creative narrative essays.\",\n            \"Language use in the Menulis component is very grammatical.\",\n            \"{nama} organises writing ideas maturely and substantively.\",\n            \"{nama}'s writing style in Menulis is very orderly and neat.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Dalam kemahiran Lisan, {nama} menguasai seni pengucapan awam dengan berkesan.\",\n            \"{nama} membentangkan idea secara teratur semasa aktiviti Lisan.\",\n            \"Hujah bernas disampaikan oleh {nama} dalam sesi Lisan kelas.\",\n            \"{nama} menunjukkan kemahiran komunikasi lisan yang cemerlang.\"\n          ],\n          \"en\": [\n            \"In the Lisan skill, {nama} masters the art of public speaking effectively.\",\n            \"{nama} presents ideas in an orderly manner during Lisan activities.\",\n            \"Sound arguments are delivered by {nama} in class Lisan sessions.\",\n            \"{nama} displays excellent oral communication skills.\"\n          ]\n        }\n      ],\n      \"langkah\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Teruskan pembacaan bahan sastera berkualiti tinggi untuk mengasah minda.\",\n            \"Kaji struktur ayat kompleks dalam novel remaja.\",\n            \"Kongsi ulasan buku bersama rakan untuk meluaskan wawasan.\",\n            \"Analisis gaya penulisan penulis terkenal.\"\n          ],\n          \"en\": [\n            \"Continue reading high-quality literary materials to sharpen the mind.\",\n            \"Study complex sentence structures in youth novels.\",\n            \"Share book reviews with peers to broaden horizons.\",\n            \"Analysise writing styles of famous authors.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Tulis cerpen kreatif untuk dihantar ke majalah sekolah.\",\n            \"Variasikan penggunaan kosa kata tinggi dalam penulisan harian.\",\n            \"Pelbagaikan teknik olahan idea dalam karangan naratif.\",\n            \"Latih penulisan esei ilmiah pendek.\"\n          ],\n          \"en\": [\n            \"Write creative short stories to submit to school magazines.\",\n            \"Vary the use of high-level vocabulary in daily writing.\",\n            \"Diversify idea development techniques in narrative essays.\",\n            \"Practise short academic essay writing.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Pimpin perbincangan kumpulan kecil dalam aktiviti kelas.\",\n            \"Latih kemahiran berbalas hujah secara sihat dan membina.\",\n            \"Sampaikan syarahan bertajuk kemerdekaan di hadapan khalayak.\",\n            \"Amalkan pengucapan bertatasusila dalam semua situasi.\"\n          ],\n          \"en\": [\n            \"Lead small group discussions in class activities.\",\n            \"Practise healthy and constructive debate skills.\",\n            \"Deliver speeches on independence before an audience.\",\n            \"Practise polite speech in all situations.\"\n          ]\n        }\n      ],\n      \"kehadiran\": {\n        \"baik\": {\n          \"ms\": \"Kehadiran {nama} yang konsisten menyumbang kepada kejayaan akademiknya.\",\n          \"en\": \"{nama}'s consistent attendance contributes to academic success.\"\n        },\n        \"sederhana\": {\n          \"ms\": \"Kehadiran {nama} yang sederhana perlu dikekalkan dan ditingkatkan.\",\n          \"en\": \"{nama}'s moderate attendance should be maintained and improved.\"\n        },\n        \"rendah\": {\n          \"ms\": \"Kehadiran {nama} perlu diperbaiki bagi memastikan pencapaian kekal mantap.\",\n          \"en\": \"{nama}'s attendance needs improvement to ensure achievement remains solid.\"\n        }\n      }\n    },\n    {\n      \"band\": \"TP5\",\n      \"pembuka\": {\n        \"ms\": [\n          \"{nama} mencapai tahap cemerlang pada Tahap Penguasaan 5 dalam Bahasa Melayu.\",\n          \"Prestasi luar biasa {nama} sepanjang Penggal 2 amat membanggakan.\",\n          \"{nama} menunjukkan penguasaan yang sangat mantap dalam semua komponen.\",\n          \"Pencapaian tinggi {nama} membuktikan dedikasi yang mendalam terhadap subjek.\"\n        ],\n        \"en\": [\n          \"{nama} achieves an excellent level at Mastery Level 5 in Bahasa Melayu.\",\n          \"{nama}'s exceptional performance throughout Term 2 is very commendable.\",\n          \"{nama} shows very solid mastery across all components.\",\n          \"{nama}'s high achievement proves deep dedication to the subject.\"\n        ]\n      },\n      \"kekuatan\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Dalam komponen Membaca, {nama} menghayati petikan sastera dengan penuh penghayatan.\",\n            \"{nama} mentafsir teks kompleks dan bernilai tinggi dengan cemerlang.\",\n            \"Kefahaman Membaca {nama} melangkaui jangkaan kurikulum biasa.\",\n            \"{nama} mengulas bahan bacaan secara analitis dan mendalam.\"\n          ],\n          \"en\": [\n            \"In the Membaca component, {nama} appreciates literary passages with full insight.\",\n            \"{nama} interprets complex and high-value texts excellently.\",\n            \"{nama}'s Membaca comprehension exceeds normal curriculum expectations.\",\n            \"{nama} reviews reading materials analytically and deeply.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Bagi kemahiran Menulis, {nama} menghasilkan karya penulisan yang bermutu tinggi.\",\n            \"Pengolahan cerita dalam komponen Menulis sangat kreatif dan matang.\",\n            \"{nama} menggunakan ungkapan menarik dengan tepat dalam penulisan.\",\n            \"Struktur karangan Menulis oleh {nama} setaraf penulis muda.\"\n          ],\n          \"en\": [\n            \"For the Menulis skill, {nama} produces high-quality writing works.\",\n            \"Story development in the Menulis component is very creative and mature.\",\n            \"{nama} uses engaging expressions accurately in writing.\",\n            \"{nama}'s Menulis essay structure is on par with young authors.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Dalam kemahiran Lisan, {nama} menjadi teladan dalam pengucapan fasih.\",\n            \"{nama} mengemukakan hujah bernas bertaraf tinggi dalam sesi Lisan.\",\n            \"Penggunaan bahasa baku {nama} amat cemerlang dan semula jadi.\",\n            \"{nama} memukau pendengar dengan penyampaian Lisan yang berkesan.\"\n          ],\n          \"en\": [\n            \"In the Lisan skill, {nama} sets an example in fluent speech.\",\n            \"{nama} puts forward high-level sound arguments in Lisan sessions.\",\n            \"{nama}'s use of standard language is very excellent and natural.\",\n            \"{nama} captivates listeners with effective Lisan delivery.\"\n          ]\n        }\n      ],\n      \"langkah\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Teruskan penerokaan bahan bacaan klasik dan kontemporari.\",\n            \"Bedah siasat gaya bahasa penulis tersohor dunia.\",\n            \"Hasilkan laporan ulasan buku secara profesional.\",\n            \"Sumbang artikel ke buletin sekolah.\"\n          ],\n          \"en\": [\n            \"Continue exploring classic and contemporary reading materials.\",\n            \"Autopsy language styles of world-renowned authors.\",\n            \"Produce professional book review reports.\",\n            \"Contribute articles to the school bulletin.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Cipta antologi cerpen mini hasil karya sendiri.\",\n            \"Kembangkan bakat penulisan kreatif ke peringkat lebih tinggi.\",\n            \"Eksperimen dengan pelbagai gaya penulisan sastera.\",\n            \"Sertai pertandingan esei peringkat kebangsaan.\"\n          ],\n          \"en\": [\n            \"Create a mini short story anthology of original works.\",\n            \"Develop creative writing talent to a higher level.\",\n            \"Experiment with various literary writing styles.\",\n            \"Join national-level essay competitions.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Bimbing rakan sebaya dalam pengucapan awam dan perbahasan.\",\n            \"Kendalikan sesi forum mini dalam kalangan murid.\",\n            \"Sertai pertandingan bahas ala Parlimen.\",\n            \"Kembangkan kemahiran pengacaraan majlis rasmi.\"\n          ],\n          \"en\": [\n            \"Guide peers in public speaking and debating.\",\n            \"Conduct mini forum sessions among students.\",\n            \"Join Parliamentary-style debate competitions.\",\n            \"Develop official ceremony hosting skills.\"\n          ]\n        }\n      ],\n      \"kehadiran\": {\n        \"baik\": {\n          \"ms\": \"Kehadiran sempurna {nama} menyemarakkan lagi kecemerlangan pembelajaran.\",\n          \"en\": \"{nama}'s perfect attendance brightens up learning excellence further.\"\n        },\n        \"sederhana\": {\n          \"ms\": \"Kehadiran {nama} yang baik mengekalkan momentum pencapaian.\",\n          \"en\": \"{nama}'s good attendance maintains the achievement momentum.\"\n        },\n        \"rendah\": {\n          \"ms\": \"Kehadiran {nama} perlu sentiasa diberi keutamaan.\",\n          \"en\": \"{nama}'s attendance must always be given priority.\"\n        }\n      }\n    },\n    {\n      \"band\": \"TP6\",\n      \"pembuka\": {\n        \"ms\": [\n          \"{nama} mencapai Tahap Penguasaan 6, tahap tertinggi dalam subjek Bahasa Melayu.\",\n          \"Penguasaan menyeluruh {nama} sepanjang Penggal 2 amat luar biasa.\",\n          \"{nama} menunjukkan kecemerlangan mutlak merentas semua komponen.\",\n          \"Pencapaian {nama} berada pada tahap tertinggi pencapaian kurikulum.\"\n        ],\n        \"en\": [\n          \"{nama} achieves Mastery Level 6, the highest level in Bahasa Melayu.\",\n          \"{nama}'s comprehensive mastery throughout Term 2 is extraordinary.\",\n          \"{nama} demonstrates absolute excellence across all components.\",\n          \"{nama}'s achievement is at the pinnacle of curriculum attainment.\"\n        ]\n      },\n      \"kekuatan\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Dalam komponen Membaca, {nama} menguasai analisis teks secara intelektual dan mendalam.\",\n            \"{nama} mentafsir makna tersirat yang sangat abstrak dengan cemerlang.\",\n            \"Keupayaan Membaca {nama} berada pada tahap pemikir kritikal bahasa.\",\n            \"{nama} menghayati karya sastera agung tanpa sebarang kekangan.\"\n          ],\n          \"en\": [\n            \"In the Membaca component, {nama} masters intellectual and deep text analysis.\",\n            \"{nama} interprets highly abstract implicit meanings excellently.\",\n            \"{nama}'s Membaca capability is at the level of a critical language thinker.\",\n            \"{nama} appreciates grand literary works without any constraints.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Bagi kemahiran Menulis, {nama} menghasilkan penulisan genius dan berwibawa.\",\n            \"Karya Menulis {nama} mempamerkan kematangan bahasa yang menakjubkan.\",\n            \"{nama} menguasai pelbagai nada penulisan dengan sempurna.\",\n            \"Penulisan {nama} layak dijadikan rujukan teladan di sekolah.\"\n          ],\n          \"en\": [\n            \"For the Menulis skill, {nama} produces genius and authoritative writing.\",\n            \"{nama}'s Menulis works showcase astonishing language maturity.\",\n            \"{nama} masters various writing tones perfectly.\",\n            \"{nama}'s writing deserves to be used as a model reference in school.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Dalam kemahiran Lisan, {nama} mempamerkan kefasihan bertaraf pakar.\",\n            \"{nama} menguasai seni retorik dan pidato dengan megah.\",\n            \"Hujah bernas {nama} dalam sesi Lisan mengkagumkan semua pihak.\",\n            \"{nama} adalah ikon komunikasi lisan yang ulung.\"\n          ],\n          \"en\": [\n            \"In the Lisan skill, {nama} displays expert-level fluency.\",\n            \"{nama} masters the art of rhetoric and speech magnificently.\",\n            \"{nama}'s sound arguments in Lisan sessions amaze everyone.\",\n            \"{nama} is a consummate oral communication icon.\"\n          ]\n        }\n      ],\n      \"langkah\": [\n        {\n          \"komponen\": \"BACA\",\n          \"ms\": [\n            \"Teruskan pembacaan karya falsafah dan sastera tinggi.\",\n            \"Kaji struktur bahasa purba dan moden.\",\n            \"Sumbang ulasan kritikan sastera kepada jurnal.\",\n            \"Bimbing komuniti membaca di sekolah.\"\n          ],\n          \"en\": [\n            \"Continue reading philosophical and high literary works.\",\n            \"Study ancient and modern language structures.\",\n            \"Contribute literary criticism reviews to journals.\",\n            \"Guide the reading community in school.\"\n          ]\n        },\n        {\n          \"komponen\": \"TULIS\",\n          \"ms\": [\n            \"Terbitkan buku karya kreatif sendiri.\",\n            \"Kuasai penulisan esei ilmiah bertaraf universiti.\",\n            \"Terokai penulisan skrip drama pentas profesional.\",\n            \"Sumbang karya kepada penerbitan luar.\"\n          ],\n          \"en\": [\n            \"Publish a book of original creative works.\",\n            \"Master university-grade academic essay writing.\",\n            \"Explore professional stage drama scriptwriting.\",\n            \"Contribute works to external publications.\"\n          ]\n        },\n        {\n          \"komponen\": \"LISAN\",\n          \"ms\": [\n            \"Pegang peranan utama sebagai pengacara majlis rasmi sekolah.\",\n            \"Sampaikan syarahan perdana pada majlis penting.\",\n            \"Menjadi mentor pidato kepada murid junior.\",\n            \"Kuasai seni pengucapan pelbagai bahasa.\"\n          ],\n          \"en\": [\n            \"Take the leading role as official school ceremony host.\",\n            \"Deliver premier speeches at important events.\",\n            \"Become a speech mentor to junior students.\",\n            \"Master multilingual public speaking arts.\"\n          ]\n        }\n      ],\n      \"kehadiran\": {\n        \"baik\": {\n          \"ms\": \"Kehadiran cemerlang {nama} menyokong penuh pencapaian tahap tertinggi.\",\n          \"en\": \"{nama}'s excellent attendance fully supports achieving the highest level.\"\n        },\n        \"sederhana\": {\n          \"ms\": \"Kehadiran {nama} yang baik memastikan konsistensi tahap puncak.\",\n          \"en\": \"{nama}'s good attendance ensures peak-level consistency.\"\n        },\n        \"rendah\": {\n          \"ms\": \"Kehadiran {nama} amat penting untuk mengekalkan prestasi puncak.\",\n          \"en\": \"{nama}'s attendance is crucial to maintain peak performance.\"\n        }\n      }\n    }\n  ],\n  \"pemerhatian\": [\n    {\n      \"kod\": \"confident\",\n      \"ms\": \"{nama} menunjukkan keyakinan diri yang tinggi semasa mengambil bahagian dalam aktiviti kelas.\",\n      \"en\": \"{nama} demonstrates high self-confidence when participating in classroom activities.\"\n    },\n    {\n      \"kod\": \"needs_confidence\",\n      \"ms\": \"{nama} digalakkan untuk lebih yakin dan berani menyuarakan pendapat semasa sesi pembelajaran.\",\n      \"en\": \"{nama} is encouraged to be more confident and bold in voicing opinions during lessons.\"\n    },\n    {\n      \"kod\": \"asks_questions\",\n      \"ms\": \"{nama} sering bertanya soalan yang bernas untuk mendalami kefahaman tajuk pembelajaran.\",\n      \"en\": \"{nama} often asks insightful questions to deepen understanding of learning topics.\"\n    },\n    {\n      \"kod\": \"helps_peers\",\n      \"ms\": \"{nama} sentiasa bersedia membantu rakan sekelas dan bekerja dengan baik secara berkumpulan.\",\n      \"en\": \"{nama} is always ready to help classmates and works well in groups.\"\n    },\n    {\n      \"kod\": \"homework_incomplete\",\n      \"ms\": \"{nama} diingatkan agar sentiasa menyiapkan dan menghantar tugasan rumah tepat pada masanya.\",\n      \"en\": \"{nama} is reminded to always complete and submit homework on time.\"\n    },\n    {\n      \"kod\": \"rushed_work\",\n      \"ms\": \"{nama} dinasihatkan supaya menyemak semula hasil kerja dengan teliti sebelum menyerahkannya.\",\n      \"en\": \"{nama} is advised to carefully review work before submission.\"\n    },\n    {\n      \"kod\": \"reads_widely\",\n      \"ms\": \"{nama} mempunyai tabiat membaca yang terpuji dengan meminjam pelbagai buku dari perpustakaan.\",\n      \"en\": \"{nama} has a commendable reading habit by borrowing various books from the library.\"\n    },\n    {\n      \"kod\": \"needs_guidance\",\n      \"ms\": \"{nama} memerlukan sedikit bimbingan dan dorongan untuk memulakan serta menyiapkan tugasan.\",\n      \"en\": \"{nama} needs a little guidance and encouragement to start and complete tasks.\"\n    }\n  ],\n  \"larangan\": [\n    \"lembab\",\n    \"bodoh\",\n    \"malas\",\n    \"lemah\",\n    \"slow\",\n    \"lazy\",\n    \"stupid\",\n    \"autism\",\n    \"ADHD\",\n    \"dyslexia\",\n    \"disleksia\",\n    \"hyperactive\",\n    \"hiperaktif\",\n    \"lebih baik daripada\",\n    \"teruk daripada\",\n    \"paling lemah dalam kelas\",\n    \"paling pandai dalam kelas\",\n    \"better than\",\n    \"worse than\",\n    \"bottom of the class\",\n    \"top of the class\",\n    \"mental\",\n    \"disabled\",\n    \"oku\"\n  ]\n}"
+  },
+  "nano": {
+    "tarikh": "2026-11-25",
+    "versi_chrome": "158.0.8127.88",
+    "model": "Gemini Nano",
+    "bendera_chrome": [],
+    "draf": [
+      {
+        "muridId": "kelas-5-bestari-m04",
+        "teks": "{\"band\": \"TP1\", \"kekuatan\": [\"TULIS\", \"LISAN\"], \"langkah\": \"BACA\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME]'s writing and speaking skills show potential. Focusing on reading syllables daily with flashcards could strengthen this area. [NAME] can copy simple sentences while writing, and listens to simple instructions verbally. Continued practice in reading is beneficial for overall progress.\"}",
+        "masa_ms": 43575
+      },
+      {
+        "muridId": "kelas-5-bestari-m18",
+        "teks": "{\"band\": \"TP3\", \"kekuatan\": [\"LISAN\", \"TULIS\"], \"langkah\": \"BACA\", \"kehadiran\": \"sederhana\", \"draf_en\": \"[NAME] demonstrates strong speaking skills, communicating effectively within group discussions. [NAME] produces well-organized essay writing. To further develop [NAME]'s reading comprehension, consider exploring a variety of book genres such as magazines and brief biographies. This will broaden understanding of different text types.\"}",
+        "masa_ms": 35634
+      },
+      {
+        "muridId": "kelas-5-bestari-m22",
+        "teks": "{\"band\": \"TP5\", \"kekuatan\": [\"LISAN\", \"TULIS\"], \"langkah\": \"BACA\", \"kehadiran\": \"sederhana\", \"draf_en\": \"[NAME] demonstrates strong speaking skills, confidently expressing ideas to the class. [NAME] consistently produces high-quality writing pieces. Focusing on BACA will encourage [NAME] to explore a wider range of reading materials and develop a deeper understanding of different texts. Keep up the excellent work!\"}",
+        "masa_ms": 37924
+      },
+      {
+        "muridId": "kelas-5-bestari-m21",
+        "teks": "{\"band\": \"TP5\", \"kekuatan\": [\"TULIS\", \"LISAN\"], \"langkah\": \"BACA\", \"kehadiran\": \"rendah\", \"draf_en\": \"[NAME]'s writing is excellent; [NAME] consistently produces high-quality written pieces.  [NAME]'s spoken language demonstrates fluency and clarity, serving as a positive influence for others. To further enhance reading comprehension, please continue exploring a wide range of classic and contemporary texts gradually.\"}",
+        "masa_ms": 39957
+      },
+      {
+        "muridId": "kelas-5-bestari-m29",
+        "teks": "{\"band\": \"TP6\", \"kekuatan\": [\"BACA\", \"LISAN\"], \"langkah\": \"TULIS\", \"kehadiran\": \"rendah\", \"draf_en\": \"[NAME] demonstrates strong comprehension skills in Bahasa Melayu. In the BACA skill, [NAME] masters intellectual and deep text analysis. [NAME]'s fluency and confident expression in Bahasa Melayu are evident in the LISAN component. To further develop writing skills, consider publishing a book of original creative works.\"}",
+        "masa_ms": 33445
+      },
+      {
+        "muridId": "kelas-5-bestari-m24",
+        "teks": "{\"band\": \"TP6\", \"kekuatan\": [\"LISAN\", \"TULIS\"], \"langkah\": \"BACA\", \"kehadiran\": \"rendah\", \"draf_en\": \"COMMENTS: [NAME] demonstrates expert-level fluency in Lisan. The work in Tulis is very encouraging. To further develop BACA, continue reading philosophical and high literary works. Continued effort in Lisan will support [NAME]'s overall progress.\"}",
+        "masa_ms": 29456
+      },
+      {
+        "muridId": "kelas-5-bestari-m07",
+        "teks": "{\"band\": \"TP1\", \"kekuatan\": [\"TULIS\", \"LISAN\"], \"langkah\": \"BACA\", \"kehadiran\": \"sederhana\", \"draf_en\": \"In the Menulis component, [NAME] can copy simple sentences provided. In the Lisan skill, [NAME] can listen to simple instructions given.  Please practice syllable reading with [NAME] for ten minutes each day using flashcards to build foundational reading skills.\"}",
+        "masa_ms": 29963
+      },
+      {
+        "muridId": "kelas-5-bestari-m01",
+        "teks": "{\"band\": \"TP1\", \"kekuatan\": [\"LISAN\", \"BACA\"], \"langkah\": \"TULIS\", \"kehadiran\": \"sederhana\", \"draf_en\": \"Despite areas for growth, [NAME] demonstrates listening skills in Lisan and basic recognition in BACA. To build more proficiency, focus on developing [NAME]'s TULIS skills by providing structured writing activities such as four-line books to practice letter formation.\"}",
+        "masa_ms": 30209
+      },
+      {
+        "muridId": "kelas-5-bestari-m12",
+        "teks": "{\"band\": \"TP3\", \"kekuatan\": [\"LISAN\", \"TULIS\"], \"langkah\": \"BACA\", \"kehadiran\": \"baik\", \"draf_en\": \"In the Lisan skill, [NAME] communicates clearly and confidently. For the Menulis skill, [NAME] produces well-organized essay writing. To further develop BACA, encourage [NAME] to read various book genres such as magazines and brief biographies, building vocabulary and comprehension skills.\"}",
+        "masa_ms": 27835
+      },
+      {
+        "muridId": "kelas-5-bestari-m11",
+        "teks": "{\"band\": \"TP2\", \"kekuatan\": [\"BACA\", \"LISAN\"], \"langkah\": \"TULIS\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME] demonstrates the ability to read short sentences with moderate fluency, and conveys simple information verbally. To develop writing skills, [NAME] can write short paragraphs about daily experiences every weekend.\"}",
+        "masa_ms": 25600
+      },
+      {
+        "muridId": "kelas-5-bestari-m02",
+        "teks": "{\"band\": \"TP1\", \"kekuatan\": [\"TULIS\", \"BACA\"], \"langkah\": \"LISAN\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME] demonstrates the ability to copy simple sentences for the Tulisan component. In Membaca, [NAME] demonstrates the ability to identify basic letters and sounds. To develop [NAME]'s Lisan skills, please encourage [NAME] to answer simple questions using short sentences at home.\"}",
+        "masa_ms": 29717
+      },
+      {
+        "muridId": "kelas-5-bestari-m15",
+        "teks": "{\"band\": \"TP4\", \"kekuatan\": [\"TULIS\", \"LISAN\"], \"langkah\": \"BACA\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME]'s writing demonstrates engaging narrative essay skills. [NAME] effectively communicates ideas during spoken interactions. Continued reading of diverse materials will further enhance [NAME]'s overall comprehension.\"}",
+        "masa_ms": 26312
+      },
+      {
+        "muridId": "kelas-5-bestari-m08",
+        "teks": "{\"band\": \"TP1\", \"kekuatan\": [\"BACA\", \"TULIS\"], \"langkah\": \"LISAN\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME] demonstrates a foundational understanding in Membaca. Significant progress can be made in Menulis, as evidenced by the ability to accurately copy simple sentences.  Developing LISAN skills involves encouraging [NAME] to respond to simple questions using short sentences at home to further enhance communication.\"}",
+        "masa_ms": 29512
+      },
+      {
+        "muridId": "kelas-5-bestari-m09",
+        "teks": "{\"band\": \"TP1\", \"kekuatan\": [\"BACA\", \"TULIS\"], \"langkah\": \"LISAN\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME] shows developing skills in Membaca and Menulis. Encouraging [NAME] to answer simple questions using short sentences at home will further develop LISAN abilities.\"}",
+        "masa_ms": 27255
+      },
+      {
+        "muridId": "kelas-5-bestari-m20",
+        "teks": "{\"band\": \"TP4\", \"kekuatan\": [\"TULIS\", \"LISAN\"], \"langkah\": \"BACA\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME]'s writing is becoming more engaging and creative.  [NAME] demonstrates effective public speaking skills. To strengthen reading comprehension, continue engaging with a variety of high-quality literary materials to broaden understanding.\"}",
+        "masa_ms": 25293
+      },
+      {
+        "muridId": "kelas-5-bestari-m13",
+        "teks": "{\"band\": \"TP2\", \"kekuatan\": [\"LISAN\", \"TULIS\"], \"langkah\": \"BACA\", \"kehadiran\": \"sederhana\", \"draf_en\": \"[NAME]'s verbal communication skills are developing; [NAME] can express themselves in conversation. [NAME] is able to form single sentences correctly in written work. To further develop comprehension, [NAME] should practice reading short story books for fifteen minutes daily.\"}",
+        "masa_ms": 27264
+      },
+      {
+        "muridId": "kelas-5-bestari-m05",
+        "teks": "{\"band\": \"TP1\", \"kekuatan\": [\"TULIS\", \"LISAN\"], \"langkah\": \"BACA\", \"kehadiran\": \"sederhana\", \"draf_en\": \"[NAME]'s writing and speaking skills demonstrate potential. Focusing on reading aloud syllables daily using flashcards will support stronger comprehension and expression when communicating in Bahasa Melayu. [NAME] can copy simple sentences provided for the Untuk menulis component.\"}",
+        "masa_ms": 28451
+      },
+      {
+        "muridId": "kelas-5-bestari-m14",
+        "teks": "{\"band\": \"TP3\", \"kekuatan\": [\"LISAN\", \"BACA\"], \"langkah\": \"TULIS\", \"kehadiran\": \"rendah\", \"draf_en\": \"In the Lisan component, [NAME] communicates clearly and confidently. In the Membaca component, [NAME] demonstrates the ability to read texts well. To improve in the Tulis component, [NAME] can practice producing self-invented short stories using various discourse markers.\"}",
+        "masa_ms": 28048
+      },
+      {
+        "muridId": "kelas-5-bestari-m28",
+        "teks": "{\"band\": \"TP5\", \"kekuatan\": [\"BACA\", \"TULIS\"], \"langkah\": \"LISAN\", \"kehadiran\": \"rendah\", \"draf_en\": \"Karangan [NAME] menunjukkan struktur yang baik dan penggunaan kosakata yang berlimpah. In Membaca, [NAME] menunjukkan apresiasi terhadap karya sastra dengan pemahaman yang kuat. Untuk meningkatkan Lisan, tugas yang lebih menantang akan membantu memperluas kemampuan berbahasa mereka. Kami mendorong partisipasi aktif dalam kegiatan berbicara untuk memperkaya kemampuan berkomunikasi.\"}",
+        "masa_ms": 31115
+      },
+      {
+        "muridId": "kelas-5-bestari-m25",
+        "teks": "{\"band\": \"TP5\", \"kekuatan\": [\"TULIS\", \"BACA\"], \"langkah\": \"LISAN\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME] demonstrates strong writing abilities, producing thoughtful and well-structured pieces.  [NAME] appreciates literary passages with full insight, showing a good understanding of meaning. More challenging Lisan tasks will stretch them further, encouraging them to express themselves with confidence and clarity.\"}",
+        "masa_ms": 26675
+      },
+      {
+        "muridId": "kelas-5-bestari-m23",
+        "teks": "{\"band\": \"TP5\", \"kekuatan\": [\"LISAN\", \"TULIS\"], \"langkah\": \"BACA\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME] demonstrates strong fluency and clarity in speaking, often setting a good example for others. The writing showcases high-quality works, exhibiting thoughtful expression. To further enhance [NAME]'s reading comprehension, continue exploring classic and contemporary reading materials. Consistent attendance contributes to [NAME]'s overall progress.\"}",
+        "masa_ms": 30066
+      },
+      {
+        "muridId": "kelas-5-bestari-m27",
+        "teks": "{\"band\": \"TP5\", \"kekuatan\": [\"LISAN\", \"TULIS\"], \"langkah\": \"BACA\", \"kehadiran\": \"sederhana\", \"draf_en\": \"[NAME]'s Lisan skill is exceptionally strong, demonstrating clear and engaging expression. For the Menulis skill, [NAME] consistently produces high-quality writing works. To further enhance [NAME]'s BACA skill, continue exploring classic and contemporary reading materials.  Continue broadening [NAME]'s understanding of different texts and literary styles.\"}",
+        "masa_ms": 29856
+      },
+      {
+        "muridId": "kelas-5-bestari-m16",
+        "teks": "{\"band\": \"TP4\", \"kekuatan\": [\"TULIS\", \"BACA\"], \"langkah\": \"LISAN\", \"kehadiran\": \"baik\", \"draf_en\": \"In the TULIS skill, [NAME] produces engaging and creative narrative essays. In the BACA component, [NAME] analyses long texts very well.  To further develop [NAME]'s LISAN skills, encourage participation in class activities and lead small group discussions.\"}",
+        "masa_ms": 31797
+      },
+      {
+        "muridId": "kelas-5-bestari-m19",
+        "teks": "{\"band\": \"TP4\", \"kekuatan\": [\"BACA\", \"LISAN\"], \"langkah\": \"TULIS\", \"kehadiran\": \"sederhana\", \"draf_en\": \"[NAME] demonstrates strong comprehension skills in reading. [NAME] excels in speaking confidently in group discussions. To further develop writing abilities, consider writing creative short stories and submitting them to school magazines. This will enhance [NAME]'s ability to express ideas clearly and effectively. Continued focus on writing will strengthen [NAME]'s overall communication skills.\"}",
+        "masa_ms": 37164
+      },
+      {
+        "muridId": "kelas-5-bestari-m30",
+        "teks": "{\"band\": \"TP6\", \"kekuatan\": [\"LISAN\", \"TULIS\"], \"langkah\": \"BACA\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME]'s oral communication shows strong capabilities, confidently expressing ideas to peers. The composition work is very encouraging, demonstrating a thorough understanding of grammatical structures. To further enhance reading comprehension, [NAME] can continue reading philosophical and high literary works to deepen their analytical skills.\"}",
+        "masa_ms": 34860
+      },
+      {
+        "muridId": "kelas-5-bestari-m03",
+        "teks": "{\"band\": \"TP1\", \"kekuatan\": [\"LISAN\", \"TULIS\"], \"langkah\": \"BACA\", \"kehadiran\": \"baik\", \"draf_en\": \"In the Lisan skill, [NAME] can listen to simple instructions given. For the Menulis component, [NAME] can copy simple sentences provided. To develop [NAME]'s BACA skill, please practice reading syllables with [NAME] for ten minutes daily using flashcards.\"}",
+        "masa_ms": 31456
+      },
+      {
+        "muridId": "kelas-5-bestari-m26",
+        "teks": "{\"band\": \"TP6\", \"kekuatan\": [\"BACA\", \"TULIS\"], \"langkah\": \"LISAN\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME] demonstrates strong reading comprehension skills, readily grasping the meaning of texts. In Menulis, [NAME]'s writing is very encouraging, showcasing a good grasp of sentence structure and vocabulary. Consider taking the leading role as official school ceremony host to enhance communication skills.\"}",
+        "masa_ms": 29644
+      },
+      {
+        "muridId": "kelas-5-bestari-m06",
+        "teks": "{\"band\": \"TP1\", \"kekuatan\": [\"TULIS\", \"LISAN\"], \"langkah\": \"BACA\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME]'s skills in writing and speaking show growth. Focus on reading syllables daily with flashcards to build a strong foundation. Continued effort in reading will support improved writing and speaking abilities. With consistent practice, [NAME] can improve comprehension and express thoughts effectively. The area of writing requires further support to initiate tasks.\"}",
+        "masa_ms": 34276
+      },
+      {
+        "muridId": "kelas-5-bestari-m10",
+        "teks": "{\"band\": \"TP1\", \"kekuatan\": [\"LISAN\", \"TULIS\"], \"langkah\": \"BACA\", \"kehadiran\": \"baik\", \"draf_en\": \"[NAME] demonstrates listening for simple instructions in the Lisan skill. [NAME] can copy simple sentences provided in the Tulis skill. To strengthen BACA, [NAME] should practice reading syllables with [NAME] for ten minutes daily using flashcards.\"}",
+        "masa_ms": 26430
+      },
+      {
+        "muridId": "kelas-5-bestari-m17",
+        "teks": "{\"band\": \"TP3\", \"kekuatan\": [\"BACA\", \"TULIS\"], \"langkah\": \"LISAN\", \"kehadiran\": \"sederhana\", \"draf_en\": \"[NAME] shows strong comprehension skills when reading. In the Menulis skill, [NAME] produces well-organized essay writing.  Participating in school-level speech or public speaking competitions would build confidence in expressing ideas orally.\"}",
+        "masa_ms": 27002
+      }
+    ]
+  },
+  "pemerhatian": {
+    "tarikh": "2026-11-25",
+    "versi_chrome": "158.0.8127.88",
+    "model": "Gemini Nano",
+    "bendera_chrome": [],
+    "versi_prompt": "e76db023",
+    "hasil": [
+      {
+        "muridId": "kelas-5-bestari-m04",
+        "teks": "{\"pemerhatian\": [\"reads_widely\"]}",
+        "masa_ms": 8009
+      },
+      {
+        "muridId": "kelas-5-bestari-m18",
+        "teks": "{\"pemerhatian\": [\"confident\"]}",
+        "masa_ms": 5687
+      },
+      {
+        "muridId": "kelas-5-bestari-m22",
+        "teks": "{\"pemerhatian\": [\"confident\"]}",
+        "masa_ms": 5877
+      },
+      {
+        "muridId": "kelas-5-bestari-m21",
+        "teks": "{\"pemerhatian\": [\"asks_questions\", \"helps_peers\"]}",
+        "masa_ms": 6627
+      },
+      {
+        "muridId": "kelas-5-bestari-m29",
+        "teks": "{\"pemerhatian\": [\"confident\"]}",
+        "masa_ms": 5795
+      },
+      {
+        "muridId": "kelas-5-bestari-m24",
+        "teks": "{\"pemerhatian\": [\"confident\"]}",
+        "masa_ms": 5891
+      },
+      {
+        "muridId": "kelas-5-bestari-m07",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 7661
+      },
+      {
+        "muridId": "kelas-5-bestari-m01",
+        "teks": "{\"pemerhatian\": [\"homework_incomplete\"]}",
+        "masa_ms": 6310
+      },
+      {
+        "muridId": "kelas-5-bestari-m12",
+        "teks": "{\"pemerhatian\": [\"reads_widely\"]}",
+        "masa_ms": 6383
+      },
+      {
+        "muridId": "kelas-5-bestari-m11",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 6367
+      },
+      {
+        "muridId": "kelas-5-bestari-m02",
+        "teks": "{\"pemerhatian\": [\"reads_widely\"]}",
+        "masa_ms": 6536
+      },
+      {
+        "muridId": "kelas-5-bestari-m15",
+        "teks": "{\"pemerhatian\": [\"homework_incomplete\", \"rushed_work\"]}",
+        "masa_ms": 6804
+      },
+      {
+        "muridId": "kelas-5-bestari-m08",
+        "teks": "{\"pemerhatian\": [\"homework_incomplete\"]}",
+        "masa_ms": 6120
+      },
+      {
+        "muridId": "kelas-5-bestari-m09",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 6535
+      },
+      {
+        "muridId": "kelas-5-bestari-m20",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 6631
+      },
+      {
+        "muridId": "kelas-5-bestari-m13",
+        "teks": "{\"pemerhatian\": [\"needs_confidence\"]}",
+        "masa_ms": 13956
+      },
+      {
+        "muridId": "kelas-5-bestari-m05",
+        "teks": "{\"pemerhatian\": [\"needs_confidence\"]}",
+        "masa_ms": 7490
+      },
+      {
+        "muridId": "kelas-5-bestari-m14",
+        "teks": "{\"pemerhatian\": [\"confident\"]}",
+        "masa_ms": 6654
+      },
+      {
+        "muridId": "kelas-5-bestari-m28",
+        "teks": "{\"pemerhatian\": [\"confident\", \"reads_widely\"]}",
+        "masa_ms": 7222
+      },
+      {
+        "muridId": "kelas-5-bestari-m25",
+        "teks": "{\"pemerhatian\": [\"reads_widely\"]}",
+        "masa_ms": 7166
+      },
+      {
+        "muridId": "kelas-5-bestari-m23",
+        "teks": "{\"pemerhatian\": [\"confident\", \"reads_widely\"]}",
+        "masa_ms": 7026
+      },
+      {
+        "muridId": "kelas-5-bestari-m27",
+        "teks": "{\"pemerhatian\": [\"confident\", \"reads_widely\"]}",
+        "masa_ms": 6969
+      },
+      {
+        "muridId": "kelas-5-bestari-m16",
+        "teks": "{\"pemerhatian\": [\"homework_incomplete\", \"rushed_work\"]}",
+        "masa_ms": 9729
+      },
+      {
+        "muridId": "kelas-5-bestari-m19",
+        "teks": "{\"pemerhatian\": [\"confident\"]}",
+        "masa_ms": 6490
+      },
+      {
+        "muridId": "kelas-5-bestari-m30",
+        "teks": "{\"pemerhatian\": [\"confident\"]}",
+        "masa_ms": 5923
+      },
+      {
+        "muridId": "kelas-5-bestari-m03",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\", \"reads_widely\"]}",
+        "masa_ms": 7181
+      },
+      {
+        "muridId": "kelas-5-bestari-m26",
+        "teks": "{\"pemerhatian\": [\"asks_questions\", \"helps_peers\"]}",
+        "masa_ms": 6693
+      },
+      {
+        "muridId": "kelas-5-bestari-m06",
+        "teks": "{\"pemerhatian\": [\"needs_guidance\"]}",
+        "masa_ms": 6287
+      },
+      {
+        "muridId": "kelas-5-bestari-m10",
+        "teks": "{\"pemerhatian\": [\"homework_incomplete\"]}",
+        "masa_ms": 6175
+      },
+      {
+        "muridId": "kelas-5-bestari-m17",
+        "teks": "{\"pemerhatian\": [\"confident\"]}",
+        "masa_ms": 5792
+      }
+    ]
+  }
+}
