@@ -104,3 +104,12 @@
   margin: 0 0 var(--ruang-3);
   line-height: 1.6;
 }
+
+/* J44: on touch screens "Back to home" gets a 44 px tall target. */
+@media (pointer: coarse) {
+  .pautan {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

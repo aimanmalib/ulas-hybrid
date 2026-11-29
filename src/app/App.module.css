@@ -141,6 +141,15 @@
   color: var(--warna-utama);
 }
 
+/* J44: on touch screens the footer links get a 44 px tall target (measured 21 px on iPhone 13 before). */
+@media (pointer: coarse) {
+  .kaki a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 /* Jalur luar talian: warna amaran (bukan ralat); bekas role=status sentiasa ada supaya pembaca skrin mengumumkan perubahan. */
 .luarTalian {
   margin: 0;

@@ -146,6 +146,8 @@
 
 .barisMurid {
   display: flex;
+  /* J47: a long name and a long badge ("Built-in AI · recorded") no longer squeeze the name into mid-word breaks: the badge wraps. */
+  flex-wrap: wrap;
   width: 100%;
   align-items: center;
   justify-content: space-between;
@@ -172,8 +174,13 @@
 }
 
 .namaMurid {
+  flex: 1 1 auto;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+.barisMurid > .status {
+  margin-left: auto;
 }
 
 .butiran {

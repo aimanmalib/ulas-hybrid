@@ -553,3 +553,13 @@ a.ukurPautan {
     width: 100%;
   }
 }
+
+/* J44: on touch screens a stand-alone text link gets a 44 px tall target (measured 19 to 24 px on iPhone 13 before). */
+@media (pointer: coarse) {
+  .pautanKecil,
+  .pautanPrivasi a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

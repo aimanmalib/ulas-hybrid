@@ -1,6 +1,6 @@
 """J36: README and gallery media from the CURRENT app. Every request that is not 127.0.0.1 is aborted, so nothing reaches the
 cloud. Synthetic sample class only. Needs a build in e2e mode in dist/ (scripts/aset-laman.py or `pnpm -s build --mode e2e`).
-1. Gallery image 7: WebKit iPhone 13, Malay interface, sample class in template mode (no Gemini Nano on a phone), all 30
+1. Gallery image 7: WebKit iPhone 13, English interface (submission materials are in English; J46), sample class in template mode (no Gemini Nano on a phone), all 30
    comments built from the kit phrase bank -> docs/media/video/work/galeri/telefon-templat.png (git-ignored; docs/media/galeri/buat.sh).
 2. README GIF: Chromium 1440 x 900, EN, the recorded run of the sample class (kit recorded from the cloud, drafts recorded from
    Gemini Nano, both labelled "recorded" on screen): list badges, a kept draft (config/laman.json aset.murid_pilihan.en), then a
@@ -21,6 +21,7 @@ AKAR = Path(__file__).resolve().parents[1]
 KELUAR = AKAR / "docs/media/video/work/galeri"
 ASAS = "http://127.0.0.1:4319"
 MS = json.loads((AKAR / "src/i18n/ms.json").read_text())
+EN = json.loads((AKAR / "src/i18n/en.json").read_text())
 N = 30
 
 
@@ -93,23 +94,23 @@ def main():
         KELUAR.mkdir(parents=True, exist_ok=True)
         with sync_playwright() as p:
             b = p.webkit.launch()
-            ctx = b.new_context(**p.devices["iPhone 13"], color_scheme="light", locale="ms-MY")
+            ctx = b.new_context(**p.devices["iPhone 13"], color_scheme="light", locale="en-GB")
             ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(ASAS) else r.abort())
             pg = ctx.new_page()
             pg.set_default_timeout(120_000)
             pg.goto(ASAS + "/", wait_until="networkidle")
-            pg.get_by_role("button", name=MS["app.bahasa.ms"]).click()
-            pg.get_by_role("button", name=MS["laman.contoh"]).click()
+            pg.get_by_role("button", name=EN["app.bahasa.en"]).click()
+            pg.get_by_role("button", name=EN["laman.contoh"]).click()
             pg.get_by_role("table").wait_for()
-            pg.get_by_role("link", name=MS["murid.seterusnya"]).click()
-            pg.get_by_role("button", name=MS["konteks.simpan"]).click()
-            pg.get_by_role("button", name=MS["konteks.tulis_kit"]).click()
+            pg.get_by_role("link", name=EN["murid.seterusnya"]).click()
+            pg.get_by_role("button", name=EN["konteks.simpan"]).click()
+            pg.get_by_role("button", name=EN["konteks.tulis_kit"]).click()
             pg.locator("[data-sumber]:visible").first.wait_for()
             print("kit:", pg.locator("[data-sumber]:visible").first.get_attribute("data-sumber"))
-            pg.get_by_role("link", name=isi(MS["kit.jana_ulasan"], n=N)).click()
-            pg.get_by_role("heading", level=1, name=MS["ulasan.tajuk"]).wait_for()
-            pg.get_by_role("button", name=isi(MS["ulasan.jana.templat"], n=N)).click()
-            siap = pg.get_by_text(isi(MS["ulasan.kemajuan.siap"], selesai=N, jumlah=N))
+            pg.get_by_role("link", name=isi(EN["kit.jana_ulasan"], n=N)).click()
+            pg.get_by_role("heading", level=1, name=EN["ulasan.tajuk"]).wait_for()
+            pg.get_by_role("button", name=isi(EN["ulasan.jana.templat"], n=N)).click()
+            siap = pg.get_by_text(isi(EN["ulasan.kemajuan.siap"], selesai=N, jumlah=N))
             siap.wait_for(timeout=60_000)
             # Frame: template mode panel (badge, button, "Done: 30 of 30") at the top, the pupil list under it.
             pg.evaluate("e => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 300)", siap.element_handle())

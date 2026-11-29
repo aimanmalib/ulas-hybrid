@@ -10,7 +10,7 @@
 Ulas drafts a report card comment for every pupil in a class, in Malay and English. Each pupil's name, marks and note stay
 on the teacher's laptop, where Gemini Nano writes the comment; the cloud gets one request per class with class totals only.
 
-![Ulas playing the recorded run of the sample class, recorded 25 Nov: the badge on each row says where the comment was written, then a Gemini Nano draft that passed the checks and a draft the validator rejected, with its reason](docs/media/ulas-demo.gif)
+![Ulas playing the recorded run of the sample class (cloud kit recorded 25 Nov, Gemini Nano drafts recorded 26 Nov): the badge on each row says where the comment was written, then a Gemini Nano draft that passed the checks and a draft the validator rejected, with its reason](docs/media/ulas-demo.gif)
 
 In Malaysian primary schools the class teacher writes a comment on every pupil's report, twice a year, often in Malay and in
 English. The quick way to write 30 of them today is to paste the children's names, marks and behaviour notes into a public

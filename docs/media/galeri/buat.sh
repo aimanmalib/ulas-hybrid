@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # P10b: gallery images for the submission form (3:2, 1500 x 1000 JPEG) cropped from REAL captures of Ulas.
 # J36 (26 Nov): sources come from the current app: docs/bukti/j36/ (scripts/tangkap-laman-j24.py --keluar docs/bukti/j36),
-# docs/media/video/work/aset/ (docs/media/video/tangkap.py, recorded run of 25 Nov) and docs/media/video/work/galeri/
+# docs/media/video/work/aset/ (docs/media/video/tangkap.py, recorded run: kit 25 Nov, drafts 26 Nov) and docs/media/video/work/galeri/
 # (scripts/tangkap-galeri-j36.py); work/ is git-ignored. Image 4 stays the live Gemini Nano capture of 18 Nov (D103).
 # Also writes the two README home page captures. Synthetic pupils only. Run from the repo root: bash docs/media/galeri/buat.sh
 set -euo pipefail
