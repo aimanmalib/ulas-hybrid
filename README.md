@@ -131,8 +131,9 @@ I raised it to 50 s. On 29 Nov the live app returned the cloud kit in 24.1 s.
 
 ## What teachers said
 
-On 30 Nov I sent the live app to teachers I know and asked them to try the sample class. Ten replied on WhatsApp. I asked
-whether I could name them; they did not answer that, so they are not named here.
+On 30 Nov I sent the live app to educators I know (school teachers, religious-school teachers and one university lecturer) and
+asked them to try the sample class. Ten replied on WhatsApp. I asked whether I could name them; they did not answer that, so they
+are not named here. This was not a trial with a real class: they read comments written for invented pupils.
 
 - Speed: one teacher said the 30 comments were done in moments; by hand they take two or three nights.
 - Both languages: the Malay and English comments say the same thing, which suits schools that report in both.
@@ -140,7 +141,8 @@ whether I could name them; they did not answer that, so they are not named here.
 - Too grand: some English sentences are too formal for parents. They asked for simpler words.
 - Too gentle: comments for low marks still sound fine; parents need to know the child must work harder.
 - Too similar: three comments were almost the same, and some do not say what the pupil is actually good at.
-- Browser: one teacher could not open Ulas in Safari; Chrome worked.
+- Browser: one teacher could not open Ulas in Safari; Chrome worked. Safari before 16.4 cannot run one regular expression Ulas
+  used; v1.0.9 removes it.
 - Requests: a place for the teacher's own remark, an optional closing line of advice or prayer for religious schools, and a
   more mature tone for secondary school.
 
@@ -213,8 +215,9 @@ For that reason the entry is marked as an existing project.
   misses, the comment leaves the note out.
 - The cloud kit depends on the free Gemini tier. In the morning window in California on 25 Nov it returned no kit in 10 of 10
   timed attempts (HTTP 500 and 429). The reCAPTCHA iframe logs a `requestStorageAccess` error in the console; it does not stop the app.
-- The sample pupils are invented. Ten teachers tried the sample class on 30 Nov ([What teachers said](#what-teachers-said));
-  no one has used Ulas with a real class yet. One of them could not open it in Safari, and I have not found the cause yet.
+- The sample pupils are invented. Ten educators tried the sample class on 30 Nov ([What teachers said](#what-teachers-said));
+  no one has used Ulas with a real class yet. One of them could not open it in Safari. Safari before 16.4 cannot run one
+  regular expression Ulas used, and v1.0.9 removes it. I do not know which Safari version that teacher has.
 
 ## Deliberately out of scope
 
@@ -310,8 +313,9 @@ murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah
 
 ### Kata guru
 
-Pada 30 Nov saya menghantar aplikasi hidup kepada guru yang saya kenal dan meminta mereka mencuba kelas contoh. Sepuluh orang
-membalas di WhatsApp. Saya bertanya sama ada boleh menamakan mereka; soalan itu tidak dijawab, jadi nama tidak disebut.
+Pada 30 Nov saya menghantar aplikasi hidup kepada pendidik yang saya kenal (guru sekolah, guru sekolah agama dan seorang pensyarah
+universiti) dan meminta mereka mencuba kelas contoh. Sepuluh orang membalas di WhatsApp. Saya bertanya sama ada boleh menamakan
+mereka; soalan itu tidak dijawab, jadi nama tidak disebut. Ini bukan percubaan dengan kelas sebenar: mereka membaca ulasan murid rekaan.
 
 - Laju: seorang guru berkata 30 ulasan siap dalam sekejap; secara manual dua atau tiga malam.
 - Dwibahasa: ulasan BM dan Inggeris membawa maksud yang sama, sesuai untuk sekolah yang melapor dalam dua bahasa.
@@ -319,7 +323,8 @@ membalas di WhatsApp. Saya bertanya sama ada boleh menamakan mereka; soalan itu 
 - Terlalu tinggi: ada ayat Inggeris yang terlalu formal untuk ibu bapa. Mereka minta perkataan yang lebih mudah.
 - Terlalu lembut: ulasan untuk markah rendah masih berbunyi baik; ibu bapa perlu tahu anak mesti berusaha lagi.
 - Terlalu serupa: tiga ulasan hampir sama, dan ada yang tidak menyebut apa yang murid itu benar-benar pandai.
-- Pelayar: seorang guru tidak dapat membuka Ulas dalam Safari; Chrome berjalan.
+- Pelayar: seorang guru tidak dapat membuka Ulas dalam Safari; Chrome berjalan. Safari sebelum 16.4 tidak dapat menjalankan satu
+  ungkapan nalar (regex) yang Ulas pakai; v1.0.9 membuangnya.
 - Permintaan: ruang untuk komen guru sendiri, pilihan ayat nasihat atau doa di hujung untuk sekolah agama, dan nada yang lebih
   matang untuk sekolah menengah.
 
@@ -351,8 +356,9 @@ membalas di WhatsApp. Saya bertanya sama ada boleh menamakan mereka; soalan itu 
   kit menyatakan kit itu daripada templat. Sebahagian puncanya daripada saya: setiap cubaan dihadkan 25 s, jawapan pertama
   mengambil 21.2 hingga 24.1 s pada 27 Nov, dan dalam tetingkap tenang 25 Nov aplikasi saya membatalkan 10 panggilan pada had itu.
   Saya menaikkannya ke 50 s. Pada 29 Nov laman hidup memulangkan kit awan dalam 24.1 s.
-- Murid contoh ialah rekaan. Sepuluh guru mencuba kelas contoh pada 30 Nov (Kata guru, di atas); belum ada yang memakai Ulas
-  dengan kelas sebenar. Seorang daripada mereka tidak dapat membukanya dalam Safari, dan puncanya belum saya temui.
+- Murid contoh ialah rekaan. Sepuluh pendidik mencuba kelas contoh pada 30 Nov (Kata guru, di atas); belum ada yang memakai
+  Ulas dengan kelas sebenar. Seorang daripada mereka tidak dapat membukanya dalam Safari; punca (satu regex yang Safari sebelum
+  16.4 tidak faham) dibuang dalam v1.0.9. Versi Safari guru itu tidak saya ketahui.
 
 ### Cara AI dipakai
 
