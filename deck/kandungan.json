@@ -30,7 +30,7 @@
       "tajuk": "The data decides the split, then the language",
       "kriteria": "Quality of the Idea",
       "poin": [
-        "Cloud, PREFER_IN_CLOUD: one request per class with subject, year, topic and how many pupils fall in each mark range. Gemini writes the Malay and English phrase kit.",
+        "Cloud, PREFER_IN_CLOUD: one model request per class with subject, year, topic and how many pupils fall in each mark range. Gemini writes the Malay and English phrase kit.",
         "This computer, ONLY_ON_DEVICE: Gemini Nano reads each teacher note into observation codes and writes each English draft from one record, the name replaced by a placeholder.",
         "Code decides the band, strengths, next step and attendance, and checks every draft. Nano only writes."
       ],
@@ -42,12 +42,12 @@
       "tajuk": "Privacy you can test",
       "kriteria": "Technological Implementation",
       "poin": [
-        "One file reaches the cloud. It validates the payload against a strict schema, blocks pupil names, MyKad numbers, phone numbers and email addresses, logs it, then sends it.",
+        "One file sends class data to the cloud. It validates the payload against a strict schema, blocks pupil names, MyKad numbers, phone numbers and email addresses, logs it, then sends it.",
         "A fetch guard refuses any model request the gate did not approve. Test the guard sends a planted pupil record and shows it blocked.",
         "ONLY_ON_DEVICE still calls the cloud when a browser has no LanguageModel (firebase-js-sdk issue 10635). Ulas checks first and rejects any answer not made on the device."
       ],
       "gambar": "../docs/media/galeri/02-semak-keluar.jpg",
-      "kapsyen": "Check what leaves: the exact JSON of the one cloud call"
+      "kapsyen": "Check what leaves: the exact JSON of the one model call"
     },
     {
       "jenis": "angka",
