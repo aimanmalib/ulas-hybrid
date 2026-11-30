@@ -1,8 +1,10 @@
 import { useSyncExternalStore } from 'react';
 import type { PenghantarAwan } from '../keluar/hantarAwan';
 import { binaPenghantarAwan } from './awan';
+import { aiConfig, firebaseWeb } from './config';
 import type { KemajuanAwan } from './cubaSemula';
 import { binaPenulisKitPeranti, type PenulisKitPeranti } from './peranti';
+import { ambilConfigKit, configLalai, type ConfigKit } from './remoteConfig';
 import type { KemajuanPeranti } from './sandaranPeranti';
 import { SEBAB_RAKAMAN, tulisKit, type HasilKit } from './tulisKit';
 
@@ -19,11 +21,22 @@ export type KeadaanKerja =
 const REHAT: KeadaanKerja = { status: 'rehat' };
 const keadaan = new Map<string, KeadaanKerja>();
 const pendengar = new Set<() => void>();
-type Kilang = () => Promise<PenghantarAwan | PenghantarAwan[] | null>;
-let penghantarJanji: Promise<PenghantarAwan[] | null> | null = null;
-let kilang: Kilang = () => (penghantarJanji ??= binaPenghantarAwan());
+/** `model` = senarai model kit dari Remote Config (D137); tiada = `config/ai.json` `model_awan`. Satu binaan setiap senarai. */
+type Kilang = (model?: readonly string[]) => Promise<PenghantarAwan | PenghantarAwan[] | null>;
+const penghantarJanji = new Map<string, Promise<PenghantarAwan[] | null>>();
+let kilang: Kilang = (model = aiConfig.model_awan) => {
+  const kunci = model.join('\n');
+  const ada = penghantarJanji.get(kunci);
+  if (ada) return ada;
+  const baru = binaPenghantarAwan(firebaseWeb, [...model]);
+  penghantarJanji.set(kunci, baru);
+  return baru;
+};
 type KilangPeranti = () => Promise<PenulisKitPeranti | null>;
 let kilangPeranti: KilangPeranti = () => binaPenulisKitPeranti();
+/** D137: Firebase Remote Config, dipanggil oleh `tulisKit` hanya sejurus sebelum panggilan model kit. */
+type KilangConfig = () => Promise<ConfigKit>;
+let kilangConfig: KilangConfig = () => ambilConfigKit();
 const pembatal = new Map<string, AbortController>();
 
 function tetap(id: string, k: KeadaanKerja) {
@@ -44,6 +57,7 @@ export async function mulaTulisKit(kelasId: string, paksa = false): Promise<Hasi
     hasil = await tulisKit(kelasId, {
       paksa,
       penghantar: kilang,
+      configKit: kilangConfig,
       peranti: kilangPeranti,
       isyarat: batal.signal,
       kemajuan: (kemajuan) => tetap(kelasId, { status: 'menulis', mula, kemajuan }),
@@ -80,9 +94,10 @@ export function useKerjaKit(kelasId: string): KeadaanKerja {
   );
 }
 
-/** Ujian sahaja: ganti penghantar awan (dan penulis peranti J7; lalai tiada) dan kosongkan keadaan. */
-export function setKilangUjian(k: Kilang, kp: KilangPeranti = async () => null): void {
+/** Ujian sahaja: ganti penghantar awan (penulis peranti J7 dan Remote Config D137: lalai tiada / config fail) dan kosongkan keadaan. */
+export function setKilangUjian(k: Kilang, kp: KilangPeranti = async () => null, kc: KilangConfig = async () => configLalai()): void {
   kilang = k;
   kilangPeranti = kp;
+  kilangConfig = kc;
   keadaan.clear();
 }

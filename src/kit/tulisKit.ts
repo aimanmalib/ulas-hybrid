@@ -1,12 +1,13 @@
 import { appConfig } from '../config';
 import { db } from '../kelas/db';
 import type { Kit } from '../kelas/skema';
-import type { PenghantarAwan } from '../keluar/hantarAwan';
+import { pratonton, type PenghantarAwan } from '../keluar/hantarAwan';
 import type { Padanan } from '../keluar/semak';
 import { binaKitRequest } from '../keluar/permintaan';
 import { hantarDenganCubaSemula, type PilihanCuba } from './cubaSemula';
 import { kelasRalatAwan, type SebabGagalAwan } from './ralat';
 import type { PenulisKitPeranti } from './peranti';
+import type { ConfigKit } from './remoteConfig';
 import { tulisKitPeranti, type HentiPeranti, type KemajuanPeranti, type PilihanPeranti } from './sandaranPeranti';
 import { huraiKit } from './skema';
 import { binaKit } from './templat';
@@ -33,8 +34,16 @@ export type HasilKit =
 export interface PilihanTulis extends Pick<PilihanCuba, 'tidur' | 'rawak' | 'kemajuan'> {
   /** "Tulis semula kit" = tindakan sedar (PRD §4.4); tanpanya kit cache dipulangkan. */
   paksa?: boolean;
-  /** Dibina malas (Firebase dimuat hanya bila perlu); `null` = awan belum dipasang. Senarai = model ikut keutamaan (J2). */
-  penghantar: () => Promise<PenghantarAwan | PenghantarAwan[] | null>;
+  /**
+   * Dibina malas (Firebase dimuat hanya bila perlu); `null` = awan belum dipasang. Senarai = model ikut keutamaan (J2). `model` = senarai
+   * dari Remote Config (D137); tiada = `config/ai.json`.
+   */
+  penghantar: (model?: readonly string[]) => Promise<PenghantarAwan | PenghantarAwan[] | null>;
+  /**
+   * D137: Firebase Remote Config (model kit + frasa larangan tambahan). Dipanggil SEKALI, hanya bila panggilan model akan benar-benar
+   * berlaku (awan dipasang, had kadar lulus, gerbang keluar lulus, dalam talian). Tiada = nilai `config/`.
+   */
+  configKit?: () => Promise<ConfigKit>;
   jam?: () => number;
   /** Keadaan talian pelayar (lalai `navigator.onLine`); diganti dalam ujian. */
   dalamTalian?: () => boolean;
@@ -57,6 +66,8 @@ function bakiHad(sekarang: number): number {
   return baki > 0 ? Math.ceil(baki / 1000) : 0;
 }
 
+const senaraiPenghantar = (d: PenghantarAwan | PenghantarAwan[] | null): PenghantarAwan[] => (d === null ? [] : Array.isArray(d) ? d : [d]);
+
 export async function kitKelas(kelasId: string): Promise<Kit | undefined> {
   const kelas = await db.kelas.get(kelasId);
   return kelas?.kitId ? db.kit.get(kelas.kitId) : undefined;
@@ -73,7 +84,8 @@ export async function simpanKit(kit: Kit): Promise<void> {
 }
 
 /**
- * Tulis kit kelas (PRD §4.4): cache → had kadar → gerbang keluar (`hantarAwan`, D5; cuba semula + model kedua J2) → `SkemaKit` → simpan. Awan
+ * Tulis kit kelas (PRD §4.4): cache → had kadar → Remote Config (D137, model + frasa larangan tambahan, had masa sendiri) → gerbang keluar
+ * (`hantarAwan`, D5; cuba semula + model kedua J2) → `SkemaKit` → simpan. Awan
  * gagal atau jawapan tidak sah = sandaran peranti J7 (kit padat EN berperingkat, BM templat, D56) bila Nano sedia, jika tidak kit TEMPLAT.
  * Awan belum dipasang = TEMPLAT. Disekat atau konteks tidak sah = TIADA kit dan tiada permintaan: guru membetulkan konteks dahulu.
  */
@@ -93,7 +105,7 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
   };
 
   const dibina = await p.penghantar();
-  const senarai = dibina === null ? [] : Array.isArray(dibina) ? dibina : [dibina];
+  let senarai = senaraiPenghantar(dibina);
   if (senarai.length === 0) return templat('tiada_awan');
   const baki = bakiHad(mula);
   if (baki > 0) return { status: 'had_kadar', baki_s: baki };
@@ -107,7 +119,23 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
     else globalThis.localStorage?.setItem(kunci, sebelum);
   };
   const dalamTalian = p.dalamTalian ?? (() => globalThis.navigator?.onLine !== false);
-  const hasil = await hantarDenganCubaSemula(binaKitRequest(kelas, murid), murid.map((m) => m.nama), senarai, {
+  const calon = binaKitRequest(kelas, murid);
+  const nama = murid.map((m) => m.nama);
+  // D137: Remote Config hanya bila permintaan model akan benar-benar keluar; payload disekat atau luar talian = tiada permintaan config.
+  const cfg = p.configKit && dalamTalian() && pratonton(calon, nama).status === 'sedia' ? await p.configKit() : undefined;
+  // J31: guru memilih larian rakaman semasa Remote Config ditanya = berhenti sebelum sebarang permintaan model (had kadar dipulihkan).
+  if (cfg && p.isyarat?.aborted && p.isyarat.reason === SEBAB_RAKAMAN) {
+    pulihHad();
+    return { status: 'dibatal' };
+  }
+  if (cfg?.model_dari === 'remote_config' && cfg.model_awan.join('\n') !== senarai.map((x) => x.model).join('\n')) {
+    const semula = senaraiPenghantar(await p.penghantar(cfg.model_awan));
+    if (semula.length > 0) senarai = semula;
+  }
+  // Model kit hanya "dari Remote Config" bila senarai yang dipakai memang senarai itu.
+  const dariRc = cfg?.model_dari === 'remote_config' && cfg.model_awan.join('\n') === senarai.map((x) => x.model).join('\n');
+  const jauh = cfg ? { modelDari: dariRc ? ('remote_config' as const) : ('lalai' as const), frasaTambahan: cfg.frasa_tambahan } : {};
+  const hasil = await hantarDenganCubaSemula(calon, nama, senarai, {
     tidur: p.tidur,
     rawak: p.rawak,
     kemajuan: p.kemajuan,
@@ -127,7 +155,7 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
     const r = await tulisKitPeranti(kelas, murid, penulis, { isyarat: p.isyarat, kemajuan: p.kemajuanPeranti, config: p.configPeranti });
     if (dibatal()) return { status: 'dibatal' };
     if (!r.awan) return templat(r.henti === 'batal' ? 'peranti_batal' : r.henti === 'tamat' ? 'peranti_tamat' : sebab);
-    const kit = binaKit(kelas, { sumber: 'ON_DEVICE', model: penulis.model }, r.awan, undefined, true);
+    const kit = binaKit(kelas, { sumber: 'ON_DEVICE', model: penulis.model, frasaTambahan: cfg?.frasa_tambahan }, r.awan, undefined, true);
     await simpanKit(kit);
     return { status: 'siap', kit, tempoh_ms: jam() - mula, sandaran: { siap: r.siap, jumlah: r.jumlah, henti: r.henti, sebab_awan: sebab } };
   };
@@ -140,7 +168,7 @@ export async function tulisKit(kelasId: string, p: PilihanTulis): Promise<HasilK
   const awan = huraiKit(hasil.jawapan.teks);
   if (!awan) return sandaran('jawapan_tidak_sah');
   // Model sebenar yang menjawab (J2: boleh jadi model kedua dalam senarai) dipapar pada lencana kit.
-  const kit = binaKit(kelas, { sumber: hasil.jawapan.sumber, model: hasil.model }, awan);
+  const kit = binaKit(kelas, { sumber: hasil.jawapan.sumber, model: hasil.model, ...jauh }, awan);
   await simpanKit(kit);
   return { status: 'siap', kit, tempoh_ms: jam() - mula };
 }

@@ -3,6 +3,7 @@ import type { Kelas, Kit, Sumber } from '../kelas/skema';
 import { pengesahConfig } from '../pengesah/config';
 import { pemerhatianConfig } from '../ulasan/configPemerhatian';
 import { aiConfig, kitConfig, kitLalai, padanDilarang } from './config';
+import type { ModelDari } from './remoteConfig';
 import type { KitAwan } from './skema';
 
 type Dwi<T> = { ms: T; en: T };
@@ -42,9 +43,9 @@ interface Kiraan {
  * J20: a model phrase that says something a mark cannot show (`frasa_dilarang`) is replaced by the template phrase at the same position
  * of the same band and cell, and counted. Duplicates created by the swap are dropped.
  */
-function gantiDilarang(s: string[], templat: string[], kira: Kiraan): string[] {
+function gantiDilarang(s: string[], templat: string[], kira: Kiraan, dilarang: readonly string[]): string[] {
   const hasil = s.map((x, i) => {
-    if (!padanDilarang(x)) return x;
+    if (!padanDilarang(x, dilarang)) return x;
     kira.n++;
     return templat.length > 0 ? templat[i % templat.length]! : '';
   });
@@ -55,10 +56,17 @@ function gantiDilarang(s: string[], templat: string[], kira: Kiraan): string[] {
  * Sel awan dipakai bila ada sekurang-kurangnya satu frasa dalam KEDUA-DUA bahasa; jika tidak, sel templat (kit sentiasa lengkap).
  * `bmTemplat` (sandaran peranti J7, Nano tiada BM): frasa EN model + BM templat.
  */
-function pilih(awan: Dwi<string[]> | undefined, templat: Dwi<string[]>, larang: string[], kira: Kiraan, bmTemplat = false): Dwi<string[]> {
+function pilih(
+  awan: Dwi<string[]> | undefined,
+  templat: Dwi<string[]>,
+  larang: string[],
+  kira: Kiraan,
+  dilarang: readonly string[],
+  bmTemplat = false,
+): Dwi<string[]> {
   if (awan) {
-    const ms = bmTemplat ? [] : potong(gantiDilarang(awan.ms, templat.ms, kira), larang);
-    const en = potong(gantiDilarang(awan.en, templat.en, kira), larang);
+    const ms = bmTemplat ? [] : potong(gantiDilarang(awan.ms, templat.ms, kira, dilarang), larang);
+    const en = potong(gantiDilarang(awan.en, templat.en, kira, dilarang), larang);
     if (bmTemplat && en.length > 0) return { ms: templat.ms, en };
     if (ms.length > 0 && en.length > 0) return { ms, en };
   }
@@ -71,11 +79,17 @@ const kunci = (s: string) => s.trim().toLocaleLowerCase();
  * J11 (D64): ayat setiap kod pemerhatian. Ayat awan dipakai bila kedua-dua bahasa ada dan tiada dakwaan kemajuan atau perkataan larangan
  * (ayat ini boleh jatuh ke murid band mana-mana); jika tidak, ayat templat. `bmTemplat` (sandaran peranti J7) = templat sahaja.
  */
-function pemerhatianKit(awan: KitAwan['pemerhatian'], larang: string[], bmTemplat: boolean, kira: Kiraan): NonNullable<Kit['pemerhatian']> {
+function pemerhatianKit(
+  awan: KitAwan['pemerhatian'],
+  larang: string[],
+  bmTemplat: boolean,
+  kira: Kiraan,
+  senaraiDilarang: readonly string[],
+): NonNullable<Kit['pemerhatian']> {
   return Object.fromEntries(
     pemerhatianConfig.kod.map(({ kod }) => {
       const a = bmTemplat ? undefined : awan?.find((p) => p.kod === kod);
-      const dilarang = a ? [a.ms, a.en].filter((x) => padanDilarang(x)).length : 0;
+      const dilarang = a ? [a.ms, a.en].filter((x) => padanDilarang(x, senaraiDilarang)).length : 0;
       kira.n += dilarang;
       const sah = a && !dilarang && a.ms.trim() && a.en.trim() && !kenaLarang(a.ms, larang) && !kenaLarang(a.en, larang);
       return [kod, sah ? { ms: a.ms.trim(), en: a.en.trim() } : kitLalai.pemerhatian[kod]!];
@@ -87,12 +101,17 @@ function pemerhatianKit(awan: KitAwan['pemerhatian'], larang: string[], bmTempla
  * Ayat kehadiran awan dipakai bila tiada perkataan larangan dalam mana-mana kategori; jika tidak, semua dari templat. J20: kategori yang
  * memakai `frasa_dilarang` diganti ayat templat kategori itu sahaja, dan dikira.
  */
-function kehadiranKit(hadir: KitAwan['frasa'][number]['kehadiran'] | undefined, larang: string[], kira: Kiraan): BandKit['kehadiran'] {
+function kehadiranKit(
+  hadir: KitAwan['frasa'][number]['kehadiran'] | undefined,
+  larang: string[],
+  kira: Kiraan,
+  dilarang: readonly string[],
+): BandKit['kehadiran'] {
   if (!hadir || Object.values(hadir).some((d) => kenaLarang(d.ms, larang) || kenaLarang(d.en, larang))) return kitLalai.kehadiran;
   const kat = ['baik', 'sederhana', 'rendah'] as const;
   return Object.fromEntries(
     kat.map((k) => {
-      const n = [hadir[k].ms, hadir[k].en].filter((x) => padanDilarang(x)).length;
+      const n = [hadir[k].ms, hadir[k].en].filter((x) => padanDilarang(x, dilarang)).length;
       kira.n += n;
       return [k, n ? kitLalai.kehadiran[k] : hadir[k]];
     }),
@@ -109,6 +128,10 @@ function cariSel<S extends { komponen: string }>(sel: S[] | undefined, k: { kod:
 export interface Asal {
   sumber: Sumber;
   model: string;
+  /** D137: model kit dari Firebase Remote Config atau `config/ai.json` (hanya kit awan yang ditulis selepas Remote Config dicuba). */
+  modelDari?: ModelDari;
+  /** D137: frasa larangan TAMBAHAN dari Remote Config (tambah sahaja; `frasa_dilarang` config sentiasa dipakai). */
+  frasaTambahan?: readonly string[];
 }
 
 /**
@@ -124,6 +147,8 @@ export function binaKit(
 ): Kit {
   const frasa: Record<string, BandKit> = {};
   const kira: Kiraan = { n: 0 };
+  const tambahan = [...(asal.frasaTambahan ?? [])];
+  const dilarang = tambahan.length > 0 ? [...kitConfig.frasa_dilarang, ...tambahan] : kitConfig.frasa_dilarang;
   // J40: next steps of these bands always come from the built-in kit (activities beyond the age kept slipping past the pattern list).
   const terbina = kitConfig.band.map((b) => b.kod).filter((x) => kitConfig.langkah_templat_band.includes(x));
   for (const b of kitConfig.band) {
@@ -135,14 +160,14 @@ export function binaKit(
         kelas.komponen.map((k) => {
           const templat = selTemplat(jenis, b.kod, k.nama);
           if (jenis === 'langkah' && terbina.includes(b.kod)) return [k.kod, templat];
-          return [k.kod, pilih(cariSel(a?.[jenis], k), templat, larang, kira, bmTemplat)];
+          return [k.kod, pilih(cariSel(a?.[jenis], k), templat, larang, kira, dilarang, bmTemplat)];
         }),
       );
     frasa[b.kod] = {
-      pembuka: pilih(a?.pembuka, pembuka, larang, kira, bmTemplat),
+      pembuka: pilih(a?.pembuka, pembuka, larang, kira, dilarang, bmTemplat),
       kekuatan: sel('kekuatan'),
       langkah: sel('langkah'),
-      kehadiran: kehadiranKit(a?.kehadiran, larang, kira),
+      kehadiran: kehadiranKit(a?.kehadiran, larang, kira, dilarang),
     };
   }
   const larangan = [...new Set([...kitLalai.larangan, ...(awan?.larangan ?? []).map((x) => x.trim()).filter(Boolean)])];
@@ -154,10 +179,12 @@ export function binaKit(
     dicipta: Date.now(),
     band: kitConfig.band.map(({ kod, label_ms, label_en, julat }) => ({ kod, label_ms, label_en, julat })),
     frasa,
-    pemerhatian: pemerhatianKit(awan?.pemerhatian, [...pengesahConfig.frasa_kemajuan, ...larangan], bmTemplat, kira),
+    pemerhatian: pemerhatianKit(awan?.pemerhatian, [...pengesahConfig.frasa_kemajuan, ...larangan], bmTemplat, kira, dilarang),
     larangan,
     gaya: kitLalai.gaya,
     ...(kira.n > 0 ? { diganti: kira.n } : {}),
     ...(awan && terbina.length > 0 ? { langkahTerbina: terbina } : {}),
+    ...(asal.modelDari ? { modelDari: asal.modelDari } : {}),
+    ...(tambahan.length > 0 ? { frasaTambahan: tambahan } : {}),
   };
 }

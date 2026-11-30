@@ -12,9 +12,15 @@ describe('semak-larangan', () => {
     expect(id('src/a.css', '.x { filter: grayscale(1); }')).toEqual([]);
   });
 
-  it('D9: analitik, remote config, fon/CDN luar', () => {
+  it('D9: analitik, Performance Monitoring, fon/CDN luar; Remote Config hanya dalam satu modul (D137)', () => {
     expect(id('src/a.ts', "import 'firebase/analytics';")).toEqual(['d9-analitik']);
-    expect(id('src/a.ts', "import { x } from 'firebase/remote-config';")).toEqual(['d9-analitik']);
+    expect(id('src/a.ts', "await import('firebase/performance');")).toEqual(['d9-analitik']);
+    expect(id('src/kit/remoteConfig.ts', "import 'firebase/analytics';")).toEqual(['d9-analitik']);
+    expect(id('src/kit/remoteConfig.ts', "import('@firebase/performance')")).toEqual(['d9-analitik']);
+    expect(id('src/a.ts', "import { x } from 'firebase/remote-config';")).toEqual(['d9-remote-config']);
+    expect(id('src/kit/awan.ts', "await import('@firebase/remote-config')")).toEqual(['d9-remote-config']);
+    expect(id('src/kit/remoteConfig.ts', "import type { RemoteConfig } from 'firebase/remote-config';")).toEqual([]);
+    expect(id('src/kit/remoteConfig.ts', "await import('firebase/remote-config')")).toEqual([]);
     expect(id('index.html', '<link href="https://fonts.example/x.css">')).toEqual(['d9-luar']);
     expect(id('src/a.css', "@import url('https://cdn.example/a.css');")).toEqual(['d9-luar']);
   });

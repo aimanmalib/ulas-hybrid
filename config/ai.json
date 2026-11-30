@@ -17,6 +17,17 @@
   "teks_maks_aksara": 300,
   "larangan_maks": 40,
   "sandaran_peranti": { "model": "gemini-nano", "had_masa_s": 90, "variasi": 2 },
+  "remote_config": {
+    "aktif": true,
+    "had_masa_ms": 3000,
+    "selang_minimum_ms": 3600000,
+    "parameter": { "model_awan": "kit_model_names", "frasa_dilarang": "kit_blocked_phrases" },
+    "corak_model": "^gemini-[0-9]+(\\.[0-9]+)?-(flash|pro)(-lite)?(-preview)?(-[0-9]{2,3}(-[0-9]{4})?)?$",
+    "model_maks": 2,
+    "frasa_maks": 40,
+    "frasa_min_aksara": 4,
+    "frasa_maks_aksara": 80
+  },
   "ubah_frasa": {
     "gaya": {
       "warmer": "Make it warmer and more encouraging, while staying honest about the level it describes.",

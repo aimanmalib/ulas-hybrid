@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const SAMBUNGAN = /\.(ts|tsx|js|mjs|css|html)$/;
 const LALUAN_AWAN = 'src/keluar/hantarAwan.ts';
+/** D137 (pemilik 30 Nov menindih D9 untuk Remote Config SAHAJA): satu modul, dipanggil hanya semasa "Tulis kit". */
+export const LALUAN_RC = 'src/kit/remoteConfig.ts';
 export const LALUAN_SW = 'src/sw.ts';
 
 /** Setiap peraturan: corak, fail yang terlibat (fungsi laluan), fail dikecualikan, sebab. */
@@ -18,9 +20,15 @@ export const PERATURAN = [
   },
   {
     id: 'd9-analitik',
-    corak: /['"](?:firebase\/(?:analytics|remote-config)|@firebase\/(?:analytics|remote-config)[^'"]*)['"]/,
+    corak: /['"](?:firebase\/(?:analytics|performance)|@firebase\/(?:analytics|performance)[^'"]*)['"]/,
     kena: (l) => l.startsWith('src/'),
-    sebab: 'D9: tiada firebase/analytics atau firebase/remote-config',
+    sebab: 'D9: tiada firebase/analytics atau firebase/performance',
+  },
+  {
+    id: 'd9-remote-config',
+    corak: /['"](?:firebase\/remote-config|@firebase\/remote-config[^'"]*)['"]/,
+    kena: (l) => l.startsWith('src/') && l !== LALUAN_RC,
+    sebab: `D137: firebase/remote-config hanya dalam ${LALUAN_RC} (model kit + frasa larangan tambahan, semasa Tulis kit)`,
   },
   {
     id: 'd9-luar',

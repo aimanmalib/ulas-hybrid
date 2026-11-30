@@ -90,6 +90,11 @@ export const SkemaKeluarConfig = z
     had_bait_permintaan: z.number().int().positive(),
     url_awan: Teks,
     model_tiada: Teks,
+    /**
+     * D137: Firebase Installations + Remote Config hosts (Remote Config at "Write kit"). The fetch guard lets these through and logs
+     * each request (status `config`, no class data); values of body keys matching `corak_sorok` are replaced by `ganti_sorok` in the log.
+     */
+    config_firebase: z.object({ hos: z.array(Teks).min(1), corak_sorok: Teks, ganti_sorok: Teks }).strict(),
     /** Pengawal `fetch` J6 (D55): corak laluan panggilan model (tanpa kira huruf) dan rekod kanari butang "Uji pengawal". */
     pengawal: z
       .object({ corak_url: Teks, ujian_url: z.string().url(), ujian_rekod: Teks })

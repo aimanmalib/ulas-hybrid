@@ -88,11 +88,12 @@ export function SkrinKeluar() {
                     <span>{t('keluar.log_medan_murid', { n: r.medan_murid })}</span>
                   </summary>
                   <p className={gayaKelas.nota}>{r.url}</p>
+                  {r.status === 'config' ? <p className={gayaKelas.nota}>{t('keluar.log_config')}</p> : null}
                   {r.payload ? (
                     <pre className={gaya.payload} tabIndex={0} aria-label={t('keluar.payload')}>
                       {JSON.stringify(JSON.parse(r.payload), null, 2)}
                     </pre>
-                  ) : (
+                  ) : r.status === 'config' ? null : (
                     <p className={gayaKelas.nota}>{t('keluar.log_tiada_payload')}</p>
                   )}
                 </details>

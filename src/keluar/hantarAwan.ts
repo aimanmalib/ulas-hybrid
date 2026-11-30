@@ -3,7 +3,9 @@
  * Every request is (1) parsed against a strict zod schema that has no pupil fields, (2) scanned for any pupil name in the class,
  * MyKad-style numbers, Malaysian phone numbers and email addresses, (3) size-limited and written to the "What leaves the device" log,
  * and only then (4) sent. `pasangPengawalFetch` adds a second layer: a `fetch` guard that refuses any model `generateContent`
- * request whose body is not exactly a request this gate approved. Comments below are in Malay ("keluar" = outbound).
+ * request whose body is not exactly a request this gate approved. The same guard lets the Firebase Installations and Remote Config
+ * requests made at "Write kit" through (D137, `src/kit/remoteConfig.ts`) and writes each one to the log with its body (tokens hidden), so
+ * the teacher sees them too. Comments below are in Malay ("keluar" = outbound).
  */
 import { keluarConfig } from '../config';
 import type * as Log from './log';
@@ -176,6 +178,21 @@ async function badanTeks(input: RequestInfo | URL, init?: RequestInit): Promise<
   return null;
 }
 
+/**
+ * D137: badan permintaan config Firebase untuk log: JSON dengan nilai setiap kunci yang sepadan `corak_sorok` (token pemasangan)
+ * diganti `ganti_sorok`; badan tiada atau bukan JSON = '' (log memaparkan nota sahaja).
+ */
+export function payloadConfig(badan: string | null): string {
+  if (!badan) return '';
+  const { corak_sorok, ganti_sorok } = keluarConfig.config_firebase;
+  const corak = new RegExp(corak_sorok, 'i');
+  try {
+    return JSON.stringify(JSON.parse(badan, (k: string, v: unknown) => (k && corak.test(k) ? ganti_sorok : v)));
+  } catch {
+    return '';
+  }
+}
+
 /** Pasang pengawal pada `sasaran.fetch` (lalai `globalThis`). Idempoten; pulang fungsi untuk menanggalkannya (ujian). */
 export function pasangPengawalFetch(sasaran: { fetch: typeof fetch } = globalThis): () => void {
   const asal = sasaran.fetch;
@@ -195,6 +212,12 @@ export function pasangPengawalFetch(sasaran: { fetch: typeof fetch } = globalThi
         });
         throw new RalatPengawal();
       }
+    }
+    // D137: Firebase Installations / Remote Config (hanya semasa Tulis kit) dihantar terus, tetapi DIREKOD dahulu: log gagal = tiada permintaan.
+    if (keluarConfig.config_firebase.hos.includes(url.hostname)) {
+      const badan = await badanTeks(input, init);
+      const saiz = badan === null ? 0 : bait(badan);
+      await tulisLog({ url: url.hostname, model: keluarConfig.model_tiada, saiz, payload: payloadConfig(badan), status: 'config' });
     }
     return asal.call(globalThis, input, init);
   };

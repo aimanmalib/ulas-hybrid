@@ -11,7 +11,7 @@
 import { appConfig, corakConfig } from '../config';
 import { terjemah, type KunciTeks } from '../i18n';
 import { adaPerkataan, bentukNama } from '../kelas/sahkan';
-import { padanDilarang } from '../kit/config';
+import { kitConfig, padanDilarang } from '../kit/config';
 import type { Bendera, KategoriKehadiran, Kelas, Kit, Murid, Pilihan } from '../kelas/skema';
 import { bandDari, kategoriKehadiran } from '../templat/pilihan';
 import { ulasanConfig } from '../ulasan/config';
@@ -20,7 +20,7 @@ import { pengesahConfig, type PengesahConfig } from './config';
 /** Konteks satu murid untuk pengesah. `namaLain` = nama murid lain dalam kelas (bukan murid ini). */
 export interface KonteksSemak {
   kelas: Pick<Kelas, 'komponen' | 'panjang' | 'bahasa' | 'tahap' | 'penggal'>;
-  kit: Pick<Kit, 'band' | 'larangan'>;
+  kit: Pick<Kit, 'band' | 'larangan' | 'frasaTambahan'>;
   murid: Pick<Murid, 'nama' | 'markah' | 'kehadiran' | 'nota'>;
   namaLain: string[];
   purata: number;
@@ -160,7 +160,8 @@ export function semakDraf(draf: string, bandKod: string, k: KonteksSemak, cfg: P
   if (((iBand >= 0 && iBand < cfg.band_rendah_bilangan) || komponenTerbaikBawah(k)) && cariPerkataan(t, cfg.pujian_kuat)) sebab.push('pujian_kuat');
   if (cariPerkataan(t, cfg.dakwaan_mutlak)) sebab.push('dakwaan_mutlak');
   // J20: the same kit patterns (behaviour, motor skills, events, school roles, peers) that no mark can show.
-  if (padanDilarang(t)) sebab.push('frasa_dilarang');
+  // D137: plus the kit's add-only extra patterns from Remote Config (absent = config only).
+  if (padanDilarang(t, k.kit.frasaTambahan?.length ? [...kitConfig.frasa_dilarang, ...k.kit.frasaTambahan] : undefined)) sebab.push('frasa_dilarang');
   if (k.kelas.komponen.some((c) => new RegExp(`(?<![\\p{L}\\p{N}])${c.kod.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(t)))
     sebab.push('kod_komponen');
   if (cariPerkataan(t, k.kit.larangan)) sebab.push('larangan');

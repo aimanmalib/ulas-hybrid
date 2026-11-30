@@ -3,6 +3,11 @@
   "had_bait_permintaan": 8192,
   "url_awan": "firebasevertexai.googleapis.com",
   "model_tiada": "-",
+  "config_firebase": {
+    "hos": ["firebaseinstallations.googleapis.com", "firebaseremoteconfig.googleapis.com"],
+    "corak_sorok": "token",
+    "ganti_sorok": "***"
+  },
   "pengawal": {
     "corak_url": "[:/](stream)?generatecontent\\b",
     "ujian_url": "https://firebasevertexai.googleapis.com/v1beta/projects/ulas-ujian-pengawal/models/ujian-pengawal:generateContent",

@@ -76,6 +76,14 @@
   overflow-wrap: anywhere;
 }
 
+/* D137: one muted line under the model name: Firebase Remote Config or built-in default. */
+.modelDari {
+  display: block;
+  margin-top: var(--ruang-1);
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+}
+
 .lencana {
   display: inline-block;
   font-weight: 700;

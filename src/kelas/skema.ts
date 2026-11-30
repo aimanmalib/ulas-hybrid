@@ -79,6 +79,10 @@ export interface Kit {
   diganti?: number;
   /** J40: bands whose next steps came from the built-in kit by design (`config/kit.json` `langkah_templat_band`); absent = none or a template kit. */
   langkahTerbina?: string[];
+  /** D137: where the cloud model list came from (Firebase Remote Config or `config/ai.json`); absent = kit written without that step. */
+  modelDari?: 'remote_config' | 'lalai';
+  /** D137: extra blocked phrases from Remote Config applied to this kit (add-only; `frasa_dilarang` always applies); absent = none. */
+  frasaTambahan?: string[];
 }
 
 export type KategoriKehadiran = 'baik' | 'sederhana' | 'rendah';

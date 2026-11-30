@@ -12,10 +12,22 @@ export default tseslint.config(
     plugins: { 'react-hooks': reactHooks },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      // D9: tiada analitik / Remote Config.
+      // D9: tiada analitik / Performance Monitoring. Remote Config hanya dalam src/kit/remoteConfig.ts (D137, blok di bawah).
       'no-restricted-imports': [
         'error',
-        { paths: ['firebase/analytics', 'firebase/remote-config'], patterns: ['@firebase/analytics*', '@firebase/remote-config*'] },
+        {
+          paths: ['firebase/analytics', 'firebase/performance', 'firebase/remote-config'],
+          patterns: ['@firebase/analytics*', '@firebase/performance*', '@firebase/remote-config*'],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/kit/remoteConfig.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { paths: ['firebase/analytics', 'firebase/performance'], patterns: ['@firebase/analytics*', '@firebase/performance*'] },
       ],
     },
   },

@@ -58,6 +58,36 @@ export const SkemaAiConfig = z
       .object({ model: Teks, had_masa_s: z.number().positive(), variasi: z.number().int().positive() })
       .strict(),
     /**
+     * D137: Firebase Remote Config for the class kit (`src/kit/remoteConfig.ts`), fetched only when the teacher presses "Write kit".
+     * `parameter` = Remote Config parameter names (model list; add-only extra `frasa_dilarang`). A model name must match `corak_model`;
+     * phrases are trimmed, lower-cased, de-duplicated and capped. Disabled, invalid, offline or slower than `had_masa_ms` = the values in
+     * this file. `selang_minimum_ms` = Remote Config `minimumFetchIntervalMillis` (a fetch inside it reuses the cached template).
+     */
+    remote_config: z
+      .object({
+        aktif: z.boolean(),
+        had_masa_ms: z.number().int().positive().max(10_000),
+        selang_minimum_ms: z.number().int().min(0),
+        parameter: z
+          .object({ model_awan: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]{0,255}$/), frasa_dilarang: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]{0,255}$/) })
+          .strict()
+          .refine((p) => p.model_awan !== p.frasa_dilarang, 'parameter sama'),
+        corak_model: Teks.refine((s) => {
+          try {
+            new RegExp(s);
+            return s.startsWith('^') && s.endsWith('$');
+          } catch {
+            return false;
+          }
+        }, 'corak_model mesti regex berlabuh ^...$'),
+        model_maks: z.number().int().positive(),
+        frasa_maks: z.number().int().min(0),
+        frasa_min_aksara: z.number().int().positive(),
+        frasa_maks_aksara: z.number().int().positive(),
+      })
+      .strict()
+      .refine((r) => r.frasa_min_aksara <= r.frasa_maks_aksara, 'frasa_min_aksara mesti <= frasa_maks_aksara'),
+    /**
      * J10 (D63): "tulis semula frasa ini" pada bank frasa kit, `PREFER_ON_DEVICE`. `gaya` = kunci (butang, urutan dikekalkan) → arahan
      * EN dalam prompt; label butang = kunci i18n `kit.ubah_frasa.gaya.<kunci>`. Model awan = `model_awan` di atas.
      */
@@ -71,7 +101,13 @@ export const SkemaAiConfig = z
       })
       .strict(),
   })
-  .strict();
+  .strict()
+  // D137: the built-in models must pass the same allowlist, and a Remote Config list may not stretch the J31 wait promise.
+  .refine((a) => a.model_awan.every((m) => new RegExp(a.remote_config.corak_model).test(m)), 'model_awan tidak lulus remote_config.corak_model')
+  .refine(
+    (a) => (1 + a.cuba_semula) * a.remote_config.model_maks * a.had_masa_s <= a.bajet_tunggu_awan_maks_s,
+    'remote_config.model_maks melepasi bajet_tunggu_awan_maks_s',
+  );
 
 /** Konfigurasi web Firebase = nilai awam (CLAUDE.md). Kosong = awan belum dipasang (P3b); kit jatuh ke templat. */
 export const SkemaFirebaseWeb = z

@@ -1,7 +1,8 @@
 // e2e kanari gerbang keluar (PRD §4.3): kelas contoh dengan 6 kanari, setiap skrin yang ada dijalankan, `page.route` merekod
 // SETIAP badan permintaan dan memalsukan awan. Tegaskan: tiada nama murid atau nilai kanari dalam mana-mana badan permintaan,
-// nama kanari dalam topik disekat oleh panel "Semak apa yang keluar", "Tulis kit" (P3a) membuat SATU permintaan awan sahaja, dan
-// menjana ulasan (P4a, mod templat), eksport dan skrin Had (P5) tidak menambah sebarang permintaan.
+// nama kanari dalam topik disekat oleh panel "Semak apa yang keluar", tiada permintaan ke luar sebelum "Tulis kit", "Tulis kit" (P3a)
+// membuat TEPAT SATU permintaan ke hos AI Logic dan selain itu hanya Firebase Installations + Remote Config (D137, model kit dari
+// templat palsu), dan menjana ulasan (P4a, mod templat), eksport dan skrin Had (P5) tidak menambah sebarang permintaan.
 // Binaan mod `e2e` memakai konfigurasi Firebase sintetik (e2e/firebase.web.e2e.json); tiada permintaan sampai ke internet.
 import { expect, test, type Page } from '@playwright/test';
 import contoh from '../config/contoh.json' with { type: 'json' };
@@ -12,6 +13,7 @@ import kitCfg from '../config/kit.json' with { type: 'json' };
 import keluarCfg from '../config/keluar.json' with { type: 'json' };
 import modelCfg from '../config/ulasan.json' with { type: 'json' };
 import { readFileSync } from 'node:fs';
+import { HOS_CONFIG, HOS_RC, jawabConfigFirebase } from './configFirebase';
 
 const kamus = { ms, en };
 const isi = (teks: string, n: Record<string, string | number>) => teks.replace(/\{(\w+)\}/g, (_, k: string) => String(n[k]));
@@ -35,6 +37,9 @@ const kitPalsu = {
   larangan: [],
 };
 const jawapanAwan = JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: JSON.stringify(kitPalsu) }] }, finishReason: 'STOP' }] });
+/** D137: templat Remote Config palsu = model kit lain daripada lalai config (bukti nilai jauh dipakai). */
+const MOD_RC = { model: ['gemini-2.5-flash'], frasa: ['e2e blocked phrase'] };
+const hos = (r: Rekod) => new URL(r.url).hostname;
 
 async function rakam(page: Page): Promise<Rekod[]> {
   const rekod: Rekod[] = [];
@@ -43,6 +48,7 @@ async function rakam(page: Page): Promise<Rekod[]> {
     rekod.push({ url: req.url(), badan: req.postData() ?? '' });
     // Awan dipalsukan: apa-apa ke luar pelayan ujian tidak pernah sampai ke internet.
     if (new URL(req.url()).hostname !== '127.0.0.1') {
+      if (await jawabConfigFirebase(route, MOD_RC)) return;
       const kit = req.url().includes(':generateContent');
       return route.fulfill({ status: 200, contentType: 'application/json', body: kit ? jawapanAwan : '{}' });
     }
@@ -92,17 +98,23 @@ for (const bahasa of ['ms', 'en'] as const) {
     const luar = () => rekod.filter((r) => new URL(r.url).hostname !== '127.0.0.1');
     expect(luar(), 'tiada permintaan ke luar sebelum Tulis kit').toEqual([]);
 
-    // Tulis kit (P3a): satu permintaan ke hos AI Logic, kit Awan dipapar.
+    // Tulis kit (P3a): TEPAT satu permintaan ke hos AI Logic; selain itu hanya Firebase Installations + Remote Config (D137); kit Awan
+    // dipapar dengan model dari templat Remote Config palsu.
     await page.goBack();
     await page.getByRole('button', { name: t['konteks.tulis_kit'] }).click();
     await expect(page.getByRole('heading', { level: 1, name: t['kit.tajuk'] })).toBeVisible();
     await expect(page.getByText(t['kit.sumber.IN_CLOUD'], { exact: true })).toBeVisible();
+    await expect(page.getByText(t['kit.model_dari.remote_config'], { exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: isi(t['kit.jana_ulasan'], { n: nama.length }) })).toBeVisible();
     const lebarKit = await page.evaluate<number[]>('[document.documentElement.scrollWidth, document.documentElement.clientWidth]');
     expect(lebarKit[0]).toBeLessThanOrEqual(lebarKit[1]!);
-    expect(luar()).toHaveLength(1);
-    const [awan] = luar();
-    expect(new URL(awan!.url).hostname).toBe(keluarCfg.url_awan);
+    const model = luar().filter((r) => hos(r) === keluarCfg.url_awan);
+    expect(model, 'Tulis kit = tepat satu permintaan ke hos AI Logic').toHaveLength(1);
+    expect(luar().filter((r) => hos(r) !== keluarCfg.url_awan && !HOS_CONFIG.includes(hos(r))), 'selain itu hanya hos config Firebase').toEqual([]);
+    expect(luar().filter((r) => hos(r) === HOS_RC).length, 'Remote Config ditanya semasa Tulis kit').toBeGreaterThan(0);
+    const selepasKit = luar().length;
+    const [awan] = model;
+    expect(new URL(awan!.url).pathname).toContain(`/models/${MOD_RC.model[0]}:generateContent`);
     expect(new TextEncoder().encode(awan!.badan).length).toBeLessThanOrEqual(keluarCfg.had_bait_permintaan);
     const semuaBadan = rekod.map((r) => r.badan + ' ' + r.url).join('\n').toLowerCase();
     for (const n of nama) expect(semuaBadan).not.toContain(n.toLowerCase());
@@ -119,7 +131,7 @@ for (const bahasa of ['ms', 'en'] as const) {
     await expect(page.getByRole('textbox', { name: t['ulasan.teks.ms'] })).toHaveValue(/\S{3}/);
     await expect(page.getByRole('textbox', { name: t['ulasan.teks.en'] })).toHaveValue(/\S{3}/);
     await page.getByRole('button', { name: new RegExp(nama[nama.length - 1]!.split(' ')[0]!) }).first().click();
-    expect(luar(), 'ulasan tidak membuat permintaan ke luar').toHaveLength(1);
+    expect(luar(), 'ulasan tidak membuat permintaan ke luar').toHaveLength(selepasKit);
     if (bahasa === 'en') await page.emulateMedia({ colorScheme: 'dark' });
     for (const lebarUji of [undefined, 320]) {
       if (lebarUji) await page.setViewportSize({ width: lebarUji, height: 800 });
@@ -158,7 +170,7 @@ for (const bahasa of ['ms', 'en'] as const) {
     if (dir) await page.screenshot({ path: `${dir}/had-p5-${projek}-${bahasa}.png`, fullPage: false });
     await page.context().setOffline(false);
     await expect(page.getByText(t['app.luar_talian'])).toHaveCount(0);
-    expect(luar(), 'eksport dan had tidak membuat permintaan ke luar').toHaveLength(1);
+    expect(luar(), 'eksport dan had tidak membuat permintaan ke luar').toHaveLength(selepasKit);
     expect(konsol).toEqual([]);
   });
 }

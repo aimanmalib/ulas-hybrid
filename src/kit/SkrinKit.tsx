@@ -150,6 +150,12 @@ function KepalaKit({ kit, kelas, bilangan, menulis, tempoh }: { kit: Kit; kelas:
           <dt>{t('kit.model')}</dt>
           <dd>
             <code>{kit.model}</code>
+            {/* D137: where the cloud model name came from (Firebase Remote Config at "Write kit", or the built-in config). */}
+            {kit.modelDari && kit.sumber === 'IN_CLOUD' && !kit.rakaman ? (
+              <small className={gaya.modelDari} data-model-dari={kit.modelDari}>
+                {t(`kit.model_dari.${kit.modelDari}`)}
+              </small>
+            ) : null}
           </dd>
         </div>
         <div>
