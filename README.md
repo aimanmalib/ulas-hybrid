@@ -82,8 +82,8 @@ teacher presses "Write kit", the Firebase AI Logic pattern for changing a model 
 | --- | --- | --- |
 | Class kit in the cloud | `InferenceMode.PREFER_IN_CLOUD` with `inCloudParams` (JSON schema) and `onDeviceParams` | [`src/kit/awan.ts` line 60](src/kit/awan.ts#L60) |
 | App Check | reCAPTCHA Enterprise | [`src/kit/awan.ts` line 43](src/kit/awan.ts#L43) |
-| The single path to the cloud | schema, scan, size limit, log, then send | [`src/keluar/hantarAwan.ts` line 82](src/keluar/hantarAwan.ts#L82) |
-| `fetch` guard for model requests | refuses any `generateContent` body the gate did not approve | [`src/keluar/hantarAwan.ts` line 180](src/keluar/hantarAwan.ts#L180) |
+| The single path to the cloud | schema, scan, size limit, log, then send | [`src/keluar/hantarAwan.ts` line 84](src/keluar/hantarAwan.ts#L84) |
+| `fetch` guard for model requests | refuses any `generateContent` body the gate did not approve | [`src/keluar/hantarAwan.ts` line 197](src/keluar/hantarAwan.ts#L197) |
 | Pupil comment drafts | `InferenceMode.ONLY_ON_DEVICE` with `responseConstraint`, `initialPrompts` | [`src/ulasan/peranti.ts` line 39](src/ulasan/peranti.ts#L39) |
 | Model download behind a button | `initializeDeviceModel()` | [`src/ulasan/peranti.ts` line 51](src/ulasan/peranti.ts#L51) |
 | Reject answers not made on the device | `inferenceSource !== ON_DEVICE` | [`src/ulasan/peranti.ts` line 55](src/ulasan/peranti.ts#L55) |

@@ -128,6 +128,11 @@
   padding-block: var(--ruang-8);
 }
 
+/* D142: <main> menerima fokus selepas navigasi (pembaca skrin) tetapi bukan kawalan; tiada gelang fokus di sekeliling halaman. */
+.utama:focus-visible {
+  outline: none;
+}
+
 .kaki {
   display: flex;
   flex-wrap: wrap;

@@ -3,6 +3,12 @@
 Notable changes to Ulas. Each version is a git tag, deployed to <https://ulas-hybrid.web.app> from the tagged commit. Dates are UTC.
 The numbers are in [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
+## v1.0.10 (1 Dec 2026)
+
+- Opening the judge link directly no longer draws a focus ring around the whole page; the main area still takes focus for screen
+  readers after each screen change.
+- The home page links the demo video and the measurements file now that both are public.
+
 ## v1.0.9 (30 Nov 2026)
 
 - Ulas loads in Safari before 16.4 (older iPhones and Macs). A teacher could not open it in Safari on 30 Nov; the cause was a

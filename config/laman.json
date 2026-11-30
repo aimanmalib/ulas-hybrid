@@ -19,8 +19,8 @@
     "Slackbot",
     "Discordbot"
   ],
-  "video_youtube": "",
-  "pautan_ukuran": "",
+  "video_youtube": "https://youtu.be/myyUh_eGZr8",
+  "pautan_ukuran": "https://github.com/aimanmalib/ulas-hybrid/blob/main/docs/MEASUREMENTS.md",
   "en": {
     "tajuk": "Ulas: report card comments drafted on the teacher's computer",
     "huraian": "Gemini Nano in Chrome drafts each pupil's report comment on the device. The cloud, through Firebase AI Logic, gets class totals and writes a phrase kit.",

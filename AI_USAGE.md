@@ -62,4 +62,4 @@ Every model call in Ulas goes through Firebase AI Logic (`@firebase/ai`). No oth
 
 - No human security audit has been done.
 - The MyKad, phone and email patterns in the outbound gate follow my own public MyPII patterns.
-- All pupils in the repository and the demo are invented. I have not tested Ulas with teachers yet.
+- All pupils in the repository and the demo are invented. No one has used Ulas with a real class.
