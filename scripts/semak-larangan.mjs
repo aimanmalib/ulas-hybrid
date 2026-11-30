@@ -37,6 +37,12 @@ export const PERATURAN = [
     sebab: 'D9: tiada fon, skrip atau CDN luar',
   },
   {
+    id: 'safari-lookbehind',
+    corak: /\(\?<[=!]/,
+    kena: (l) => l.startsWith('src/'),
+    sebab: 'D140: regex lookbehind (?<= / (?<! menggagalkan muat skrip pada Safari sebelum 16.4 (iPhone iOS 15, Mac lama)',
+  },
+  {
     id: 'model-tempat',
     corak: /\bgetGenerativeModel\b/,
     kena: (l) => l.startsWith('src/') && !l.startsWith('src/kit/') && !l.startsWith('src/ulasan/'),

@@ -86,7 +86,8 @@ export function angkaAsing(teks: string, k: KonteksSemak): string[] {
   if (h && 'peratus' in h) dibenar.add(Math.round(h.peratus)).add(h.peratus);
   if (h && 'hadir' in h) dibenar.add(h.hadir).add(h.jumlah).add(Math.round((100 * h.hadir) / h.jumlah));
   for (const s of [k.kelas.tahap, k.kelas.penggal, k.murid.nota]) for (const n of s.match(/\d+(?:\.\d+)?/g) ?? []) dibenar.add(Number(n));
-  const jumpa = teks.match(/(?<![\p{L}\d.])\d+(?:\.\d+)?(?![\p{L}\d])/gu) ?? [];
+  // Tanpa lookbehind (Safari sebelum 16.4 gagal memuat skrip yang memakainya, D140): awalan ditangkap, nombor = kumpulan 2.
+  const jumpa = [...teks.matchAll(/(^|[^\p{L}\d.])(\d+(?:\.\d+)?)(?![\p{L}\d])/gu)].map((m) => m[2] ?? '');
   return [...new Set(jumpa.filter((n) => !dibenar.has(Number(n))))];
 }
 
@@ -162,7 +163,7 @@ export function semakDraf(draf: string, bandKod: string, k: KonteksSemak, cfg: P
   // J20: the same kit patterns (behaviour, motor skills, events, school roles, peers) that no mark can show.
   // D137: plus the kit's add-only extra patterns from Remote Config (absent = config only).
   if (padanDilarang(t, k.kit.frasaTambahan?.length ? [...kitConfig.frasa_dilarang, ...k.kit.frasaTambahan] : undefined)) sebab.push('frasa_dilarang');
-  if (k.kelas.komponen.some((c) => new RegExp(`(?<![\\p{L}\\p{N}])${c.kod.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(t)))
+  if (k.kelas.komponen.some((c) => new RegExp(`(?:^|[^\\p{L}\\p{N}])${c.kod.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(t)))
     sebab.push('kod_komponen');
   if (cariPerkataan(t, k.kit.larangan)) sebab.push('larangan');
   if (namaLainDisebut(t, k)) sebab.push('nama_lain');

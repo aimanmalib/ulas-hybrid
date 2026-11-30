@@ -17,4 +17,10 @@ if grep -Eq '(src|href)="https?://' dist/index.html; then
   echo 'dist/index.html memuatkan sumber luar' >&2
   exit 1
 fi
+# D140: tiada regex lookbehind dalam mana-mana chunk (Safari sebelum 16.4 gagal memuat skrip), termasuk pustaka pihak ketiga.
+if grep -lE '\(\?<[=!]' dist/assets/*.js >/dev/null 2>&1; then
+  echo 'dist/assets: regex lookbehind (Safari < 16.4)' >&2
+  grep -lE '\(\?<[=!]' dist/assets/*.js >&2
+  exit 1
+fi
 printf '\ngerbang-ujian: LULUS\n'

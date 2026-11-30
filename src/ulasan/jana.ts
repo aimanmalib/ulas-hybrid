@@ -63,7 +63,8 @@ function sambungMuat(draf: string, ayat: string[], panjang: Kelas['panjang']): s
   return kiraPerkataan(teks) <= appConfig.panjang_ulasan[panjang].maks_perkataan ? teks : draf;
 }
 
-const pecahAyat = (teks: string) => teks.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+// Pecah selepas . ! ? tanpa lookbehind (Safari < 16.4, D140): ruang selepas tanda baca diganti pemisah, kemudian dipecah.
+const pecahAyat = (teks: string) => teks.trim().replace(/([.!?])\s+/g, '$1\u0000').split('\u0000').filter(Boolean);
 const muat = (ayat: string[], panjang: Kelas['panjang']) => kiraPerkataan(ayat.join(' ')) <= appConfig.panjang_ulasan[panjang].maks_perkataan;
 
 /**

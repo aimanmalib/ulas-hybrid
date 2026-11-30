@@ -27,9 +27,9 @@ export function bentukNama(nama: string): string[] {
   return i > 0 ? [penuh, kata.slice(0, i).join(' ')] : [penuh];
 }
 
-/** Padanan perkataan utuh, tidak peka huruf (sempadan = bukan huruf/nombor Unicode). */
+/** Padanan perkataan utuh, tidak peka huruf (sempadan = bukan huruf/nombor Unicode). Tanpa lookbehind: Safari < 16.4 (D140). */
 export function adaPerkataan(teks: string, frasa: string): boolean {
-  return new RegExp(`(?<![\\p{L}\\p{N}])${escape(frasa)}(?![\\p{L}\\p{N}])`, 'iu').test(teks);
+  return new RegExp(`(?:^|[^\\p{L}\\p{N}])${escape(frasa)}(?![\\p{L}\\p{N}])`, 'iu').test(teks);
 }
 
 export function sahkanMurid(murid: Murid, kelas: Pick<Kelas, 'komponen'>, semua: Murid[]): Isu[] {

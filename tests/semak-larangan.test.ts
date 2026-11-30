@@ -41,6 +41,13 @@ describe('semak-larangan', () => {
     expect(id('src/pwa/sw.ts', 'fetch(e.request)')).toEqual(['d5-rangkaian']);
   });
 
+  it('D140: tiada regex lookbehind (Safari sebelum 16.4)', () => {
+    expect(id('src/a.ts', 'const r = /(?<=[.!?])\\s+/;')).toEqual(['safari-lookbehind']);
+    expect(id('src/a.ts', 'new RegExp(`(?<![a-z])x`)')).toEqual(['safari-lookbehind']);
+    expect(id('src/a.ts', 'const r = /(?:^|[^a-z])x(?![a-z])/;')).toEqual([]);
+    expect(id('src/a.ts', 'const r = /(?<nama>x)/;')).toEqual([]);
+  });
+
   it('melaporkan nombor baris', () => {
     const [l] = semak([{ laluan: 'src/a.css', isi: 'a{}\nb{ backdrop-filter: none }' }]) as Langgar[];
     expect(l?.baris).toBe(2);
