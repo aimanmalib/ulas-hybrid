@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/%23BuildHybridAI-2026-1f5f5b" alt="#BuildHybridAI 2026"> <img src="https://img.shields.io/badge/Firebase%20AI%20Logic-hybrid-1f5f5b" alt="Firebase AI Logic hybrid"> <img src="https://img.shields.io/badge/licence-MIT-1f5f5b" alt="Licence: MIT"></p>
 
 <p align="center"><b>Report card comments for a whole class, drafted on the teacher's own computer.</b> · <i>Ulasan rapor untuk seluruh kelas, didraf di komputer guru sendiri.</i><br>
-<a href="https://ulas-hybrid.web.app">live app</a> · <a href="https://ulas-hybrid.web.app/judge">judge path in one click</a> · <a href="https://youtu.be/myyUh_eGZr8">demo video (2 min 17 s)</a> · <a href="#judge-path-in-3-steps">all steps</a> · <a href="#where-we-use-firebase-ai-logic">Firebase AI Logic in the code</a> · <a href="docs/MEASUREMENTS.md">measurements</a> · <a href="docs/deck.pdf">8-slide deck (PDF)</a> · <a href="docs/ARCHITECTURE.md">architecture</a> · <a href="#bahasa-melayu">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
+<a href="https://ulas-hybrid.web.app">live app</a> · <a href="https://ulas-hybrid.web.app/judge">judge path in one click</a> · <a href="https://youtu.be/myyUh_eGZr8">&#9654; demo video, 2 min 17 s</a> · <a href="#judge-path-in-3-steps">all steps</a> · <a href="#where-we-use-firebase-ai-logic">Firebase AI Logic in the code</a> · <a href="docs/MEASUREMENTS.md">measurements</a> · <a href="docs/deck.pdf">8-slide deck (PDF)</a> · <a href="docs/ARCHITECTURE.md">architecture</a> · <a href="#bahasa-melayu">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
 Ulas drafts a report card comment for every pupil in a class, in Malay and English. Each pupil's name, marks and note stay
 on the teacher's laptop, where Gemini Nano writes the comment; the cloud gets one model request per class with class totals only.
@@ -131,6 +131,12 @@ timed attempts without a cloud kit, the screen showed the template kit. Part of 
 limit, a first answer took 21.2 to 24.1 s on 27 Nov, and in the quiet window of 25 Nov my app cancelled 10 calls at that limit.
 I raised it to 50 s. On 29 Nov the live app returned the cloud kit in 24.1 s.
 
+One run on my own laptop with a GPU (Windows 11, Chrome 158, Nvidia GeForce RTX 3060 Laptop GPU with 6 GB, 32 GB of RAM;
+1 Dec, v1.0.11, the model already downloaded): Gemini Nano wrote the 30 drafts in 3 minutes 28 seconds, a median of 6.4 s
+per pupil (maximum 8.5 s), and 26 of them passed the validator. A script drove a temporary Chrome profile; another GPU job on
+the laptop was paused for the run ([`docs/bukti/j9/gpu.json`](docs/bukti/j9/gpu.json)). The one-time model download on my home
+connection took 31 minutes. This is one run, not repeated.
+
 ## What teachers said
 
 On 30 Nov I sent the live app to educators I know (school teachers, religious-school teachers and one university lecturer) and
@@ -204,7 +210,8 @@ For that reason the entry is marked as an existing project.
   browser has no `LanguageModel` ([firebase-js-sdk issue 10635](https://github.com/firebase/firebase-js-sdk/issues/10635)).
   Ulas relies on its own guard and `fetch` guard for that, and the tests above prove what they block. They do not cover
   browser extensions or a modified copy of the app.
-- On a 4-core CPU with no GPU a class of 30 took 15.3 to 20.1 minutes on the device. I have not measured it on a GPU.
+- On a 4-core CPU with no GPU a class of 30 took 15.3 to 20.1 minutes on the device. On my own laptop with a GPU it took 3 minutes
+  28 seconds, in one run that I have not repeated.
 - Some of Nano's drafts fail a check. With today's validator, 21 of 30 stored drafts pass for Chrome's default model and 23 of
   30 with the flag on (25 and 27 before I tightened the rules on 26 Nov). A failed draft is replaced by kit phrases and flagged.
   I would rather drop a draft than print a claim the marks cannot support.
@@ -316,6 +323,11 @@ Inggeris 30 murid rekaan.
 Ringkasan kelas yang keluar dari pelayar ialah 466 bait bagi kelas contoh (gerbang menyekat apa-apa melebihi 8,192), dengan 0 nama
 murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah 7,436 bait. Mod templat membina 30 ulasan dalam
 0.1 s.
+
+Satu larian pada laptop saya sendiri dengan GPU (Windows 11, Chrome 158, Nvidia GeForce RTX 3060 Laptop GPU 6 GB, RAM 32 GB;
+1 Dis, v1.0.11, model sudah dimuat turun): Gemini Nano menulis 30 draf dalam 3 minit 28 saat, median 6.4 s setiap murid
+(maksimum 8.5 s), dan 26 daripadanya lulus pengesah. Muat turun model kali pertama melalui sambungan rumah saya mengambil
+31 minit. Ini satu larian sahaja, tidak diulang.
 
 ### Kata guru
 

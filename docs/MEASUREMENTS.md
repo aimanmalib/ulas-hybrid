@@ -149,5 +149,5 @@ unmodified Google Chrome, the judge path. A run that is not `IN_CLOUD` is listed
 
 ## GPU
 
-Not measured on GPU. All device numbers above are CPU-only.
+Owner's laptop (Windows 11, Nvidia GeForce RTX 3060 Laptop GPU 6 GB, Intel i7-10870H, 32 GB RAM), Chrome 158.0.8127.38: 30 drafts, median [6.4 s](bukti/j9/gpu.json), max [8.5 s](bukti/j9/gpu.json).
 
