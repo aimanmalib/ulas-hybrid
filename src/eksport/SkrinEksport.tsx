@@ -137,7 +137,7 @@ export function SkrinEksport({ id }: { id: string }) {
                             type="button"
                             className={gayaKelas.butangTeks}
                             aria-label={t('eksport.salin_satu_label', { nama: m?.nama.trim() || t('ulasan.tanpa_nama') })}
-                            onClick={() => void salinTeks(teksSatuMurid(kelas, u)).then((ok) => lapor(ok, 'eksport.salin_satu_siap'))}
+                            onClick={() => void salinTeks(teksSatuMurid(kelas, u, m)).then((ok) => lapor(ok, 'eksport.salin_satu_siap'))}
                           >
                             {t('eksport.salin_satu')}
                           </button>
@@ -161,7 +161,7 @@ export function SkrinEksport({ id }: { id: string }) {
                     {b ? <span> · {bahasa === 'ms' ? b.label_ms : b.label_en}</span> : null}
                   </h2>
                   {u ? (
-                    teksSatuMurid(kelas, u)
+                    teksSatuMurid(kelas, u, m)
                       .split('\n\n')
                       .map((p, i) => <p key={i}>{p}</p>)
                   ) : (

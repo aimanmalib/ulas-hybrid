@@ -28,6 +28,8 @@ export const SkemaKelas = z
     kitId: z.string().nullable(),
     dicipta: z.number(),
     dikemaskini: z.number(),
+    /** D141: optional closing line (`config/penutup.json` `pilihan`); absent or unknown = none. Never in a cloud request. */
+    penutup: z.string().max(40).optional(),
   })
   .strict();
 export type Kelas = z.infer<typeof SkemaKelas>;
@@ -41,6 +43,11 @@ export const SkemaMurid = z
     markah: z.record(z.string(), z.number().nullable()),
     kehadiran: SkemaKehadiran.nullable(),
     nota: z.string(),
+    /**
+     * D141: the teacher's own sentence for this pupil, per comment language, added after the comment. Kept in this browser only:
+     * no prompt, no request and no regenerate reads or writes it (regenerate writes `ulasan`, never `murid`).
+     */
+    ayat_guru: z.object({ ms: z.string(), en: z.string() }).partial().strict().optional(),
   })
   .strict();
 export type Murid = z.infer<typeof SkemaMurid>;

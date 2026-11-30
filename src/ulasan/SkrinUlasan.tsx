@@ -14,6 +14,7 @@ import { anggaranBaki, jedaJana, mulaJana, useBaris, type KeadaanBaris, type Mod
 import { ulasanConfig } from './config';
 import { KadHibrid, ringkasHibrid } from './KadHibrid';
 import { PaparanMurid } from './PaparanMurid';
+import { serupaKelas, type SerupaBahasa } from './serupa';
 import gayaKelas from '../kelas/Kelas.module.css';
 import gaya from './Ulasan.module.css';
 
@@ -55,6 +56,9 @@ export function SkrinUlasan({ id }: { id: string }) {
   const pertamaRakaman = kit.rakaman ? murid.find((m) => ikutMurid.get(m.id)?.rakaman) : undefined;
   const dipilih = murid.find((m) => m.id === pilih) ?? pertamaRakaman ?? murid[0];
   const sibuk = baris.status === 'berjalan' || baris.status === 'menyediakan';
+  // D141: notice only (teacher feedback "three comments were almost the same"); it never changes which drafts are kept.
+  const serupa = serupaKelas(kelas, murid, ikutMurid);
+  const namaMurid = new Map(murid.map((m) => [m.id, m.nama.trim() || t('ulasan.tanpa_nama')]));
   // R63 (juri J63): in a recorded run the recorded panel is one line with the full explanation (and this intro) in a <details>, and the
   // generate panel sits under the list, so the first pupil row and its comment are above the fold at 1440x900.
   const padat = !!kit.rakaman && !sibuk;
@@ -106,6 +110,7 @@ export function SkrinUlasan({ id }: { id: string }) {
                 <button type="button" className={gaya.barisMurid} aria-pressed={m.id === dipilih?.id} onClick={() => pilihMurid(m.id)}>
                   <span className={gaya.namaMurid}>{m.nama.trim() || t('ulasan.tanpa_nama')}</span>
                   <StatusMurid status={statusMurid(m, ikutMurid.get(m.id), baris, kelas, kit.band)} />
+                  <NotisSerupa senarai={serupa.get(m.id)} nama={namaMurid} />
                 </button>
               </li>
             ))}
@@ -147,6 +152,20 @@ function statusMurid(m: Murid, u: Ulasan | undefined, b: KeadaanBaris, kelas: Pa
   if (!u) return kiraPilihan(m, kelas, band) ? 'menunggu' : 'perlu_dibetulkan';
   if (u.bendera.some((x) => x.tahap === 'ralat')) return 'bendera';
   return u.rakaman ? 'rakaman' : u.sumber;
+}
+
+/** D141: "Similar to Aina's comment (BM, EN)" under the name; one phrase per other pupil, languages joined. */
+function NotisSerupa({ senarai, nama }: { senarai: SerupaBahasa[] | undefined; nama: Map<string, string> }) {
+  const { t } = useI18n();
+  if (!senarai?.length) return null;
+  const ikutLain = new Map<string, string[]>();
+  for (const s of senarai) ikutLain.set(s.muridId, [...(ikutLain.get(s.muridId) ?? []), t(`ulasan.bahasa_pendek.${s.bahasa}` as KunciTeks)]);
+  const ayat = [...ikutLain].map(([id, bahasa]) => t('ulasan.serupa', { nama: nama.get(id) ?? '', bahasa: bahasa.join(', ') }));
+  return (
+    <span className={gaya.serupa} data-serupa={senarai.map((s) => s.bahasa).join(' ')}>
+      {ayat.join(' · ')}
+    </span>
+  );
 }
 
 function StatusMurid({ status }: { status: Status }) {

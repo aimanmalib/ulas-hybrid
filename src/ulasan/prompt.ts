@@ -26,9 +26,13 @@ export function promptSistem(kelas: Pick<Kelas, 'subjek' | 'tahap' | 'topik' | '
     'progress or improvement over time unless the teacher note says so.',
     "Describe only the level each score shows. Do not describe behaviour, habits, events, classroom roles or classmates. Do not use absolute words. Do not claim progress. Do not copy the teacher's note word for word.",
     `draf_en: an encouraging comment written in English only (never Malay or Indonesian), third person, ${p.min_perkataan} to ${p.maks_perkataan} words.`,
+    // D141 (teacher feedback 30 Nov): wording in config, not here; an empty value leaves the line out (the pre-D141 prompt exactly).
+    cfg.arahan_ibu_bapa.peranti_bahasa_mudah,
     `Refer to the pupil only as ${cfg.pemegang_nama_draf}, never he or she. Do not invent names or numbers, do not compare with other pupils.`,
     `Never use these words: ${kit.larangan.join(', ')}. The teacher note may be in Malay; use it as context only and never copy its Malay words.`,
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 /** Rekod satu murid untuk Nano: TIADA nama (pemasang menyuntik nama di peranti). Contoh frasa EN dari kit untuk komponen terpilih. */
@@ -58,6 +62,8 @@ export function promptMurid(murid: Murid, kelas: Pick<Kelas, 'komponen'>, kit: P
     ...pilihan.kekuatan.flatMap((k) => baris(`Example phrase for ${k}`, contoh('kekuatan', k))),
     ...baris(`Example next step for ${pilihan.langkah}`, contoh('langkah', pilihan.langkah)),
     ...(tanpaPujian ? [`The average is below ${pc.pujian_purata_maks} percent: do not praise; state the stronger area plainly.`] : []),
+    // D141: lowest bands (`band_rendah_bilangan`) must hear clearly and kindly that the pupil has to work harder on the weakest component.
+    ...(iBand >= 0 && iBand < pc.band_rendah_bilangan ? [cfg.arahan_ibu_bapa.peranti_band_rendah.split('{NAMA}').join(cfg.pemegang_nama_draf)] : []),
     ...(larangPujian.length ? [`These marks do not support praise words. Never use: ${larangPujian.join(', ')}.`] : []),
   ].join('\n');
 }

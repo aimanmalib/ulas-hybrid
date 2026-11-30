@@ -30,6 +30,8 @@ Observation codes (a general list from the app settings; it says nothing about a
 Rules:
 - Third person. Warm, specific and honest; match the requested tone ("nada") and language ("bahasa") of the class context.
 - Lower bands: encouraging, never shaming. Higher bands: specific praise, never exaggerated.
+- {{BAHASA_MUDAH}}
+- {{BAND_RENDAH}}
 - Opening and strength sentences state only the level of performance the marks show for the band or component. Never describe
   behaviour, habits, motor or specialised skills (how a pencil is held, letter recognition), events, school roles (leader, master of
   ceremonies, role model) or comparisons with classmates or native speakers: marks cannot show any of these.

@@ -1,6 +1,7 @@
 import type { Kelas, Kit, Murid, Ulasan } from '../kelas/skema';
 import { bahasaKelas } from '../pengesah';
 import { labelSumberUlasan } from '../rakaman/label';
+import { teksAkhir } from '../ulasan/akhir';
 import { eksportConfig, type EksportConfig, type Lajur } from './config';
 
 /** Penterjemah yang skrin beri (`t` i18n), supaya modul ini tulen dan boleh diuji tanpa React. */
@@ -36,7 +37,8 @@ export function binaJadual(
   const sel = (l: Lajur, m: Murid, u: Ulasan | undefined): string => {
     if (l === 'nama') return m.nama.trim();
     if (!u) return l === 'sumber' ? t('eksport.belum') : '';
-    if (l === 'ms' || l === 'en') return u.teks[l];
+    // D141: comment + the teacher's own sentence + the class closing line (unchanged text when neither is set).
+    if (l === 'ms' || l === 'en') return teksAkhir(kelas, m, u, l);
     if (l === 'band') {
       const b = kit?.band.find((x) => x.kod === u.pilihan.band);
       return b ? (bahasaUi === 'ms' ? b.label_ms : b.label_en) : u.pilihan.band;
@@ -75,10 +77,10 @@ export function keTsv(j: JadualEksport): string {
   return [j.kepala, ...j.baris].map((r) => r.map(bersih).join('\t')).join('\n');
 }
 
-/** Salin satu murid: ulasan dalam bahasa kelas, satu perenggan setiap bahasa. */
-export function teksSatuMurid(kelas: Pick<Kelas, 'bahasa'>, u: Pick<Ulasan, 'teks'>): string {
+/** Salin satu murid: ulasan dalam bahasa kelas, satu perenggan setiap bahasa (D141: dengan ayat guru + ayat penutup, `teksAkhir`). */
+export function teksSatuMurid(kelas: Pick<Kelas, 'bahasa' | 'penutup'>, u: Pick<Ulasan, 'teks'>, murid?: Pick<Murid, 'id' | 'ayat_guru'>): string {
   return bahasaKelas(kelas.bahasa)
-    .map((b) => u.teks[b].trim())
+    .map((b) => teksAkhir(kelas, murid, u, b).trim())
     .filter(Boolean)
     .join('\n\n');
 }

@@ -1,7 +1,7 @@
 // J20b (D90): the two sample-class recordings in data/rakaman/ were recorded again in full on or after 25 Nov: a real cloud kit from
 // unmodified Google Chrome (kit prompt J20, phrase filter J25 applied on replay), 30 Gemini Nano drafts and the teacher-note readings
-// (Nano prompt J26). Replayed with today's code they must use today's Nano prompt (the kit prompt changed in J34), carry cloud sentences for
-// teacher notes (no template note), show no banned kit phrase, and match docs/bukti/j20b/ringkasan.json, written with
+// (Nano prompt J26). Replayed with today's code their Nano prompt must be today's minus the one D141 line (the kit prompt changed in J34
+// and D141), carry cloud sentences for teacher notes (no template note), show no banned kit phrase, and match docs/bukti/j20b/ringkasan.json, written with
 // `TULIS_BUKTI=1 pnpm vitest run tests/rakaman-j20b.test.ts`. The 17 Nov recordings stay frozen in tests/fixtures/rakaman-20261117/.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -10,7 +10,9 @@ import { muatContoh } from '../src/kelas/repo';
 import { padanDilarang } from '../src/kit/config';
 import { mainRakaman } from '../src/rakaman/main';
 import { SkemaRakaman } from '../src/rakaman/skema';
-import { versiPrompt } from '../src/rakaman/versi';
+import { cincang, versiPrompt } from '../src/rakaman/versi';
+import { ulasanConfig } from '../src/ulasan/config';
+import { promptSistem } from '../src/ulasan/prompt';
 
 const FOLDER = 'data/rakaman';
 const TARIKH_MIN = '2026-11-25';
@@ -48,9 +50,14 @@ describe('J20b: full re-recording of both sample classes', () => {
       if (h.status !== 'siap') throw new Error(`${f}: ${h.status}`);
       // J34 changed the kit prompt after this kit was recorded: the Nano prompt must still be today's, and the screen states the
       // older kit prompt (rakaman.prompt_lama). prompt_sama is pinned in the summary below; re-recording the kit flips it.
-      const v = versiPrompt((await db.kelas.get(r.kelas))!, h.kit);
-      expect(v.ulasan, f).toBe(r.versi_prompt.ulasan);
-      expect(h.prompt_sama, f).toBe(v.kit === r.versi_prompt.kit);
+      const kelasDb = (await db.kelas.get(r.kelas))!;
+      const v = versiPrompt(kelasDb, h.kit);
+      // D141 added one line (config `arahan_ibu_bapa.peranti_bahasa_mudah`) to the Nano prompt after this recording: without that line
+      // today's Nano prompt is exactly the recorded one. Both prompts changed, so prompt_sama is false (pinned in the summary too).
+      const tanpaD141 = { ...ulasanConfig, arahan_ibu_bapa: { ...ulasanConfig.arahan_ibu_bapa, peranti_bahasa_mudah: '' } };
+      expect(cincang(promptSistem(kelasDb, h.kit, tanpaD141)), f).toBe(r.versi_prompt.ulasan);
+      expect(v.ulasan, f).not.toBe(r.versi_prompt.ulasan);
+      expect(h.prompt_sama, f).toBe(false);
       expect(h.kit.rakaman?.pemerhatian_templat, f).toBeUndefined();
       expect(h.ulasan.flatMap((u) => [u.teks.en, u.teks.ms]).filter((x) => padanDilarang(x)), f).toEqual([]);
       kelas[r.kelas] = {

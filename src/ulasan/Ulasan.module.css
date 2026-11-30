@@ -183,6 +183,25 @@
   margin-left: auto;
 }
 
+/* D141: "similar comments" notice on its own line under the name (a notice for the teacher, not a validator flag). */
+.serupa {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding-left: var(--ruang-2);
+  border-left: 3px solid var(--warna-amaran);
+  font-size: var(--saiz-kecil);
+  font-weight: 400;
+  color: var(--warna-teks-lembut);
+  overflow-wrap: break-word;
+}
+
+/* D141: closing line preview under the teacher's own sentence. */
+.penutup {
+  margin: calc(-1 * var(--ruang-2)) 0 var(--ruang-4);
+  font-size: var(--saiz-kecil);
+  color: var(--warna-teks-lembut);
+}
+
 .butiran {
   background: var(--warna-permukaan);
   border: 1px solid var(--warna-garis);
