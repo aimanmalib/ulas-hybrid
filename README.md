@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/%23BuildHybridAI-2026-1f5f5b" alt="#BuildHybridAI 2026"> <img src="https://img.shields.io/badge/Firebase%20AI%20Logic-hybrid-1f5f5b" alt="Firebase AI Logic hybrid"> <img src="https://img.shields.io/badge/licence-MIT-1f5f5b" alt="Licence: MIT"></p>
 
 <p align="center"><b>Report card comments for a whole class, drafted on the teacher's own computer.</b> · <i>Ulasan rapor untuk seluruh kelas, didraf di komputer guru sendiri.</i><br>
-<a href="https://ulas-hybrid.web.app">live app</a> · <a href="https://ulas-hybrid.web.app/judge">judge path in one click</a> · <a href="https://youtu.be/7cIFzLBmzUA">demo video (2 min 17 s)</a> · <a href="#judge-path-in-3-steps">all steps</a> · <a href="#where-we-use-firebase-ai-logic">Firebase AI Logic in the code</a> · <a href="docs/MEASUREMENTS.md">measurements</a> · <a href="docs/deck.pdf">8-slide deck (PDF)</a> · <a href="docs/ARCHITECTURE.md">architecture</a> · <a href="#bahasa-melayu">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
+<a href="https://ulas-hybrid.web.app">live app</a> · <a href="https://ulas-hybrid.web.app/judge">judge path in one click</a> · <a href="https://youtu.be/myyUh_eGZr8">demo video (2 min 17 s)</a> · <a href="#judge-path-in-3-steps">all steps</a> · <a href="#where-we-use-firebase-ai-logic">Firebase AI Logic in the code</a> · <a href="docs/MEASUREMENTS.md">measurements</a> · <a href="docs/deck.pdf">8-slide deck (PDF)</a> · <a href="docs/ARCHITECTURE.md">architecture</a> · <a href="#bahasa-melayu">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
 Ulas drafts a report card comment for every pupil in a class, in Malay and English. Each pupil's name, marks and note stay
 on the teacher's laptop, where Gemini Nano writes the comment; the cloud gets one request per class with class totals only.
@@ -25,7 +25,7 @@ Gemini Nano in Chrome then writes each pupil's English draft on the device throu
 assembled on the device from the kit's phrases, and code checks every draft before the teacher sees it.
 
 Built for #BuildHybridAI 2026 (Google Firebase on Devpost), November 2026. The narrated demo video runs 2 min 17 s:
-[youtu.be/7cIFzLBmzUA](https://youtu.be/7cIFzLBmzUA).
+[youtu.be/myyUh_eGZr8](https://youtu.be/myyUh_eGZr8).
 
 <p align="center"><img src="docs/media/laman-d1440.jpg" width="720" alt="Ulas home page on a desktop: the headline &quot;30 report comments, drafted on your own laptop&quot;, the live Gemini Nano status, and a framed capture of the comment screen for the sample class"> <img src="docs/media/laman-iphone13.jpg" width="180" alt="The same home page on an iPhone 13"></p>
 
@@ -251,7 +251,7 @@ tidak boleh dipakai. Gemini Nano dalam Chrome kemudian menulis draf Inggeris set
 ulasan Melayu dipasang di peranti dari frasa kit, dan kod menyemak setiap draf sebelum guru melihatnya.
 
 Dibina untuk #BuildHybridAI 2026 (Google Firebase di Devpost), November 2026. Video demo bernarasi sepanjang 2 minit 17 saat:
-[youtu.be/7cIFzLBmzUA](https://youtu.be/7cIFzLBmzUA). Bahan hantar rasmi ialah bahagian Inggeris di atas.
+[youtu.be/myyUh_eGZr8](https://youtu.be/myyUh_eGZr8). Bahan hantar rasmi ialah bahagian Inggeris di atas.
 
 ### Laluan juri dalam 3 langkah
 
