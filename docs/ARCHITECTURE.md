@@ -35,8 +35,10 @@ The app, not the model, decides the band, two strengths, one next step and the a
    without `LanguageModel`, checks again before every call, and rejects any answer whose `inferenceSource` is not `ON_DEVICE`.
    `tests/juri-peranti-tanpa-languagemodel.test.ts` runs the real SDK without `LanguageModel` and proves that a planted record
    never reaches `fetch`.
-4. **No other traffic.** No analytics, no remote config, no external fonts or CDNs. `scripts/semak-larangan.mjs` fails the gate
-   (`scripts/gerbang-ujian.sh`) on a Firebase analytics or remote config import and on any external `src`, `href` or CSS `url()`. The service worker caches app assets only.
+4. **No other traffic.** No analytics, no Performance Monitoring, no external fonts or CDNs. The only other requests are Firebase
+   Installations and Remote Config, made when the teacher presses "Write kit" (D137); they carry no class data and are written to the
+   outbound log before they leave. `scripts/semak-larangan.mjs` fails the gate (`scripts/gerbang-ujian.sh`) on a Firebase analytics or
+   performance import, on a Remote Config import outside `src/kit/remoteConfig.ts`, and on any external `src`, `href` or CSS `url()`. The service worker caches app assets only.
 
 App Check (reCAPTCHA Enterprise) protects the cloud model. The Firebase web API key and the reCAPTCHA site key are public values
 injected at build time from environment variables (see the README).

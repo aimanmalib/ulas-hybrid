@@ -25,7 +25,7 @@ To use your own Firebase project, see "Run it from a clone" in the [README](READ
 - Values that may change (model names, limits, thresholds, lengths, banned words) live in `config/*.json`. Code reads them.
 - Sample data is synthetic and generated with a fixed seed (`scripts/jana-contoh.ts`). Never add real pupil data anywhere,
   including issues, screenshots and test fixtures.
-- No analytics, remote config, external fonts or CDNs.
+- No analytics, Performance Monitoring, external fonts or CDNs. Remote Config only in `src/kit/remoteConfig.ts`, only at "Write kit".
 - No animated `filter: blur` or `backdrop-filter` (Safari on iPhone crashes).
 
 Module names are in Malay. The glossary in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) maps them to English.

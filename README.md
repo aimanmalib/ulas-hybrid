@@ -8,7 +8,7 @@
 <a href="https://ulas-hybrid.web.app">live app</a> · <a href="https://ulas-hybrid.web.app/judge">judge path in one click</a> · <a href="https://youtu.be/myyUh_eGZr8">demo video (2 min 17 s)</a> · <a href="#judge-path-in-3-steps">all steps</a> · <a href="#where-we-use-firebase-ai-logic">Firebase AI Logic in the code</a> · <a href="docs/MEASUREMENTS.md">measurements</a> · <a href="docs/deck.pdf">8-slide deck (PDF)</a> · <a href="docs/ARCHITECTURE.md">architecture</a> · <a href="#bahasa-melayu">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
 Ulas drafts a report card comment for every pupil in a class, in Malay and English. Each pupil's name, marks and note stay
-on the teacher's laptop, where Gemini Nano writes the comment; the cloud gets one request per class with class totals only.
+on the teacher's laptop, where Gemini Nano writes the comment; the cloud gets one model request per class with class totals only.
 
 ![Ulas playing the recorded run of the sample class (cloud kit recorded 25 Nov, Gemini Nano drafts recorded 26 Nov): the badge on each row says where the comment was written, then a Gemini Nano draft that passed the checks and a draft the validator rejected, with its reason](docs/media/ulas-demo.gif)
 
@@ -38,7 +38,8 @@ recorded run and opens the comments with the card that shows where each step ran
    `chrome://flags`, set "Gemma 4 for Built-in AI" to Enabled and relaunch Chrome. The home page shows whether Gemini Nano is
    ready, needs a one-time download, or is not in this browser.
 2. Click "Try the sample class" (30 invented pupils), then on the class context screen click "Check what leaves" to see the
-   exact JSON that goes to the cloud, and "Write kit". This is the only cloud call for the class. The kit screen names who
+   exact JSON that goes to the cloud, and "Write kit". This is the only model call for the class; Ulas also reads its Firebase Remote Config at that
+   moment, with no class data. The kit screen names who
    wrote the kit; if it says Template, the cloud call was refused or busy, and the screen gives the reason and a "Play the
    recorded run" button.
 3. Click "Generate comments for 30 students". With Gemini Nano, click "Set up the model" the first time; Chrome downloads the
@@ -74,7 +75,8 @@ recorded run and opens the comments with the card that shows where each step ran
 ## Where we use Firebase AI Logic
 
 All model calls in the app go through the Firebase AI Logic Web SDK (`firebase/ai`, Gemini Developer API backend). App Check
-with reCAPTCHA Enterprise protects the cloud model.
+with reCAPTCHA Enterprise protects the cloud model. Firebase Remote Config supplies the kit's cloud model names when the
+teacher presses "Write kit", the Firebase AI Logic pattern for changing a model without a release.
 
 | What | Mode | Code |
 | --- | --- | --- |
@@ -87,6 +89,7 @@ with reCAPTCHA Enterprise protects the cloud model.
 | Reject answers not made on the device | `inferenceSource !== ON_DEVICE` | [`src/ulasan/peranti.ts` line 55](src/ulasan/peranti.ts#L55) |
 | Kit fallback on the device | `InferenceMode.ONLY_ON_DEVICE`, English, time limit from config | [`src/kit/peranti.ts` line 40](src/kit/peranti.ts#L40) |
 | Rewrite one kit phrase | `InferenceMode.PREFER_ON_DEVICE` | [`src/kit/ubahFrasa.ts` line 74](src/kit/ubahFrasa.ts#L74) |
+| Kit model names from Firebase Remote Config, read only at "Write kit" | `fetchAndActivate` with a 3 s limit; `config/ai.json` defaults on failure; template `remoteconfig.template.json` | [`src/kit/remoteConfig.ts` line 133](src/kit/remoteConfig.ts#L133) |
 | Where each step ran, on one card | the SDK's `inferenceSource`, stored on the kit and on each comment | [`src/ulasan/KadHibrid.tsx` line 26](src/ulasan/KadHibrid.tsx#L26) |
 
 Module names are in Malay: `keluar` means outbound, `awan` cloud, `peranti` device, `ulasan` comments. The full glossary is in
@@ -207,7 +210,7 @@ Ulas does one job: the report card comment. These are left out on purpose.
 - User accounts, sync or a server of our own. The data stays in one browser, and export is the way out.
 - Native Android or iOS apps and a Chrome extension. Ulas is one web app.
 - Integration with school information systems. The teacher pastes the export into the school's template.
-- Analytics, remote config, external fonts and CDNs.
+- Analytics, Performance Monitoring, external fonts and CDNs.
 
 ## How AI was used
 
@@ -235,7 +238,7 @@ every model call goes through Firebase AI Logic. Details: [AI_USAGE.md](AI_USAGE
 ## Bahasa Melayu
 
 Ulas mendraf ulasan rapor untuk setiap murid dalam kelas, dalam bahasa Melayu dan Inggeris. Nama, markah dan nota setiap
-murid kekal di komputer guru, tempat Gemini Nano menulis ulasan; awan menerima satu permintaan bagi setiap kelas, berisi
+murid kekal di komputer guru, tempat Gemini Nano menulis ulasan; awan menerima satu permintaan model bagi setiap kelas, berisi
 jumlah kelas sahaja.
 
 Di sekolah rendah Malaysia, guru kelas menulis ulasan untuk setiap murid dalam rapor, dua kali setahun, selalunya dalam bahasa
@@ -263,7 +266,8 @@ atau dihantar.
    "Gemma 4 for Built-in AI" dan mulakan semula Chrome. Laman utama menunjukkan sama ada Gemini Nano sedia, perlu dimuat turun
    sekali, atau tiada dalam pelayar ini.
 2. Klik "Cuba kelas contoh" (30 murid rekaan), kemudian "Semak apa yang keluar" untuk melihat JSON tepat yang ke awan, dan
-   "Tulis kit". Itulah satu-satunya panggilan awan untuk kelas itu.
+   "Tulis kit". Itulah satu-satunya panggilan model untuk kelas itu; pada saat yang sama Ulas membaca Firebase Remote
+   Config, tanpa data kelas.
 3. Klik "Jana ulasan untuk 30 murid". Dengan Gemini Nano, klik "Sediakan model" kali pertama. Tanpa Gemini Nano, klik "Main larian rakaman":
    ia memainkan semula output Firebase AI Logic sebenar dari larian bertarikh, berlabel "recorded", dan setiap draf disemak
    semula dengan peraturan hari ini. Kad "Di mana kelas ini ditulis" di atas senarai murid kemudian menunjukkan, bagi kit, nota
