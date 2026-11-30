@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { kelasConfig } from '../config';
+import { ulasanConfig } from '../ulasan/config';
 import { db } from './db';
 import type { BarisImport } from './importJadual';
 import { SkemaKelas, SkemaMurid, type Kelas, type Komponen, type Murid } from './skema';
@@ -32,6 +33,23 @@ export async function simpanMurid(murid: Murid): Promise<void> {
   await db.transaction('rw', db.murid, db.kelas, async () => {
     await db.murid.put(SkemaMurid.parse(murid));
     await db.kelas.update(murid.kelasId, { dikemaskini: Date.now() });
+  });
+}
+
+/**
+ * D141: the teacher's own sentence for one pupil and one language (trimmed, capped at `ayat_guru_maks_aksara`; empty = removed).
+ * Only `murid.ayat_guru` changes: the class date, the comment and the kit stay as they are, so nothing is regenerated.
+ */
+export async function simpanAyatGuru(muridId: string, b: 'ms' | 'en', teks: string): Promise<void> {
+  await db.transaction('rw', db.murid, async () => {
+    const m = await db.murid.get(muridId);
+    const nilai = teks.trim().slice(0, ulasanConfig.ayat_guru_maks_aksara).trim();
+    if (!m || (m.ayat_guru?.[b] ?? '') === nilai) return;
+    const ayat = { ...m.ayat_guru, [b]: nilai };
+    if (!nilai) delete ayat[b];
+    const baru: Murid = { ...m, ayat_guru: ayat };
+    if (Object.keys(ayat).length === 0) delete baru.ayat_guru;
+    await db.murid.put(SkemaMurid.parse(baru));
   });
 }
 

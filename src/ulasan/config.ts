@@ -39,6 +39,23 @@ export const SkemaUlasanConfig = z
     anggaran_minit_muat_turun: z.number().int().positive(),
     /** J8: bendera Chrome untuk Gemini Nano 4 (nama boleh berubah ikut versi Chrome; teks arahan dalam fail bahasa). */
     bendera_chrome: z.object({ url: z.string().startsWith('chrome://'), nama: z.string().min(1) }).strict(),
+    /** D141: "similar comments" notice (`src/ulasan/serupa.ts`): word n-gram Jaccard, threshold 0 to 1, minimum words compared. */
+    serupa: z
+      .object({ _nota: z.string(), ngram: z.number().int().min(1).max(4), ambang: z.number().gt(0).max(1), min_perkataan: z.number().int().min(1) })
+      .strict(),
+    /** D141: cap on the teacher's own sentence per pupil and language (`src/ulasan/akhir.ts`). */
+    ayat_guru_maks_aksara: z.number().int().positive(),
+    /** D141: prompt rules from teacher feedback (plain words; lowest bands must hear "work harder"). `{NAMA}` = draft name placeholder. */
+    arahan_ibu_bapa: z
+      .object({
+        _nota: z.string(),
+        /** Empty = line left out of the Nano system prompt (the prompt the 25 Nov recordings used). */
+        peranti_bahasa_mudah: z.string(),
+        peranti_band_rendah: z.string().includes('{NAMA}'),
+        kit_bahasa_mudah: z.string().min(1),
+        kit_band_rendah: z.string().includes('{BAND}'),
+      })
+      .strict(),
   })
   .strict();
 

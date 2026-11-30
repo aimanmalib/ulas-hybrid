@@ -1,4 +1,6 @@
 import templat from '../prompt/kit.md?raw';
+import { pengesahConfig } from '../pengesah/config';
+import { ulasanConfig } from '../ulasan/config';
 import { pemerhatianConfig } from '../ulasan/configPemerhatian';
 import { aiConfig, kitConfig } from './config';
 
@@ -18,6 +20,12 @@ export function binaPrompt(jsonKelas: string): string {
     VARIASI_MAKS: String(aiConfig.variasi.maks),
     NAMA: kitConfig.pemegang_nama,
     PEMERHATIAN: pemerhatianConfig.kod.map((k) => `- ${k.kod}: the student ${k.huraian_en}`).join('\n'),
+    // D141 (teacher feedback 30 Nov): plain words for parents; the lowest bands say kindly and clearly "must work harder" (config wording).
+    BAHASA_MUDAH: ulasanConfig.arahan_ibu_bapa.kit_bahasa_mudah,
+    BAND_RENDAH: ulasanConfig.arahan_ibu_bapa.kit_band_rendah.replace(
+      '{BAND}',
+      kitConfig.band.slice(0, pengesahConfig.band_rendah_bilangan).map((b) => b.kod).join(', '),
+    ),
   };
   return templat.replace(/\{\{(\w+)\}\}/g, (asal, k: string) => nilai[k] ?? asal);
 }

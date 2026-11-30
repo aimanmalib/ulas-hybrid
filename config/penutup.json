@@ -1,0 +1,16 @@
+{
+  "_nota": "D141: optional closing line per class (Class context screen: none, encouragement or prayer). Editable by the school: change, add or remove sentences. Keep them short, plain and conventional. For each option, ms and en hold the same number of sentences and sentence N in ms says the same as sentence N in en (a pupil gets the same N in both languages). Each pupil gets one of the sentences, picked by a hash of the pupil id, so the class gets a mix and a pupil always gets the same one. Added after the validator, at the very end of the comment, on this device only: never sent to the cloud.",
+  "boleh_diubah_sekolah": true,
+  "lalai": "tiada",
+  "pilihan": ["tiada", "galakan", "doa"],
+  "ayat": {
+    "galakan": {
+      "ms": ["Teruskan usaha dan jangan berputus asa.", "Usaha tangga kejayaan.", "Belajarlah sedikit setiap hari di rumah."],
+      "en": ["Keep trying and do not give up.", "Hard work is the way to success.", "Study a little at home every day."]
+    },
+    "doa": {
+      "ms": ["Semoga Allah mempermudahkan urusan belajar.", "Semoga berjaya di dunia dan di akhirat.", "Semoga Allah memberkati setiap usaha."],
+      "en": ["May Allah make learning easy.", "Wishing success in this world and the hereafter.", "May Allah bless every effort."]
+    }
+  }
+}

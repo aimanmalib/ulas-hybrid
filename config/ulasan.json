@@ -41,5 +41,19 @@
   "bendera_chrome": {
     "url": "chrome://flags",
     "nama": "Gemma 4 for Built-in AI"
+  },
+  "serupa": {
+    "_nota": "D141: notice on the Comments screen when two pupils' comments in the same language are almost the same. Measure = Jaccard similarity of the sets of word pairs (ngram words in a row), lower case, letters and digits only, each pupil's own name replaced by one placeholder; the closing line is left out. A pair at or above ambang is shown on both rows. Comments with fewer than min_perkataan words are not compared. A notice only: it never changes which drafts are kept.",
+    "ngram": 2,
+    "ambang": 0.6,
+    "min_perkataan": 12
+  },
+  "ayat_guru_maks_aksara": 200,
+  "arahan_ibu_bapa": {
+    "_nota": "D141 (teacher feedback 30 Nov): plain words for parents, and a clear, kind 'must work harder' in the lowest bands. Added to the Gemini Nano prompts here and to the cloud kit prompt (src/prompt/kit.md placeholders). Live runs only; the recorded run keeps its recorded drafts and kit. Keep the kit lines short: e2e/keluar-kanari.spec.ts holds the whole kit request body (prompt included) to 8,192 bytes, and the Malay sample class is at about 8,024 with these (7,820 before D141).",
+    "peranti_bahasa_mudah": "Use plain everyday words that a parent with little schooling understands: short sentences and common words, no grand or formal phrases.",
+    "peranti_band_rendah": "This record is in one of the lowest bands: say clearly and kindly that {NAMA} must work harder on the langkah component, then give the next step.",
+    "kit_bahasa_mudah": "Plain everyday words a parent with little schooling understands; no grand or formal phrases.",
+    "kit_band_rendah": "In {BAND}, each next step says kindly but clearly that the student must work harder on that component."
   }
 }

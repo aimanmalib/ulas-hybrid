@@ -1,4 +1,4 @@
-import { forwardRef, useState } from 'react';
+import { forwardRef, Fragment, useState } from 'react';
 import { teksSatuMurid } from '../eksport/jadual';
 import { salinTeks } from '../eksport/salin';
 import { binaLaluan } from '../app/laluan';
@@ -6,11 +6,14 @@ import { Pautan } from '../app/navigasi';
 import { useI18n, type KunciTeks } from '../i18n';
 import { db } from '../kelas/db';
 import { tulisKehadiran } from '../kelas/kehadiran';
+import { simpanAyatGuru } from '../kelas/repo';
 import type { Kelas, Kit, Murid, Ulasan } from '../kelas/skema';
 import { bahasaKelas } from '../pengesah';
 import { labelSumberUlasan } from '../rakaman/label';
 import { kiraPilihan, purataPeratus } from '../templat/pilihan';
+import { ayatGuru, ayatPenutup } from './akhir';
 import { mulaJana, type Mod } from './baris';
+import { ulasanConfig } from './config';
 import { suntingUlasan } from './jana';
 import gayaKelas from '../kelas/Kelas.module.css';
 import gaya from './Ulasan.module.css';
@@ -97,12 +100,37 @@ export const PaparanMurid = forwardRef<HTMLElement, Prop>(function PaparanMurid(
           ) : !ulasan ? (
             <p className={gayaKelas.lembut}>{t('ulasan.belum')}</p>
           ) : (
-            bahasaKelas(kelas.bahasa).map((b) => (
-              <label key={`${ulasan.id}-${b}-${ulasan.teks[b]}`} className={gaya.medanTeks}>
-                <span>{t(`ulasan.teks.${b}` as KunciTeks)}</span>
-                <textarea lang={b} defaultValue={ulasan.teks[b]} rows={barisTeks(ulasan.teks[b])} onBlur={(e) => void simpanTeks(b, e.currentTarget.value)} />
-              </label>
-            ))
+            <>
+              {bahasaKelas(kelas.bahasa).map((b) => (
+                <label key={`${ulasan.id}-${b}-${ulasan.teks[b]}`} className={gaya.medanTeks}>
+                  <span>{t(`ulasan.teks.${b}` as KunciTeks)}</span>
+                  <textarea lang={b} defaultValue={ulasan.teks[b]} rows={barisTeks(ulasan.teks[b])} onBlur={(e) => void simpanTeks(b, e.currentTarget.value)} />
+                </label>
+              ))}
+              {/* D141: under the comments (they keep their place): the teacher's own sentence per language (this browser only;
+                  regenerate never touches it), then the class closing line. */}
+              {bahasaKelas(kelas.bahasa).map((b) => (
+                <Fragment key={b}>
+                  <label className={gaya.medanTeks}>
+                    <span>{t(`ulasan.ayat_guru.${b}` as KunciTeks)}</span>
+                    <textarea
+                      lang={b}
+                      rows={2}
+                      maxLength={ulasanConfig.ayat_guru_maks_aksara}
+                      defaultValue={ayatGuru(murid, b)}
+                      data-ayat-guru={b}
+                      onBlur={(e) => void simpanAyatGuru(murid.id, b, e.currentTarget.value)}
+                    />
+                  </label>
+                  {ayatPenutup(kelas, murid.id, b) ? (
+                    <p className={gaya.penutup} lang={b} data-penutup={b}>
+                      {t('ulasan.penutup', { ayat: ayatPenutup(kelas, murid.id, b) })}
+                    </p>
+                  ) : null}
+                </Fragment>
+              ))}
+              <p className={gaya.nota}>{t('ulasan.ayat_guru_nota', { n: ulasanConfig.ayat_guru_maks_aksara })}</p>
+            </>
           )}
           {ulasan && ulasan.bendera.length > 0 ? (
             <ul className={gaya.bendera} aria-label={t('ulasan.bendera')}>
@@ -116,7 +144,7 @@ export const PaparanMurid = forwardRef<HTMLElement, Prop>(function PaparanMurid(
           {pilihan ? (
             <div className={gayaKelas.barisButang}>
               {ulasan ? (
-                <button type="button" className={gayaKelas.butangKedua} onClick={() => void salinTeks(teksSatuMurid(kelas, ulasan)).then((ok) => setSalin(ok ? 'ok' : 'ralat'))}>
+                <button type="button" className={gayaKelas.butangKedua} onClick={() => void salinTeks(teksSatuMurid(kelas, ulasan, murid)).then((ok) => setSalin(ok ? 'ok' : 'ralat'))}>
                   {t('ulasan.salin')}
                 </button>
               ) : null}

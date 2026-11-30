@@ -19,6 +19,9 @@ test('/judge: one link plays the recorded run of the sample class; nothing leave
   const kad = page.getByRole('region', { name: en['hibrid.tajuk'] });
   await expect(kad).toBeVisible();
   await expect(kad.getByText(en['hibrid.mod.kit'], { exact: true })).toBeVisible();
+  // D141: the similar-comments notice and the teacher's own sentence field render (and the overflow check below covers them).
+  await expect(page.locator('[data-serupa]').first()).toBeVisible();
+  await expect(page.getByLabel(en['ulasan.ayat_guru.en'])).toBeVisible();
   const lebar = await page.evaluate<number[]>('[document.documentElement.scrollWidth, document.documentElement.clientWidth]');
   expect(lebar[0], 'no horizontal overflow').toBeLessThanOrEqual(lebar[1]!);
   expect(await page.evaluate<number>('window.history.length'), 'replaced, not pushed').toBeLessThanOrEqual(2);

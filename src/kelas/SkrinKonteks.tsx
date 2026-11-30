@@ -5,6 +5,7 @@ import { binaLaluan } from '../app/laluan';
 import { Pautan, pergi } from '../app/navigasi';
 import { mulaTulisKit } from '../kit/kerja';
 import { PanelKeluar } from '../keluar/PanelKeluar';
+import { penutupConfig } from '../ulasan/akhir';
 import { KelasTiada, LangkahKelas } from './LangkahKelas';
 import { useKelas } from './guna';
 import { kodKomponen } from './importJadual';
@@ -12,7 +13,7 @@ import { kemaskiniKelas } from './repo';
 import type { Kelas, Komponen, Murid } from './skema';
 import gaya from './Kelas.module.css';
 
-type Borang = Pick<Kelas, 'subjek' | 'tahap' | 'penggal' | 'topik' | 'nada' | 'bahasa' | 'panjang' | 'komponen'>;
+type Borang = Pick<Kelas, 'subjek' | 'tahap' | 'penggal' | 'topik' | 'nada' | 'bahasa' | 'panjang' | 'komponen' | 'penutup'>;
 const PANJANG = Object.keys(appConfig.panjang_ulasan) as Kelas['panjang'][];
 
 function Pilihan<T extends string>(p: { nama: string; tajuk: string; nilai: T; pilihan: readonly T[]; label: (v: T) => string; ubah: (v: T) => void }) {
@@ -60,7 +61,7 @@ function BorangKonteks({ kelas, murid }: { kelas: Kelas; murid: Murid[] }) {
   const id = kelas.id;
   const [borang, setBorang] = useState<Borang>(() => {
     const { subjek, tahap, penggal, topik, nada, bahasa, panjang, komponen } = kelas;
-    return { subjek, tahap, penggal, topik, nada, bahasa, panjang, komponen };
+    return { subjek, tahap, penggal, topik, nada, bahasa, panjang, komponen, penutup: kelas.penutup ?? penutupConfig.lalai };
   });
   const [disimpan, setDisimpan] = useState(false);
 
@@ -123,6 +124,16 @@ function BorangKonteks({ kelas, murid }: { kelas: Kelas; murid: Murid[] }) {
           label={(v) => t(`konteks.panjang.${v}` as KunciTeks, { min: appConfig.panjang_ulasan[v].min_perkataan, maks: appConfig.panjang_ulasan[v].maks_perkataan })}
           ubah={(panjang) => ubah({ panjang })}
         />
+        {/* D141: optional closing line, added on this device after the validator; never part of the cloud request. */}
+        <Pilihan
+          nama="penutup"
+          tajuk={t('konteks.penutup')}
+          nilai={borang.penutup ?? penutupConfig.lalai}
+          pilihan={penutupConfig.pilihan}
+          label={(v) => t(`konteks.penutup.${v}` as KunciTeks)}
+          ubah={(penutup) => ubah({ penutup })}
+        />
+        <p className={gaya.nota}>{t('konteks.penutup_nota')}</p>
         <fieldset className={gaya.kumpulanPilihan}>
           <legend className={gaya.label}>{t('konteks.komponen')}</legend>
           {borang.komponen.length === 0 ? <p className={gaya.nota}>{t('konteks.komponen_kosong')}</p> : null}
