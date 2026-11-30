@@ -46,6 +46,11 @@
   "templat_band_rakaman": ["TP3", "TP4"],
   "pemegang_nama": "{nama}",
   "pemegang_komponen": "{komponen}",
+  "nama_komponen": {
+    "_nota": "D148: nama komponen dalam bahasa ayat templat (kunci = nama kelas, huruf kecil). Nama lain kekal seperti dalam data kelas.",
+    "ms": { "reading": "Membaca", "writing": "Menulis", "speaking": "Bertutur", "listening": "Mendengar", "grammar": "Tatabahasa", "language arts": "Seni Bahasa" },
+    "en": { "membaca": "Reading", "menulis": "Writing", "lisan": "Speaking", "bertutur": "Speaking", "mendengar": "Listening", "tatabahasa": "Grammar", "seni bahasa": "Language Arts" }
+  },
   "corak_ralat_awan": {
     "kuota": ["429", "RESOURCE_EXHAUSTED", "quota"],
     "app_check": ["appCheck/", "App Check", "app-check", "401", "403"]

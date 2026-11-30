@@ -150,6 +150,15 @@ export const SkemaKitConfig = z
     templat_band_rakaman: z.array(Teks),
     pemegang_nama: Teks,
     pemegang_komponen: Teks,
+    /**
+     * D148: component name in the language of a built-in phrase (keys = the class's component name in lower case). An English class
+     * read "Writing ialah kekuatan yang menonjol" in its Malay comments, a Malay class "The work in Lisan…" in English. Names not listed
+     * stay as the class wrote them.
+     */
+    nama_komponen: z
+      .object({ _nota: z.string().optional(), ms: z.record(z.string(), Teks), en: z.record(z.string(), Teks) })
+      .strict()
+      .refine((n) => [...Object.keys(n.ms), ...Object.keys(n.en)].every((k) => k === k.trim().toLowerCase()), 'kunci nama_komponen mesti huruf kecil'),
     /** Subrentetan mesej ralat SDK yang menandakan sebab kegagalan awan (dipadan tanpa kira huruf besar; urutan = keutamaan). */
     corak_ralat_awan: z.object({ kuota: z.array(Teks).min(1), app_check: z.array(Teks).min(1) }).strict(),
   })

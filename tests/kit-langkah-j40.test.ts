@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import type { Kelas } from '../src/kelas/skema';
 import { kitConfig, kitLalai, padanDilarang } from '../src/kit/config';
 import type { KitAwan } from '../src/kit/skema';
-import { binaKit } from '../src/kit/templat';
+import { binaKit, namaKomponen } from '../src/kit/templat';
 
 const LANGKAH_EN = [
   'Join high-level international speech competitions.',
@@ -100,8 +100,9 @@ describe('J40: next steps of the top bands come from the built-in kit', () => {
       for (const k of komponen) {
         const sel = kit.frasa[b]!.langkah[k.kod]!;
         const t = kitLalai.langkah[aras(b)];
-        expect(sel.en).toEqual(t.en.map((x) => x.split(kitConfig.pemegang_komponen).join(k.nama)));
-        expect(sel.ms).toEqual(t.ms.map((x) => x.split(kitConfig.pemegang_komponen).join(k.nama)));
+        // D148: the built-in phrase carries the component name in its own language (config/kit.json nama_komponen).
+        expect(sel.en).toEqual(t.en.map((x) => x.split(kitConfig.pemegang_komponen).join(namaKomponen(k.nama, 'en'))));
+        expect(sel.ms).toEqual(t.ms.map((x) => x.split(kitConfig.pemegang_komponen).join(namaKomponen(k.nama, 'ms'))));
       }
       const teks = JSON.stringify(kit.frasa[b]!.langkah);
       for (const q of [...LANGKAH_EN, ...LANGKAH_MS]) expect(teks).not.toContain(q);
@@ -112,7 +113,8 @@ describe('J40: next steps of the top bands come from the built-in kit', () => {
   it('bands below keep the cloud next steps the filter allows', () => {
     const kit = binaKit(kelas, { sumber: 'IN_CLOUD', model: 'm' }, kitAwan());
     for (const b of kitConfig.band.map((x) => x.kod).filter((x) => !terbina.has(x))) {
-      expect(kit.frasa[b]!.langkah.BERTUTUR!.en).toContain(`Practise Bertutur ${b}`);
+      // D148: the kept cloud phrase names the component in English ("Bertutur" → "Speaking").
+      expect(kit.frasa[b]!.langkah.BERTUTUR!.en).toContain(`Practise ${namaKomponen('Bertutur', 'en')} ${b}`);
     }
   });
 

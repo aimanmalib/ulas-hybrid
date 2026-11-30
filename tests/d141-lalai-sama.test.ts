@@ -1,6 +1,10 @@
 // D141: with default settings (closing line "tiada", no teacher sentence) the recorded run and template mode give exactly the comments,
 // the hybrid card numbers and the exports (table, CSV, copy all, copy one) they gave before D141. The pinned fingerprints were computed
 // with this same test on commit 3e610ad, the last commit before D141 (`CETAK=1 pnpm vitest run tests/d141-lalai-sama.test.ts`).
+// D148 re-pinned them after one intended change: built-in and cloud phrases name each component in their own language
+// (config/kit.json nama_komponen). A word-by-word comparison of the full outputs before and after D148 found only the six name swaps
+// (Writing/Speaking/Reading in Malay text, Menulis/Lisan/Membaca in English text); table headers, flags, sources and the hybrid card
+// were identical.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -16,8 +20,8 @@ import { mulaJana } from '../src/ulasan/baris';
 import { ringkasHibrid } from '../src/ulasan/KadHibrid';
 
 const PIN = {
-  rakaman: { 'kelas-4-amanah': 'f1e182c3544c95e4', 'kelas-5-bestari': 'b670f554e19dadae' },
-  templat: { 'kelas-4-amanah-english': 'c1c1229b819b858d', 'kelas-5-bestari': 'e83c7c10cfa33211' },
+  rakaman: { 'kelas-4-amanah': '5885389eff3e1929', 'kelas-5-bestari': '477c5dba4afaa829' },
+  templat: { 'kelas-4-amanah-english': '16d58d4f3eb8e4dc', 'kelas-5-bestari': '1a2c6f23eeae5d7d' },
 } as Record<string, Record<string, string>>;
 
 const contoh = new Map(

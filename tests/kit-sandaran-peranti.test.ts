@@ -1,5 +1,6 @@
 // Sandaran peranti kit (J7, D56; PRAHANTAR U7): awan gagal → kit padat EN berperingkat di peranti, kemajuan, batal, had masa, BM templat.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { namaKomponen } from '../src/kit/templat';
 import { db } from '../src/kelas/db';
 import type { Kelas, Murid } from '../src/kelas/skema';
 import type { JawapanAwan, PenghantarAwan } from '../src/keluar/hantarAwan';
@@ -117,7 +118,8 @@ describe('tulisKit dengan sandaran peranti (J7)', () => {
     const akhir = h.kit.frasa[AKHIR]!;
     expect(akhir.pembuka.en).toEqual([`{nama} nano ${AKHIR} a`, `{nama} nano ${AKHIR} b`]);
     expect(akhir.pembuka.ms).toEqual(kitLalai.pembuka[AKHIR]!.ms);
-    expect(akhir.kekuatan.BACA!.en).toEqual([`Membaca nano strength ${AKHIR}`]);
+    // D148: the English phrase names the component in English (config/kit.json nama_komponen: Membaca → Reading).
+    expect(akhir.kekuatan.BACA!.en).toEqual([`${namaKomponen('Membaca', 'en')} nano strength ${AKHIR}`]);
     expect(akhir.kekuatan.BACA!.ms.join(' ')).toContain('Membaca');
     expect(akhir.kekuatan.BACA!.ms.join(' ')).not.toContain('nano');
     expect(akhir.kehadiran).toEqual(kitLalai.kehadiran);

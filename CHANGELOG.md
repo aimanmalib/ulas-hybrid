@@ -3,6 +3,14 @@
 Notable changes to Ulas. Each version is a git tag, deployed to <https://ulas-hybrid.web.app> from the tagged commit. Dates are UTC.
 The numbers are in [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
+## v1.0.13 (30 Nov 2026)
+
+- Each comment names the components in its own language. In an English class the Malay comment read "Writing ialah kekuatan yang
+  menonjol" and now reads "Menulis ialah kekuatan yang menonjol"; in a Malay class the English comment read "For the Menulis
+  component" and now reads "For the Writing component". The names are in `config/kit.json` (`nama_komponen`); a name not listed
+  stays as the class wrote it. Table headers, flags, the hybrid card and every count are unchanged: the full outputs of both sample
+  classes, recorded run and template mode, were compared word by word before and after, and differ only in these names.
+
 ## v1.0.12 (30 Nov 2026)
 
 - The home page measurement line adds the GPU time: the class of 30 took 3 minutes 28 seconds on a laptop GPU (RTX 3060),

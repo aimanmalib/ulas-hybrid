@@ -28,10 +28,29 @@ export function laranganFrasa(band: { julat: [number, number] }): string[] {
 }
 const ganti = (s: string[], komponen: string) => s.map((x) => x.split(kitConfig.pemegang_komponen).join(komponen));
 
+/** D148: the component name in the phrase's own language (`config/kit.json` `nama_komponen`); a name not listed stays as written. */
+export function namaKomponen(nama: string, bahasa: 'ms' | 'en'): string {
+  return kitConfig.nama_komponen[bahasa][nama.trim().toLowerCase()] ?? nama;
+}
+
+/**
+ * D148: a cloud phrase that names the component in the other language (Gemini wrote "For the Menulis component" in English) gets
+ * the name in the phrase's own language. Whole words, any case; no lookbehind (Safari before 16.4, PL-61).
+ */
+function namaDalamBahasa(d: Dwi<string[]>, nama: string): Dwi<string[]> {
+  const tukar = (s: string[], bahasa: 'ms' | 'en') => {
+    const n = namaKomponen(nama, bahasa);
+    if (n === nama) return s;
+    const re = new RegExp(`(^|[^\\p{L}\\p{N}])${nama.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^\\p{L}\\p{N}])`, 'giu');
+    return s.map((x) => x.replace(re, (_m, awal: string) => `${awal}${n}`));
+  };
+  return { ms: tukar(d.ms, 'ms'), en: tukar(d.en, 'en') };
+}
+
 function selTemplat(jenis: 'kekuatan' | 'langkah', band: string, komponen: string): Dwi<string[]> {
   const aras = kitLalai.band_rendah.includes(band) ? 'rendah' : 'tinggi';
   const sel = kitLalai[jenis][aras];
-  return { ms: ganti(sel.ms, komponen), en: ganti(sel.en, komponen) };
+  return { ms: ganti(sel.ms, namaKomponen(komponen, 'ms')), en: ganti(sel.en, namaKomponen(komponen, 'en')) };
 }
 
 /** J20: counts model phrases replaced because they matched `frasa_dilarang` (shown on the kit screen). */
@@ -160,7 +179,7 @@ export function binaKit(
         kelas.komponen.map((k) => {
           const templat = selTemplat(jenis, b.kod, k.nama);
           if (jenis === 'langkah' && terbina.includes(b.kod)) return [k.kod, templat];
-          return [k.kod, pilih(cariSel(a?.[jenis], k), templat, larang, kira, dilarang, bmTemplat)];
+          return [k.kod, namaDalamBahasa(pilih(cariSel(a?.[jenis], k), templat, larang, kira, dilarang, bmTemplat), k.nama)];
         }),
       );
     frasa[b.kod] = {
