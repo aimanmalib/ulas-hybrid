@@ -69,7 +69,9 @@ recorded run and opens the comments with the card that shows where each step ran
   gendered pronouns, Malay words in English text, praise for very low marks, length. A draft that fails is replaced by kit text
   and the teacher sees the reason.
 - **The teacher edits and exports.** CSV with a UTF-8 BOM, copy as a table, or print. Regenerating never overwrites a comment the
-  teacher edited. Phrases in the kit can be rewritten warmer, shorter or simpler (`PREFER_ON_DEVICE`).
+  teacher edited. Phrases in the kit can be rewritten warmer, shorter or simpler (`PREFER_ON_DEVICE`). A notice marks a comment
+  that is very close to another pupil's; the teacher can add their own sentence about a pupil and, per class, an optional
+  closing line of encouragement or a short prayer (`config/penutup.json`). Both stay in the browser and go into the export.
 - **Works offline after the first visit.** A service worker caches the app. Interface in Malay and English, light and dark.
 
 ## Where we use Firebase AI Logic
@@ -145,6 +147,10 @@ are not named here. This was not a trial with a real class: they read comments w
   used; v1.0.9 removes it.
 - Requests: a place for the teacher's own remark, an optional closing line of advice or prayer for religious schools, and a
   more mature tone for secondary school.
+
+Built from this in v1.0.11 (1 Dec): the near-identical comment notice, the teacher's own sentence, the optional closing line, and
+prompt rules for plain words and a firmer line for the two lowest bands (live runs only; not yet measured on Gemini Nano). A
+secondary-school tone is not done.
 
 ## Run it from a clone
 
@@ -327,6 +333,10 @@ mereka; soalan itu tidak dijawab, jadi nama tidak disebut. Ini bukan percubaan d
   ungkapan nalar (regex) yang Ulas pakai; v1.0.9 membuangnya.
 - Permintaan: ruang untuk komen guru sendiri, pilihan ayat nasihat atau doa di hujung untuk sekolah agama, dan nada yang lebih
   matang untuk sekolah menengah.
+
+Dibina daripadanya dalam v1.0.11 (1 Dis): notis ulasan hampir serupa, ayat guru sendiri, ayat penutup pilihan, dan peraturan prompt
+untuk perkataan mudah serta ayat lebih tegas bagi dua band terendah (larian hidup sahaja; belum diukur pada Gemini Nano). Nada
+sekolah menengah belum dibuat.
 
 ### Had
 
