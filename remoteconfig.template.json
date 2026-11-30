@@ -1,0 +1,18 @@
+{
+  "parameters": {
+    "kit_model_names": {
+      "defaultValue": {
+        "value": "[\"gemini-3.5-flash-lite\",\"gemini-3.8-flash\"]"
+      },
+      "description": "Ordered cloud models for the class kit (Firebase AI Logic). Read at Write kit; validated in src/kit/remoteConfig.ts.",
+      "valueType": "JSON"
+    },
+    "kit_blocked_phrases": {
+      "defaultValue": {
+        "value": "[]"
+      },
+      "description": "Extra blocked kit phrases, add-only: they cannot remove the phrases in config/kit.json.",
+      "valueType": "JSON"
+    }
+  }
+}

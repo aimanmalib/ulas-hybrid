@@ -3,6 +3,15 @@
 Notable changes to Ulas. Each version is a git tag, deployed to <https://ulas-hybrid.web.app> from the tagged commit. Dates are UTC.
 The numbers are in [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
+## v1.0.8 (30 Nov 2026)
+
+- The class kit reads its cloud model names from Firebase Remote Config when the teacher presses "Write kit", the Firebase AI Logic
+  pattern for changing model names without a release (`remoteconfig.template.json`, `src/kit/remoteConfig.ts`). Remote Config can also
+  add blocked kit phrases, never remove them. A failure, an invalid value or more than 3 seconds means the models in `config/ai.json`,
+  and the kit screen says which one set the model.
+- The two Firebase requests this adds (Installations and Remote Config) carry no class data and are listed with their bodies, tokens
+  hidden, on the "What leaves the device" screen. Nothing leaves the browser before "Write kit", and the judge path still sends nothing.
+
 ## v1.0.7 (29 Nov 2026)
 
 - Opening the recorded run from the home page while the cloud is still writing the kit, or while a comment run waits for the
