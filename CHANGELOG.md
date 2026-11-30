@@ -3,6 +3,17 @@
 Notable changes to Ulas. Each version is a git tag, deployed to <https://ulas-hybrid.web.app> from the tagged commit. Dates are UTC.
 The numbers are in [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
+## v1.0.11 (1 Dec 2026)
+
+- The Comments screen marks a comment that is very close to another pupil's comment (shared word pairs, threshold in
+  `config/ulasan.json`), so the teacher can vary it. It is a notice only: no draft is kept or replaced because of it.
+- An optional closing line for the class, set on the class context screen: encouragement or a short prayer, in Malay and English,
+  from `config/penutup.json`. Off by default.
+- A field for the teacher's own sentence about each pupil, in each language. It stays in the browser, goes into every export, and
+  regenerating never overwrites it.
+- The prompts ask for plain words a parent understands and, for the two lowest bands, a clear and kind line that the pupil must
+  work harder on the weakest component. Recorded runs are unchanged.
+
 ## v1.0.10 (1 Dec 2026)
 
 - Opening the judge link directly no longer draws a focus ring around the whole page; the main area still takes focus for screen
