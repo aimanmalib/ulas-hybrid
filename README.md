@@ -9,6 +9,8 @@
 
 Ulas drafts a report card comment for every pupil in a class, in Malay and English. Each pupil's name, marks and note stay
 on the teacher's laptop, where Gemini Nano writes the comment; the cloud gets one model request per class with class totals only.
+On a laptop with an Nvidia RTX 3060 the class of 30 took 3 minutes 28 seconds ([measured](#what-we-measured)), and ten educators
+tried the sample class on 30 Nov ([what they said](#what-teachers-said)).
 
 ![Ulas playing the recorded run of the sample class (cloud kit recorded 25 Nov, Gemini Nano drafts recorded 26 Nov): the badge on each row says where the comment was written, then a Gemini Nano draft that passed the checks and a draft the validator rejected, with its reason](docs/media/ulas-demo.gif)
 
