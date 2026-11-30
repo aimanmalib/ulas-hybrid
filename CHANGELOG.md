@@ -3,6 +3,12 @@
 Notable changes to Ulas. Each version is a git tag, deployed to <https://ulas-hybrid.web.app> from the tagged commit. Dates are UTC.
 The numbers are in [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
+## v1.0.9 (30 Nov 2026)
+
+- Ulas loads in Safari before 16.4 (older iPhones and Macs). A teacher could not open it in Safari on 30 Nov; the cause was a
+  regular expression feature (lookbehind) that those versions cannot read. The code no longer uses it, and the gate now rejects
+  it in the source and in every chunk of the built app.
+
 ## v1.0.8 (30 Nov 2026)
 
 - The class kit reads its cloud model names from Firebase Remote Config when the teacher presses "Write kit", the Firebase AI Logic
