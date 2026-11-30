@@ -49,7 +49,12 @@ export type KitHidup = { url: string; masa: string; sumber_kit: string | null; s
 export type CubaanAwan = { masa: string; model: string; http: number; saat: number; bait: number; app_check_http?: number[] };
 /** One J31h attempt (docs/bukti/j31/cuba.jsonl, scripts/ukur-awan-chrome.ts). `http` = status of every AI Logic POST (null = no answer). */
 export type CubaanChrome = { masa: string; tetingkap: string | null; http: (number | null)[]; sumber_kit: string | null; saat: number | null; bait_hantar: number | null };
-export type Gpu = { peranti: string; chrome: string; murid: number; median_s: number; maks_s: number };
+export type Gpu = {
+  peranti: string; chrome: string; murid: number; median_s: number; maks_s: number;
+  /** D147: whole-class time, drafts kept by the validator, template rows, app version, run window, per-pupil gaps, first setup. */
+  jumlah_s?: number; lulus_pengesah?: number; templat?: number; versi_laman?: string; masa_utc?: string;
+  saat_setiap_murid?: number[]; muat_turun_pertama_s?: number; nota_muat_turun?: string;
+};
 /** J19h: one labelled note read on device. `ramalan` = codes the app keeps after the note-evidence filter; null = error. */
 export type BacaanNota = { id: string; label: string[]; ramalan: string[] | null; bahasa?: string };
 /** `dir` = evidence folder under docs/bukti (J38: `j38/<label>`); missing = `j19/<label>`. */
@@ -356,11 +361,34 @@ export function janaUkuran(i: Input): string {
   out.push(...seksyenJ32(i));
   out.push(...seksyenR57(i));
 
-  out.push('## GPU', '');
-  out.push(i.gpu
-    ? `${i.gpu.peranti}, Chrome ${i.gpu.chrome}: ${i.gpu.murid} drafts, median ${pautan(`${s1(i.gpu.median_s)} s`, 'j9/gpu.json')}, max ${pautan(`${s1(i.gpu.maks_s)} s`, 'j9/gpu.json')}.`
-    : 'Not measured on GPU. All device numbers above are CPU-only.', '');
+  out.push('## GPU', '', ...seksyenGpu(i.gpu));
   return out.join('\n');
+}
+
+/** `207.9` → `3 min 28 s`. */
+const minSaat = (s: number) => `${Math.floor(Math.round(s) / 60)} min ${Math.round(s) % 60} s`;
+
+/** GPU run (docs/bukti/j9/gpu.json). Every number the README gives for it is printed here (D147). */
+export function seksyenGpu(g: Gpu | null): string[] {
+  if (!g) return ['Not measured on GPU. All device numbers above are CPU-only.', ''];
+  const f = 'j9/gpu.json';
+  const kepala = `${g.peranti}, Chrome ${g.chrome}${g.versi_laman ? `, app ${g.versi_laman}` : ''}${g.masa_utc ? `, ${g.masa_utc}` : ''}`;
+  const kelas = g.jumlah_s != null ? ` in ${pautan(`${s1(g.jumlah_s)} s`, f)} (${minSaat(g.jumlah_s)})` : '';
+  const lulus = g.lulus_pengesah != null
+    ? ` ${pautan(g.lulus_pengesah, f)} passed the validator${g.templat ? `; the other ${g.templat} rows use kit phrases` : ''}.`
+    : '';
+  const jurang = g.saat_setiap_murid?.length
+    ? `, from the ${g.saat_setiap_murid.length} gaps between the app's ${g.murid} progress updates`
+    : '';
+  const out = [
+    `${kepala}: ${g.murid} drafts${kelas}.${lulus} Per pupil: median ${pautan(`${s1(g.median_s)} s`, f)}, max ${pautan(`${s1(g.maks_s)} s`, f)}${jurang}.`,
+    '',
+  ];
+  if (g.muat_turun_pertama_s != null) {
+    out.push(`First setup and model download: ${pautan(`${Math.round(g.muat_turun_pertama_s)} s`, f)} (${Math.round(g.muat_turun_pertama_s / 60)} min).`
+      + (g.nota_muat_turun ? ` ${g.nota_muat_turun}` : ''), '');
+  }
+  return out;
 }
 
 /** Read the evidence tree (paths relative to the repo root). Missing files = null, never invented values. */

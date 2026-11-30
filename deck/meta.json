@@ -12,7 +12,7 @@
   ]
  },
  {
-  "text": "Ulas for #BuildHybridAI 2026\nPotential Impact\n30 comments, twice a year\nIn Malaysia's primary schools the class teacher writes a comment on every pupil's report, twice a year. The Ministry's assessment guide (2019) makes it compulsory for Years 1 to 3.\n461,198 children started Year One in 2025, so Years 1 to 3 alone need about 2.7 million comments a year.\nThe quick way is to paste children's names, marks and notes into a public chatbot.\nChrome's on-device model has no Malay: LanguageModel.availability() returns unavailable for ms. Parents here read Malay, English, or both.\nThe home page: Gemini Nano status, the sample class and the recorded run",
+  "text": "Ulas for #BuildHybridAI 2026\nPotential Impact\n30 comments, twice a year\nIn Malaysia's primary schools the class teacher writes a comment on every pupil's report, twice a year, under the Ministry's classroom assessment (PBD).\n461,198 children started Year One in 2025, so Years 1 to 3 alone need about 2.7 million comments a year.\nThe quick way is to paste children's names, marks and notes into a public chatbot.\nChrome's on-device model has no Malay: LanguageModel.availability() returns unavailable for ms. Parents here read Malay, English, or both.\nThe home page: Gemini Nano status, the sample class and the recorded run",
   "links": []
  },
  {

@@ -149,5 +149,7 @@ unmodified Google Chrome, the judge path. A run that is not `IN_CLOUD` is listed
 
 ## GPU
 
-Owner's laptop (Windows 11, Nvidia GeForce RTX 3060 Laptop GPU 6 GB, Intel i7-10870H, 32 GB RAM), Chrome 158.0.8127.38: 30 drafts, median [6.4 s](bukti/j9/gpu.json), max [8.5 s](bukti/j9/gpu.json).
+Owner's laptop (Windows 11, Nvidia GeForce RTX 3060 Laptop GPU 6 GB, Intel i7-10870H, 32 GB RAM), Chrome 158.0.8127.38, app v1.0.11, 2026-11-30T17:29:01Z/2026-11-30T17:32:29Z: 30 drafts in [207.9 s](bukti/j9/gpu.json) (3 min 28 s). [26](bukti/j9/gpu.json) passed the validator; the other 4 rows use kit phrases. Per pupil: median [6.4 s](bukti/j9/gpu.json), max [8.5 s](bukti/j9/gpu.json), from the 29 gaps between the app's 30 progress updates.
+
+First setup and model download: [1884 s](bukti/j9/gpu.json) (31 min). First setup + model download in the same temporary profile on the owner's home connection, while another GPU job was running; not a clean measurement of download speed.
 

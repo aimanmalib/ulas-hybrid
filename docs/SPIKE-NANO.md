@@ -1,5 +1,13 @@
 # Spike Nano (P1, PRD §2.1): laporan
 
+> **English summary.** First Gemini Nano test, 11 Nov 2026: Chrome 157 stable in a container on a CPU-only host (no GPU), 60 invented
+> pupils with Malay and English teacher notes, 120 requests. Two prompt designs: A, Nano picks the band, strengths and next step and
+> writes the comment; B, the app computes those and Nano only writes the English comment. Valid JSON 120 of 120 for both; usable English
+> drafts A 30 of 60 (50%), B 50 of 60 (83%); band in line with the marks A 75.8%, B 100% (copied); 0 planted values in any network
+> request; median per pupil on CPU 18.3 s (A) and 19.4 s (B). Decision D34: design B. When a record gave Malay component names, Nano
+> wrote Malay mixed with Indonesian ("berbicara", "pikiran Anda"), so Malay text comes from the cloud kit and Nano writes English only.
+> The rest of this report is in Malay; the raw files are in `docs/bukti/spike-nano/`.
+
 Diukur 11 Nov 2026 (UTC) di hos, laluan (a) PRD §2.1: Google Chrome stabil **157.0.8103.50** dalam kontena `deploy/chrome/` (Xvfb,
 tiada GPU, laluan CPU; kontena dihadkan 12 CPU dan 24 GB). Laluan (b) laptop pemilik tidak diuji (S2 lalai: tiada laptop).
 Kaedah dan sebab: D32. Data: D33 (60 murid sintetik dari dua kelas × nota guru BM dan EN = 120 permintaan, 6 kanari).

@@ -279,6 +279,17 @@ describe('MEASUREMENTS.md generator (J9)', () => {
     expect(janaUkuran(asas({ gpu: { peranti: 'Laptop', chrome: '157', murid: 30, median_s: 4.25, maks_s: 9 } }))).toContain('median [4.3 s](bukti/j9/gpu.json)');
   });
 
+  it('D147: every GPU number the README quotes (class time, drafts kept, first download) is printed from gpu.json', () => {
+    const t = janaUkuran(asas({ gpu: {
+      peranti: 'Laptop', chrome: '158', murid: 30, median_s: 6.4, maks_s: 8.5, jumlah_s: 207.9, lulus_pengesah: 26, templat: 4,
+      versi_laman: 'v1.0.11', saat_setiap_murid: Array(29).fill(6.4), muat_turun_pertama_s: 1884, nota_muat_turun: 'Home connection.',
+    } }));
+    expect(t).toContain('30 drafts in [207.9 s](bukti/j9/gpu.json) (3 min 28 s).');
+    expect(t).toContain('[26](bukti/j9/gpu.json) passed the validator; the other 4 rows use kit phrases.');
+    expect(t).toContain("from the 29 gaps between the app's 30 progress updates");
+    expect(t).toContain('First setup and model download: [1884 s](bukti/j9/gpu.json) (31 min). Home connection.');
+  });
+
   it('the committed docs/MEASUREMENTS.md equals the generator output over the committed evidence (no hand edits)', () => {
     const akar = join(import.meta.dirname, '..', '..');
     expect(readFileSync(join(akar, 'docs/MEASUREMENTS.md'), 'utf8')).toBe(`${janaUkuran(bacaInput(akar))}\n`);

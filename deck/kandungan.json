@@ -17,7 +17,7 @@
       "tajuk": "30 comments, twice a year",
       "kriteria": "Potential Impact",
       "poin": [
-        "In Malaysia's primary schools the class teacher writes a comment on every pupil's report, twice a year. The Ministry's assessment guide (2019) makes it compulsory for Years 1 to 3.",
+        "In Malaysia's primary schools the class teacher writes a comment on every pupil's report, twice a year, under the Ministry's classroom assessment (PBD).",
         "461,198 children started Year One in 2025, so Years 1 to 3 alone need about 2.7 million comments a year.",
         "The quick way is to paste children's names, marks and notes into a public chatbot.",
         "Chrome's on-device model has no Malay: LanguageModel.availability() returns unavailable for ms. Parents here read Malay, English, or both."

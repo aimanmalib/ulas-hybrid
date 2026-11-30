@@ -1,5 +1,11 @@
 # Bukti PRD §2.2 (P5h)
 
+> **English summary.** Acceptance evidence for PRD §2.2, generated from the raw files in `docs/bukti/p5h/` and the J9 runs. Every flow
+> ran on the live app with the invented sample class: Chrome with the built-in model, Chromium without it, and WebKit with an iPhone 13
+> profile. Each row gives the measured value linked to its raw file, the target, and the result: "lulus" = met, "**tidak lulus**" = not
+> met. Targets that were not met stay visible, among them the class time on a CPU-only host and Lighthouse mobile performance on the
+> host. The rest of this page is in Malay.
+
 DIJANA oleh `node scripts/tulis-bukti-22.ts` dari fail di `docs/bukti/p5h/` dan bukti J9. Jangan sunting tangan: ulang
 `bash scripts/lighthouse.sh`, `node scripts/bukti-22.ts`,
 `KELUAR_HOS=$PWD/docs/bukti/p5h/nano SKRIP_NANO=e2e/nano/aliran.ts deploy/chrome/rakam.sh BENDERA=`, kemudian penjana ini.

@@ -47,7 +47,7 @@ injected at build time from environment variables (see the README).
 
 | Situation | What happens |
 | --- | --- |
-| Cloud error 5xx, 429 or network | Retries with exponential backoff and jitter, then the second model in `config/ai.json` (`src/kit/cubaSemula.ts`) |
+| Cloud error 5xx, 429 or network | No retry on the same model (`cuba_semula: 0` in `config/ai.json`); the next model in the list is tried (`src/kit/cubaSemula.ts`, which backs off with jitter only when retries are set) |
 | All cloud attempts fail | Device kit (English) if Gemini Nano is ready, otherwise the template kit from `config/kit-lalai.json`; the screen says which |
 | No Gemini Nano (phone, other browser, older laptop) | Template mode: the kit phrases without a model, or the recorded run for the sample class |
 | A device draft fails the validator | The kit text replaces it and the teacher sees the reason (`src/pengesah/index.ts`) |

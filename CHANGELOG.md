@@ -6,7 +6,14 @@ The numbers are in [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 ## v1.0.12 (30 Nov 2026)
 
 - The home page measurement line adds the GPU time: the class of 30 took 3 minutes 28 seconds on a laptop GPU (RTX 3060),
-  next to 15.3 to 20.1 minutes on a 4-core CPU with no GPU.
+  next to 15.3 to 20.1 minutes on a 4-core CPU with no GPU. It now says "1 model request" instead of "1 cloud request": writing
+  the kit also makes the Firebase Installations and Remote Config requests (no class data; listed on the "What leaves the device"
+  screen) and an App Check token request.
+- The model download estimate says "about 5 minutes on a fast connection and longer on a slow one": the first setup on a home
+  connection took 31 minutes in the GPU run.
+- `docs/MEASUREMENTS.md` prints every GPU number the README quotes (class time, drafts kept, first download), from
+  `docs/bukti/j9/gpu.json`. `docs/SPIKE-NANO.md` and `docs/BUKTI-2.2.md` start with an English summary, and `docs/bukti/` has an
+  index in English.
 - The slide deck (`docs/deck.pdf`) shows the GPU time and the educators' trial of 30 Nov.
 - v1.0.10 and v1.0.11 were made on 30 Nov (UTC). Their headings here said 1 Dec, the date in Malaysia at the time; the README
   now gives the UTC date for v1.0.11 and for the GPU run as well.
