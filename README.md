@@ -129,6 +129,21 @@ timed attempts without a cloud kit, the screen showed the template kit. Part of 
 limit, a first answer took 21.2 to 24.1 s on 27 Nov, and in the quiet window of 25 Nov my app cancelled 10 calls at that limit.
 I raised it to 50 s. On 29 Nov the live app returned the cloud kit in 24.1 s.
 
+## What teachers said
+
+On 30 Nov I sent the live app to teachers I know and asked them to try the sample class. Ten replied on WhatsApp. I asked
+whether I could name them; they did not answer that, so they are not named here.
+
+- Speed: one teacher said the 30 comments were done in moments; by hand they take two or three nights.
+- Both languages: the Malay and English comments say the same thing, which suits schools that report in both.
+- Ease: one found the button straight away and still treats each comment as a draft to check before it goes into the school system.
+- Too grand: some English sentences are too formal for parents. They asked for simpler words.
+- Too gentle: comments for low marks still sound fine; parents need to know the child must work harder.
+- Too similar: three comments were almost the same, and some do not say what the pupil is actually good at.
+- Browser: one teacher could not open Ulas in Safari; Chrome worked.
+- Requests: a place for the teacher's own remark, an optional closing line of advice or prayer for religious schools, and a
+  more mature tone for secondary school.
+
 ## Run it from a clone
 
 Node.js 24 (`.nvmrc`) and pnpm 12.9.1.
@@ -197,7 +212,8 @@ For that reason the entry is marked as an existing project.
   misses, the comment leaves the note out.
 - The cloud kit depends on the free Gemini tier. In the morning window in California on 25 Nov it returned no kit in 10 of 10
   timed attempts (HTTP 500 and 429). The reCAPTCHA iframe logs a `requestStorageAccess` error in the console; it does not stop the app.
-- The sample pupils are invented. I have not tested Ulas with teachers yet.
+- The sample pupils are invented. Ten teachers tried the sample class on 30 Nov ([What teachers said](#what-teachers-said));
+  no one has used Ulas with a real class yet. One of them could not open it in Safari, and I have not found the cause yet.
 
 ## Deliberately out of scope
 
@@ -291,6 +307,21 @@ Ringkasan kelas yang keluar dari pelayar ialah 466 bait bagi kelas contoh (gerba
 murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah 7,436 bait. Mod templat membina 30 ulasan dalam
 0.1 s.
 
+### Kata guru
+
+Pada 30 Nov saya menghantar aplikasi hidup kepada guru yang saya kenal dan meminta mereka mencuba kelas contoh. Sepuluh orang
+membalas di WhatsApp. Saya bertanya sama ada boleh menamakan mereka; soalan itu tidak dijawab, jadi nama tidak disebut.
+
+- Laju: seorang guru berkata 30 ulasan siap dalam sekejap; secara manual dua atau tiga malam.
+- Dwibahasa: ulasan BM dan Inggeris membawa maksud yang sama, sesuai untuk sekolah yang melapor dalam dua bahasa.
+- Mudah: terus jumpa butang, dan ulasan tetap draf yang guru semak sebelum masuk sistem sekolah.
+- Terlalu tinggi: ada ayat Inggeris yang terlalu formal untuk ibu bapa. Mereka minta perkataan yang lebih mudah.
+- Terlalu lembut: ulasan untuk markah rendah masih berbunyi baik; ibu bapa perlu tahu anak mesti berusaha lagi.
+- Terlalu serupa: tiga ulasan hampir sama, dan ada yang tidak menyebut apa yang murid itu benar-benar pandai.
+- Pelayar: seorang guru tidak dapat membuka Ulas dalam Safari; Chrome berjalan.
+- Permintaan: ruang untuk komen guru sendiri, pilihan ayat nasihat atau doa di hujung untuk sekolah agama, dan nada yang lebih
+  matang untuk sekolah menengah.
+
 ### Had
 
 - Setiap ulasan ialah draf. Guru mesti membacanya.
@@ -319,7 +350,8 @@ murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah
   kit menyatakan kit itu daripada templat. Sebahagian puncanya daripada saya: setiap cubaan dihadkan 25 s, jawapan pertama
   mengambil 21.2 hingga 24.1 s pada 27 Nov, dan dalam tetingkap tenang 25 Nov aplikasi saya membatalkan 10 panggilan pada had itu.
   Saya menaikkannya ke 50 s. Pada 29 Nov laman hidup memulangkan kit awan dalam 24.1 s.
-- Murid contoh ialah rekaan. Saya belum menguji Ulas bersama guru.
+- Murid contoh ialah rekaan. Sepuluh guru mencuba kelas contoh pada 30 Nov (Kata guru, di atas); belum ada yang memakai Ulas
+  dengan kelas sebenar. Seorang daripada mereka tidak dapat membukanya dalam Safari, dan puncanya belum saya temui.
 
 ### Cara AI dipakai
 
