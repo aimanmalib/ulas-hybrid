@@ -521,7 +521,7 @@
   "laman.cara.3.tajuk": "The laptop writes.",
   "laman.cara.3.teks": "Code checks every draft and shows the reason when it rejects one.",
   "laman.cara.3.alt": "A pupil's English comment, drafted on the device and kept after the checks.",
-  "laman.ukur.baris": "30 pupils. 1 cloud request. 0 student names in it. 15.3 to 20.1 minutes on a 4-core CPU with no GPU.",
+  "laman.ukur.baris": "30 pupils. 1 cloud request. 0 student names in it. 3 minutes 28 seconds on a laptop GPU, 15.3 to 20.1 minutes on a 4-core CPU.",
   "laman.ukur.pautan": "Every number is in the repository",
   "laman.ukur.fail": "Every number is in the repository, in docs/MEASUREMENTS.md.",
   "laman.video": "Watch the demo video",

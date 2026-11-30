@@ -51,14 +51,14 @@
     },
     {
       "jenis": "angka",
-      "tajuk": "Measured on Chrome 158, a 4-core CPU, no GPU",
+      "tajuk": "Measured in Chrome 158: a 4-core CPU host and one GPU laptop",
       "angka": [
+        {"nilai": "3:28 min", "label": "class of 30 on a laptop GPU (RTX 3060), model already downloaded"},
+        {"nilai": "20.1 min", "label": "the same class on a 4-core CPU with no GPU, Chrome default"},
         {"nilai": "0 of 6", "label": "planted pupil values found in any request"},
         {"nilai": "466 bytes", "label": "class summary sent, 0 student fields"},
         {"nilai": "21 of 30", "label": "drafts pass the validator, Chrome default"},
-        {"nilai": "23 of 30", "label": "with the Gemma 4 flag on"},
-        {"nilai": "0 of 84", "label": "teacher notes given a code the note does not support"},
-        {"nilai": "20.1 min", "label": "on-device time for a class of 30, Chrome default"}
+        {"nilai": "0 of 84", "label": "teacher notes given a code the note does not support"}
       ],
       "kaki": ["Every number comes from raw measurement files in docs/bukti/ in the repository."]
     },
@@ -81,15 +81,16 @@
       "poin": [
         "Every comment is a draft. The teacher must read it.",
         "Chrome's own requirements for Gemini Nano: desktop Chrome, 22 GB of free disk, and a GPU with more than 4 GB of memory or 16 GB of RAM. Other computers get template mode.",
-        "No one has used Ulas with a real class yet. The sample pupils are invented."
+        "Ten educators tried the sample class on 30 Nov; no one has used Ulas with a real class yet. The sample pupils are invented."
       ]
     },
     {
       "jenis": "biasa",
-      "tajuk": "Next",
+      "tajuk": "Ten educators tried it, and what is next",
       "poin": [
-        "A sitting with class teachers, with invented pupils first.",
-        "Malay written on the device, when Chrome's model supports it.",
+        "One teacher said the 30 comments were done in moments; by hand they take two or three nights.",
+        "Built from their replies in v1.0.11: a notice for near-identical comments, the teacher's own sentence, an optional closing line.",
+        "Not done yet: a secondary-school tone, Malay written on the device, a real class.",
         "Try it now, one click: https://ulas-hybrid.web.app/judge"
       ]
     }

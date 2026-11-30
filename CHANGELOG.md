@@ -3,7 +3,17 @@
 Notable changes to Ulas. Each version is a git tag, deployed to <https://ulas-hybrid.web.app> from the tagged commit. Dates are UTC.
 The numbers are in [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
-## v1.0.11 (1 Dec 2026)
+## v1.0.12 (30 Nov 2026)
+
+- The home page measurement line adds the GPU time: the class of 30 took 3 minutes 28 seconds on a laptop GPU (RTX 3060),
+  next to 15.3 to 20.1 minutes on a 4-core CPU with no GPU.
+- The slide deck (`docs/deck.pdf`) shows the GPU time and the educators' trial of 30 Nov.
+- v1.0.10 and v1.0.11 were made on 30 Nov (UTC). Their headings here said 1 Dec, the date in Malaysia at the time; the README
+  now gives the UTC date for v1.0.11 and for the GPU run as well.
+- A test pins each README link to a line of code (`#L…`) to the code that line must hold, so a code edit that shifts a line
+  fails the gate instead of leaving a link that points at the wrong code.
+
+## v1.0.11 (30 Nov 2026)
 
 - The Comments screen marks a comment that is very close to another pupil's comment (shared word pairs, threshold in
   `config/ulasan.json`), so the teacher can vary it. It is a notice only: no draft is kept or replaced because of it.
@@ -14,7 +24,7 @@ The numbers are in [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 - The prompts ask for plain words a parent understands and, for the two lowest bands, a clear and kind line that the pupil must
   work harder on the weakest component. Recorded runs are unchanged.
 
-## v1.0.10 (1 Dec 2026)
+## v1.0.10 (30 Nov 2026)
 
 - Opening the judge link directly no longer draws a focus ring around the whole page; the main area still takes focus for screen
   readers after each screen change.

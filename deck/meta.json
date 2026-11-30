@@ -24,7 +24,7 @@
   "links": []
  },
  {
-  "text": "Ulas for #BuildHybridAI 2026\nMeasured on Chrome 158, a 4-core CPU, no GPU\n0 of 6\nplanted pupil values found in any request\n466 bytes\nclass summary sent, 0 student fields\n21 of 30\ndrafts pass the validator, Chrome default\n23 of 30\nwith the Gemma 4 flag on\n0 of 84\nteacher notes given a code the note does not support\n20.1 min\non-device time for a class of 30, Chrome default\n\nEvery number comes from raw measurement files in docs/bukti/ in the repository.",
+  "text": "Ulas for #BuildHybridAI 2026\nMeasured in Chrome 158: a 4-core CPU host and one GPU laptop\n3:28 min\nclass of 30 on a laptop GPU (RTX 3060), model already downloaded\n20.1 min\nthe same class on a 4-core CPU with no GPU, Chrome default\n0 of 6\nplanted pupil values found in any request\n466 bytes\nclass summary sent, 0 student fields\n21 of 30\ndrafts pass the validator, Chrome default\n0 of 84\nteacher notes given a code the note does not support\n\nEvery number comes from raw measurement files in docs/bukti/ in the repository.",
   "links": []
  },
  {
@@ -40,16 +40,16 @@
   ]
  },
  {
-  "text": "Ulas for #BuildHybridAI 2026\nHonest limits\nLimits\nEvery comment is a draft. The teacher must read it.\nChrome's own requirements for Gemini Nano: desktop Chrome, 22 GB of free disk, and a GPU with more than 4 GB of memory or 16 GB of RAM. Other computers get template mode.\nNo one has used Ulas with a real class yet. The sample pupils are invented.",
+  "text": "Ulas for #BuildHybridAI 2026\nHonest limits\nLimits\nEvery comment is a draft. The teacher must read it.\nChrome's own requirements for Gemini Nano: desktop Chrome, 22 GB of free disk, and a GPU with more than 4 GB of memory or 16 GB of RAM. Other computers get template mode.\nTen educators tried the sample class on 30 Nov; no one has used Ulas with a real class yet. The sample pupils are invented.",
   "links": []
  },
  {
-  "text": "Ulas for #BuildHybridAI 2026\nNext\nA sitting with class teachers, with invented pupils first.\nMalay written on the device, when Chrome's model supports it.\nTry it now, one click: https://ulas-hybrid.web.app/judge",
+  "text": "Ulas for #BuildHybridAI 2026\nTen educators tried it, and what is next\nOne teacher said the 30 comments were done in moments; by hand they take two or three nights.\nBuilt from their replies in v1.0.11: a notice for near-identical comments, the teacher's own sentence, an optional closing line.\nNot done yet: a secondary-school tone, Malay written on the device, a real class.\nTry it now, one click: https://ulas-hybrid.web.app/judge",
   "links": [
    {
     "href": "https://ulas-hybrid.web.app/judge",
     "x": 526.359375,
-    "y": 367.859375,
+    "y": 609.609375,
     "w": 574.40625,
     "h": 42
    }

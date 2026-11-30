@@ -134,7 +134,7 @@ limit, a first answer took 21.2 to 24.1 s on 27 Nov, and in the quiet window of 
 I raised it to 50 s. On 29 Nov the live app returned the cloud kit in 24.1 s.
 
 One run on my own laptop with a GPU (Windows 11, Chrome 158, Nvidia GeForce RTX 3060 Laptop GPU with 6 GB, 32 GB of RAM;
-1 Dec, v1.0.11, the model already downloaded): Gemini Nano wrote the 30 drafts in 3 minutes 28 seconds, a median of 6.4 s
+30 Nov (UTC), v1.0.11, the model already downloaded): Gemini Nano wrote the 30 drafts in 3 minutes 28 seconds, a median of 6.4 s
 per pupil (maximum 8.5 s), and 26 of them passed the validator. A script drove a temporary Chrome profile; another GPU job on
 the laptop was paused for the run ([`docs/bukti/j9/gpu.json`](docs/bukti/j9/gpu.json)). The one-time model download on my home
 connection took 31 minutes. This is one run, not repeated.
@@ -156,7 +156,7 @@ are not named here. This was not a trial with a real class: they read comments w
 - Requests: a place for the teacher's own remark, an optional closing line of advice or prayer for religious schools, and a
   more mature tone for secondary school.
 
-Built from this in v1.0.11 (1 Dec): the near-identical comment notice, the teacher's own sentence, the optional closing line, and
+Built from this in v1.0.11 (30 Nov, UTC): the near-identical comment notice, the teacher's own sentence, the optional closing line, and
 prompt rules for plain words and a firmer line for the two lowest bands (live runs only; not yet measured on Gemini Nano). A
 secondary-school tone is not done.
 
@@ -327,7 +327,7 @@ murid. Bersama prompt di sekelilingnya, keseluruhan permintaan pada 25 Nov ialah
 0.1 s.
 
 Satu larian pada laptop saya sendiri dengan GPU (Windows 11, Chrome 158, Nvidia GeForce RTX 3060 Laptop GPU 6 GB, RAM 32 GB;
-1 Dis, v1.0.11, model sudah dimuat turun): Gemini Nano menulis 30 draf dalam 3 minit 28 saat, median 6.4 s setiap murid
+30 Nov (UTC), v1.0.11, model sudah dimuat turun): Gemini Nano menulis 30 draf dalam 3 minit 28 saat, median 6.4 s setiap murid
 (maksimum 8.5 s), dan 26 daripadanya lulus pengesah. Muat turun model kali pertama melalui sambungan rumah saya mengambil
 31 minit. Ini satu larian sahaja, tidak diulang.
 
@@ -348,7 +348,7 @@ mereka; soalan itu tidak dijawab, jadi nama tidak disebut. Ini bukan percubaan d
 - Permintaan: ruang untuk komen guru sendiri, pilihan ayat nasihat atau doa di hujung untuk sekolah agama, dan nada yang lebih
   matang untuk sekolah menengah.
 
-Dibina daripadanya dalam v1.0.11 (1 Dis): notis ulasan hampir serupa, ayat guru sendiri, ayat penutup pilihan, dan peraturan prompt
+Dibina daripadanya dalam v1.0.11 (30 Nov, UTC): notis ulasan hampir serupa, ayat guru sendiri, ayat penutup pilihan, dan peraturan prompt
 untuk perkataan mudah serta ayat lebih tegas bagi dua band terendah (larian hidup sahaja; belum diukur pada Gemini Nano). Nada
 sekolah menengah belum dibuat.
 
