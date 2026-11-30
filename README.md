@@ -182,7 +182,8 @@ Gemini Nano needs desktop Chrome that supports the Prompt API; Chrome decides an
 The first commit is `93f7ff058e31115612e1245bfd8d14a900dc0a57` (9 Nov 2026, 16:06 UTC). The submission period opened on 11 Nov
 2026 at 1:30 PM PT (21:30 UTC). Before that moment the repository held 8 commits: the project scaffold with the two language
 files and config, the invented sample classes with planted canary values, a Gemini Nano test in a Chrome container with its
-report, the IndexedDB data layer with class list import, and the class list and class context screens. Everything else was built
+report, the IndexedDB data layer with class list import, and the class list and class context screens (the tag
+`pre-submission-period` marks the last of them). Everything else was built
 after it: the outbound gate, the cloud kit with App Check and hosting, on-device comments, the validator, template mode, export,
 offline support, retries and a second model, the on-device guard and `fetch` guard, the recorded run, the home page with live
 model status, the measurement scripts, the phrase rewrite, the note classifier and the card that shows where each step ran.
